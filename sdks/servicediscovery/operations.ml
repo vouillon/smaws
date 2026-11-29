@@ -26,19 +26,20 @@ module CreateHttpNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_http_namespace_request) =
-    let input = Json_serializers.create_http_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreateHttpNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_http_namespace_request) -> [])
+      ~input_serializer:(fun (request : create_http_namespace_request) ->
+        Json_serializers.create_http_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.CreateHttpNamespace" ~service
       ~output_deserializer:Json_deserializers.create_http_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_http_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_http_namespace_request) =
-    let input = Json_serializers.create_http_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreateHttpNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_http_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePrivateDnsNamespace = struct
@@ -66,19 +67,20 @@ module CreatePrivateDnsNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_private_dns_namespace_request) =
-    let input = Json_serializers.create_private_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreatePrivateDnsNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_private_dns_namespace_request) -> [])
+      ~input_serializer:(fun (request : create_private_dns_namespace_request) ->
+        Json_serializers.create_private_dns_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.CreatePrivateDnsNamespace" ~service
       ~output_deserializer:Json_deserializers.create_private_dns_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_private_dns_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_private_dns_namespace_request) =
-    let input = Json_serializers.create_private_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreatePrivateDnsNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_private_dns_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePublicDnsNamespace = struct
@@ -106,19 +108,20 @@ module CreatePublicDnsNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_public_dns_namespace_request) =
-    let input = Json_serializers.create_public_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreatePublicDnsNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_public_dns_namespace_request) -> [])
+      ~input_serializer:(fun (request : create_public_dns_namespace_request) ->
+        Json_serializers.create_public_dns_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.CreatePublicDnsNamespace" ~service
       ~output_deserializer:Json_deserializers.create_public_dns_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_public_dns_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_public_dns_namespace_request) =
-    let input = Json_serializers.create_public_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreatePublicDnsNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_public_dns_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateService = struct
@@ -146,17 +149,19 @@ module CreateService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_service_request) =
-    let input = Json_serializers.create_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreateService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_service_request) -> [])
+      ~input_serializer:(fun (request : create_service_request) ->
+        Json_serializers.create_service_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.CreateService" ~service
       ~output_deserializer:Json_deserializers.create_service_response_of_yojson ~error_deserializer
 
+  let request context (request : create_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_service_request) =
-    let input = Json_serializers.create_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.CreateService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNamespace = struct
@@ -181,19 +186,20 @@ module DeleteNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_namespace_request) =
-    let input = Json_serializers.delete_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeleteNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_namespace_request) -> [])
+      ~input_serializer:(fun (request : delete_namespace_request) ->
+        Json_serializers.delete_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.DeleteNamespace" ~service
       ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_namespace_request) =
-    let input = Json_serializers.delete_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeleteNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteService = struct
@@ -215,17 +221,19 @@ module DeleteService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_service_request) =
-    let input = Json_serializers.delete_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeleteService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_service_request) -> [])
+      ~input_serializer:(fun (request : delete_service_request) ->
+        Json_serializers.delete_service_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.DeleteService" ~service
       ~output_deserializer:Json_deserializers.delete_service_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_service_request) =
-    let input = Json_serializers.delete_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeleteService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteServiceAttributes = struct
@@ -244,19 +252,20 @@ module DeleteServiceAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_service_attributes_request) =
-    let input = Json_serializers.delete_service_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeleteServiceAttributes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_service_attributes_request) -> [])
+      ~input_serializer:(fun (request : delete_service_attributes_request) ->
+        Json_serializers.delete_service_attributes_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.DeleteServiceAttributes" ~service
       ~output_deserializer:Json_deserializers.delete_service_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_service_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_service_attributes_request) =
-    let input = Json_serializers.delete_service_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeleteServiceAttributes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_service_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeregisterInstance = struct
@@ -284,19 +293,20 @@ module DeregisterInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deregister_instance_request) =
-    let input = Json_serializers.deregister_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeregisterInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deregister_instance_request) -> [])
+      ~input_serializer:(fun (request : deregister_instance_request) ->
+        Json_serializers.deregister_instance_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.DeregisterInstance" ~service
       ~output_deserializer:Json_deserializers.deregister_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : deregister_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deregister_instance_request) =
-    let input = Json_serializers.deregister_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DeregisterInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.deregister_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DiscoverInstances = struct
@@ -321,19 +331,20 @@ module DiscoverInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : discover_instances_request) =
-    let input = Json_serializers.discover_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DiscoverInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : discover_instances_request) -> [])
+      ~input_serializer:(fun (request : discover_instances_request) ->
+        Json_serializers.discover_instances_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.DiscoverInstances" ~service
       ~output_deserializer:Json_deserializers.discover_instances_response_of_yojson
       ~error_deserializer
 
+  let request context (request : discover_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : discover_instances_request) =
-    let input = Json_serializers.discover_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DiscoverInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.discover_instances_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DiscoverInstancesRevision = struct
@@ -358,19 +369,20 @@ module DiscoverInstancesRevision = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : discover_instances_revision_request) =
-    let input = Json_serializers.discover_instances_revision_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DiscoverInstancesRevision" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : discover_instances_revision_request) -> [])
+      ~input_serializer:(fun (request : discover_instances_revision_request) ->
+        Json_serializers.discover_instances_revision_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.DiscoverInstancesRevision" ~service
       ~output_deserializer:Json_deserializers.discover_instances_revision_response_of_yojson
       ~error_deserializer
 
+  let request context (request : discover_instances_revision_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : discover_instances_revision_request) =
-    let input = Json_serializers.discover_instances_revision_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.DiscoverInstancesRevision" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.discover_instances_revision_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstance = struct
@@ -392,17 +404,19 @@ module GetInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_request) =
-    let input = Json_serializers.get_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_request) -> [])
+      ~input_serializer:(fun (request : get_instance_request) ->
+        Json_serializers.get_instance_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.GetInstance" ~service
       ~output_deserializer:Json_deserializers.get_instance_response_of_yojson ~error_deserializer
 
+  let request context (request : get_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_request) =
-    let input = Json_serializers.get_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstancesHealthStatus = struct
@@ -424,19 +438,20 @@ module GetInstancesHealthStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instances_health_status_request) =
-    let input = Json_serializers.get_instances_health_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetInstancesHealthStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instances_health_status_request) -> [])
+      ~input_serializer:(fun (request : get_instances_health_status_request) ->
+        Json_serializers.get_instances_health_status_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.GetInstancesHealthStatus" ~service
       ~output_deserializer:Json_deserializers.get_instances_health_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instances_health_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instances_health_status_request) =
-    let input = Json_serializers.get_instances_health_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetInstancesHealthStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instances_health_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetNamespace = struct
@@ -455,17 +470,19 @@ module GetNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_namespace_request) =
-    let input = Json_serializers.get_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_namespace_request) -> [])
+      ~input_serializer:(fun (request : get_namespace_request) ->
+        Json_serializers.get_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.GetNamespace" ~service
       ~output_deserializer:Json_deserializers.get_namespace_response_of_yojson ~error_deserializer
 
+  let request context (request : get_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_namespace_request) =
-    let input = Json_serializers.get_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_namespace_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOperation = struct
@@ -484,17 +501,19 @@ module GetOperation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_operation_request) =
-    let input = Json_serializers.get_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetOperation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_operation_request) -> [])
+      ~input_serializer:(fun (request : get_operation_request) ->
+        Json_serializers.get_operation_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.GetOperation" ~service
       ~output_deserializer:Json_deserializers.get_operation_response_of_yojson ~error_deserializer
 
+  let request context (request : get_operation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_operation_request) =
-    let input = Json_serializers.get_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetOperation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_operation_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetService = struct
@@ -513,17 +532,19 @@ module GetService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_service_request) =
-    let input = Json_serializers.get_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_service_request) -> [])
+      ~input_serializer:(fun (request : get_service_request) ->
+        Json_serializers.get_service_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.GetService" ~service
       ~output_deserializer:Json_deserializers.get_service_response_of_yojson ~error_deserializer
 
+  let request context (request : get_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_service_request) =
-    let input = Json_serializers.get_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetServiceAttributes = struct
@@ -542,19 +563,20 @@ module GetServiceAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_service_attributes_request) =
-    let input = Json_serializers.get_service_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetServiceAttributes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_service_attributes_request) -> [])
+      ~input_serializer:(fun (request : get_service_attributes_request) ->
+        Json_serializers.get_service_attributes_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.GetServiceAttributes" ~service
       ~output_deserializer:Json_deserializers.get_service_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_service_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_service_attributes_request) =
-    let input = Json_serializers.get_service_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.GetServiceAttributes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_service_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInstances = struct
@@ -573,17 +595,19 @@ module ListInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_instances_request) =
-    let input = Json_serializers.list_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_instances_request) -> [])
+      ~input_serializer:(fun (request : list_instances_request) ->
+        Json_serializers.list_instances_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.ListInstances" ~service
       ~output_deserializer:Json_deserializers.list_instances_response_of_yojson ~error_deserializer
 
+  let request context (request : list_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_instances_request) =
-    let input = Json_serializers.list_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_instances_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNamespaces = struct
@@ -599,17 +623,19 @@ module ListNamespaces = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_namespaces_request) =
-    let input = Json_serializers.list_namespaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListNamespaces" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_namespaces_request) -> [])
+      ~input_serializer:(fun (request : list_namespaces_request) ->
+        Json_serializers.list_namespaces_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.ListNamespaces" ~service
       ~output_deserializer:Json_deserializers.list_namespaces_response_of_yojson ~error_deserializer
 
+  let request context (request : list_namespaces_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_namespaces_request) =
-    let input = Json_serializers.list_namespaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListNamespaces" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_namespaces_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOperations = struct
@@ -625,17 +651,19 @@ module ListOperations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_operations_request) =
-    let input = Json_serializers.list_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListOperations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_operations_request) -> [])
+      ~input_serializer:(fun (request : list_operations_request) ->
+        Json_serializers.list_operations_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.ListOperations" ~service
       ~output_deserializer:Json_deserializers.list_operations_response_of_yojson ~error_deserializer
 
+  let request context (request : list_operations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_operations_request) =
-    let input = Json_serializers.list_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListOperations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_operations_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListServices = struct
@@ -651,17 +679,19 @@ module ListServices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_services_request) =
-    let input = Json_serializers.list_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListServices" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_services_request) -> [])
+      ~input_serializer:(fun (request : list_services_request) ->
+        Json_serializers.list_services_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.ListServices" ~service
       ~output_deserializer:Json_deserializers.list_services_response_of_yojson ~error_deserializer
 
+  let request context (request : list_services_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_services_request) =
-    let input = Json_serializers.list_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListServices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_services_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -681,19 +711,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterInstance = struct
@@ -721,19 +752,20 @@ module RegisterInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_instance_request) =
-    let input = Json_serializers.register_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.RegisterInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_instance_request) -> [])
+      ~input_serializer:(fun (request : register_instance_request) ->
+        Json_serializers.register_instance_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.RegisterInstance" ~service
       ~output_deserializer:Json_deserializers.register_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : register_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_instance_request) =
-    let input = Json_serializers.register_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.RegisterInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -756,17 +788,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -786,17 +820,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHttpNamespace = struct
@@ -821,19 +857,20 @@ module UpdateHttpNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_http_namespace_request) =
-    let input = Json_serializers.update_http_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateHttpNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_http_namespace_request) -> [])
+      ~input_serializer:(fun (request : update_http_namespace_request) ->
+        Json_serializers.update_http_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UpdateHttpNamespace" ~service
       ~output_deserializer:Json_deserializers.update_http_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_http_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_http_namespace_request) =
-    let input = Json_serializers.update_http_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateHttpNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_http_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInstanceCustomHealthStatus = struct
@@ -858,19 +895,20 @@ module UpdateInstanceCustomHealthStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_instance_custom_health_status_request) =
-    let input = Json_serializers.update_instance_custom_health_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateInstanceCustomHealthStatus" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_instance_custom_health_status_request) -> [])
+      ~input_serializer:(fun (request : update_instance_custom_health_status_request) ->
+        Json_serializers.update_instance_custom_health_status_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UpdateInstanceCustomHealthStatus" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_instance_custom_health_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_instance_custom_health_status_request) =
-    let input = Json_serializers.update_instance_custom_health_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateInstanceCustomHealthStatus" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePrivateDnsNamespace = struct
@@ -895,19 +933,20 @@ module UpdatePrivateDnsNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_private_dns_namespace_request) =
-    let input = Json_serializers.update_private_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdatePrivateDnsNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_private_dns_namespace_request) -> [])
+      ~input_serializer:(fun (request : update_private_dns_namespace_request) ->
+        Json_serializers.update_private_dns_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UpdatePrivateDnsNamespace" ~service
       ~output_deserializer:Json_deserializers.update_private_dns_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_private_dns_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_private_dns_namespace_request) =
-    let input = Json_serializers.update_private_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdatePrivateDnsNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_private_dns_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePublicDnsNamespace = struct
@@ -932,19 +971,20 @@ module UpdatePublicDnsNamespace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_public_dns_namespace_request) =
-    let input = Json_serializers.update_public_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdatePublicDnsNamespace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_public_dns_namespace_request) -> [])
+      ~input_serializer:(fun (request : update_public_dns_namespace_request) ->
+        Json_serializers.update_public_dns_namespace_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UpdatePublicDnsNamespace" ~service
       ~output_deserializer:Json_deserializers.update_public_dns_namespace_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_public_dns_namespace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_public_dns_namespace_request) =
-    let input = Json_serializers.update_public_dns_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdatePublicDnsNamespace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_public_dns_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateService = struct
@@ -966,17 +1006,19 @@ module UpdateService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_service_request) =
-    let input = Json_serializers.update_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_service_request) -> [])
+      ~input_serializer:(fun (request : update_service_request) ->
+        Json_serializers.update_service_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UpdateService" ~service
       ~output_deserializer:Json_deserializers.update_service_response_of_yojson ~error_deserializer
 
+  let request context (request : update_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_service_request) =
-    let input = Json_serializers.update_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateServiceAttributes = struct
@@ -1000,17 +1042,18 @@ module UpdateServiceAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_service_attributes_request) =
-    let input = Json_serializers.update_service_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateServiceAttributes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_service_attributes_request) -> [])
+      ~input_serializer:(fun (request : update_service_attributes_request) ->
+        Json_serializers.update_service_attributes_request_to_yojson request)
+      ~shape_name:"Route53AutoNaming_v20170314.UpdateServiceAttributes" ~service
       ~output_deserializer:Json_deserializers.update_service_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_service_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_service_attributes_request) =
-    let input = Json_serializers.update_service_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Route53AutoNaming_v20170314.UpdateServiceAttributes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_service_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

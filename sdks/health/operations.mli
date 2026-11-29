@@ -5,6 +5,14 @@ module DescribeAffectedAccountsForOrganization : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ] ->
     string
 
+  val operation :
+    ( describe_affected_accounts_for_organization_request,
+      describe_affected_accounts_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_affected_accounts_for_organization_request ->
@@ -40,6 +48,15 @@ module DescribeAffectedEntities : sig
     | `InvalidPaginationToken of invalid_pagination_token
     | `UnsupportedLocale of unsupported_locale ] ->
     string
+
+  val operation :
+    ( describe_affected_entities_request,
+      describe_affected_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -81,6 +98,15 @@ module DescribeAffectedEntitiesForOrganization : sig
     | `InvalidPaginationToken of invalid_pagination_token
     | `UnsupportedLocale of unsupported_locale ] ->
     string
+
+  val operation :
+    ( describe_affected_entities_for_organization_request,
+      describe_affected_entities_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -124,6 +150,13 @@ end
 module DescribeEntityAggregates : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_entity_aggregates_request,
+      describe_entity_aggregates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_entity_aggregates_request ->
@@ -140,6 +173,13 @@ end
 
 module DescribeEntityAggregatesForOrganization : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( describe_entity_aggregates_for_organization_request,
+      describe_entity_aggregates_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -163,6 +203,14 @@ module DescribeEventAggregates : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ] ->
     string
+
+  val operation :
+    ( describe_event_aggregates_request,
+      describe_event_aggregates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -191,6 +239,13 @@ end
 module DescribeEventDetails : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `UnsupportedLocale of unsupported_locale ] -> string
+
+  val operation :
+    ( describe_event_details_request,
+      describe_event_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -225,6 +280,13 @@ end
 module DescribeEventDetailsForOrganization : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `UnsupportedLocale of unsupported_locale ] -> string
+
+  val operation :
+    ( describe_event_details_for_organization_request,
+      describe_event_details_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -278,6 +340,15 @@ module DescribeEventTypes : sig
     | `UnsupportedLocale of unsupported_locale ] ->
     string
 
+  val operation :
+    ( describe_event_types_request,
+      describe_event_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_event_types_request ->
@@ -314,6 +385,15 @@ module DescribeEvents : sig
     | `InvalidPaginationToken of invalid_pagination_token
     | `UnsupportedLocale of unsupported_locale ] ->
     string
+
+  val operation :
+    ( describe_events_request,
+      describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -361,6 +441,15 @@ module DescribeEventsForOrganization : sig
     | `InvalidPaginationToken of invalid_pagination_token
     | `UnsupportedLocale of unsupported_locale ] ->
     string
+
+  val operation :
+    ( describe_events_for_organization_request,
+      describe_events_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -412,6 +501,13 @@ end
 module DescribeHealthServiceStatusForOrganization : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      describe_health_service_status_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -435,6 +531,14 @@ module DisableHealthServiceAccessForOrganization : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception ] ->
     string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -475,6 +579,14 @@ module EnableHealthServiceAccessForOrganization : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception ] ->
     string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

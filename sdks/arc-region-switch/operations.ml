@@ -19,19 +19,20 @@ module ApprovePlanExecutionStep = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : approve_plan_execution_step_request) =
-    let input = Json_serializers.approve_plan_execution_step_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ApprovePlanExecutionStep" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : approve_plan_execution_step_request) -> [])
+      ~input_serializer:(fun (request : approve_plan_execution_step_request) ->
+        Json_serializers.approve_plan_execution_step_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ApprovePlanExecutionStep" ~service
       ~output_deserializer:Json_deserializers.approve_plan_execution_step_response_of_yojson
       ~error_deserializer
 
+  let request context (request : approve_plan_execution_step_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : approve_plan_execution_step_request) =
-    let input = Json_serializers.approve_plan_execution_step_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ApprovePlanExecutionStep" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.approve_plan_execution_step_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelPlanExecution = struct
@@ -52,19 +53,20 @@ module CancelPlanExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_plan_execution_request) =
-    let input = Json_serializers.cancel_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.CancelPlanExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_plan_execution_request) -> [])
+      ~input_serializer:(fun (request : cancel_plan_execution_request) ->
+        Json_serializers.cancel_plan_execution_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.CancelPlanExecution" ~service
       ~output_deserializer:Json_deserializers.cancel_plan_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_plan_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_plan_execution_request) =
-    let input = Json_serializers.cancel_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.CancelPlanExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_plan_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePlan = struct
@@ -75,19 +77,20 @@ module CreatePlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_plan_request) =
-    let input = Json_serializers.create_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.CreatePlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_plan_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : create_plan_request) ->
+        Json_serializers.create_plan_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.CreatePlan" ~service
       ~output_deserializer:Json_deserializers.create_plan_response_of_yojson ~error_deserializer
 
+  let request context (request : create_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_plan_request) =
-    let input = Json_serializers.create_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.CreatePlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_plan_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePlan = struct
@@ -108,19 +111,20 @@ module DeletePlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_plan_request) =
-    let input = Json_serializers.delete_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.DeletePlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_plan_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : delete_plan_request) ->
+        Json_serializers.delete_plan_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.DeletePlan" ~service
       ~output_deserializer:Json_deserializers.delete_plan_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_plan_request) =
-    let input = Json_serializers.delete_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.DeletePlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_plan_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPlan = struct
@@ -138,19 +142,20 @@ module GetPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_plan_request) =
-    let input = Json_serializers.get_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.GetPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_plan_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : get_plan_request) ->
+        Json_serializers.get_plan_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.GetPlan" ~service
       ~output_deserializer:Json_deserializers.get_plan_response_of_yojson ~error_deserializer
 
+  let request context (request : get_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_plan_request) =
-    let input = Json_serializers.get_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.GetPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_plan_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPlanEvaluationStatus = struct
@@ -171,19 +176,20 @@ module GetPlanEvaluationStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_plan_evaluation_status_request) =
-    let input = Json_serializers.get_plan_evaluation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.GetPlanEvaluationStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_plan_evaluation_status_request) -> [])
+      ~input_serializer:(fun (request : get_plan_evaluation_status_request) ->
+        Json_serializers.get_plan_evaluation_status_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.GetPlanEvaluationStatus" ~service
       ~output_deserializer:Json_deserializers.get_plan_evaluation_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_plan_evaluation_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_plan_evaluation_status_request) =
-    let input = Json_serializers.get_plan_evaluation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.GetPlanEvaluationStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_plan_evaluation_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPlanExecution = struct
@@ -204,19 +210,20 @@ module GetPlanExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_plan_execution_request) =
-    let input = Json_serializers.get_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.GetPlanExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_plan_execution_request) -> [])
+      ~input_serializer:(fun (request : get_plan_execution_request) ->
+        Json_serializers.get_plan_execution_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.GetPlanExecution" ~service
       ~output_deserializer:Json_deserializers.get_plan_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_plan_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_plan_execution_request) =
-    let input = Json_serializers.get_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.GetPlanExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_plan_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPlanInRegion = struct
@@ -237,19 +244,20 @@ module GetPlanInRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_plan_in_region_request) =
-    let input = Json_serializers.get_plan_in_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.GetPlanInRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_plan_in_region_request) -> [])
+      ~input_serializer:(fun (request : get_plan_in_region_request) ->
+        Json_serializers.get_plan_in_region_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.GetPlanInRegion" ~service
       ~output_deserializer:Json_deserializers.get_plan_in_region_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_plan_in_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_plan_in_region_request) =
-    let input = Json_serializers.get_plan_in_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.GetPlanInRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_plan_in_region_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPlanExecutionEvents = struct
@@ -270,19 +278,20 @@ module ListPlanExecutionEvents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_plan_execution_events_request) =
-    let input = Json_serializers.list_plan_execution_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListPlanExecutionEvents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_plan_execution_events_request) -> [])
+      ~input_serializer:(fun (request : list_plan_execution_events_request) ->
+        Json_serializers.list_plan_execution_events_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListPlanExecutionEvents" ~service
       ~output_deserializer:Json_deserializers.list_plan_execution_events_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_plan_execution_events_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_plan_execution_events_request) =
-    let input = Json_serializers.list_plan_execution_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListPlanExecutionEvents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_plan_execution_events_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPlanExecutions = struct
@@ -303,19 +312,20 @@ module ListPlanExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_plan_executions_request) =
-    let input = Json_serializers.list_plan_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListPlanExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_plan_executions_request) -> [])
+      ~input_serializer:(fun (request : list_plan_executions_request) ->
+        Json_serializers.list_plan_executions_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListPlanExecutions" ~service
       ~output_deserializer:Json_deserializers.list_plan_executions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_plan_executions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_plan_executions_request) =
-    let input = Json_serializers.list_plan_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListPlanExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_plan_executions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPlans = struct
@@ -326,19 +336,20 @@ module ListPlans = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_plans_request) =
-    let input = Json_serializers.list_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.ListPlans" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_plans_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : list_plans_request) ->
+        Json_serializers.list_plans_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListPlans" ~service
       ~output_deserializer:Json_deserializers.list_plans_response_of_yojson ~error_deserializer
 
+  let request context (request : list_plans_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_plans_request) =
-    let input = Json_serializers.list_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.ListPlans" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_plans_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPlansInRegion = struct
@@ -355,19 +366,20 @@ module ListPlansInRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_plans_in_region_request) =
-    let input = Json_serializers.list_plans_in_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListPlansInRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_plans_in_region_request) -> [])
+      ~input_serializer:(fun (request : list_plans_in_region_request) ->
+        Json_serializers.list_plans_in_region_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListPlansInRegion" ~service
       ~output_deserializer:Json_deserializers.list_plans_in_region_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_plans_in_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_plans_in_region_request) =
-    let input = Json_serializers.list_plans_in_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListPlansInRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_plans_in_region_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRoute53HealthChecks = struct
@@ -396,21 +408,21 @@ module ListRoute53HealthChecks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_route53_health_checks_request) =
-    let input = Json_serializers.list_route53_health_checks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.ListRoute53HealthChecks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_route53_health_checks_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : list_route53_health_checks_request) ->
+        Json_serializers.list_route53_health_checks_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListRoute53HealthChecks" ~service
       ~output_deserializer:Json_deserializers.list_route53_health_checks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_route53_health_checks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_route53_health_checks_request) =
-    let input = Json_serializers.list_route53_health_checks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.ListRoute53HealthChecks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_route53_health_checks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRoute53HealthChecksInRegion = struct
@@ -439,21 +451,21 @@ module ListRoute53HealthChecksInRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_route53_health_checks_in_region_request) =
-    let input = Json_serializers.list_route53_health_checks_in_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListRoute53HealthChecksInRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_route53_health_checks_in_region_request) -> [])
+      ~input_serializer:(fun (request : list_route53_health_checks_in_region_request) ->
+        Json_serializers.list_route53_health_checks_in_region_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListRoute53HealthChecksInRegion" ~service
       ~output_deserializer:
         Json_deserializers.list_route53_health_checks_in_region_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_route53_health_checks_in_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_route53_health_checks_in_region_request) =
-    let input = Json_serializers.list_route53_health_checks_in_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.ListRoute53HealthChecksInRegion" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_route53_health_checks_in_region_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -475,21 +487,21 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_tags_for_resource_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartPlanExecution = struct
@@ -517,19 +529,20 @@ module StartPlanExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_plan_execution_request) =
-    let input = Json_serializers.start_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.StartPlanExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_plan_execution_request) -> [])
+      ~input_serializer:(fun (request : start_plan_execution_request) ->
+        Json_serializers.start_plan_execution_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.StartPlanExecution" ~service
       ~output_deserializer:Json_deserializers.start_plan_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_plan_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_plan_execution_request) =
-    let input = Json_serializers.start_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.StartPlanExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_plan_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -551,19 +564,20 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : tag_resource_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -585,19 +599,20 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : untag_resource_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePlan = struct
@@ -615,19 +630,20 @@ module UpdatePlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_plan_request) =
-    let input = Json_serializers.update_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.UpdatePlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_plan_request) ->
+        [ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ])
+      ~input_serializer:(fun (request : update_plan_request) ->
+        Json_serializers.update_plan_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.UpdatePlan" ~service
       ~output_deserializer:Json_deserializers.update_plan_response_of_yojson ~error_deserializer
 
+  let request context (request : update_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_plan_request) =
-    let input = Json_serializers.update_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("UseControlPlaneEndpoint", Smaws_Lib.Endpoints.Bool true) ]
-      ~shape_name:"ArcRegionSwitch.UpdatePlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_plan_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePlanExecution = struct
@@ -651,19 +667,20 @@ module UpdatePlanExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_plan_execution_request) =
-    let input = Json_serializers.update_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.UpdatePlanExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_plan_execution_request) -> [])
+      ~input_serializer:(fun (request : update_plan_execution_request) ->
+        Json_serializers.update_plan_execution_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.UpdatePlanExecution" ~service
       ~output_deserializer:Json_deserializers.update_plan_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_plan_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_plan_execution_request) =
-    let input = Json_serializers.update_plan_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.UpdatePlanExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_plan_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePlanExecutionStep = struct
@@ -684,17 +701,18 @@ module UpdatePlanExecutionStep = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_plan_execution_step_request) =
-    let input = Json_serializers.update_plan_execution_step_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.UpdatePlanExecutionStep" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_plan_execution_step_request) -> [])
+      ~input_serializer:(fun (request : update_plan_execution_step_request) ->
+        Json_serializers.update_plan_execution_step_request_to_yojson request)
+      ~shape_name:"ArcRegionSwitch.UpdatePlanExecutionStep" ~service
       ~output_deserializer:Json_deserializers.update_plan_execution_step_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_plan_execution_step_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_plan_execution_step_request) =
-    let input = Json_serializers.update_plan_execution_step_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ArcRegionSwitch.UpdatePlanExecutionStep" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_plan_execution_step_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

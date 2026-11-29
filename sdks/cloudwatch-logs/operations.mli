@@ -9,6 +9,17 @@ module AssociateKmsKey : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( associate_kms_key_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_kms_key_request ->
@@ -84,6 +95,18 @@ module AssociateSourceToS3TableIntegration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( associate_source_to_s3_table_integration_request,
+      associate_source_to_s3_table_integration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_source_to_s3_table_integration_request ->
@@ -123,6 +146,17 @@ module CancelExportTask : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( cancel_export_task_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_export_task_request ->
@@ -158,6 +192,18 @@ module CancelImportTask : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( cancel_import_task_request,
+      cancel_import_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -199,6 +245,20 @@ module CreateDelivery : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_delivery_request,
+      create_delivery_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -270,6 +330,19 @@ module CreateExportTask : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( create_export_task_request,
+      create_export_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_export_task_request ->
@@ -334,6 +407,20 @@ module CreateImportTask : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_import_task_request,
+      create_import_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -409,6 +496,18 @@ module CreateLogAnomalyDetector : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( create_log_anomaly_detector_request,
+      create_log_anomaly_detector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_log_anomaly_detector_request ->
@@ -467,6 +566,18 @@ module CreateLogGroup : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( create_log_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_log_group_request ->
@@ -524,6 +635,17 @@ module CreateLogStream : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( create_log_stream_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_log_stream_request ->
@@ -569,6 +691,19 @@ module CreateLookupTable : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_lookup_table_request,
+      create_lookup_table_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -616,6 +751,20 @@ module CreateScheduledQuery : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_scheduled_query_request,
+      create_scheduled_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_scheduled_query_request ->
@@ -659,6 +808,17 @@ module DeleteAccountPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( delete_account_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -714,6 +874,17 @@ module DeleteDataProtectionPolicy : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_data_protection_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_protection_policy_request ->
@@ -753,6 +924,19 @@ module DeleteDelivery : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_delivery_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -798,6 +982,19 @@ module DeleteDeliveryDestination : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_delivery_destination_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_delivery_destination_request ->
@@ -842,6 +1039,17 @@ module DeleteDeliveryDestinationPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_delivery_destination_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_delivery_destination_policy_request ->
@@ -880,6 +1088,19 @@ module DeleteDeliverySource : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_delivery_source_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -925,6 +1146,17 @@ module DeleteDestination : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_destination_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_destination_request ->
@@ -962,6 +1194,18 @@ module DeleteIndexPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( delete_index_policy_request,
+      delete_index_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1013,6 +1257,17 @@ module DeleteIntegration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_integration_request,
+      delete_integration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_request ->
@@ -1053,6 +1308,17 @@ module DeleteLogAnomalyDetector : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_log_anomaly_detector_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_log_anomaly_detector_request ->
@@ -1087,6 +1353,18 @@ module DeleteLogGroup : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_log_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1127,6 +1405,18 @@ module DeleteLogStream : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_log_stream_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_log_stream_request ->
@@ -1165,6 +1455,17 @@ module DeleteLookupTable : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_lookup_table_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_lookup_table_request ->
@@ -1202,6 +1503,17 @@ module DeleteMetricFilter : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_metric_filter_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_metric_filter_request ->
@@ -1234,6 +1546,16 @@ module DeleteQueryDefinition : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( delete_query_definition_request,
+      delete_query_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1271,6 +1593,17 @@ module DeleteResourcePolicy : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_resource_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
@@ -1306,6 +1639,17 @@ module DeleteRetentionPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( delete_retention_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1343,6 +1687,18 @@ module DeleteScheduledQuery : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_scheduled_query_request,
+      delete_scheduled_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1382,6 +1738,17 @@ module DeleteSubscriptionFilter : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_subscription_filter_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_subscription_filter_request ->
@@ -1418,6 +1785,20 @@ module DeleteSyslogConfiguration : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( delete_syslog_configuration_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1462,6 +1843,18 @@ module DeleteTransformer : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_transformer_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_transformer_request ->
@@ -1503,6 +1896,17 @@ module DescribeAccountPolicies : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_account_policies_request,
+      describe_account_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1548,6 +1952,17 @@ module DescribeConfigurationTemplates : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_configuration_templates_request,
+      describe_configuration_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_templates_request ->
@@ -1585,6 +2000,17 @@ module DescribeDeliveries : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_deliveries_request,
+      describe_deliveries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1632,6 +2058,17 @@ module DescribeDeliveryDestinations : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_delivery_destinations_request,
+      describe_delivery_destinations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_delivery_destinations_request ->
@@ -1666,6 +2103,17 @@ module DescribeDeliverySources : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_delivery_sources_request,
+      describe_delivery_sources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_delivery_sources_request ->
@@ -1698,6 +2146,15 @@ module DescribeDestinations : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( describe_destinations_request,
+      describe_destinations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_destinations_request ->
@@ -1725,6 +2182,15 @@ module DescribeExportTasks : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_export_tasks_request,
+      describe_export_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1758,6 +2224,18 @@ module DescribeFieldIndexes : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_field_indexes_request,
+      describe_field_indexes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1800,6 +2278,18 @@ module DescribeImportTaskBatches : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_import_task_batches_request,
+      describe_import_task_batches_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_import_task_batches_request ->
@@ -1840,6 +2330,18 @@ module DescribeImportTasks : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_import_tasks_request,
+      describe_import_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_import_tasks_request ->
@@ -1877,6 +2379,18 @@ module DescribeIndexPolicies : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_index_policies_request,
+      describe_index_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1923,6 +2437,15 @@ module DescribeLogGroups : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( describe_log_groups_request,
+      describe_log_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_log_groups_request ->
@@ -1964,6 +2487,16 @@ module DescribeLogStreams : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_log_streams_request,
+      describe_log_streams_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2009,6 +2542,17 @@ module DescribeLookupTables : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( describe_lookup_tables_request,
+      describe_lookup_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_lookup_tables_request ->
@@ -2044,6 +2588,16 @@ module DescribeMetricFilters : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( describe_metric_filters_request,
+      describe_metric_filters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metric_filters_request ->
@@ -2077,6 +2631,16 @@ module DescribeQueries : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_queries_request,
+      describe_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2115,6 +2679,15 @@ module DescribeQueryDefinitions : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( describe_query_definitions_request,
+      describe_query_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_query_definitions_request ->
@@ -2149,6 +2722,15 @@ module DescribeResourcePolicies : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( describe_resource_policies_request,
+      describe_resource_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_resource_policies_request ->
@@ -2177,6 +2759,16 @@ module DescribeSubscriptionFilters : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( describe_subscription_filters_request,
+      describe_subscription_filters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2211,6 +2803,17 @@ module DisassociateKmsKey : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( disassociate_kms_key_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2267,6 +2870,18 @@ module DisassociateSourceFromS3TableIntegration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( disassociate_source_from_s3_table_integration_request,
+      disassociate_source_from_s3_table_integration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_source_from_s3_table_integration_request ->
@@ -2303,6 +2918,16 @@ module FilterLogEvents : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( filter_log_events_request,
+      filter_log_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2373,6 +2998,17 @@ module GetDataProtectionPolicy : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_data_protection_policy_request,
+      get_data_protection_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_protection_policy_request ->
@@ -2407,6 +3043,18 @@ module GetDelivery : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_delivery_request,
+      get_delivery_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2461,6 +3109,18 @@ module GetDeliveryDestination : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_delivery_destination_request,
+      get_delivery_destination_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_delivery_destination_request ->
@@ -2495,6 +3155,16 @@ module GetDeliveryDestinationPolicy : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_delivery_destination_policy_request,
+      get_delivery_destination_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2533,6 +3203,18 @@ module GetDeliverySource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_delivery_source_request,
+      get_delivery_source_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_delivery_source_request ->
@@ -2568,6 +3250,16 @@ module GetIntegration : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_integration_request,
+      get_integration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_integration_request ->
@@ -2600,6 +3292,17 @@ module GetLogAnomalyDetector : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( get_log_anomaly_detector_request,
+      get_log_anomaly_detector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2635,6 +3338,16 @@ module GetLogEvents : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( get_log_events_request,
+      get_log_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2701,6 +3414,17 @@ module GetLogFields : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_log_fields_request,
+      get_log_fields_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_log_fields_request ->
@@ -2736,6 +3460,17 @@ module GetLogGroupFields : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( get_log_group_fields_request,
+      get_log_group_fields_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2792,6 +3527,18 @@ module GetLogObject : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_log_object_request,
+      get_log_object_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_log_object_request ->
@@ -2846,6 +3593,17 @@ module GetLogRecord : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_log_record_request,
+      get_log_record_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_log_record_request ->
@@ -2884,6 +3642,17 @@ module GetLookupTable : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_lookup_table_request,
+      get_lookup_table_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_lookup_table_request ->
@@ -2916,6 +3685,16 @@ module GetQueryResults : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( get_query_results_request,
+      get_query_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2975,6 +3754,18 @@ module GetScheduledQuery : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_scheduled_query_request,
+      get_scheduled_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_scheduled_query_request ->
@@ -3014,6 +3805,18 @@ module GetScheduledQueryHistory : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_scheduled_query_history_request,
+      get_scheduled_query_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_scheduled_query_history_request ->
@@ -3052,6 +3855,17 @@ module GetTransformer : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_transformer_request,
+      get_transformer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_transformer_request ->
@@ -3089,6 +3903,16 @@ module ListAggregateLogGroupSummaries : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_aggregate_log_group_summaries_request,
+      list_aggregate_log_group_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3133,6 +3957,17 @@ module ListAnomalies : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( list_anomalies_request,
+      list_anomalies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_anomalies_request ->
@@ -3167,6 +4002,15 @@ module ListIntegrations : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( list_integrations_request,
+      list_integrations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_integrations_request ->
@@ -3200,6 +4044,17 @@ module ListLogAnomalyDetectors : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( list_log_anomaly_detectors_request,
+      list_log_anomaly_detectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_log_anomaly_detectors_request ->
@@ -3231,6 +4086,15 @@ module ListLogGroups : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( list_log_groups_request,
+      list_log_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3273,6 +4137,17 @@ module ListLogGroupsForQuery : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( list_log_groups_for_query_request,
+      list_log_groups_for_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_log_groups_for_query_request ->
@@ -3313,6 +4188,17 @@ module ListScheduledQueries : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_scheduled_queries_request,
+      list_scheduled_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_scheduled_queries_request ->
@@ -3349,6 +4235,18 @@ module ListSourcesForS3TableIntegration : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_sources_for_s3_table_integration_request,
+      list_sources_for_s3_table_integration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3390,6 +4288,19 @@ module ListSyslogConfigurations : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_syslog_configurations_request,
+      list_syslog_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_syslog_configurations_request ->
@@ -3429,6 +4340,16 @@ module ListTagsForResource : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -3460,6 +4381,15 @@ module ListTagsLogGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( list_tags_log_group_request,
+      list_tags_log_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3494,6 +4424,17 @@ module PutAccountPolicy : sig
     | `OperationAbortedException of operation_aborted_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_account_policy_request,
+      put_account_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3769,6 +4710,19 @@ module PutBearerTokenAuthentication : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( put_bearer_token_authentication_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_bearer_token_authentication_request ->
@@ -3813,6 +4767,18 @@ module PutDataProtectionPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_data_protection_policy_request,
+      put_data_protection_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3876,6 +4842,19 @@ module PutDeliveryDestination : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_delivery_destination_request,
+      put_delivery_destination_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3945,6 +4924,17 @@ module PutDeliveryDestinationPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_delivery_destination_policy_request,
+      put_delivery_destination_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_delivery_destination_policy_request ->
@@ -4004,6 +4994,19 @@ module PutDeliverySource : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_delivery_source_request,
+      put_delivery_source_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4070,6 +5073,16 @@ module PutDestination : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( put_destination_request,
+      put_destination_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_destination_request ->
@@ -4118,6 +5131,16 @@ module PutDestinationPolicy : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( put_destination_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_destination_policy_request ->
@@ -4154,6 +5177,18 @@ module PutIndexPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_index_policy_request,
+      put_index_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4237,6 +5272,17 @@ module PutIntegration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_integration_request,
+      put_integration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_integration_request ->
@@ -4281,6 +5327,19 @@ module PutLogEvents : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `UnrecognizedClientException of unrecognized_client_exception ] ->
     string
+
+  val operation :
+    ( put_log_events_request,
+      put_log_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataAlreadyAcceptedException of data_already_accepted_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSequenceTokenException of invalid_sequence_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `UnrecognizedClientException of unrecognized_client_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4347,6 +5406,19 @@ module PutLogGroupDeletionProtection : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( put_log_group_deletion_protection_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_log_group_deletion_protection_request ->
@@ -4391,6 +5463,19 @@ module PutMetricFilter : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_metric_filter_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4453,6 +5538,17 @@ module PutQueryDefinition : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( put_query_definition_request,
+      put_query_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_query_definition_request ->
@@ -4501,6 +5597,18 @@ module PutResourcePolicy : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( put_resource_policy_request,
+      put_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
@@ -4547,6 +5655,17 @@ module PutRetentionPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_retention_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4599,6 +5718,19 @@ module PutSubscriptionFilter : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_subscription_filter_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4667,6 +5799,20 @@ module PutSyslogConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( put_syslog_configuration_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_syslog_configuration_request ->
@@ -4710,6 +5856,19 @@ module PutTransformer : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( put_transformer_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4777,6 +5936,18 @@ module StartLiveTail : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( start_live_tail_request,
+      start_live_tail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4857,6 +6028,18 @@ module StartQuery : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( start_query_request,
+      start_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MalformedQueryException of malformed_query_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_query_request ->
@@ -4934,6 +6117,16 @@ module StopQuery : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( stop_query_request,
+      stop_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_query_request ->
@@ -4968,6 +6161,15 @@ module TagLogGroup : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( tag_log_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5016,6 +6218,17 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -5061,6 +6274,15 @@ module TestMetricFilter : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( test_metric_filter_request,
+      test_metric_filter_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     test_metric_filter_request ->
@@ -5091,6 +6313,16 @@ module TestTransformer : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( test_transformer_request,
+      test_transformer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5123,6 +6355,14 @@ module UntagLogGroup : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( untag_log_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5163,6 +6403,16 @@ module UntagResource : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -5194,6 +6444,17 @@ module UpdateAnomaly : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
+
+  val operation :
+    ( update_anomaly_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5243,6 +6504,19 @@ module UpdateDeliveryConfiguration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_delivery_configuration_request,
+      update_delivery_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_delivery_configuration_request ->
@@ -5285,6 +6559,17 @@ module UpdateLogAnomalyDetector : sig
     | `ServiceUnavailableException of service_unavailable_exception ] ->
     string
 
+  val operation :
+    ( update_log_anomaly_detector_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationAbortedException of operation_aborted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_log_anomaly_detector_request ->
@@ -5319,6 +6604,18 @@ module UpdateLookupTable : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_lookup_table_request,
+      update_lookup_table_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5360,6 +6657,19 @@ module UpdateScheduledQuery : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_scheduled_query_request,
+      update_scheduled_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

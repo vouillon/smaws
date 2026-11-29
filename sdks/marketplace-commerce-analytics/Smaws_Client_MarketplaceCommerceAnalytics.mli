@@ -39,6 +39,14 @@ module GenerateDataSet : sig
     | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] ->
     string
 
+  val operation :
+    ( generate_data_set_request,
+      generate_data_set_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_data_set_request ->
@@ -73,6 +81,14 @@ module StartSupportDataExport : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] ->
     string
+
+  val operation :
+    ( start_support_data_export_request,
+      start_support_data_export_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

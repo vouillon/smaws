@@ -21,6 +21,29 @@ module AddTags : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( add_tags_request,
+      add_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `ChannelNotFoundException of channel_not_found_exception
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `TagsLimitExceededException of tags_limit_exceeded_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_request ->
@@ -92,6 +115,23 @@ module CancelQuery : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( cancel_query_request,
+      cancel_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InactiveQueryException of inactive_query_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `QueryIdNotFoundException of query_id_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_query_request ->
@@ -151,6 +191,25 @@ module CreateChannel : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( create_channel_request,
+      create_channel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelAlreadyExistsException of channel_already_exists_exception
+      | `ChannelMaxLimitExceededException of channel_max_limit_exceeded_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSourceException of invalid_source_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `TagsLimitExceededException of tags_limit_exceeded_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_channel_request ->
@@ -207,6 +266,21 @@ module CreateDashboard : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( create_dashboard_request,
+      create_dashboard_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidQueryStatementException of invalid_query_statement_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -290,6 +364,34 @@ module CreateEventDataStore : sig
     | `ThrottlingException of throttling_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( create_event_data_store_request,
+      create_event_data_store_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `ConflictException of conflict_exception
+      | `EventDataStoreAlreadyExistsException of event_data_store_already_exists_exception
+      | `EventDataStoreMaxLimitExceededException of event_data_store_max_limit_exceeded_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidEventSelectorsException of invalid_event_selectors_exception
+      | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `KmsException of kms_exception
+      | `KmsKeyNotFoundException of kms_key_not_found_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -388,6 +490,50 @@ module CreateTrail : sig
     | `TrailNotProvidedException of trail_not_provided_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( create_trail_request,
+      create_trail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `CloudTrailInvalidClientTokenIdException of cloud_trail_invalid_client_token_id_exception
+      | `CloudWatchLogsDeliveryUnavailableException of
+        cloud_watch_logs_delivery_unavailable_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+      | `InsufficientSnsTopicPolicyException of insufficient_sns_topic_policy_exception
+      | `InvalidCloudWatchLogsLogGroupArnException of
+        invalid_cloud_watch_logs_log_group_arn_exception
+      | `InvalidCloudWatchLogsRoleArnException of invalid_cloud_watch_logs_role_arn_exception
+      | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+      | `InvalidS3PrefixException of invalid_s3_prefix_exception
+      | `InvalidSnsTopicNameException of invalid_sns_topic_name_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `KmsException of kms_exception
+      | `KmsKeyDisabledException of kms_key_disabled_exception
+      | `KmsKeyNotFoundException of kms_key_not_found_exception
+      | `MaximumNumberOfTrailsExceededException of maximum_number_of_trails_exceeded_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+      | `TagsLimitExceededException of tags_limit_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailAlreadyExistsException of trail_already_exists_exception
+      | `TrailNotProvidedException of trail_not_provided_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -490,6 +636,17 @@ module DeleteChannel : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( delete_channel_request,
+      delete_channel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `ChannelNotFoundException of channel_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_channel_request ->
@@ -522,6 +679,16 @@ module DeleteDashboard : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_dashboard_request,
+      delete_dashboard_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -568,6 +735,29 @@ module DeleteEventDataStore : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_event_data_store_request,
+      delete_event_data_store_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelExistsForEDSException of channel_exists_for_eds_exception
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreFederationEnabledException of event_data_store_federation_enabled_exception
+      | `EventDataStoreHasOngoingImportException of event_data_store_has_ongoing_import_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `EventDataStoreTerminationProtectedException of
+        event_data_store_termination_protected_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -642,6 +832,20 @@ module DeleteResourcePolicy : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( delete_resource_policy_request,
+      delete_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceARNNotValidException of resource_arn_not_valid_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
@@ -691,6 +895,25 @@ module DeleteTrail : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_trail_request,
+      delete_trail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -763,6 +986,26 @@ module DeregisterOrganizationDelegatedAdmin : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( deregister_organization_delegated_admin_request,
+      deregister_organization_delegated_admin_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountNotFoundException of account_not_found_exception
+      | `AccountNotRegisteredException of account_not_registered_exception
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotOrganizationManagementAccountException of not_organization_management_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_organization_delegated_admin_request ->
@@ -820,6 +1063,21 @@ module DescribeQuery : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( describe_query_request,
+      describe_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `QueryIdNotFoundException of query_id_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_query_request ->
@@ -872,6 +1130,18 @@ module DescribeTrails : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( describe_trails_request,
+      describe_trails_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trails_request ->
@@ -919,6 +1189,29 @@ module DisableFederation : sig
     | `OrganizationsNotInUseException of organizations_not_in_use_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( disable_federation_request,
+      disable_federation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -994,6 +1287,30 @@ module EnableFederation : sig
     | `OrganizationsNotInUseException of organizations_not_in_use_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( enable_federation_request,
+      enable_federation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreFederationEnabledException of event_data_store_federation_enabled_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1075,6 +1392,21 @@ module GenerateQuery : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( generate_query_request,
+      generate_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `GenerateResponseException of generate_response_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_query_request ->
@@ -1130,6 +1462,17 @@ module GetChannel : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( get_channel_request,
+      get_channel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `ChannelNotFoundException of channel_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_channel_request ->
@@ -1161,6 +1504,15 @@ module GetDashboard : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( get_dashboard_request,
+      get_dashboard_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1199,6 +1551,25 @@ module GetEventConfiguration : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( get_event_configuration_request,
+      get_event_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1255,6 +1626,19 @@ module GetEventDataStore : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( get_event_data_store_request,
+      get_event_data_store_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_event_data_store_request ->
@@ -1296,6 +1680,19 @@ module GetEventSelectors : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( get_event_selectors_request,
+      get_event_selectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1353,6 +1750,17 @@ module GetImport : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( get_import_request,
+      get_import_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImportNotFoundException of import_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_import_request ->
@@ -1392,6 +1800,23 @@ module GetInsightSelectors : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( get_insight_selectors_request,
+      get_insight_selectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `InsightNotEnabledException of insight_not_enabled_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1458,6 +1883,24 @@ module GetQueryResults : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( get_query_results_request,
+      get_query_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `QueryIdNotFoundException of query_id_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_query_results_request ->
@@ -1510,6 +1953,19 @@ module GetResourcePolicy : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( get_resource_policy_request,
+      get_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceARNNotValidException of resource_arn_not_valid_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_request ->
@@ -1551,6 +2007,18 @@ module GetTrail : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( get_trail_request,
+      get_trail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_trail_request ->
@@ -1587,6 +2055,18 @@ module GetTrailStatus : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( get_trail_status_request,
+      get_trail_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1627,6 +2107,16 @@ module ListChannels : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_channels_request,
+      list_channels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_channels_request ->
@@ -1656,6 +2146,14 @@ module ListDashboards : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_dashboards_request,
+      list_dashboards_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dashboards_request ->
@@ -1684,6 +2182,18 @@ module ListEventDataStores : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( list_event_data_stores_request,
+      list_event_data_stores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1722,6 +2232,17 @@ module ListImportFailures : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_import_failures_request,
+      list_import_failures_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_import_failures_request ->
@@ -1756,6 +2277,18 @@ module ListImports : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( list_imports_request,
+      list_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1794,6 +2327,16 @@ module ListInsightsData : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( list_insights_data_request,
+      list_insights_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1835,6 +2378,17 @@ module ListInsightsMetricData : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( list_insights_metric_data_request,
+      list_insights_metric_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1895,6 +2449,17 @@ module ListPublicKeys : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_public_keys_request,
+      list_public_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_public_keys_request ->
@@ -1941,6 +2506,24 @@ module ListQueries : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( list_queries_request,
+      list_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidDateRangeException of invalid_date_range_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidQueryStatusException of invalid_query_status_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2005,6 +2588,25 @@ module ListTags : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_tags_request,
+      list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_request ->
@@ -2055,6 +2657,15 @@ module ListTrails : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_trails_request,
+      list_trails_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_trails_request ->
@@ -2087,6 +2698,20 @@ module LookupEvents : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( lookup_events_request,
+      lookup_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidEventCategoryException of invalid_event_category_exception
+      | `InvalidLookupAttributesException of invalid_lookup_attributes_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2163,6 +2788,33 @@ module PutEventConfiguration : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( put_event_configuration_request,
+      put_event_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InsufficientIAMAccessPermissionException of insufficient_iam_access_permission_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2241,6 +2893,26 @@ module PutEventSelectors : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( put_event_selectors_request,
+      put_event_selectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidEventSelectorsException of invalid_event_selectors_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2353,6 +3025,29 @@ module PutInsightSelectors : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( put_insight_selectors_request,
+      put_insight_selectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidInsightSelectorsException of invalid_insight_selectors_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `KmsException of kms_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_insight_selectors_request ->
@@ -2447,6 +3142,20 @@ module PutResourcePolicy : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( put_resource_policy_request,
+      put_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceARNNotValidException of resource_arn_not_valid_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourcePolicyNotValidException of resource_policy_not_valid_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
@@ -2502,6 +3211,30 @@ module RegisterOrganizationDelegatedAdmin : sig
     | `OrganizationsNotInUseException of organizations_not_in_use_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( register_organization_delegated_admin_request,
+      register_organization_delegated_admin_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountNotFoundException of account_not_found_exception
+      | `AccountRegisteredException of account_registered_exception
+      | `CannotDelegateManagementAccountException of cannot_delegate_management_account_exception
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `ConflictException of conflict_exception
+      | `DelegatedAdminAccountLimitExceededException of
+        delegated_admin_account_limit_exceeded_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InsufficientIAMAccessPermissionException of insufficient_iam_access_permission_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotOrganizationManagementAccountException of not_organization_management_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2577,6 +3310,28 @@ module RemoveTags : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( remove_tags_request,
+      remove_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `ChannelNotFoundException of channel_not_found_exception
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_request ->
@@ -2643,6 +3398,28 @@ module RestoreEventDataStore : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( restore_event_data_store_request,
+      restore_event_data_store_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreMaxLimitExceededException of event_data_store_max_limit_exceeded_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_event_data_store_request ->
@@ -2703,6 +3480,16 @@ module SearchSampleQueries : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( search_sample_queries_request,
+      search_sample_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_sample_queries_request ->
@@ -2738,6 +3525,18 @@ module StartDashboardRefresh : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( start_dashboard_refresh_request,
+      start_dashboard_refresh_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2790,6 +3589,25 @@ module StartEventDataStoreIngestion : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( start_event_data_store_ingestion_request,
+      start_event_data_store_ingestion_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2852,6 +3670,25 @@ module StartImport : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( start_import_request,
+      start_import_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountHasOngoingImportException of account_has_ongoing_import_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `ImportNotFoundException of import_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+      | `InvalidImportSourceException of invalid_import_source_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2929,6 +3766,25 @@ module StartLogging : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( start_logging_request,
+      start_logging_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_logging_request ->
@@ -2992,6 +3848,27 @@ module StartQuery : sig
     | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( start_query_request,
+      start_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidQueryStatementException of invalid_query_statement_exception
+      | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+      | `InvalidS3PrefixException of invalid_s3_prefix_exception
+      | `MaxConcurrentQueriesException of max_concurrent_queries_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3066,6 +3943,25 @@ module StopEventDataStoreIngestion : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( stop_event_data_store_ingestion_request,
+      stop_event_data_store_ingestion_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_event_data_store_ingestion_request ->
@@ -3119,6 +4015,17 @@ module StopImport : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( stop_import_request,
+      stop_import_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImportNotFoundException of import_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_import_request ->
@@ -3160,6 +4067,25 @@ module StopLogging : sig
     | `TrailNotFoundException of trail_not_found_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( stop_logging_request,
+      stop_logging_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3223,6 +4149,23 @@ module UpdateChannel : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( update_channel_request,
+      update_channel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelAlreadyExistsException of channel_already_exists_exception
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `ChannelNotFoundException of channel_not_found_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_channel_request ->
@@ -3272,6 +4215,21 @@ module UpdateDashboard : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( update_dashboard_request,
+      update_dashboard_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidQueryStatementException of invalid_query_statement_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3347,6 +4305,37 @@ module UpdateEventDataStore : sig
     | `ThrottlingException of throttling_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( update_event_data_store_request,
+      update_event_data_store_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `ConflictException of conflict_exception
+      | `EventDataStoreAlreadyExistsException of event_data_store_already_exists_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreHasOngoingImportException of event_data_store_has_ongoing_import_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidEventSelectorsException of invalid_event_selectors_exception
+      | `InvalidInsightSelectorsException of invalid_insight_selectors_exception
+      | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `KmsException of kms_exception
+      | `KmsKeyNotFoundException of kms_key_not_found_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3470,6 +4459,50 @@ module UpdateTrail : sig
     | `TrailNotProvidedException of trail_not_provided_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( update_trail_request,
+      update_trail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `CloudTrailInvalidClientTokenIdException of cloud_trail_invalid_client_token_id_exception
+      | `CloudWatchLogsDeliveryUnavailableException of
+        cloud_watch_logs_delivery_unavailable_exception
+      | `ConflictException of conflict_exception
+      | `InsufficientDependencyServiceAccessPermissionException of
+        insufficient_dependency_service_access_permission_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+      | `InsufficientSnsTopicPolicyException of insufficient_sns_topic_policy_exception
+      | `InvalidCloudWatchLogsLogGroupArnException of
+        invalid_cloud_watch_logs_log_group_arn_exception
+      | `InvalidCloudWatchLogsRoleArnException of invalid_cloud_watch_logs_role_arn_exception
+      | `InvalidEventSelectorsException of invalid_event_selectors_exception
+      | `InvalidHomeRegionException of invalid_home_region_exception
+      | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+      | `InvalidS3PrefixException of invalid_s3_prefix_exception
+      | `InvalidSnsTopicNameException of invalid_sns_topic_name_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `KmsException of kms_exception
+      | `KmsKeyDisabledException of kms_key_disabled_exception
+      | `KmsKeyNotFoundException of kms_key_not_found_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `OrganizationNotInAllFeaturesModeException of
+        organization_not_in_all_features_mode_exception
+      | `OrganizationsNotInUseException of organizations_not_in_use_exception
+      | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+      | `ThrottlingException of throttling_exception
+      | `TrailNotFoundException of trail_not_found_exception
+      | `TrailNotProvidedException of trail_not_provided_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

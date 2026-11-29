@@ -15,6 +15,23 @@ module AssociateAccounts : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( associate_accounts_request,
+      associate_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NotManagementAccountException of not_management_account_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_accounts_request ->
@@ -76,6 +93,24 @@ module CreateAutomationRule : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( create_automation_rule_request,
+      create_automation_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_automation_rule_request ->
@@ -132,6 +167,23 @@ module DeleteAutomationRule : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( delete_automation_rule_request,
+      delete_automation_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_automation_rule_request ->
@@ -183,6 +235,23 @@ module DisassociateAccounts : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( disassociate_accounts_request,
+      disassociate_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NotManagementAccountException of not_management_account_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -239,6 +308,21 @@ module GetAutomationEvent : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( get_automation_event_request,
+      get_automation_event_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_automation_event_request ->
@@ -284,6 +368,21 @@ module GetAutomationRule : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( get_automation_rule_request,
+      get_automation_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -331,6 +430,21 @@ module GetEnrollmentConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( get_enrollment_configuration_request,
+      get_enrollment_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_enrollment_configuration_request ->
@@ -376,6 +490,21 @@ module ListAccounts : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_accounts_request,
+      list_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NotManagementAccountException of not_management_account_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -426,6 +555,21 @@ module ListAutomationEventSteps : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_automation_event_steps_request,
+      list_automation_event_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_automation_event_steps_request ->
@@ -473,6 +617,20 @@ module ListAutomationEventSummaries : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_automation_event_summaries_request,
+      list_automation_event_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_automation_event_summaries_request ->
@@ -517,6 +675,20 @@ module ListAutomationEvents : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_automation_events_request,
+      list_automation_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -563,6 +735,20 @@ module ListAutomationRulePreview : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_automation_rule_preview_request,
+      list_automation_rule_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_automation_rule_preview_request ->
@@ -607,6 +793,20 @@ module ListAutomationRulePreviewSummaries : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_automation_rule_preview_summaries_request,
+      list_automation_rule_preview_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -653,6 +853,20 @@ module ListAutomationRules : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_automation_rules_request,
+      list_automation_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_automation_rules_request ->
@@ -695,6 +909,20 @@ module ListRecommendedActionSummaries : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_recommended_action_summaries_request,
+      list_recommended_action_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -742,6 +970,20 @@ module ListRecommendedActions : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_recommended_actions_request,
+      list_recommended_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -791,6 +1033,21 @@ module ListTagsForResource : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -838,6 +1095,23 @@ module RollbackAutomationEvent : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( rollback_automation_event_request,
+      rollback_automation_event_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -895,6 +1169,24 @@ module StartAutomationEvent : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( start_automation_event_request,
+      start_automation_event_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -954,6 +1246,23 @@ module TagResource : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -1005,6 +1314,23 @@ module UntagResource : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1058,6 +1384,23 @@ module UpdateAutomationRule : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_automation_rule_request,
+      update_automation_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_automation_rule_request ->
@@ -1110,6 +1453,24 @@ module UpdateEnrollmentConfiguration : sig
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_enrollment_configuration_request,
+      update_enrollment_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NotManagementAccountException of not_management_account_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

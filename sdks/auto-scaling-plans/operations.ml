@@ -26,19 +26,20 @@ module CreateScalingPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_scaling_plan_request) =
-    let input = Json_serializers.create_scaling_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.CreateScalingPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_scaling_plan_request) -> [])
+      ~input_serializer:(fun (request : create_scaling_plan_request) ->
+        Json_serializers.create_scaling_plan_request_to_yojson request)
+      ~shape_name:"AnyScaleScalingPlannerFrontendService.CreateScalingPlan" ~service
       ~output_deserializer:Json_deserializers.create_scaling_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_scaling_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_scaling_plan_request) =
-    let input = Json_serializers.create_scaling_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.CreateScalingPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_scaling_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteScalingPlan = struct
@@ -67,19 +68,20 @@ module DeleteScalingPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_scaling_plan_request) =
-    let input = Json_serializers.delete_scaling_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.DeleteScalingPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_scaling_plan_request) -> [])
+      ~input_serializer:(fun (request : delete_scaling_plan_request) ->
+        Json_serializers.delete_scaling_plan_request_to_yojson request)
+      ~shape_name:"AnyScaleScalingPlannerFrontendService.DeleteScalingPlan" ~service
       ~output_deserializer:Json_deserializers.delete_scaling_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_scaling_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_scaling_plan_request) =
-    let input = Json_serializers.delete_scaling_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.DeleteScalingPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_scaling_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeScalingPlanResources = struct
@@ -108,21 +110,20 @@ module DescribeScalingPlanResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_scaling_plan_resources_request) =
-    let input = Json_serializers.describe_scaling_plan_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_scaling_plan_resources_request) -> [])
+      ~input_serializer:(fun (request : describe_scaling_plan_resources_request) ->
+        Json_serializers.describe_scaling_plan_resources_request_to_yojson request)
       ~shape_name:"AnyScaleScalingPlannerFrontendService.DescribeScalingPlanResources" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_plan_resources_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_scaling_plan_resources_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_scaling_plan_resources_request) =
-    let input = Json_serializers.describe_scaling_plan_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.DescribeScalingPlanResources" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.describe_scaling_plan_resources_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeScalingPlans = struct
@@ -151,19 +152,20 @@ module DescribeScalingPlans = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_scaling_plans_request) =
-    let input = Json_serializers.describe_scaling_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.DescribeScalingPlans" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_scaling_plans_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_scaling_plans_request) -> [])
+      ~input_serializer:(fun (request : describe_scaling_plans_request) ->
+        Json_serializers.describe_scaling_plans_request_to_yojson request)
+      ~shape_name:"AnyScaleScalingPlannerFrontendService.DescribeScalingPlans" ~service
+      ~output_deserializer:Json_deserializers.describe_scaling_plans_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_scaling_plans_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_scaling_plans_request) =
-    let input = Json_serializers.describe_scaling_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.DescribeScalingPlans" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_scaling_plans_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetScalingPlanResourceForecastData = struct
@@ -184,27 +186,22 @@ module GetScalingPlanResourceForecastData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_scaling_plan_resource_forecast_data_request) =
-    let input =
-      Json_serializers.get_scaling_plan_resource_forecast_data_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_scaling_plan_resource_forecast_data_request) -> [])
+      ~input_serializer:(fun (request : get_scaling_plan_resource_forecast_data_request) ->
+        Json_serializers.get_scaling_plan_resource_forecast_data_request_to_yojson request)
       ~shape_name:"AnyScaleScalingPlannerFrontendService.GetScalingPlanResourceForecastData"
-      ~service ~context ~input
+      ~service
       ~output_deserializer:
         Json_deserializers.get_scaling_plan_resource_forecast_data_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_scaling_plan_resource_forecast_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_scaling_plan_resource_forecast_data_request) =
-    let input =
-      Json_serializers.get_scaling_plan_resource_forecast_data_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.GetScalingPlanResourceForecastData"
-      ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_scaling_plan_resource_forecast_data_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateScalingPlan = struct
@@ -233,17 +230,18 @@ module UpdateScalingPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_scaling_plan_request) =
-    let input = Json_serializers.update_scaling_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.UpdateScalingPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_scaling_plan_request) -> [])
+      ~input_serializer:(fun (request : update_scaling_plan_request) ->
+        Json_serializers.update_scaling_plan_request_to_yojson request)
+      ~shape_name:"AnyScaleScalingPlannerFrontendService.UpdateScalingPlan" ~service
       ~output_deserializer:Json_deserializers.update_scaling_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_scaling_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_scaling_plan_request) =
-    let input = Json_serializers.update_scaling_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AnyScaleScalingPlannerFrontendService.UpdateScalingPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_scaling_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

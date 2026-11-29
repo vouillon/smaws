@@ -11,6 +11,19 @@ module ListTagsForResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -53,6 +66,19 @@ module TagResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -94,6 +120,19 @@ module UntagResource : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -138,6 +177,19 @@ module GetTaskInstance : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_task_instance_request,
+      get_task_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -184,6 +236,18 @@ module ListTaskInstances : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_task_instances_request,
+      list_task_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_task_instances_request ->
@@ -225,6 +289,20 @@ module CreateWorkflow : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_workflow_request,
+      create_workflow_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -275,6 +353,19 @@ module DeleteWorkflow : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_workflow_request,
+      delete_workflow_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_workflow_request ->
@@ -321,6 +412,19 @@ module GetWorkflow : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_workflow_request,
+      get_workflow_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_request ->
@@ -361,6 +465,18 @@ module ListWorkflows : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_workflows_request,
+      list_workflows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -408,6 +524,21 @@ module UpdateWorkflow : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_workflow_request,
+      update_workflow_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -461,6 +592,19 @@ module GetWorkflowRun : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_workflow_run_request,
+      get_workflow_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_run_request ->
@@ -502,6 +646,18 @@ module ListWorkflowRuns : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_workflow_runs_request,
+      list_workflow_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workflow_runs_request ->
@@ -542,6 +698,21 @@ module StartWorkflowRun : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( start_workflow_run_request,
+      start_workflow_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -593,6 +764,19 @@ module StopWorkflowRun : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( stop_workflow_run_request,
+      stop_workflow_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_workflow_run_request ->
@@ -639,6 +823,18 @@ module ListWorkflowVersions : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_workflow_versions_request,
+      list_workflow_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

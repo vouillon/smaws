@@ -9,6 +9,17 @@ module DeleteScalingPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_scaling_policy_request,
+      delete_scaling_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `ObjectNotFoundException of object_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_scaling_policy_request ->
@@ -52,6 +63,17 @@ module DeleteScheduledAction : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_scheduled_action_request,
+      delete_scheduled_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `ObjectNotFoundException of object_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_scheduled_action_request ->
@@ -89,6 +111,17 @@ module DeregisterScalableTarget : sig
     | `ObjectNotFoundException of object_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( deregister_scalable_target_request,
+      deregister_scalable_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `ObjectNotFoundException of object_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -130,6 +163,17 @@ module DescribeScalableTargets : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_scalable_targets_request,
+      describe_scalable_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scalable_targets_request ->
@@ -166,6 +210,17 @@ module DescribeScalingActivities : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_scaling_activities_request,
+      describe_scaling_activities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -208,6 +263,18 @@ module DescribeScalingPolicies : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_scaling_policies_request,
+      describe_scaling_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `FailedResourceAccessException of failed_resource_access_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -254,6 +321,17 @@ module DescribeScheduledActions : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_scheduled_actions_request,
+      describe_scheduled_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scheduled_actions_request ->
@@ -294,6 +372,15 @@ module GetPredictiveScalingForecast : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_predictive_scaling_forecast_request,
+      get_predictive_scaling_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_predictive_scaling_forecast_request ->
@@ -328,6 +415,14 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -361,6 +456,19 @@ module PutScalingPolicy : sig
     | `ObjectNotFoundException of object_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_scaling_policy_request,
+      put_scaling_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `FailedResourceAccessException of failed_resource_access_exception
+      | `InternalServiceException of internal_service_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ObjectNotFoundException of object_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -428,6 +536,18 @@ module PutScheduledAction : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_scheduled_action_request,
+      put_scheduled_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ObjectNotFoundException of object_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_scheduled_action_request ->
@@ -478,6 +598,17 @@ module RegisterScalableTarget : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( register_scalable_target_request,
+      register_scalable_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -547,6 +678,16 @@ module TagResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagsException of too_many_tags_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -590,6 +731,15 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -21,19 +21,20 @@ module CancelResourceRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_resource_request_input) =
-    let input = Json_serializers.cancel_resource_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.CancelResourceRequest" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_resource_request_input) -> [])
+      ~input_serializer:(fun (request : cancel_resource_request_input) ->
+        Json_serializers.cancel_resource_request_input_to_yojson request)
+      ~shape_name:"CloudApiService.CancelResourceRequest" ~service
       ~output_deserializer:Json_deserializers.cancel_resource_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_resource_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_resource_request_input) =
-    let input = Json_serializers.cancel_resource_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.CancelResourceRequest" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_resource_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateResource = struct
@@ -118,17 +119,19 @@ module CreateResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_resource_input) =
-    let input = Json_serializers.create_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.CreateResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_resource_input) -> [])
+      ~input_serializer:(fun (request : create_resource_input) ->
+        Json_serializers.create_resource_input_to_yojson request)
+      ~shape_name:"CloudApiService.CreateResource" ~service
       ~output_deserializer:Json_deserializers.create_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : create_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_resource_input) =
-    let input = Json_serializers.create_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.CreateResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResource = struct
@@ -213,17 +216,19 @@ module DeleteResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_input) =
-    let input = Json_serializers.delete_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.DeleteResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_input) -> [])
+      ~input_serializer:(fun (request : delete_resource_input) ->
+        Json_serializers.delete_resource_input_to_yojson request)
+      ~shape_name:"CloudApiService.DeleteResource" ~service
       ~output_deserializer:Json_deserializers.delete_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_input) =
-    let input = Json_serializers.delete_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.DeleteResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResource = struct
@@ -300,17 +305,19 @@ module GetResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_input) =
-    let input = Json_serializers.get_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.GetResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_input) -> [])
+      ~input_serializer:(fun (request : get_resource_input) ->
+        Json_serializers.get_resource_input_to_yojson request)
+      ~shape_name:"CloudApiService.GetResource" ~service
       ~output_deserializer:Json_deserializers.get_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : get_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_input) =
-    let input = Json_serializers.get_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.GetResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourceRequestStatus = struct
@@ -328,19 +335,20 @@ module GetResourceRequestStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_request_status_input) =
-    let input = Json_serializers.get_resource_request_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.GetResourceRequestStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_request_status_input) -> [])
+      ~input_serializer:(fun (request : get_resource_request_status_input) ->
+        Json_serializers.get_resource_request_status_input_to_yojson request)
+      ~shape_name:"CloudApiService.GetResourceRequestStatus" ~service
       ~output_deserializer:Json_deserializers.get_resource_request_status_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_request_status_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_request_status_input) =
-    let input = Json_serializers.get_resource_request_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.GetResourceRequestStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_request_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResourceRequests = struct
@@ -351,19 +359,20 @@ module ListResourceRequests = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resource_requests_input) =
-    let input = Json_serializers.list_resource_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.ListResourceRequests" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_requests_input) -> [])
+      ~input_serializer:(fun (request : list_resource_requests_input) ->
+        Json_serializers.list_resource_requests_input_to_yojson request)
+      ~shape_name:"CloudApiService.ListResourceRequests" ~service
       ~output_deserializer:Json_deserializers.list_resource_requests_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_resource_requests_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resource_requests_input) =
-    let input = Json_serializers.list_resource_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.ListResourceRequests" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resource_requests_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResources = struct
@@ -440,17 +449,19 @@ module ListResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resources_input) =
-    let input = Json_serializers.list_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.ListResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resources_input) -> [])
+      ~input_serializer:(fun (request : list_resources_input) ->
+        Json_serializers.list_resources_input_to_yojson request)
+      ~shape_name:"CloudApiService.ListResources" ~service
       ~output_deserializer:Json_deserializers.list_resources_output_of_yojson ~error_deserializer
 
+  let request context (request : list_resources_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resources_input) =
-    let input = Json_serializers.list_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.ListResources" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resources_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateResource = struct
@@ -535,15 +546,17 @@ module UpdateResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_resource_input) =
-    let input = Json_serializers.update_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudApiService.UpdateResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_resource_input) -> [])
+      ~input_serializer:(fun (request : update_resource_input) ->
+        Json_serializers.update_resource_input_to_yojson request)
+      ~shape_name:"CloudApiService.UpdateResource" ~service
       ~output_deserializer:Json_deserializers.update_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : update_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_resource_input) =
-    let input = Json_serializers.update_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudApiService.UpdateResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

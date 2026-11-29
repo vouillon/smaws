@@ -126,6 +126,19 @@ module CreateRescoreExecutionPlan : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_rescore_execution_plan_request,
+      create_rescore_execution_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_rescore_execution_plan_request ->
@@ -174,6 +187,19 @@ module DeleteRescoreExecutionPlan : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_rescore_execution_plan_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_rescore_execution_plan_request ->
@@ -215,6 +241,18 @@ module DescribeRescoreExecutionPlan : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_rescore_execution_plan_request,
+      describe_rescore_execution_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_rescore_execution_plan_request ->
@@ -253,6 +291,17 @@ module ListRescoreExecutionPlans : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_rescore_execution_plans_request,
+      list_rescore_execution_plans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_rescore_execution_plans_request ->
@@ -289,6 +338,18 @@ module ListTagsForResource : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -329,6 +390,19 @@ module Rescore : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( rescore_request,
+      rescore_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -372,6 +446,18 @@ module TagResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -411,6 +497,18 @@ module UntagResource : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -453,6 +551,20 @@ module UpdateRescoreExecutionPlan : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_rescore_execution_plan_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

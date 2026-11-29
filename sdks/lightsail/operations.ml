@@ -41,19 +41,20 @@ module AllocateStaticIp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : allocate_static_ip_request) =
-    let input = Json_serializers.allocate_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AllocateStaticIp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : allocate_static_ip_request) -> [])
+      ~input_serializer:(fun (request : allocate_static_ip_request) ->
+        Json_serializers.allocate_static_ip_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.AllocateStaticIp" ~service
       ~output_deserializer:Json_deserializers.allocate_static_ip_result_of_yojson
       ~error_deserializer
 
+  let request context (request : allocate_static_ip_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : allocate_static_ip_request) =
-    let input = Json_serializers.allocate_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AllocateStaticIp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.allocate_static_ip_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachCertificateToDistribution = struct
@@ -87,19 +88,20 @@ module AttachCertificateToDistribution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_certificate_to_distribution_request) =
-    let input = Json_serializers.attach_certificate_to_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachCertificateToDistribution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_certificate_to_distribution_request) -> [])
+      ~input_serializer:(fun (request : attach_certificate_to_distribution_request) ->
+        Json_serializers.attach_certificate_to_distribution_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.AttachCertificateToDistribution" ~service
       ~output_deserializer:Json_deserializers.attach_certificate_to_distribution_result_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_certificate_to_distribution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_certificate_to_distribution_request) =
-    let input = Json_serializers.attach_certificate_to_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachCertificateToDistribution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.attach_certificate_to_distribution_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachDisk = struct
@@ -142,17 +144,19 @@ module AttachDisk = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_disk_request) =
-    let input = Json_serializers.attach_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachDisk" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_disk_request) -> [])
+      ~input_serializer:(fun (request : attach_disk_request) ->
+        Json_serializers.attach_disk_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.AttachDisk" ~service
       ~output_deserializer:Json_deserializers.attach_disk_result_of_yojson ~error_deserializer
 
+  let request context (request : attach_disk_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_disk_request) =
-    let input = Json_serializers.attach_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachDisk" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.attach_disk_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachInstancesToLoadBalancer = struct
@@ -195,19 +199,20 @@ module AttachInstancesToLoadBalancer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_instances_to_load_balancer_request) =
-    let input = Json_serializers.attach_instances_to_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachInstancesToLoadBalancer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_instances_to_load_balancer_request) -> [])
+      ~input_serializer:(fun (request : attach_instances_to_load_balancer_request) ->
+        Json_serializers.attach_instances_to_load_balancer_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.AttachInstancesToLoadBalancer" ~service
       ~output_deserializer:Json_deserializers.attach_instances_to_load_balancer_result_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_instances_to_load_balancer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_instances_to_load_balancer_request) =
-    let input = Json_serializers.attach_instances_to_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachInstancesToLoadBalancer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.attach_instances_to_load_balancer_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachLoadBalancerTlsCertificate = struct
@@ -250,19 +255,20 @@ module AttachLoadBalancerTlsCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_load_balancer_tls_certificate_request) =
-    let input = Json_serializers.attach_load_balancer_tls_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachLoadBalancerTlsCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_load_balancer_tls_certificate_request) -> [])
+      ~input_serializer:(fun (request : attach_load_balancer_tls_certificate_request) ->
+        Json_serializers.attach_load_balancer_tls_certificate_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.AttachLoadBalancerTlsCertificate" ~service
       ~output_deserializer:Json_deserializers.attach_load_balancer_tls_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_load_balancer_tls_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_load_balancer_tls_certificate_request) =
-    let input = Json_serializers.attach_load_balancer_tls_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachLoadBalancerTlsCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.attach_load_balancer_tls_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachStaticIp = struct
@@ -305,17 +311,19 @@ module AttachStaticIp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_static_ip_request) =
-    let input = Json_serializers.attach_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachStaticIp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_static_ip_request) -> [])
+      ~input_serializer:(fun (request : attach_static_ip_request) ->
+        Json_serializers.attach_static_ip_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.AttachStaticIp" ~service
       ~output_deserializer:Json_deserializers.attach_static_ip_result_of_yojson ~error_deserializer
 
+  let request context (request : attach_static_ip_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_static_ip_request) =
-    let input = Json_serializers.attach_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.AttachStaticIp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.attach_static_ip_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CloseInstancePublicPorts = struct
@@ -358,19 +366,20 @@ module CloseInstancePublicPorts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : close_instance_public_ports_request) =
-    let input = Json_serializers.close_instance_public_ports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CloseInstancePublicPorts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : close_instance_public_ports_request) -> [])
+      ~input_serializer:(fun (request : close_instance_public_ports_request) ->
+        Json_serializers.close_instance_public_ports_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CloseInstancePublicPorts" ~service
       ~output_deserializer:Json_deserializers.close_instance_public_ports_result_of_yojson
       ~error_deserializer
 
+  let request context (request : close_instance_public_ports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : close_instance_public_ports_request) =
-    let input = Json_serializers.close_instance_public_ports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CloseInstancePublicPorts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.close_instance_public_ports_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopySnapshot = struct
@@ -413,17 +422,19 @@ module CopySnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : copy_snapshot_request) =
-    let input = Json_serializers.copy_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CopySnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : copy_snapshot_request) -> [])
+      ~input_serializer:(fun (request : copy_snapshot_request) ->
+        Json_serializers.copy_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CopySnapshot" ~service
       ~output_deserializer:Json_deserializers.copy_snapshot_result_of_yojson ~error_deserializer
 
+  let request context (request : copy_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : copy_snapshot_request) =
-    let input = Json_serializers.copy_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CopySnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.copy_snapshot_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateBucket = struct
@@ -454,17 +465,19 @@ module CreateBucket = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_bucket_request) =
-    let input = Json_serializers.create_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateBucket" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_bucket_request) -> [])
+      ~input_serializer:(fun (request : create_bucket_request) ->
+        Json_serializers.create_bucket_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateBucket" ~service
       ~output_deserializer:Json_deserializers.create_bucket_result_of_yojson ~error_deserializer
 
+  let request context (request : create_bucket_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_bucket_request) =
-    let input = Json_serializers.create_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateBucket" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_bucket_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateBucketAccessKey = struct
@@ -498,19 +511,20 @@ module CreateBucketAccessKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_bucket_access_key_request) =
-    let input = Json_serializers.create_bucket_access_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateBucketAccessKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_bucket_access_key_request) -> [])
+      ~input_serializer:(fun (request : create_bucket_access_key_request) ->
+        Json_serializers.create_bucket_access_key_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateBucketAccessKey" ~service
       ~output_deserializer:Json_deserializers.create_bucket_access_key_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_bucket_access_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_bucket_access_key_request) =
-    let input = Json_serializers.create_bucket_access_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateBucketAccessKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_bucket_access_key_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCertificate = struct
@@ -544,19 +558,20 @@ module CreateCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_certificate_request) =
-    let input = Json_serializers.create_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_certificate_request) -> [])
+      ~input_serializer:(fun (request : create_certificate_request) ->
+        Json_serializers.create_certificate_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateCertificate" ~service
       ~output_deserializer:Json_deserializers.create_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_certificate_request) =
-    let input = Json_serializers.create_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCloudFormationStack = struct
@@ -599,19 +614,20 @@ module CreateCloudFormationStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cloud_formation_stack_request) =
-    let input = Json_serializers.create_cloud_formation_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateCloudFormationStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cloud_formation_stack_request) -> [])
+      ~input_serializer:(fun (request : create_cloud_formation_stack_request) ->
+        Json_serializers.create_cloud_formation_stack_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateCloudFormationStack" ~service
       ~output_deserializer:Json_deserializers.create_cloud_formation_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cloud_formation_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cloud_formation_stack_request) =
-    let input = Json_serializers.create_cloud_formation_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateCloudFormationStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cloud_formation_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateContactMethod = struct
@@ -649,19 +665,20 @@ module CreateContactMethod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_contact_method_request) =
-    let input = Json_serializers.create_contact_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContactMethod" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_contact_method_request) -> [])
+      ~input_serializer:(fun (request : create_contact_method_request) ->
+        Json_serializers.create_contact_method_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateContactMethod" ~service
       ~output_deserializer:Json_deserializers.create_contact_method_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_contact_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_contact_method_request) =
-    let input = Json_serializers.create_contact_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContactMethod" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_contact_method_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateContainerService = struct
@@ -695,19 +712,20 @@ module CreateContainerService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_container_service_request) =
-    let input = Json_serializers.create_container_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContainerService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_container_service_request) -> [])
+      ~input_serializer:(fun (request : create_container_service_request) ->
+        Json_serializers.create_container_service_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateContainerService" ~service
       ~output_deserializer:Json_deserializers.create_container_service_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_container_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_container_service_request) =
-    let input = Json_serializers.create_container_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContainerService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_container_service_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateContainerServiceDeployment = struct
@@ -741,19 +759,20 @@ module CreateContainerServiceDeployment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_container_service_deployment_request) =
-    let input = Json_serializers.create_container_service_deployment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContainerServiceDeployment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_container_service_deployment_request) -> [])
+      ~input_serializer:(fun (request : create_container_service_deployment_request) ->
+        Json_serializers.create_container_service_deployment_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateContainerServiceDeployment" ~service
       ~output_deserializer:Json_deserializers.create_container_service_deployment_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_container_service_deployment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_container_service_deployment_request) =
-    let input = Json_serializers.create_container_service_deployment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContainerServiceDeployment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_container_service_deployment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateContainerServiceRegistryLogin = struct
@@ -787,25 +806,21 @@ module CreateContainerServiceRegistryLogin = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_container_service_registry_login_request) =
-    let input =
-      Json_serializers.create_container_service_registry_login_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContainerServiceRegistryLogin" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_container_service_registry_login_request) -> [])
+      ~input_serializer:(fun (request : create_container_service_registry_login_request) ->
+        Json_serializers.create_container_service_registry_login_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateContainerServiceRegistryLogin" ~service
       ~output_deserializer:
         Json_deserializers.create_container_service_registry_login_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_container_service_registry_login_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_container_service_registry_login_request) =
-    let input =
-      Json_serializers.create_container_service_registry_login_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateContainerServiceRegistryLogin" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_container_service_registry_login_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDisk = struct
@@ -848,17 +863,19 @@ module CreateDisk = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_disk_request) =
-    let input = Json_serializers.create_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDisk" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_disk_request) -> [])
+      ~input_serializer:(fun (request : create_disk_request) ->
+        Json_serializers.create_disk_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateDisk" ~service
       ~output_deserializer:Json_deserializers.create_disk_result_of_yojson ~error_deserializer
 
+  let request context (request : create_disk_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_disk_request) =
-    let input = Json_serializers.create_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDisk" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_disk_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDiskFromSnapshot = struct
@@ -901,19 +918,20 @@ module CreateDiskFromSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_disk_from_snapshot_request) =
-    let input = Json_serializers.create_disk_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDiskFromSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_disk_from_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_disk_from_snapshot_request) ->
+        Json_serializers.create_disk_from_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateDiskFromSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_disk_from_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_disk_from_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_disk_from_snapshot_request) =
-    let input = Json_serializers.create_disk_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDiskFromSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_disk_from_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDiskSnapshot = struct
@@ -956,19 +974,20 @@ module CreateDiskSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_disk_snapshot_request) =
-    let input = Json_serializers.create_disk_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDiskSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_disk_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_disk_snapshot_request) ->
+        Json_serializers.create_disk_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateDiskSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_disk_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_disk_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_disk_snapshot_request) =
-    let input = Json_serializers.create_disk_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDiskSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_disk_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDistribution = struct
@@ -1002,19 +1021,20 @@ module CreateDistribution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_distribution_request) =
-    let input = Json_serializers.create_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDistribution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_distribution_request) -> [])
+      ~input_serializer:(fun (request : create_distribution_request) ->
+        Json_serializers.create_distribution_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateDistribution" ~service
       ~output_deserializer:Json_deserializers.create_distribution_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_distribution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_distribution_request) =
-    let input = Json_serializers.create_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDistribution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_distribution_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDomain = struct
@@ -1057,17 +1077,19 @@ module CreateDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_domain_request) =
-    let input = Json_serializers.create_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_domain_request) -> [])
+      ~input_serializer:(fun (request : create_domain_request) ->
+        Json_serializers.create_domain_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateDomain" ~service
       ~output_deserializer:Json_deserializers.create_domain_result_of_yojson ~error_deserializer
 
+  let request context (request : create_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_domain_request) =
-    let input = Json_serializers.create_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_domain_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDomainEntry = struct
@@ -1110,19 +1132,20 @@ module CreateDomainEntry = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_domain_entry_request) =
-    let input = Json_serializers.create_domain_entry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDomainEntry" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_domain_entry_request) -> [])
+      ~input_serializer:(fun (request : create_domain_entry_request) ->
+        Json_serializers.create_domain_entry_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateDomainEntry" ~service
       ~output_deserializer:Json_deserializers.create_domain_entry_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_domain_entry_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_domain_entry_request) =
-    let input = Json_serializers.create_domain_entry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateDomainEntry" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_domain_entry_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGUISessionAccessDetails = struct
@@ -1156,19 +1179,20 @@ module CreateGUISessionAccessDetails = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_gui_session_access_details_request) =
-    let input = Json_serializers.create_gui_session_access_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateGUISessionAccessDetails" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_gui_session_access_details_request) -> [])
+      ~input_serializer:(fun (request : create_gui_session_access_details_request) ->
+        Json_serializers.create_gui_session_access_details_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateGUISessionAccessDetails" ~service
       ~output_deserializer:Json_deserializers.create_gui_session_access_details_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_gui_session_access_details_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_gui_session_access_details_request) =
-    let input = Json_serializers.create_gui_session_access_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateGUISessionAccessDetails" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_gui_session_access_details_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInstances = struct
@@ -1211,17 +1235,19 @@ module CreateInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_instances_request) =
-    let input = Json_serializers.create_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_instances_request) -> [])
+      ~input_serializer:(fun (request : create_instances_request) ->
+        Json_serializers.create_instances_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateInstances" ~service
       ~output_deserializer:Json_deserializers.create_instances_result_of_yojson ~error_deserializer
 
+  let request context (request : create_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_instances_request) =
-    let input = Json_serializers.create_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_instances_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInstancesFromSnapshot = struct
@@ -1264,19 +1290,20 @@ module CreateInstancesFromSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_instances_from_snapshot_request) =
-    let input = Json_serializers.create_instances_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateInstancesFromSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_instances_from_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_instances_from_snapshot_request) ->
+        Json_serializers.create_instances_from_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateInstancesFromSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_instances_from_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_instances_from_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_instances_from_snapshot_request) =
-    let input = Json_serializers.create_instances_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateInstancesFromSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_instances_from_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInstanceSnapshot = struct
@@ -1319,19 +1346,20 @@ module CreateInstanceSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_instance_snapshot_request) =
-    let input = Json_serializers.create_instance_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateInstanceSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_instance_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_instance_snapshot_request) ->
+        Json_serializers.create_instance_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateInstanceSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_instance_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_instance_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_instance_snapshot_request) =
-    let input = Json_serializers.create_instance_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateInstanceSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_instance_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateKeyPair = struct
@@ -1374,17 +1402,19 @@ module CreateKeyPair = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_key_pair_request) =
-    let input = Json_serializers.create_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateKeyPair" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_key_pair_request) -> [])
+      ~input_serializer:(fun (request : create_key_pair_request) ->
+        Json_serializers.create_key_pair_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateKeyPair" ~service
       ~output_deserializer:Json_deserializers.create_key_pair_result_of_yojson ~error_deserializer
 
+  let request context (request : create_key_pair_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_key_pair_request) =
-    let input = Json_serializers.create_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateKeyPair" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_key_pair_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLoadBalancer = struct
@@ -1427,19 +1457,20 @@ module CreateLoadBalancer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_load_balancer_request) =
-    let input = Json_serializers.create_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateLoadBalancer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_load_balancer_request) -> [])
+      ~input_serializer:(fun (request : create_load_balancer_request) ->
+        Json_serializers.create_load_balancer_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateLoadBalancer" ~service
       ~output_deserializer:Json_deserializers.create_load_balancer_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_load_balancer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_load_balancer_request) =
-    let input = Json_serializers.create_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateLoadBalancer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_load_balancer_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLoadBalancerTlsCertificate = struct
@@ -1482,19 +1513,20 @@ module CreateLoadBalancerTlsCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_load_balancer_tls_certificate_request) =
-    let input = Json_serializers.create_load_balancer_tls_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateLoadBalancerTlsCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_load_balancer_tls_certificate_request) -> [])
+      ~input_serializer:(fun (request : create_load_balancer_tls_certificate_request) ->
+        Json_serializers.create_load_balancer_tls_certificate_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateLoadBalancerTlsCertificate" ~service
       ~output_deserializer:Json_deserializers.create_load_balancer_tls_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_load_balancer_tls_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_load_balancer_tls_certificate_request) =
-    let input = Json_serializers.create_load_balancer_tls_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateLoadBalancerTlsCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_load_balancer_tls_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRelationalDatabase = struct
@@ -1537,19 +1569,20 @@ module CreateRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_relational_database_request) =
-    let input = Json_serializers.create_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_relational_database_request) -> [])
+      ~input_serializer:(fun (request : create_relational_database_request) ->
+        Json_serializers.create_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.create_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_relational_database_request) =
-    let input = Json_serializers.create_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRelationalDatabaseFromSnapshot = struct
@@ -1592,25 +1625,21 @@ module CreateRelationalDatabaseFromSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_relational_database_from_snapshot_request) =
-    let input =
-      Json_serializers.create_relational_database_from_snapshot_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateRelationalDatabaseFromSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_relational_database_from_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_relational_database_from_snapshot_request) ->
+        Json_serializers.create_relational_database_from_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateRelationalDatabaseFromSnapshot" ~service
       ~output_deserializer:
         Json_deserializers.create_relational_database_from_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_relational_database_from_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_relational_database_from_snapshot_request) =
-    let input =
-      Json_serializers.create_relational_database_from_snapshot_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateRelationalDatabaseFromSnapshot" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_relational_database_from_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRelationalDatabaseSnapshot = struct
@@ -1653,19 +1682,20 @@ module CreateRelationalDatabaseSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_relational_database_snapshot_request) =
-    let input = Json_serializers.create_relational_database_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateRelationalDatabaseSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_relational_database_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_relational_database_snapshot_request) ->
+        Json_serializers.create_relational_database_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.CreateRelationalDatabaseSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_relational_database_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_relational_database_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_relational_database_snapshot_request) =
-    let input = Json_serializers.create_relational_database_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.CreateRelationalDatabaseSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_relational_database_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAlarm = struct
@@ -1703,17 +1733,19 @@ module DeleteAlarm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_alarm_request) =
-    let input = Json_serializers.delete_alarm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteAlarm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_alarm_request) -> [])
+      ~input_serializer:(fun (request : delete_alarm_request) ->
+        Json_serializers.delete_alarm_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteAlarm" ~service
       ~output_deserializer:Json_deserializers.delete_alarm_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_alarm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_alarm_request) =
-    let input = Json_serializers.delete_alarm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteAlarm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_alarm_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAutoSnapshot = struct
@@ -1751,19 +1783,20 @@ module DeleteAutoSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_auto_snapshot_request) =
-    let input = Json_serializers.delete_auto_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteAutoSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_auto_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_auto_snapshot_request) ->
+        Json_serializers.delete_auto_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteAutoSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_auto_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_auto_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_auto_snapshot_request) =
-    let input = Json_serializers.delete_auto_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteAutoSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_auto_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteBucket = struct
@@ -1797,17 +1830,19 @@ module DeleteBucket = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_bucket_request) =
-    let input = Json_serializers.delete_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteBucket" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_bucket_request) -> [])
+      ~input_serializer:(fun (request : delete_bucket_request) ->
+        Json_serializers.delete_bucket_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteBucket" ~service
       ~output_deserializer:Json_deserializers.delete_bucket_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_bucket_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_bucket_request) =
-    let input = Json_serializers.delete_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteBucket" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_bucket_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteBucketAccessKey = struct
@@ -1841,19 +1876,20 @@ module DeleteBucketAccessKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_bucket_access_key_request) =
-    let input = Json_serializers.delete_bucket_access_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteBucketAccessKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_bucket_access_key_request) -> [])
+      ~input_serializer:(fun (request : delete_bucket_access_key_request) ->
+        Json_serializers.delete_bucket_access_key_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteBucketAccessKey" ~service
       ~output_deserializer:Json_deserializers.delete_bucket_access_key_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_bucket_access_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_bucket_access_key_request) =
-    let input = Json_serializers.delete_bucket_access_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteBucketAccessKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_bucket_access_key_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCertificate = struct
@@ -1887,19 +1923,20 @@ module DeleteCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_certificate_request) =
-    let input = Json_serializers.delete_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_certificate_request) -> [])
+      ~input_serializer:(fun (request : delete_certificate_request) ->
+        Json_serializers.delete_certificate_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteCertificate" ~service
       ~output_deserializer:Json_deserializers.delete_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_certificate_request) =
-    let input = Json_serializers.delete_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteContactMethod = struct
@@ -1937,19 +1974,20 @@ module DeleteContactMethod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_contact_method_request) =
-    let input = Json_serializers.delete_contact_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteContactMethod" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_contact_method_request) -> [])
+      ~input_serializer:(fun (request : delete_contact_method_request) ->
+        Json_serializers.delete_contact_method_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteContactMethod" ~service
       ~output_deserializer:Json_deserializers.delete_contact_method_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_contact_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_contact_method_request) =
-    let input = Json_serializers.delete_contact_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteContactMethod" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_contact_method_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteContainerImage = struct
@@ -1983,19 +2021,20 @@ module DeleteContainerImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_container_image_request) =
-    let input = Json_serializers.delete_container_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteContainerImage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_container_image_request) -> [])
+      ~input_serializer:(fun (request : delete_container_image_request) ->
+        Json_serializers.delete_container_image_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteContainerImage" ~service
       ~output_deserializer:Json_deserializers.delete_container_image_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_container_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_container_image_request) =
-    let input = Json_serializers.delete_container_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteContainerImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_container_image_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteContainerService = struct
@@ -2029,19 +2068,20 @@ module DeleteContainerService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_container_service_request) =
-    let input = Json_serializers.delete_container_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteContainerService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_container_service_request) -> [])
+      ~input_serializer:(fun (request : delete_container_service_request) ->
+        Json_serializers.delete_container_service_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteContainerService" ~service
       ~output_deserializer:Json_deserializers.delete_container_service_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_container_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_container_service_request) =
-    let input = Json_serializers.delete_container_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteContainerService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_container_service_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDisk = struct
@@ -2084,17 +2124,19 @@ module DeleteDisk = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_disk_request) =
-    let input = Json_serializers.delete_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDisk" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_disk_request) -> [])
+      ~input_serializer:(fun (request : delete_disk_request) ->
+        Json_serializers.delete_disk_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteDisk" ~service
       ~output_deserializer:Json_deserializers.delete_disk_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_disk_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_disk_request) =
-    let input = Json_serializers.delete_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDisk" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_disk_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDiskSnapshot = struct
@@ -2137,19 +2179,20 @@ module DeleteDiskSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_disk_snapshot_request) =
-    let input = Json_serializers.delete_disk_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDiskSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_disk_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_disk_snapshot_request) ->
+        Json_serializers.delete_disk_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteDiskSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_disk_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_disk_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_disk_snapshot_request) =
-    let input = Json_serializers.delete_disk_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDiskSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_disk_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDistribution = struct
@@ -2183,19 +2226,20 @@ module DeleteDistribution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_distribution_request) =
-    let input = Json_serializers.delete_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDistribution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_distribution_request) -> [])
+      ~input_serializer:(fun (request : delete_distribution_request) ->
+        Json_serializers.delete_distribution_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteDistribution" ~service
       ~output_deserializer:Json_deserializers.delete_distribution_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_distribution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_distribution_request) =
-    let input = Json_serializers.delete_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDistribution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_distribution_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDomain = struct
@@ -2238,17 +2282,19 @@ module DeleteDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_domain_request) =
-    let input = Json_serializers.delete_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_domain_request) -> [])
+      ~input_serializer:(fun (request : delete_domain_request) ->
+        Json_serializers.delete_domain_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteDomain" ~service
       ~output_deserializer:Json_deserializers.delete_domain_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_domain_request) =
-    let input = Json_serializers.delete_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_domain_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDomainEntry = struct
@@ -2291,19 +2337,20 @@ module DeleteDomainEntry = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_domain_entry_request) =
-    let input = Json_serializers.delete_domain_entry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDomainEntry" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_domain_entry_request) -> [])
+      ~input_serializer:(fun (request : delete_domain_entry_request) ->
+        Json_serializers.delete_domain_entry_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteDomainEntry" ~service
       ~output_deserializer:Json_deserializers.delete_domain_entry_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_domain_entry_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_domain_entry_request) =
-    let input = Json_serializers.delete_domain_entry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteDomainEntry" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_domain_entry_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInstance = struct
@@ -2346,17 +2393,19 @@ module DeleteInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_instance_request) =
-    let input = Json_serializers.delete_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_instance_request) -> [])
+      ~input_serializer:(fun (request : delete_instance_request) ->
+        Json_serializers.delete_instance_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteInstance" ~service
       ~output_deserializer:Json_deserializers.delete_instance_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_instance_request) =
-    let input = Json_serializers.delete_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_instance_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInstanceSnapshot = struct
@@ -2399,19 +2448,20 @@ module DeleteInstanceSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_instance_snapshot_request) =
-    let input = Json_serializers.delete_instance_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteInstanceSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_instance_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_instance_snapshot_request) ->
+        Json_serializers.delete_instance_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteInstanceSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_instance_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_instance_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_instance_snapshot_request) =
-    let input = Json_serializers.delete_instance_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteInstanceSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_instance_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteKeyPair = struct
@@ -2454,17 +2504,19 @@ module DeleteKeyPair = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_key_pair_request) =
-    let input = Json_serializers.delete_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteKeyPair" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_key_pair_request) -> [])
+      ~input_serializer:(fun (request : delete_key_pair_request) ->
+        Json_serializers.delete_key_pair_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteKeyPair" ~service
       ~output_deserializer:Json_deserializers.delete_key_pair_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_key_pair_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_key_pair_request) =
-    let input = Json_serializers.delete_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteKeyPair" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_key_pair_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteKnownHostKeys = struct
@@ -2507,19 +2559,20 @@ module DeleteKnownHostKeys = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_known_host_keys_request) =
-    let input = Json_serializers.delete_known_host_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteKnownHostKeys" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_known_host_keys_request) -> [])
+      ~input_serializer:(fun (request : delete_known_host_keys_request) ->
+        Json_serializers.delete_known_host_keys_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteKnownHostKeys" ~service
       ~output_deserializer:Json_deserializers.delete_known_host_keys_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_known_host_keys_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_known_host_keys_request) =
-    let input = Json_serializers.delete_known_host_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteKnownHostKeys" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_known_host_keys_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLoadBalancer = struct
@@ -2562,19 +2615,20 @@ module DeleteLoadBalancer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_load_balancer_request) =
-    let input = Json_serializers.delete_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteLoadBalancer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_load_balancer_request) -> [])
+      ~input_serializer:(fun (request : delete_load_balancer_request) ->
+        Json_serializers.delete_load_balancer_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteLoadBalancer" ~service
       ~output_deserializer:Json_deserializers.delete_load_balancer_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_load_balancer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_load_balancer_request) =
-    let input = Json_serializers.delete_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteLoadBalancer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_load_balancer_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLoadBalancerTlsCertificate = struct
@@ -2617,19 +2671,20 @@ module DeleteLoadBalancerTlsCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_load_balancer_tls_certificate_request) =
-    let input = Json_serializers.delete_load_balancer_tls_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteLoadBalancerTlsCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_load_balancer_tls_certificate_request) -> [])
+      ~input_serializer:(fun (request : delete_load_balancer_tls_certificate_request) ->
+        Json_serializers.delete_load_balancer_tls_certificate_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteLoadBalancerTlsCertificate" ~service
       ~output_deserializer:Json_deserializers.delete_load_balancer_tls_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_load_balancer_tls_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_load_balancer_tls_certificate_request) =
-    let input = Json_serializers.delete_load_balancer_tls_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteLoadBalancerTlsCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_load_balancer_tls_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRelationalDatabase = struct
@@ -2672,19 +2727,20 @@ module DeleteRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_relational_database_request) =
-    let input = Json_serializers.delete_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_relational_database_request) -> [])
+      ~input_serializer:(fun (request : delete_relational_database_request) ->
+        Json_serializers.delete_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.delete_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_relational_database_request) =
-    let input = Json_serializers.delete_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRelationalDatabaseSnapshot = struct
@@ -2727,19 +2783,20 @@ module DeleteRelationalDatabaseSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_relational_database_snapshot_request) =
-    let input = Json_serializers.delete_relational_database_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteRelationalDatabaseSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_relational_database_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_relational_database_snapshot_request) ->
+        Json_serializers.delete_relational_database_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DeleteRelationalDatabaseSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_relational_database_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_relational_database_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_relational_database_snapshot_request) =
-    let input = Json_serializers.delete_relational_database_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DeleteRelationalDatabaseSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_relational_database_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachCertificateFromDistribution = struct
@@ -2773,19 +2830,20 @@ module DetachCertificateFromDistribution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_certificate_from_distribution_request) =
-    let input = Json_serializers.detach_certificate_from_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachCertificateFromDistribution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_certificate_from_distribution_request) -> [])
+      ~input_serializer:(fun (request : detach_certificate_from_distribution_request) ->
+        Json_serializers.detach_certificate_from_distribution_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DetachCertificateFromDistribution" ~service
       ~output_deserializer:Json_deserializers.detach_certificate_from_distribution_result_of_yojson
       ~error_deserializer
 
+  let request context (request : detach_certificate_from_distribution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_certificate_from_distribution_request) =
-    let input = Json_serializers.detach_certificate_from_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachCertificateFromDistribution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.detach_certificate_from_distribution_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachDisk = struct
@@ -2828,17 +2886,19 @@ module DetachDisk = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_disk_request) =
-    let input = Json_serializers.detach_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachDisk" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_disk_request) -> [])
+      ~input_serializer:(fun (request : detach_disk_request) ->
+        Json_serializers.detach_disk_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DetachDisk" ~service
       ~output_deserializer:Json_deserializers.detach_disk_result_of_yojson ~error_deserializer
 
+  let request context (request : detach_disk_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_disk_request) =
-    let input = Json_serializers.detach_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachDisk" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.detach_disk_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachInstancesFromLoadBalancer = struct
@@ -2881,19 +2941,20 @@ module DetachInstancesFromLoadBalancer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_instances_from_load_balancer_request) =
-    let input = Json_serializers.detach_instances_from_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachInstancesFromLoadBalancer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_instances_from_load_balancer_request) -> [])
+      ~input_serializer:(fun (request : detach_instances_from_load_balancer_request) ->
+        Json_serializers.detach_instances_from_load_balancer_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DetachInstancesFromLoadBalancer" ~service
       ~output_deserializer:Json_deserializers.detach_instances_from_load_balancer_result_of_yojson
       ~error_deserializer
 
+  let request context (request : detach_instances_from_load_balancer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_instances_from_load_balancer_request) =
-    let input = Json_serializers.detach_instances_from_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachInstancesFromLoadBalancer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.detach_instances_from_load_balancer_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachStaticIp = struct
@@ -2936,17 +2997,19 @@ module DetachStaticIp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_static_ip_request) =
-    let input = Json_serializers.detach_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachStaticIp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_static_ip_request) -> [])
+      ~input_serializer:(fun (request : detach_static_ip_request) ->
+        Json_serializers.detach_static_ip_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DetachStaticIp" ~service
       ~output_deserializer:Json_deserializers.detach_static_ip_result_of_yojson ~error_deserializer
 
+  let request context (request : detach_static_ip_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_static_ip_request) =
-    let input = Json_serializers.detach_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DetachStaticIp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.detach_static_ip_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableAddOn = struct
@@ -2984,17 +3047,19 @@ module DisableAddOn = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_add_on_request) =
-    let input = Json_serializers.disable_add_on_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DisableAddOn" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_add_on_request) -> [])
+      ~input_serializer:(fun (request : disable_add_on_request) ->
+        Json_serializers.disable_add_on_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DisableAddOn" ~service
       ~output_deserializer:Json_deserializers.disable_add_on_result_of_yojson ~error_deserializer
 
+  let request context (request : disable_add_on_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_add_on_request) =
-    let input = Json_serializers.disable_add_on_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DisableAddOn" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_add_on_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DownloadDefaultKeyPair = struct
@@ -3037,19 +3102,20 @@ module DownloadDefaultKeyPair = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : download_default_key_pair_request) =
-    let input = Json_serializers.download_default_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DownloadDefaultKeyPair" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : download_default_key_pair_request) -> [])
+      ~input_serializer:(fun (request : download_default_key_pair_request) ->
+        Json_serializers.download_default_key_pair_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.DownloadDefaultKeyPair" ~service
       ~output_deserializer:Json_deserializers.download_default_key_pair_result_of_yojson
       ~error_deserializer
 
+  let request context (request : download_default_key_pair_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : download_default_key_pair_request) =
-    let input = Json_serializers.download_default_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.DownloadDefaultKeyPair" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.download_default_key_pair_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableAddOn = struct
@@ -3087,17 +3153,19 @@ module EnableAddOn = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_add_on_request) =
-    let input = Json_serializers.enable_add_on_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.EnableAddOn" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_add_on_request) -> [])
+      ~input_serializer:(fun (request : enable_add_on_request) ->
+        Json_serializers.enable_add_on_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.EnableAddOn" ~service
       ~output_deserializer:Json_deserializers.enable_add_on_result_of_yojson ~error_deserializer
 
+  let request context (request : enable_add_on_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_add_on_request) =
-    let input = Json_serializers.enable_add_on_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.EnableAddOn" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_add_on_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExportSnapshot = struct
@@ -3140,17 +3208,19 @@ module ExportSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : export_snapshot_request) =
-    let input = Json_serializers.export_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ExportSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : export_snapshot_request) -> [])
+      ~input_serializer:(fun (request : export_snapshot_request) ->
+        Json_serializers.export_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.ExportSnapshot" ~service
       ~output_deserializer:Json_deserializers.export_snapshot_result_of_yojson ~error_deserializer
 
+  let request context (request : export_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : export_snapshot_request) =
-    let input = Json_serializers.export_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ExportSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.export_snapshot_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetActiveNames = struct
@@ -3193,17 +3263,19 @@ module GetActiveNames = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_active_names_request) =
-    let input = Json_serializers.get_active_names_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetActiveNames" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_active_names_request) -> [])
+      ~input_serializer:(fun (request : get_active_names_request) ->
+        Json_serializers.get_active_names_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetActiveNames" ~service
       ~output_deserializer:Json_deserializers.get_active_names_result_of_yojson ~error_deserializer
 
+  let request context (request : get_active_names_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_active_names_request) =
-    let input = Json_serializers.get_active_names_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetActiveNames" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_active_names_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAlarms = struct
@@ -3241,17 +3313,19 @@ module GetAlarms = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_alarms_request) =
-    let input = Json_serializers.get_alarms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetAlarms" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_alarms_request) -> [])
+      ~input_serializer:(fun (request : get_alarms_request) ->
+        Json_serializers.get_alarms_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetAlarms" ~service
       ~output_deserializer:Json_deserializers.get_alarms_result_of_yojson ~error_deserializer
 
+  let request context (request : get_alarms_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_alarms_request) =
-    let input = Json_serializers.get_alarms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetAlarms" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_alarms_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAutoSnapshots = struct
@@ -3289,19 +3363,20 @@ module GetAutoSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_auto_snapshots_request) =
-    let input = Json_serializers.get_auto_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetAutoSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_auto_snapshots_request) -> [])
+      ~input_serializer:(fun (request : get_auto_snapshots_request) ->
+        Json_serializers.get_auto_snapshots_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetAutoSnapshots" ~service
       ~output_deserializer:Json_deserializers.get_auto_snapshots_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_auto_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_auto_snapshots_request) =
-    let input = Json_serializers.get_auto_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetAutoSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_auto_snapshots_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBlueprints = struct
@@ -3344,17 +3419,19 @@ module GetBlueprints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_blueprints_request) =
-    let input = Json_serializers.get_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBlueprints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_blueprints_request) -> [])
+      ~input_serializer:(fun (request : get_blueprints_request) ->
+        Json_serializers.get_blueprints_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetBlueprints" ~service
       ~output_deserializer:Json_deserializers.get_blueprints_result_of_yojson ~error_deserializer
 
+  let request context (request : get_blueprints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_blueprints_request) =
-    let input = Json_serializers.get_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBlueprints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_blueprints_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBucketAccessKeys = struct
@@ -3388,19 +3465,20 @@ module GetBucketAccessKeys = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_bucket_access_keys_request) =
-    let input = Json_serializers.get_bucket_access_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBucketAccessKeys" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_bucket_access_keys_request) -> [])
+      ~input_serializer:(fun (request : get_bucket_access_keys_request) ->
+        Json_serializers.get_bucket_access_keys_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetBucketAccessKeys" ~service
       ~output_deserializer:Json_deserializers.get_bucket_access_keys_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_bucket_access_keys_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_bucket_access_keys_request) =
-    let input = Json_serializers.get_bucket_access_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBucketAccessKeys" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_bucket_access_keys_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBucketBundles = struct
@@ -3431,19 +3509,20 @@ module GetBucketBundles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_bucket_bundles_request) =
-    let input = Json_serializers.get_bucket_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBucketBundles" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_bucket_bundles_request) -> [])
+      ~input_serializer:(fun (request : get_bucket_bundles_request) ->
+        Json_serializers.get_bucket_bundles_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetBucketBundles" ~service
       ~output_deserializer:Json_deserializers.get_bucket_bundles_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_bucket_bundles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_bucket_bundles_request) =
-    let input = Json_serializers.get_bucket_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBucketBundles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_bucket_bundles_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBucketMetricData = struct
@@ -3477,19 +3556,20 @@ module GetBucketMetricData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_bucket_metric_data_request) =
-    let input = Json_serializers.get_bucket_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBucketMetricData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_bucket_metric_data_request) -> [])
+      ~input_serializer:(fun (request : get_bucket_metric_data_request) ->
+        Json_serializers.get_bucket_metric_data_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetBucketMetricData" ~service
       ~output_deserializer:Json_deserializers.get_bucket_metric_data_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_bucket_metric_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_bucket_metric_data_request) =
-    let input = Json_serializers.get_bucket_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBucketMetricData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_bucket_metric_data_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBuckets = struct
@@ -3523,17 +3603,19 @@ module GetBuckets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_buckets_request) =
-    let input = Json_serializers.get_buckets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBuckets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_buckets_request) -> [])
+      ~input_serializer:(fun (request : get_buckets_request) ->
+        Json_serializers.get_buckets_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetBuckets" ~service
       ~output_deserializer:Json_deserializers.get_buckets_result_of_yojson ~error_deserializer
 
+  let request context (request : get_buckets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_buckets_request) =
-    let input = Json_serializers.get_buckets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBuckets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_buckets_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBundles = struct
@@ -3576,17 +3658,19 @@ module GetBundles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_bundles_request) =
-    let input = Json_serializers.get_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBundles" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_bundles_request) -> [])
+      ~input_serializer:(fun (request : get_bundles_request) ->
+        Json_serializers.get_bundles_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetBundles" ~service
       ~output_deserializer:Json_deserializers.get_bundles_result_of_yojson ~error_deserializer
 
+  let request context (request : get_bundles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_bundles_request) =
-    let input = Json_serializers.get_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetBundles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_bundles_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCertificates = struct
@@ -3620,17 +3704,19 @@ module GetCertificates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_certificates_request) =
-    let input = Json_serializers.get_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetCertificates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_certificates_request) -> [])
+      ~input_serializer:(fun (request : get_certificates_request) ->
+        Json_serializers.get_certificates_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetCertificates" ~service
       ~output_deserializer:Json_deserializers.get_certificates_result_of_yojson ~error_deserializer
 
+  let request context (request : get_certificates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_certificates_request) =
-    let input = Json_serializers.get_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetCertificates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_certificates_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCloudFormationStackRecords = struct
@@ -3673,19 +3759,20 @@ module GetCloudFormationStackRecords = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cloud_formation_stack_records_request) =
-    let input = Json_serializers.get_cloud_formation_stack_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetCloudFormationStackRecords" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cloud_formation_stack_records_request) -> [])
+      ~input_serializer:(fun (request : get_cloud_formation_stack_records_request) ->
+        Json_serializers.get_cloud_formation_stack_records_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetCloudFormationStackRecords" ~service
       ~output_deserializer:Json_deserializers.get_cloud_formation_stack_records_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cloud_formation_stack_records_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cloud_formation_stack_records_request) =
-    let input = Json_serializers.get_cloud_formation_stack_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetCloudFormationStackRecords" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cloud_formation_stack_records_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContactMethods = struct
@@ -3723,19 +3810,20 @@ module GetContactMethods = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_contact_methods_request) =
-    let input = Json_serializers.get_contact_methods_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContactMethods" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_contact_methods_request) -> [])
+      ~input_serializer:(fun (request : get_contact_methods_request) ->
+        Json_serializers.get_contact_methods_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContactMethods" ~service
       ~output_deserializer:Json_deserializers.get_contact_methods_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_contact_methods_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_contact_methods_request) =
-    let input = Json_serializers.get_contact_methods_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContactMethods" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_contact_methods_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerAPIMetadata = struct
@@ -3763,19 +3851,20 @@ module GetContainerAPIMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_api_metadata_request) =
-    let input = Json_serializers.get_container_api_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerAPIMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_api_metadata_request) -> [])
+      ~input_serializer:(fun (request : get_container_api_metadata_request) ->
+        Json_serializers.get_container_api_metadata_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerAPIMetadata" ~service
       ~output_deserializer:Json_deserializers.get_container_api_metadata_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_container_api_metadata_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_api_metadata_request) =
-    let input = Json_serializers.get_container_api_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerAPIMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_container_api_metadata_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerImages = struct
@@ -3809,19 +3898,20 @@ module GetContainerImages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_images_request) =
-    let input = Json_serializers.get_container_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerImages" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_images_request) -> [])
+      ~input_serializer:(fun (request : get_container_images_request) ->
+        Json_serializers.get_container_images_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerImages" ~service
       ~output_deserializer:Json_deserializers.get_container_images_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_container_images_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_images_request) =
-    let input = Json_serializers.get_container_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerImages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_container_images_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerLog = struct
@@ -3855,17 +3945,19 @@ module GetContainerLog = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_log_request) =
-    let input = Json_serializers.get_container_log_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerLog" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_log_request) -> [])
+      ~input_serializer:(fun (request : get_container_log_request) ->
+        Json_serializers.get_container_log_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerLog" ~service
       ~output_deserializer:Json_deserializers.get_container_log_result_of_yojson ~error_deserializer
 
+  let request context (request : get_container_log_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_log_request) =
-    let input = Json_serializers.get_container_log_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerLog" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_container_log_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerServiceDeployments = struct
@@ -3899,19 +3991,20 @@ module GetContainerServiceDeployments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_service_deployments_request) =
-    let input = Json_serializers.get_container_service_deployments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServiceDeployments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_service_deployments_request) -> [])
+      ~input_serializer:(fun (request : get_container_service_deployments_request) ->
+        Json_serializers.get_container_service_deployments_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerServiceDeployments" ~service
       ~output_deserializer:Json_deserializers.get_container_service_deployments_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_container_service_deployments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_service_deployments_request) =
-    let input = Json_serializers.get_container_service_deployments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServiceDeployments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_container_service_deployments_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerServiceMetricData = struct
@@ -3945,19 +4038,20 @@ module GetContainerServiceMetricData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_service_metric_data_request) =
-    let input = Json_serializers.get_container_service_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServiceMetricData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_service_metric_data_request) -> [])
+      ~input_serializer:(fun (request : get_container_service_metric_data_request) ->
+        Json_serializers.get_container_service_metric_data_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerServiceMetricData" ~service
       ~output_deserializer:Json_deserializers.get_container_service_metric_data_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_container_service_metric_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_service_metric_data_request) =
-    let input = Json_serializers.get_container_service_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServiceMetricData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_container_service_metric_data_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerServicePowers = struct
@@ -3991,19 +4085,20 @@ module GetContainerServicePowers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_service_powers_request) =
-    let input = Json_serializers.get_container_service_powers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServicePowers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_service_powers_request) -> [])
+      ~input_serializer:(fun (request : get_container_service_powers_request) ->
+        Json_serializers.get_container_service_powers_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerServicePowers" ~service
       ~output_deserializer:Json_deserializers.get_container_service_powers_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_container_service_powers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_service_powers_request) =
-    let input = Json_serializers.get_container_service_powers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServicePowers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_container_service_powers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetContainerServices = struct
@@ -4037,19 +4132,20 @@ module GetContainerServices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_container_services_request) =
-    let input = Json_serializers.get_container_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServices" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_container_services_request) -> [])
+      ~input_serializer:(fun (request : get_container_services_request) ->
+        Json_serializers.get_container_services_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetContainerServices" ~service
       ~output_deserializer:Json_deserializers.container_services_list_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_container_services_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_container_services_request) =
-    let input = Json_serializers.get_container_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetContainerServices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.container_services_list_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostEstimate = struct
@@ -4083,17 +4179,19 @@ module GetCostEstimate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_estimate_request) =
-    let input = Json_serializers.get_cost_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetCostEstimate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_estimate_request) -> [])
+      ~input_serializer:(fun (request : get_cost_estimate_request) ->
+        Json_serializers.get_cost_estimate_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetCostEstimate" ~service
       ~output_deserializer:Json_deserializers.get_cost_estimate_result_of_yojson ~error_deserializer
 
+  let request context (request : get_cost_estimate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_estimate_request) =
-    let input = Json_serializers.get_cost_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetCostEstimate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_estimate_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDisk = struct
@@ -4136,17 +4234,19 @@ module GetDisk = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_disk_request) -> [])
+      ~input_serializer:(fun (request : get_disk_request) ->
+        Json_serializers.get_disk_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDisk" ~service
+      ~output_deserializer:Json_deserializers.get_disk_result_of_yojson ~error_deserializer
+
   let request context (request : get_disk_request) =
-    let input = Json_serializers.get_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Lightsail_20161128.GetDisk"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_disk_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_disk_request) =
-    let input = Json_serializers.get_disk_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDisk" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_disk_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDisks = struct
@@ -4189,17 +4289,19 @@ module GetDisks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_disks_request) =
-    let input = Json_serializers.get_disks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDisks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_disks_request) -> [])
+      ~input_serializer:(fun (request : get_disks_request) ->
+        Json_serializers.get_disks_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDisks" ~service
       ~output_deserializer:Json_deserializers.get_disks_result_of_yojson ~error_deserializer
 
+  let request context (request : get_disks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_disks_request) =
-    let input = Json_serializers.get_disks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDisks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_disks_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDiskSnapshot = struct
@@ -4242,17 +4344,19 @@ module GetDiskSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_disk_snapshot_request) =
-    let input = Json_serializers.get_disk_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDiskSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_disk_snapshot_request) -> [])
+      ~input_serializer:(fun (request : get_disk_snapshot_request) ->
+        Json_serializers.get_disk_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDiskSnapshot" ~service
       ~output_deserializer:Json_deserializers.get_disk_snapshot_result_of_yojson ~error_deserializer
 
+  let request context (request : get_disk_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_disk_snapshot_request) =
-    let input = Json_serializers.get_disk_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDiskSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_disk_snapshot_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDiskSnapshots = struct
@@ -4295,19 +4399,20 @@ module GetDiskSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_disk_snapshots_request) =
-    let input = Json_serializers.get_disk_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDiskSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_disk_snapshots_request) -> [])
+      ~input_serializer:(fun (request : get_disk_snapshots_request) ->
+        Json_serializers.get_disk_snapshots_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDiskSnapshots" ~service
       ~output_deserializer:Json_deserializers.get_disk_snapshots_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_disk_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_disk_snapshots_request) =
-    let input = Json_serializers.get_disk_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDiskSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_disk_snapshots_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDistributionBundles = struct
@@ -4341,19 +4446,20 @@ module GetDistributionBundles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_distribution_bundles_request) =
-    let input = Json_serializers.get_distribution_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributionBundles" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_distribution_bundles_request) -> [])
+      ~input_serializer:(fun (request : get_distribution_bundles_request) ->
+        Json_serializers.get_distribution_bundles_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDistributionBundles" ~service
       ~output_deserializer:Json_deserializers.get_distribution_bundles_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_distribution_bundles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_distribution_bundles_request) =
-    let input = Json_serializers.get_distribution_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributionBundles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_distribution_bundles_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDistributionLatestCacheReset = struct
@@ -4387,19 +4493,20 @@ module GetDistributionLatestCacheReset = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_distribution_latest_cache_reset_request) =
-    let input = Json_serializers.get_distribution_latest_cache_reset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributionLatestCacheReset" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_distribution_latest_cache_reset_request) -> [])
+      ~input_serializer:(fun (request : get_distribution_latest_cache_reset_request) ->
+        Json_serializers.get_distribution_latest_cache_reset_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDistributionLatestCacheReset" ~service
       ~output_deserializer:Json_deserializers.get_distribution_latest_cache_reset_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_distribution_latest_cache_reset_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_distribution_latest_cache_reset_request) =
-    let input = Json_serializers.get_distribution_latest_cache_reset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributionLatestCacheReset" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_distribution_latest_cache_reset_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDistributionMetricData = struct
@@ -4433,19 +4540,20 @@ module GetDistributionMetricData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_distribution_metric_data_request) =
-    let input = Json_serializers.get_distribution_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributionMetricData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_distribution_metric_data_request) -> [])
+      ~input_serializer:(fun (request : get_distribution_metric_data_request) ->
+        Json_serializers.get_distribution_metric_data_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDistributionMetricData" ~service
       ~output_deserializer:Json_deserializers.get_distribution_metric_data_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_distribution_metric_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_distribution_metric_data_request) =
-    let input = Json_serializers.get_distribution_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributionMetricData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_distribution_metric_data_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDistributions = struct
@@ -4479,17 +4587,19 @@ module GetDistributions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_distributions_request) =
-    let input = Json_serializers.get_distributions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_distributions_request) -> [])
+      ~input_serializer:(fun (request : get_distributions_request) ->
+        Json_serializers.get_distributions_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDistributions" ~service
       ~output_deserializer:Json_deserializers.get_distributions_result_of_yojson ~error_deserializer
 
+  let request context (request : get_distributions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_distributions_request) =
-    let input = Json_serializers.get_distributions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDistributions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_distributions_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDomain = struct
@@ -4532,17 +4642,19 @@ module GetDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_domain_request) =
-    let input = Json_serializers.get_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_domain_request) -> [])
+      ~input_serializer:(fun (request : get_domain_request) ->
+        Json_serializers.get_domain_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDomain" ~service
       ~output_deserializer:Json_deserializers.get_domain_result_of_yojson ~error_deserializer
 
+  let request context (request : get_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_domain_request) =
-    let input = Json_serializers.get_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_domain_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDomains = struct
@@ -4585,17 +4697,19 @@ module GetDomains = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_domains_request) =
-    let input = Json_serializers.get_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDomains" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_domains_request) -> [])
+      ~input_serializer:(fun (request : get_domains_request) ->
+        Json_serializers.get_domains_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetDomains" ~service
       ~output_deserializer:Json_deserializers.get_domains_result_of_yojson ~error_deserializer
 
+  let request context (request : get_domains_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_domains_request) =
-    let input = Json_serializers.get_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetDomains" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_domains_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetExportSnapshotRecords = struct
@@ -4638,19 +4752,20 @@ module GetExportSnapshotRecords = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_export_snapshot_records_request) =
-    let input = Json_serializers.get_export_snapshot_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetExportSnapshotRecords" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_export_snapshot_records_request) -> [])
+      ~input_serializer:(fun (request : get_export_snapshot_records_request) ->
+        Json_serializers.get_export_snapshot_records_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetExportSnapshotRecords" ~service
       ~output_deserializer:Json_deserializers.get_export_snapshot_records_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_export_snapshot_records_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_export_snapshot_records_request) =
-    let input = Json_serializers.get_export_snapshot_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetExportSnapshotRecords" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_export_snapshot_records_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstance = struct
@@ -4693,17 +4808,19 @@ module GetInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_request) =
-    let input = Json_serializers.get_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_request) -> [])
+      ~input_serializer:(fun (request : get_instance_request) ->
+        Json_serializers.get_instance_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstance" ~service
       ~output_deserializer:Json_deserializers.get_instance_result_of_yojson ~error_deserializer
 
+  let request context (request : get_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_request) =
-    let input = Json_serializers.get_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstanceAccessDetails = struct
@@ -4746,19 +4863,20 @@ module GetInstanceAccessDetails = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_access_details_request) =
-    let input = Json_serializers.get_instance_access_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceAccessDetails" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_access_details_request) -> [])
+      ~input_serializer:(fun (request : get_instance_access_details_request) ->
+        Json_serializers.get_instance_access_details_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstanceAccessDetails" ~service
       ~output_deserializer:Json_deserializers.get_instance_access_details_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_access_details_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_access_details_request) =
-    let input = Json_serializers.get_instance_access_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceAccessDetails" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_access_details_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstanceMetricData = struct
@@ -4801,19 +4919,20 @@ module GetInstanceMetricData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_metric_data_request) =
-    let input = Json_serializers.get_instance_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceMetricData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_metric_data_request) -> [])
+      ~input_serializer:(fun (request : get_instance_metric_data_request) ->
+        Json_serializers.get_instance_metric_data_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstanceMetricData" ~service
       ~output_deserializer:Json_deserializers.get_instance_metric_data_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_metric_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_metric_data_request) =
-    let input = Json_serializers.get_instance_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceMetricData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_metric_data_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstancePortStates = struct
@@ -4856,19 +4975,20 @@ module GetInstancePortStates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_port_states_request) =
-    let input = Json_serializers.get_instance_port_states_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstancePortStates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_port_states_request) -> [])
+      ~input_serializer:(fun (request : get_instance_port_states_request) ->
+        Json_serializers.get_instance_port_states_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstancePortStates" ~service
       ~output_deserializer:Json_deserializers.get_instance_port_states_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_port_states_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_port_states_request) =
-    let input = Json_serializers.get_instance_port_states_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstancePortStates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_port_states_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstances = struct
@@ -4911,17 +5031,19 @@ module GetInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instances_request) =
-    let input = Json_serializers.get_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instances_request) -> [])
+      ~input_serializer:(fun (request : get_instances_request) ->
+        Json_serializers.get_instances_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstances" ~service
       ~output_deserializer:Json_deserializers.get_instances_result_of_yojson ~error_deserializer
 
+  let request context (request : get_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instances_request) =
-    let input = Json_serializers.get_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instances_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstanceSnapshot = struct
@@ -4964,19 +5086,20 @@ module GetInstanceSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_snapshot_request) =
-    let input = Json_serializers.get_instance_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_snapshot_request) -> [])
+      ~input_serializer:(fun (request : get_instance_snapshot_request) ->
+        Json_serializers.get_instance_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstanceSnapshot" ~service
       ~output_deserializer:Json_deserializers.get_instance_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_snapshot_request) =
-    let input = Json_serializers.get_instance_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstanceSnapshots = struct
@@ -5019,19 +5142,20 @@ module GetInstanceSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_snapshots_request) =
-    let input = Json_serializers.get_instance_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_snapshots_request) -> [])
+      ~input_serializer:(fun (request : get_instance_snapshots_request) ->
+        Json_serializers.get_instance_snapshots_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstanceSnapshots" ~service
       ~output_deserializer:Json_deserializers.get_instance_snapshots_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_snapshots_request) =
-    let input = Json_serializers.get_instance_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_snapshots_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstanceState = struct
@@ -5074,19 +5198,20 @@ module GetInstanceState = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_state_request) =
-    let input = Json_serializers.get_instance_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceState" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_state_request) -> [])
+      ~input_serializer:(fun (request : get_instance_state_request) ->
+        Json_serializers.get_instance_state_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetInstanceState" ~service
       ~output_deserializer:Json_deserializers.get_instance_state_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_state_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_state_request) =
-    let input = Json_serializers.get_instance_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetInstanceState" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_state_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKeyPair = struct
@@ -5129,17 +5254,19 @@ module GetKeyPair = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_key_pair_request) =
-    let input = Json_serializers.get_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetKeyPair" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_pair_request) -> [])
+      ~input_serializer:(fun (request : get_key_pair_request) ->
+        Json_serializers.get_key_pair_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetKeyPair" ~service
       ~output_deserializer:Json_deserializers.get_key_pair_result_of_yojson ~error_deserializer
 
+  let request context (request : get_key_pair_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_key_pair_request) =
-    let input = Json_serializers.get_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetKeyPair" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_key_pair_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKeyPairs = struct
@@ -5182,17 +5309,19 @@ module GetKeyPairs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_key_pairs_request) =
-    let input = Json_serializers.get_key_pairs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetKeyPairs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_pairs_request) -> [])
+      ~input_serializer:(fun (request : get_key_pairs_request) ->
+        Json_serializers.get_key_pairs_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetKeyPairs" ~service
       ~output_deserializer:Json_deserializers.get_key_pairs_result_of_yojson ~error_deserializer
 
+  let request context (request : get_key_pairs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_key_pairs_request) =
-    let input = Json_serializers.get_key_pairs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetKeyPairs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_key_pairs_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetLoadBalancer = struct
@@ -5235,17 +5364,19 @@ module GetLoadBalancer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_load_balancer_request) =
-    let input = Json_serializers.get_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_load_balancer_request) -> [])
+      ~input_serializer:(fun (request : get_load_balancer_request) ->
+        Json_serializers.get_load_balancer_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetLoadBalancer" ~service
       ~output_deserializer:Json_deserializers.get_load_balancer_result_of_yojson ~error_deserializer
 
+  let request context (request : get_load_balancer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_load_balancer_request) =
-    let input = Json_serializers.get_load_balancer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_load_balancer_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetLoadBalancerMetricData = struct
@@ -5288,19 +5419,20 @@ module GetLoadBalancerMetricData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_load_balancer_metric_data_request) =
-    let input = Json_serializers.get_load_balancer_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancerMetricData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_load_balancer_metric_data_request) -> [])
+      ~input_serializer:(fun (request : get_load_balancer_metric_data_request) ->
+        Json_serializers.get_load_balancer_metric_data_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetLoadBalancerMetricData" ~service
       ~output_deserializer:Json_deserializers.get_load_balancer_metric_data_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_load_balancer_metric_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_load_balancer_metric_data_request) =
-    let input = Json_serializers.get_load_balancer_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancerMetricData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_load_balancer_metric_data_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetLoadBalancers = struct
@@ -5343,19 +5475,20 @@ module GetLoadBalancers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_load_balancers_request) =
-    let input = Json_serializers.get_load_balancers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_load_balancers_request) -> [])
+      ~input_serializer:(fun (request : get_load_balancers_request) ->
+        Json_serializers.get_load_balancers_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetLoadBalancers" ~service
       ~output_deserializer:Json_deserializers.get_load_balancers_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_load_balancers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_load_balancers_request) =
-    let input = Json_serializers.get_load_balancers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_load_balancers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetLoadBalancerTlsCertificates = struct
@@ -5398,19 +5531,20 @@ module GetLoadBalancerTlsCertificates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_load_balancer_tls_certificates_request) =
-    let input = Json_serializers.get_load_balancer_tls_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancerTlsCertificates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_load_balancer_tls_certificates_request) -> [])
+      ~input_serializer:(fun (request : get_load_balancer_tls_certificates_request) ->
+        Json_serializers.get_load_balancer_tls_certificates_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetLoadBalancerTlsCertificates" ~service
       ~output_deserializer:Json_deserializers.get_load_balancer_tls_certificates_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_load_balancer_tls_certificates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_load_balancer_tls_certificates_request) =
-    let input = Json_serializers.get_load_balancer_tls_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancerTlsCertificates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_load_balancer_tls_certificates_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetLoadBalancerTlsPolicies = struct
@@ -5446,19 +5580,20 @@ module GetLoadBalancerTlsPolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_load_balancer_tls_policies_request) =
-    let input = Json_serializers.get_load_balancer_tls_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancerTlsPolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_load_balancer_tls_policies_request) -> [])
+      ~input_serializer:(fun (request : get_load_balancer_tls_policies_request) ->
+        Json_serializers.get_load_balancer_tls_policies_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetLoadBalancerTlsPolicies" ~service
       ~output_deserializer:Json_deserializers.get_load_balancer_tls_policies_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_load_balancer_tls_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_load_balancer_tls_policies_request) =
-    let input = Json_serializers.get_load_balancer_tls_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetLoadBalancerTlsPolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_load_balancer_tls_policies_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOperation = struct
@@ -5501,17 +5636,19 @@ module GetOperation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_operation_request) =
-    let input = Json_serializers.get_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetOperation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_operation_request) -> [])
+      ~input_serializer:(fun (request : get_operation_request) ->
+        Json_serializers.get_operation_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetOperation" ~service
       ~output_deserializer:Json_deserializers.get_operation_result_of_yojson ~error_deserializer
 
+  let request context (request : get_operation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_operation_request) =
-    let input = Json_serializers.get_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetOperation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_operation_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOperations = struct
@@ -5554,17 +5691,19 @@ module GetOperations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_operations_request) =
-    let input = Json_serializers.get_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetOperations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_operations_request) -> [])
+      ~input_serializer:(fun (request : get_operations_request) ->
+        Json_serializers.get_operations_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetOperations" ~service
       ~output_deserializer:Json_deserializers.get_operations_result_of_yojson ~error_deserializer
 
+  let request context (request : get_operations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_operations_request) =
-    let input = Json_serializers.get_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetOperations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_operations_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOperationsForResource = struct
@@ -5607,19 +5746,20 @@ module GetOperationsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_operations_for_resource_request) =
-    let input = Json_serializers.get_operations_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetOperationsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_operations_for_resource_request) -> [])
+      ~input_serializer:(fun (request : get_operations_for_resource_request) ->
+        Json_serializers.get_operations_for_resource_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetOperationsForResource" ~service
       ~output_deserializer:Json_deserializers.get_operations_for_resource_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_operations_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_operations_for_resource_request) =
-    let input = Json_serializers.get_operations_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetOperationsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_operations_for_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRegions = struct
@@ -5662,17 +5802,19 @@ module GetRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_regions_request) =
-    let input = Json_serializers.get_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRegions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_regions_request) -> [])
+      ~input_serializer:(fun (request : get_regions_request) ->
+        Json_serializers.get_regions_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRegions" ~service
       ~output_deserializer:Json_deserializers.get_regions_result_of_yojson ~error_deserializer
 
+  let request context (request : get_regions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_regions_request) =
-    let input = Json_serializers.get_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRegions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_regions_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabase = struct
@@ -5715,19 +5857,20 @@ module GetRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_request) =
-    let input = Json_serializers.get_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_request) ->
+        Json_serializers.get_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_request) =
-    let input = Json_serializers.get_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseBlueprints = struct
@@ -5770,19 +5913,20 @@ module GetRelationalDatabaseBlueprints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_blueprints_request) =
-    let input = Json_serializers.get_relational_database_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseBlueprints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_blueprints_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_blueprints_request) ->
+        Json_serializers.get_relational_database_blueprints_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseBlueprints" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_blueprints_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_blueprints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_blueprints_request) =
-    let input = Json_serializers.get_relational_database_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseBlueprints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_blueprints_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseBundles = struct
@@ -5825,19 +5969,20 @@ module GetRelationalDatabaseBundles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_bundles_request) =
-    let input = Json_serializers.get_relational_database_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseBundles" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_bundles_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_bundles_request) ->
+        Json_serializers.get_relational_database_bundles_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseBundles" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_bundles_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_bundles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_bundles_request) =
-    let input = Json_serializers.get_relational_database_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseBundles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_bundles_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseEvents = struct
@@ -5880,19 +6025,20 @@ module GetRelationalDatabaseEvents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_events_request) =
-    let input = Json_serializers.get_relational_database_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseEvents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_events_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_events_request) ->
+        Json_serializers.get_relational_database_events_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseEvents" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_events_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_events_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_events_request) =
-    let input = Json_serializers.get_relational_database_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseEvents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_events_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseLogEvents = struct
@@ -5935,19 +6081,20 @@ module GetRelationalDatabaseLogEvents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_log_events_request) =
-    let input = Json_serializers.get_relational_database_log_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseLogEvents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_log_events_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_log_events_request) ->
+        Json_serializers.get_relational_database_log_events_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseLogEvents" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_log_events_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_log_events_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_log_events_request) =
-    let input = Json_serializers.get_relational_database_log_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseLogEvents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_log_events_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseLogStreams = struct
@@ -5990,19 +6137,20 @@ module GetRelationalDatabaseLogStreams = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_log_streams_request) =
-    let input = Json_serializers.get_relational_database_log_streams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseLogStreams" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_log_streams_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_log_streams_request) ->
+        Json_serializers.get_relational_database_log_streams_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseLogStreams" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_log_streams_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_log_streams_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_log_streams_request) =
-    let input = Json_serializers.get_relational_database_log_streams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseLogStreams" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_log_streams_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseMasterUserPassword = struct
@@ -6045,28 +6193,22 @@ module GetRelationalDatabaseMasterUserPassword = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_master_user_password_request) =
-    let input =
-      Json_serializers.get_relational_database_master_user_password_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseMasterUserPassword" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_master_user_password_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_master_user_password_request) ->
+        Json_serializers.get_relational_database_master_user_password_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseMasterUserPassword" ~service
       ~output_deserializer:
         Json_deserializers.get_relational_database_master_user_password_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_master_user_password_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_master_user_password_request)
       =
-    let input =
-      Json_serializers.get_relational_database_master_user_password_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseMasterUserPassword" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_relational_database_master_user_password_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseMetricData = struct
@@ -6109,19 +6251,20 @@ module GetRelationalDatabaseMetricData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_metric_data_request) =
-    let input = Json_serializers.get_relational_database_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseMetricData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_metric_data_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_metric_data_request) ->
+        Json_serializers.get_relational_database_metric_data_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseMetricData" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_metric_data_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_metric_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_metric_data_request) =
-    let input = Json_serializers.get_relational_database_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseMetricData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_metric_data_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseParameters = struct
@@ -6164,19 +6307,20 @@ module GetRelationalDatabaseParameters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_parameters_request) =
-    let input = Json_serializers.get_relational_database_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseParameters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_parameters_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_parameters_request) ->
+        Json_serializers.get_relational_database_parameters_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseParameters" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_parameters_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_parameters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_parameters_request) =
-    let input = Json_serializers.get_relational_database_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseParameters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_parameters_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabases = struct
@@ -6219,19 +6363,20 @@ module GetRelationalDatabases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_databases_request) =
-    let input = Json_serializers.get_relational_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabases" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_databases_request) -> [])
+      ~input_serializer:(fun (request : get_relational_databases_request) ->
+        Json_serializers.get_relational_databases_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabases" ~service
       ~output_deserializer:Json_deserializers.get_relational_databases_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_databases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_databases_request) =
-    let input = Json_serializers.get_relational_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_databases_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseSnapshot = struct
@@ -6274,19 +6419,20 @@ module GetRelationalDatabaseSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_snapshot_request) =
-    let input = Json_serializers.get_relational_database_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_snapshot_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_snapshot_request) ->
+        Json_serializers.get_relational_database_snapshot_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseSnapshot" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_snapshot_request) =
-    let input = Json_serializers.get_relational_database_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelationalDatabaseSnapshots = struct
@@ -6329,19 +6475,20 @@ module GetRelationalDatabaseSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_relational_database_snapshots_request) =
-    let input = Json_serializers.get_relational_database_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relational_database_snapshots_request) -> [])
+      ~input_serializer:(fun (request : get_relational_database_snapshots_request) ->
+        Json_serializers.get_relational_database_snapshots_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseSnapshots" ~service
       ~output_deserializer:Json_deserializers.get_relational_database_snapshots_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_relational_database_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_relational_database_snapshots_request) =
-    let input = Json_serializers.get_relational_database_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetRelationalDatabaseSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relational_database_snapshots_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSetupHistory = struct
@@ -6375,17 +6522,19 @@ module GetSetupHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_setup_history_request) =
-    let input = Json_serializers.get_setup_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetSetupHistory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_setup_history_request) -> [])
+      ~input_serializer:(fun (request : get_setup_history_request) ->
+        Json_serializers.get_setup_history_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetSetupHistory" ~service
       ~output_deserializer:Json_deserializers.get_setup_history_result_of_yojson ~error_deserializer
 
+  let request context (request : get_setup_history_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_setup_history_request) =
-    let input = Json_serializers.get_setup_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetSetupHistory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_setup_history_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetStaticIp = struct
@@ -6428,17 +6577,19 @@ module GetStaticIp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_static_ip_request) =
-    let input = Json_serializers.get_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetStaticIp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_static_ip_request) -> [])
+      ~input_serializer:(fun (request : get_static_ip_request) ->
+        Json_serializers.get_static_ip_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetStaticIp" ~service
       ~output_deserializer:Json_deserializers.get_static_ip_result_of_yojson ~error_deserializer
 
+  let request context (request : get_static_ip_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_static_ip_request) =
-    let input = Json_serializers.get_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetStaticIp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_static_ip_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetStaticIps = struct
@@ -6481,17 +6632,19 @@ module GetStaticIps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_static_ips_request) =
-    let input = Json_serializers.get_static_ips_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetStaticIps" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_static_ips_request) -> [])
+      ~input_serializer:(fun (request : get_static_ips_request) ->
+        Json_serializers.get_static_ips_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.GetStaticIps" ~service
       ~output_deserializer:Json_deserializers.get_static_ips_result_of_yojson ~error_deserializer
 
+  let request context (request : get_static_ips_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_static_ips_request) =
-    let input = Json_serializers.get_static_ips_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.GetStaticIps" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_static_ips_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportKeyPair = struct
@@ -6534,17 +6687,19 @@ module ImportKeyPair = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_key_pair_request) =
-    let input = Json_serializers.import_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ImportKeyPair" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_key_pair_request) -> [])
+      ~input_serializer:(fun (request : import_key_pair_request) ->
+        Json_serializers.import_key_pair_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.ImportKeyPair" ~service
       ~output_deserializer:Json_deserializers.import_key_pair_result_of_yojson ~error_deserializer
 
+  let request context (request : import_key_pair_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_key_pair_request) =
-    let input = Json_serializers.import_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ImportKeyPair" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_key_pair_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module IsVpcPeered = struct
@@ -6587,17 +6742,19 @@ module IsVpcPeered = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : is_vpc_peered_request) =
-    let input = Json_serializers.is_vpc_peered_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.IsVpcPeered" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : is_vpc_peered_request) -> [])
+      ~input_serializer:(fun (request : is_vpc_peered_request) ->
+        Json_serializers.is_vpc_peered_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.IsVpcPeered" ~service
       ~output_deserializer:Json_deserializers.is_vpc_peered_result_of_yojson ~error_deserializer
 
+  let request context (request : is_vpc_peered_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : is_vpc_peered_request) =
-    let input = Json_serializers.is_vpc_peered_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.IsVpcPeered" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.is_vpc_peered_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module OpenInstancePublicPorts = struct
@@ -6640,19 +6797,20 @@ module OpenInstancePublicPorts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : open_instance_public_ports_request) =
-    let input = Json_serializers.open_instance_public_ports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.OpenInstancePublicPorts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : open_instance_public_ports_request) -> [])
+      ~input_serializer:(fun (request : open_instance_public_ports_request) ->
+        Json_serializers.open_instance_public_ports_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.OpenInstancePublicPorts" ~service
       ~output_deserializer:Json_deserializers.open_instance_public_ports_result_of_yojson
       ~error_deserializer
 
+  let request context (request : open_instance_public_ports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : open_instance_public_ports_request) =
-    let input = Json_serializers.open_instance_public_ports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.OpenInstancePublicPorts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.open_instance_public_ports_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PeerVpc = struct
@@ -6695,17 +6853,19 @@ module PeerVpc = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : peer_vpc_request) -> [])
+      ~input_serializer:(fun (request : peer_vpc_request) ->
+        Json_serializers.peer_vpc_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.PeerVpc" ~service
+      ~output_deserializer:Json_deserializers.peer_vpc_result_of_yojson ~error_deserializer
+
   let request context (request : peer_vpc_request) =
-    let input = Json_serializers.peer_vpc_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Lightsail_20161128.PeerVpc"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.peer_vpc_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : peer_vpc_request) =
-    let input = Json_serializers.peer_vpc_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.PeerVpc" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.peer_vpc_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutAlarm = struct
@@ -6743,17 +6903,19 @@ module PutAlarm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_alarm_request) =
-    let input = Json_serializers.put_alarm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.PutAlarm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_alarm_request) -> [])
+      ~input_serializer:(fun (request : put_alarm_request) ->
+        Json_serializers.put_alarm_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.PutAlarm" ~service
       ~output_deserializer:Json_deserializers.put_alarm_result_of_yojson ~error_deserializer
 
+  let request context (request : put_alarm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_alarm_request) =
-    let input = Json_serializers.put_alarm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.PutAlarm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_alarm_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutInstancePublicPorts = struct
@@ -6796,19 +6958,20 @@ module PutInstancePublicPorts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_instance_public_ports_request) =
-    let input = Json_serializers.put_instance_public_ports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.PutInstancePublicPorts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_instance_public_ports_request) -> [])
+      ~input_serializer:(fun (request : put_instance_public_ports_request) ->
+        Json_serializers.put_instance_public_ports_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.PutInstancePublicPorts" ~service
       ~output_deserializer:Json_deserializers.put_instance_public_ports_result_of_yojson
       ~error_deserializer
 
+  let request context (request : put_instance_public_ports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_instance_public_ports_request) =
-    let input = Json_serializers.put_instance_public_ports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.PutInstancePublicPorts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_instance_public_ports_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootInstance = struct
@@ -6851,17 +7014,19 @@ module RebootInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reboot_instance_request) =
-    let input = Json_serializers.reboot_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.RebootInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_instance_request) -> [])
+      ~input_serializer:(fun (request : reboot_instance_request) ->
+        Json_serializers.reboot_instance_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.RebootInstance" ~service
       ~output_deserializer:Json_deserializers.reboot_instance_result_of_yojson ~error_deserializer
 
+  let request context (request : reboot_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_instance_request) =
-    let input = Json_serializers.reboot_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.RebootInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_instance_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootRelationalDatabase = struct
@@ -6904,19 +7069,20 @@ module RebootRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reboot_relational_database_request) =
-    let input = Json_serializers.reboot_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.RebootRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_relational_database_request) -> [])
+      ~input_serializer:(fun (request : reboot_relational_database_request) ->
+        Json_serializers.reboot_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.RebootRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.reboot_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : reboot_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_relational_database_request) =
-    let input = Json_serializers.reboot_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.RebootRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterContainerImage = struct
@@ -6950,19 +7116,20 @@ module RegisterContainerImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_container_image_request) =
-    let input = Json_serializers.register_container_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.RegisterContainerImage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_container_image_request) -> [])
+      ~input_serializer:(fun (request : register_container_image_request) ->
+        Json_serializers.register_container_image_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.RegisterContainerImage" ~service
       ~output_deserializer:Json_deserializers.register_container_image_result_of_yojson
       ~error_deserializer
 
+  let request context (request : register_container_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_container_image_request) =
-    let input = Json_serializers.register_container_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.RegisterContainerImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_container_image_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ReleaseStaticIp = struct
@@ -7005,17 +7172,19 @@ module ReleaseStaticIp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : release_static_ip_request) =
-    let input = Json_serializers.release_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ReleaseStaticIp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : release_static_ip_request) -> [])
+      ~input_serializer:(fun (request : release_static_ip_request) ->
+        Json_serializers.release_static_ip_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.ReleaseStaticIp" ~service
       ~output_deserializer:Json_deserializers.release_static_ip_result_of_yojson ~error_deserializer
 
+  let request context (request : release_static_ip_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : release_static_ip_request) =
-    let input = Json_serializers.release_static_ip_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ReleaseStaticIp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.release_static_ip_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResetDistributionCache = struct
@@ -7049,19 +7218,20 @@ module ResetDistributionCache = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reset_distribution_cache_request) =
-    let input = Json_serializers.reset_distribution_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ResetDistributionCache" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reset_distribution_cache_request) -> [])
+      ~input_serializer:(fun (request : reset_distribution_cache_request) ->
+        Json_serializers.reset_distribution_cache_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.ResetDistributionCache" ~service
       ~output_deserializer:Json_deserializers.reset_distribution_cache_result_of_yojson
       ~error_deserializer
 
+  let request context (request : reset_distribution_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reset_distribution_cache_request) =
-    let input = Json_serializers.reset_distribution_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.ResetDistributionCache" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reset_distribution_cache_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendContactMethodVerification = struct
@@ -7099,19 +7269,20 @@ module SendContactMethodVerification = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_contact_method_verification_request) =
-    let input = Json_serializers.send_contact_method_verification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SendContactMethodVerification" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_contact_method_verification_request) -> [])
+      ~input_serializer:(fun (request : send_contact_method_verification_request) ->
+        Json_serializers.send_contact_method_verification_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.SendContactMethodVerification" ~service
       ~output_deserializer:Json_deserializers.send_contact_method_verification_result_of_yojson
       ~error_deserializer
 
+  let request context (request : send_contact_method_verification_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_contact_method_verification_request) =
-    let input = Json_serializers.send_contact_method_verification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SendContactMethodVerification" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.send_contact_method_verification_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetIpAddressType = struct
@@ -7154,19 +7325,20 @@ module SetIpAddressType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : set_ip_address_type_request) =
-    let input = Json_serializers.set_ip_address_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SetIpAddressType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : set_ip_address_type_request) -> [])
+      ~input_serializer:(fun (request : set_ip_address_type_request) ->
+        Json_serializers.set_ip_address_type_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.SetIpAddressType" ~service
       ~output_deserializer:Json_deserializers.set_ip_address_type_result_of_yojson
       ~error_deserializer
 
+  let request context (request : set_ip_address_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_ip_address_type_request) =
-    let input = Json_serializers.set_ip_address_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SetIpAddressType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.set_ip_address_type_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetResourceAccessForBucket = struct
@@ -7200,19 +7372,20 @@ module SetResourceAccessForBucket = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : set_resource_access_for_bucket_request) =
-    let input = Json_serializers.set_resource_access_for_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SetResourceAccessForBucket" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : set_resource_access_for_bucket_request) -> [])
+      ~input_serializer:(fun (request : set_resource_access_for_bucket_request) ->
+        Json_serializers.set_resource_access_for_bucket_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.SetResourceAccessForBucket" ~service
       ~output_deserializer:Json_deserializers.set_resource_access_for_bucket_result_of_yojson
       ~error_deserializer
 
+  let request context (request : set_resource_access_for_bucket_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_resource_access_for_bucket_request) =
-    let input = Json_serializers.set_resource_access_for_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SetResourceAccessForBucket" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.set_resource_access_for_bucket_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetupInstanceHttps = struct
@@ -7246,19 +7419,20 @@ module SetupInstanceHttps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : setup_instance_https_request) =
-    let input = Json_serializers.setup_instance_https_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SetupInstanceHttps" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : setup_instance_https_request) -> [])
+      ~input_serializer:(fun (request : setup_instance_https_request) ->
+        Json_serializers.setup_instance_https_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.SetupInstanceHttps" ~service
       ~output_deserializer:Json_deserializers.setup_instance_https_result_of_yojson
       ~error_deserializer
 
+  let request context (request : setup_instance_https_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : setup_instance_https_request) =
-    let input = Json_serializers.setup_instance_https_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.SetupInstanceHttps" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.setup_instance_https_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartGUISession = struct
@@ -7292,17 +7466,19 @@ module StartGUISession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_gui_session_request) =
-    let input = Json_serializers.start_gui_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StartGUISession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_gui_session_request) -> [])
+      ~input_serializer:(fun (request : start_gui_session_request) ->
+        Json_serializers.start_gui_session_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.StartGUISession" ~service
       ~output_deserializer:Json_deserializers.start_gui_session_result_of_yojson ~error_deserializer
 
+  let request context (request : start_gui_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_gui_session_request) =
-    let input = Json_serializers.start_gui_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StartGUISession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_gui_session_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartInstance = struct
@@ -7345,17 +7521,19 @@ module StartInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_instance_request) =
-    let input = Json_serializers.start_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StartInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_instance_request) -> [])
+      ~input_serializer:(fun (request : start_instance_request) ->
+        Json_serializers.start_instance_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.StartInstance" ~service
       ~output_deserializer:Json_deserializers.start_instance_result_of_yojson ~error_deserializer
 
+  let request context (request : start_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_instance_request) =
-    let input = Json_serializers.start_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StartInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_instance_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartRelationalDatabase = struct
@@ -7398,19 +7576,20 @@ module StartRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_relational_database_request) =
-    let input = Json_serializers.start_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StartRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_relational_database_request) -> [])
+      ~input_serializer:(fun (request : start_relational_database_request) ->
+        Json_serializers.start_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.StartRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.start_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_relational_database_request) =
-    let input = Json_serializers.start_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StartRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopGUISession = struct
@@ -7444,17 +7623,19 @@ module StopGUISession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_gui_session_request) =
-    let input = Json_serializers.stop_gui_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StopGUISession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_gui_session_request) -> [])
+      ~input_serializer:(fun (request : stop_gui_session_request) ->
+        Json_serializers.stop_gui_session_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.StopGUISession" ~service
       ~output_deserializer:Json_deserializers.stop_gui_session_result_of_yojson ~error_deserializer
 
+  let request context (request : stop_gui_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_gui_session_request) =
-    let input = Json_serializers.stop_gui_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StopGUISession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_gui_session_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopInstance = struct
@@ -7497,17 +7678,19 @@ module StopInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_instance_request) =
-    let input = Json_serializers.stop_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StopInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_instance_request) -> [])
+      ~input_serializer:(fun (request : stop_instance_request) ->
+        Json_serializers.stop_instance_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.StopInstance" ~service
       ~output_deserializer:Json_deserializers.stop_instance_result_of_yojson ~error_deserializer
 
+  let request context (request : stop_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_instance_request) =
-    let input = Json_serializers.stop_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StopInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_instance_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopRelationalDatabase = struct
@@ -7550,19 +7733,20 @@ module StopRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_relational_database_request) =
-    let input = Json_serializers.stop_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StopRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_relational_database_request) -> [])
+      ~input_serializer:(fun (request : stop_relational_database_request) ->
+        Json_serializers.stop_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.StopRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.stop_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_relational_database_request) =
-    let input = Json_serializers.stop_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.StopRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -7605,17 +7789,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestAlarm = struct
@@ -7653,17 +7839,19 @@ module TestAlarm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : test_alarm_request) =
-    let input = Json_serializers.test_alarm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.TestAlarm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : test_alarm_request) -> [])
+      ~input_serializer:(fun (request : test_alarm_request) ->
+        Json_serializers.test_alarm_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.TestAlarm" ~service
       ~output_deserializer:Json_deserializers.test_alarm_result_of_yojson ~error_deserializer
 
+  let request context (request : test_alarm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : test_alarm_request) =
-    let input = Json_serializers.test_alarm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.TestAlarm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.test_alarm_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UnpeerVpc = struct
@@ -7706,17 +7894,19 @@ module UnpeerVpc = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : unpeer_vpc_request) =
-    let input = Json_serializers.unpeer_vpc_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UnpeerVpc" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : unpeer_vpc_request) -> [])
+      ~input_serializer:(fun (request : unpeer_vpc_request) ->
+        Json_serializers.unpeer_vpc_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UnpeerVpc" ~service
       ~output_deserializer:Json_deserializers.unpeer_vpc_result_of_yojson ~error_deserializer
 
+  let request context (request : unpeer_vpc_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : unpeer_vpc_request) =
-    let input = Json_serializers.unpeer_vpc_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UnpeerVpc" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.unpeer_vpc_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -7759,17 +7949,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateBucket = struct
@@ -7803,17 +7995,19 @@ module UpdateBucket = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_bucket_request) =
-    let input = Json_serializers.update_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateBucket" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_bucket_request) -> [])
+      ~input_serializer:(fun (request : update_bucket_request) ->
+        Json_serializers.update_bucket_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateBucket" ~service
       ~output_deserializer:Json_deserializers.update_bucket_result_of_yojson ~error_deserializer
 
+  let request context (request : update_bucket_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_bucket_request) =
-    let input = Json_serializers.update_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateBucket" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_bucket_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateBucketBundle = struct
@@ -7847,19 +8041,20 @@ module UpdateBucketBundle = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_bucket_bundle_request) =
-    let input = Json_serializers.update_bucket_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateBucketBundle" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_bucket_bundle_request) -> [])
+      ~input_serializer:(fun (request : update_bucket_bundle_request) ->
+        Json_serializers.update_bucket_bundle_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateBucketBundle" ~service
       ~output_deserializer:Json_deserializers.update_bucket_bundle_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_bucket_bundle_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_bucket_bundle_request) =
-    let input = Json_serializers.update_bucket_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateBucketBundle" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_bucket_bundle_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateContainerService = struct
@@ -7893,19 +8088,20 @@ module UpdateContainerService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_container_service_request) =
-    let input = Json_serializers.update_container_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateContainerService" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_container_service_request) -> [])
+      ~input_serializer:(fun (request : update_container_service_request) ->
+        Json_serializers.update_container_service_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateContainerService" ~service
       ~output_deserializer:Json_deserializers.update_container_service_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_container_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_container_service_request) =
-    let input = Json_serializers.update_container_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateContainerService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_container_service_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDistribution = struct
@@ -7939,19 +8135,20 @@ module UpdateDistribution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_distribution_request) =
-    let input = Json_serializers.update_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateDistribution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_distribution_request) -> [])
+      ~input_serializer:(fun (request : update_distribution_request) ->
+        Json_serializers.update_distribution_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateDistribution" ~service
       ~output_deserializer:Json_deserializers.update_distribution_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_distribution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_distribution_request) =
-    let input = Json_serializers.update_distribution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateDistribution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_distribution_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDistributionBundle = struct
@@ -7985,19 +8182,20 @@ module UpdateDistributionBundle = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_distribution_bundle_request) =
-    let input = Json_serializers.update_distribution_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateDistributionBundle" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_distribution_bundle_request) -> [])
+      ~input_serializer:(fun (request : update_distribution_bundle_request) ->
+        Json_serializers.update_distribution_bundle_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateDistributionBundle" ~service
       ~output_deserializer:Json_deserializers.update_distribution_bundle_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_distribution_bundle_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_distribution_bundle_request) =
-    let input = Json_serializers.update_distribution_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateDistributionBundle" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_distribution_bundle_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDomainEntry = struct
@@ -8040,19 +8238,20 @@ module UpdateDomainEntry = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_domain_entry_request) =
-    let input = Json_serializers.update_domain_entry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateDomainEntry" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_domain_entry_request) -> [])
+      ~input_serializer:(fun (request : update_domain_entry_request) ->
+        Json_serializers.update_domain_entry_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateDomainEntry" ~service
       ~output_deserializer:Json_deserializers.update_domain_entry_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_domain_entry_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_domain_entry_request) =
-    let input = Json_serializers.update_domain_entry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateDomainEntry" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_domain_entry_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInstanceMetadataOptions = struct
@@ -8095,19 +8294,20 @@ module UpdateInstanceMetadataOptions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_instance_metadata_options_request) =
-    let input = Json_serializers.update_instance_metadata_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateInstanceMetadataOptions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_instance_metadata_options_request) -> [])
+      ~input_serializer:(fun (request : update_instance_metadata_options_request) ->
+        Json_serializers.update_instance_metadata_options_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateInstanceMetadataOptions" ~service
       ~output_deserializer:Json_deserializers.update_instance_metadata_options_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_instance_metadata_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_instance_metadata_options_request) =
-    let input = Json_serializers.update_instance_metadata_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateInstanceMetadataOptions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_instance_metadata_options_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLoadBalancerAttribute = struct
@@ -8150,19 +8350,20 @@ module UpdateLoadBalancerAttribute = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_load_balancer_attribute_request) =
-    let input = Json_serializers.update_load_balancer_attribute_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateLoadBalancerAttribute" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_load_balancer_attribute_request) -> [])
+      ~input_serializer:(fun (request : update_load_balancer_attribute_request) ->
+        Json_serializers.update_load_balancer_attribute_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateLoadBalancerAttribute" ~service
       ~output_deserializer:Json_deserializers.update_load_balancer_attribute_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_load_balancer_attribute_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_load_balancer_attribute_request) =
-    let input = Json_serializers.update_load_balancer_attribute_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateLoadBalancerAttribute" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_load_balancer_attribute_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRelationalDatabase = struct
@@ -8205,19 +8406,20 @@ module UpdateRelationalDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_relational_database_request) =
-    let input = Json_serializers.update_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateRelationalDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_relational_database_request) -> [])
+      ~input_serializer:(fun (request : update_relational_database_request) ->
+        Json_serializers.update_relational_database_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateRelationalDatabase" ~service
       ~output_deserializer:Json_deserializers.update_relational_database_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_relational_database_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_relational_database_request) =
-    let input = Json_serializers.update_relational_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateRelationalDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_relational_database_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRelationalDatabaseParameters = struct
@@ -8260,17 +8462,18 @@ module UpdateRelationalDatabaseParameters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_relational_database_parameters_request) =
-    let input = Json_serializers.update_relational_database_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateRelationalDatabaseParameters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_relational_database_parameters_request) -> [])
+      ~input_serializer:(fun (request : update_relational_database_parameters_request) ->
+        Json_serializers.update_relational_database_parameters_request_to_yojson request)
+      ~shape_name:"Lightsail_20161128.UpdateRelationalDatabaseParameters" ~service
       ~output_deserializer:Json_deserializers.update_relational_database_parameters_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_relational_database_parameters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_relational_database_parameters_request) =
-    let input = Json_serializers.update_relational_database_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Lightsail_20161128.UpdateRelationalDatabaseParameters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_relational_database_parameters_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

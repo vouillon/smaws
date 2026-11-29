@@ -41,19 +41,20 @@ module AssociateSourceViews = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_source_views_request) =
-    let input = Json_serializers.associate_source_views_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.AssociateSourceViews" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_source_views_request) -> [])
+      ~input_serializer:(fun (request : associate_source_views_request) ->
+        Json_serializers.associate_source_views_request_to_yojson request)
+      ~shape_name:"AWSBilling.AssociateSourceViews" ~service
       ~output_deserializer:Json_deserializers.associate_source_views_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_source_views_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_source_views_request) =
-    let input = Json_serializers.associate_source_views_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.AssociateSourceViews" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_source_views_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateBillingView = struct
@@ -96,19 +97,20 @@ module CreateBillingView = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_billing_view_request) =
-    let input = Json_serializers.create_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.CreateBillingView" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_billing_view_request) -> [])
+      ~input_serializer:(fun (request : create_billing_view_request) ->
+        Json_serializers.create_billing_view_request_to_yojson request)
+      ~shape_name:"AWSBilling.CreateBillingView" ~service
       ~output_deserializer:Json_deserializers.create_billing_view_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_billing_view_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_billing_view_request) =
-    let input = Json_serializers.create_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.CreateBillingView" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_billing_view_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteBillingView = struct
@@ -138,19 +140,20 @@ module DeleteBillingView = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_billing_view_request) =
-    let input = Json_serializers.delete_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.DeleteBillingView" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_billing_view_request) -> [])
+      ~input_serializer:(fun (request : delete_billing_view_request) ->
+        Json_serializers.delete_billing_view_request_to_yojson request)
+      ~shape_name:"AWSBilling.DeleteBillingView" ~service
       ~output_deserializer:Json_deserializers.delete_billing_view_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_billing_view_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_billing_view_request) =
-    let input = Json_serializers.delete_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.DeleteBillingView" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_billing_view_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateSourceViews = struct
@@ -189,19 +192,20 @@ module DisassociateSourceViews = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_source_views_request) =
-    let input = Json_serializers.disassociate_source_views_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.DisassociateSourceViews" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_source_views_request) -> [])
+      ~input_serializer:(fun (request : disassociate_source_views_request) ->
+        Json_serializers.disassociate_source_views_request_to_yojson request)
+      ~shape_name:"AWSBilling.DisassociateSourceViews" ~service
       ~output_deserializer:Json_deserializers.disassociate_source_views_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_source_views_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_source_views_request) =
-    let input = Json_serializers.disassociate_source_views_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.DisassociateSourceViews" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_source_views_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBillingView = struct
@@ -232,19 +236,20 @@ module GetBillingView = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_billing_view_request) =
-    let input = Json_serializers.get_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSBilling.GetBillingView"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_billing_view_request) -> [])
+      ~input_serializer:(fun (request : get_billing_view_request) ->
+        Json_serializers.get_billing_view_request_to_yojson request)
+      ~shape_name:"AWSBilling.GetBillingView" ~service
       ~output_deserializer:Json_deserializers.get_billing_view_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_billing_view_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_billing_view_request) =
-    let input = Json_serializers.get_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.GetBillingView" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_billing_view_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourcePolicy = struct
@@ -275,19 +280,20 @@ module GetResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_policy_request) =
-    let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.GetResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_policy_request) -> [])
+      ~input_serializer:(fun (request : get_resource_policy_request) ->
+        Json_serializers.get_resource_policy_request_to_yojson request)
+      ~shape_name:"AWSBilling.GetResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_policy_request) =
-    let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.GetResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBillingViews = struct
@@ -314,19 +320,20 @@ module ListBillingViews = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_billing_views_request) =
-    let input = Json_serializers.list_billing_views_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.ListBillingViews" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_billing_views_request) -> [])
+      ~input_serializer:(fun (request : list_billing_views_request) ->
+        Json_serializers.list_billing_views_request_to_yojson request)
+      ~shape_name:"AWSBilling.ListBillingViews" ~service
       ~output_deserializer:Json_deserializers.list_billing_views_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_billing_views_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_billing_views_request) =
-    let input = Json_serializers.list_billing_views_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.ListBillingViews" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_billing_views_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSourceViewsForBillingView = struct
@@ -357,19 +364,20 @@ module ListSourceViewsForBillingView = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_source_views_for_billing_view_request) =
-    let input = Json_serializers.list_source_views_for_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.ListSourceViewsForBillingView" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_source_views_for_billing_view_request) -> [])
+      ~input_serializer:(fun (request : list_source_views_for_billing_view_request) ->
+        Json_serializers.list_source_views_for_billing_view_request_to_yojson request)
+      ~shape_name:"AWSBilling.ListSourceViewsForBillingView" ~service
       ~output_deserializer:Json_deserializers.list_source_views_for_billing_view_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_source_views_for_billing_view_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_source_views_for_billing_view_request) =
-    let input = Json_serializers.list_source_views_for_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.ListSourceViewsForBillingView" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_source_views_for_billing_view_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -400,19 +408,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSBilling.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -443,17 +452,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSBilling.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSBilling.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -484,17 +495,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSBilling.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSBilling.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateBillingView = struct
@@ -537,17 +550,18 @@ module UpdateBillingView = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_billing_view_request) =
-    let input = Json_serializers.update_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBilling.UpdateBillingView" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_billing_view_request) -> [])
+      ~input_serializer:(fun (request : update_billing_view_request) ->
+        Json_serializers.update_billing_view_request_to_yojson request)
+      ~shape_name:"AWSBilling.UpdateBillingView" ~service
       ~output_deserializer:Json_deserializers.update_billing_view_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_billing_view_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_billing_view_request) =
-    let input = Json_serializers.update_billing_view_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBilling.UpdateBillingView" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_billing_view_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

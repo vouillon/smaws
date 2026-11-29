@@ -2673,6 +2673,15 @@ module AddTagsToResource : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( add_tags_to_resource_message,
+      add_tags_to_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_resource_message ->
@@ -2704,6 +2713,14 @@ module ApplyPendingMaintenanceAction : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( apply_pending_maintenance_action_message,
+      apply_pending_maintenance_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     apply_pending_maintenance_action_message ->
@@ -2730,6 +2747,16 @@ module BatchStartRecommendations : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( batch_start_recommendations_request,
+      batch_start_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2775,6 +2802,16 @@ module CancelMetadataModelConversion : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( cancel_metadata_model_conversion_message,
+      cancel_metadata_model_conversion_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_metadata_model_conversion_message ->
@@ -2808,6 +2845,16 @@ module CancelMetadataModelCreation : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( cancel_metadata_model_creation_message,
+      cancel_metadata_model_creation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_metadata_model_creation_message ->
@@ -2840,6 +2887,16 @@ module CancelReplicationTaskAssessmentRun : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( cancel_replication_task_assessment_run_message,
+      cancel_replication_task_assessment_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2877,6 +2934,18 @@ module CreateDataMigration : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_data_migration_message,
+      create_data_migration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidOperationFault of invalid_operation_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_data_migration_message ->
@@ -2912,6 +2981,17 @@ module CreateDataProvider : sig
     | `ResourceAlreadyExistsFault of resource_already_exists_fault
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_data_provider_message,
+      create_data_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2951,6 +3031,20 @@ module CreateEndpoint : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
     | `S3AccessDeniedFault of s3_access_denied_fault ] ->
     string
+
+  val operation :
+    ( create_endpoint_message,
+      create_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3004,6 +3098,23 @@ module CreateEventSubscription : sig
     | `SNSInvalidTopicFault of sns_invalid_topic_fault
     | `SNSNoAuthorizationFault of sns_no_authorization_fault ] ->
     string
+
+  val operation :
+    ( create_event_subscription_message,
+      create_event_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `KMSAccessDeniedFault of kms_access_denied_fault
+      | `KMSDisabledFault of kms_disabled_fault
+      | `KMSInvalidStateFault of kms_invalid_state_fault
+      | `KMSNotFoundFault of kms_not_found_fault
+      | `KMSThrottlingFault of kms_throttling_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `SNSInvalidTopicFault of sns_invalid_topic_fault
+      | `SNSNoAuthorizationFault of sns_no_authorization_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3071,6 +3182,18 @@ module CreateFleetAdvisorCollector : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( create_fleet_advisor_collector_request,
+      create_fleet_advisor_collector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_advisor_collector_request ->
@@ -3119,6 +3242,22 @@ module CreateInstanceProfile : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( create_instance_profile_message,
+      create_instance_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_instance_profile_message ->
@@ -3165,6 +3304,20 @@ module CreateMigrationProject : sig
     | `S3AccessDeniedFault of s3_access_denied_fault
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( create_migration_project_message,
+      create_migration_project_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3216,6 +3369,22 @@ module CreateReplicationConfig : sig
     | `ResourceNotFoundFault of resource_not_found_fault
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_replication_config_message,
+      create_replication_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+        replication_subnet_group_does_not_cover_enough_a_zs
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3270,6 +3439,24 @@ module CreateReplicationInstance : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
     | `StorageQuotaExceededFault of storage_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_replication_instance_message,
+      create_replication_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InsufficientResourceCapacityFault of insufficient_resource_capacity_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+        replication_subnet_group_does_not_cover_enough_a_zs
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3334,6 +3521,20 @@ module CreateReplicationSubnetGroup : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_replication_subnet_group_message,
+      create_replication_subnet_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidSubnet of invalid_subnet
+      | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+        replication_subnet_group_does_not_cover_enough_a_zs
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_replication_subnet_group_message ->
@@ -3387,6 +3588,19 @@ module CreateReplicationTask : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_replication_task_message,
+      create_replication_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_replication_task_message ->
@@ -3423,6 +3637,15 @@ module DeleteCertificate : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_certificate_message,
+      delete_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_certificate_message ->
@@ -3451,6 +3674,16 @@ module DeleteConnection : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_connection_message,
+      delete_connection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3483,6 +3716,16 @@ module DeleteDataMigration : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_data_migration_message,
+      delete_data_migration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_migration_message ->
@@ -3514,6 +3757,17 @@ module DeleteDataProvider : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_data_provider_message,
+      delete_data_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3550,6 +3804,15 @@ module DeleteEndpoint : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_endpoint_message,
+      delete_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_endpoint_message ->
@@ -3581,6 +3844,16 @@ module DeleteEventSubscription : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_event_subscription_message,
+      delete_event_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_event_subscription_message ->
@@ -3611,6 +3884,16 @@ module DeleteFleetAdvisorCollector : sig
     | `CollectorNotFoundFault of collector_not_found_fault
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
+
+  val operation :
+    ( delete_collector_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `CollectorNotFoundFault of collector_not_found_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3649,6 +3932,16 @@ module DeleteFleetAdvisorDatabases : sig
     | `InvalidOperationFault of invalid_operation_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_fleet_advisor_databases_request,
+      delete_fleet_advisor_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidOperationFault of invalid_operation_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3689,6 +3982,17 @@ module DeleteInstanceProfile : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_instance_profile_message,
+      delete_instance_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_profile_message ->
@@ -3726,6 +4030,17 @@ module DeleteMigrationProject : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_migration_project_message,
+      delete_migration_project_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_migration_project_message ->
@@ -3761,6 +4076,16 @@ module DeleteReplicationConfig : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_replication_config_message,
+      delete_replication_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_replication_config_message ->
@@ -3795,6 +4120,15 @@ module DeleteReplicationInstance : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_replication_instance_message,
+      delete_replication_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_replication_instance_message ->
@@ -3827,6 +4161,16 @@ module DeleteReplicationSubnetGroup : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_replication_subnet_group_message,
+      delete_replication_subnet_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_replication_subnet_group_message ->
@@ -3857,6 +4201,15 @@ module DeleteReplicationTask : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_replication_task_message,
+      delete_replication_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_replication_task_message ->
@@ -3885,6 +4238,16 @@ module DeleteReplicationTaskAssessmentRun : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_replication_task_assessment_run_message,
+      delete_replication_task_assessment_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3916,6 +4279,13 @@ end
 module DescribeAccountAttributes : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_account_attributes_message,
+      describe_account_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_account_attributes_message ->
@@ -3944,6 +4314,16 @@ module DescribeApplicableIndividualAssessments : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_applicable_individual_assessments_message,
+      describe_applicable_individual_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3988,6 +4368,14 @@ module DescribeCertificates : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_certificates_message,
+      describe_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_certificates_message ->
@@ -4010,6 +4398,14 @@ module DescribeConnections : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_connections_message,
+      describe_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4036,6 +4432,14 @@ module DescribeConversionConfiguration : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_conversion_configuration_message,
+      describe_conversion_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_conversion_configuration_message ->
@@ -4061,6 +4465,16 @@ module DescribeDataMigrations : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_data_migrations_message,
+      describe_data_migrations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4093,6 +4507,16 @@ module DescribeDataProviders : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_data_providers_message,
+      describe_data_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_data_providers_message ->
@@ -4119,6 +4543,13 @@ end
 module DescribeEndpointSettings : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_endpoint_settings_message,
+      describe_endpoint_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoint_settings_message ->
@@ -4138,6 +4569,13 @@ end
 module DescribeEndpointTypes : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_endpoint_types_message,
+      describe_endpoint_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoint_types_message ->
@@ -4156,6 +4594,14 @@ module DescribeEndpoints : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_endpoints_message,
+      describe_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4178,6 +4624,13 @@ end
 module DescribeEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_engine_versions_message,
+      describe_engine_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_engine_versions_message ->
@@ -4194,6 +4647,13 @@ end
 
 module DescribeEventCategories : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( describe_event_categories_message,
+      describe_event_categories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4217,6 +4677,14 @@ module DescribeEventSubscriptions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_event_subscriptions_message,
+      describe_event_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4244,6 +4712,13 @@ end
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_events_message,
+      describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_events_message ->
@@ -4264,6 +4739,13 @@ end
 
 module DescribeExtensionPackAssociations : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( describe_extension_pack_associations_message,
+      describe_extension_pack_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4287,6 +4769,14 @@ module DescribeFleetAdvisorCollectors : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
+
+  val operation :
+    ( describe_fleet_advisor_collectors_request,
+      describe_fleet_advisor_collectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4320,6 +4810,14 @@ module DescribeFleetAdvisorDatabases : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
 
+  val operation :
+    ( describe_fleet_advisor_databases_request,
+      describe_fleet_advisor_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_advisor_databases_request ->
@@ -4351,6 +4849,14 @@ module DescribeFleetAdvisorLsaAnalysis : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
+
+  val operation :
+    ( describe_fleet_advisor_lsa_analysis_request,
+      describe_fleet_advisor_lsa_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4385,6 +4891,14 @@ module DescribeFleetAdvisorSchemaObjectSummary : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
 
+  val operation :
+    ( describe_fleet_advisor_schema_object_summary_request,
+      describe_fleet_advisor_schema_object_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_advisor_schema_object_summary_request ->
@@ -4416,6 +4930,14 @@ module DescribeFleetAdvisorSchemas : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
+
+  val operation :
+    ( describe_fleet_advisor_schemas_request,
+      describe_fleet_advisor_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4451,6 +4973,16 @@ module DescribeInstanceProfiles : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_instance_profiles_message,
+      describe_instance_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_instance_profiles_message ->
@@ -4482,6 +5014,15 @@ module DescribeMetadataModel : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_metadata_model_message,
+      describe_metadata_model_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metadata_model_message ->
@@ -4510,6 +5051,14 @@ module DescribeMetadataModelAssessments : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_metadata_model_assessments_message,
+      describe_metadata_model_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metadata_model_assessments_message ->
@@ -4535,6 +5084,15 @@ module DescribeMetadataModelChildren : sig
     | `AccessDeniedFault of access_denied_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_metadata_model_children_message,
+      describe_metadata_model_children_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4563,6 +5121,14 @@ module DescribeMetadataModelConversions : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_metadata_model_conversions_message,
+      describe_metadata_model_conversions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metadata_model_conversions_message ->
@@ -4587,6 +5153,15 @@ module DescribeMetadataModelCreations : sig
     | `AccessDeniedFault of access_denied_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_metadata_model_creations_message,
+      describe_metadata_model_creations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4615,6 +5190,14 @@ module DescribeMetadataModelExportsAsScript : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_metadata_model_exports_as_script_message,
+      describe_metadata_model_exports_as_script_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metadata_model_exports_as_script_message ->
@@ -4638,6 +5221,14 @@ module DescribeMetadataModelExportsToTarget : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_metadata_model_exports_to_target_message,
+      describe_metadata_model_exports_to_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metadata_model_exports_to_target_message ->
@@ -4660,6 +5251,14 @@ module DescribeMetadataModelImports : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_metadata_model_imports_message,
+      describe_metadata_model_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4686,6 +5285,16 @@ module DescribeMigrationProjects : sig
     | `FailedDependencyFault of failed_dependency_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_migration_projects_message,
+      describe_migration_projects_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4714,6 +5323,13 @@ end
 module DescribeOrderableReplicationInstances : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_orderable_replication_instances_message,
+      describe_orderable_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_orderable_replication_instances_message ->
@@ -4736,6 +5352,14 @@ module DescribePendingMaintenanceActions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_pending_maintenance_actions_message,
+      describe_pending_maintenance_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4763,6 +5387,15 @@ module DescribeRecommendationLimitations : sig
     | `AccessDeniedFault of access_denied_fault
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
+
+  val operation :
+    ( describe_recommendation_limitations_request,
+      describe_recommendation_limitations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4800,6 +5433,15 @@ module DescribeRecommendations : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
 
+  val operation :
+    ( describe_recommendations_request,
+      describe_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_recommendations_request ->
@@ -4835,6 +5477,15 @@ module DescribeRefreshSchemasStatus : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_refresh_schemas_status_message,
+      describe_refresh_schemas_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_refresh_schemas_status_message ->
@@ -4860,6 +5511,14 @@ module DescribeReplicationConfigs : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_replication_configs_message,
+      describe_replication_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4887,6 +5546,15 @@ module DescribeReplicationInstanceTaskLogs : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_replication_instance_task_logs_message,
+      describe_replication_instance_task_logs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_replication_instance_task_logs_message ->
@@ -4913,6 +5581,14 @@ module DescribeReplicationInstances : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_replication_instances_message,
+      describe_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_replication_instances_message ->
@@ -4936,6 +5612,14 @@ module DescribeReplicationSubnetGroups : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_replication_subnet_groups_message,
+      describe_replication_subnet_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4961,6 +5645,15 @@ module DescribeReplicationTableStatistics : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_replication_table_statistics_message,
+      describe_replication_table_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4990,6 +5683,14 @@ module DescribeReplicationTaskAssessmentResults : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_replication_task_assessment_results_message,
+      describe_replication_task_assessment_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_replication_task_assessment_results_message ->
@@ -5017,6 +5718,14 @@ module DescribeReplicationTaskAssessmentRuns : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_replication_task_assessment_runs_message,
+      describe_replication_task_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5046,6 +5755,14 @@ module DescribeReplicationTaskIndividualAssessments : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_replication_task_individual_assessments_message,
+      describe_replication_task_individual_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_replication_task_individual_assessments_message ->
@@ -5072,6 +5789,14 @@ module DescribeReplicationTasks : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_replication_tasks_message,
+      describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_replication_tasks_message ->
@@ -5094,6 +5819,14 @@ module DescribeReplications : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_replications_message,
+      describe_replications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5121,6 +5854,15 @@ module DescribeSchemas : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_schemas_message,
+      describe_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5150,6 +5892,16 @@ module DescribeTableStatistics : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_table_statistics_message,
+      describe_table_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5184,6 +5936,14 @@ module ExportMetadataModelAssessment : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( export_metadata_model_assessment_message,
+      export_metadata_model_assessment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     export_metadata_model_assessment_message ->
@@ -5211,6 +5971,16 @@ module GetTargetSelectionRules : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( get_target_selection_rules_message,
+      get_target_selection_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5245,6 +6015,17 @@ module ImportCertificate : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( import_certificate_message,
+      import_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidCertificateFault of invalid_certificate_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_certificate_message ->
@@ -5276,6 +6057,15 @@ module ListTagsForResource : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_message,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5309,6 +6099,15 @@ module ModifyConversionConfiguration : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_conversion_configuration_message,
+      modify_conversion_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_conversion_configuration_message ->
@@ -5338,6 +6137,16 @@ module ModifyDataMigration : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_data_migration_message,
+      modify_data_migration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5370,6 +6179,17 @@ module ModifyDataProvider : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_data_provider_message,
+      modify_data_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5407,6 +6227,18 @@ module ModifyEndpoint : sig
     | `ResourceAlreadyExistsFault of resource_already_exists_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_endpoint_message,
+      modify_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5457,6 +6289,23 @@ module ModifyEventSubscription : sig
     | `SNSNoAuthorizationFault of sns_no_authorization_fault ] ->
     string
 
+  val operation :
+    ( modify_event_subscription_message,
+      modify_event_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `KMSAccessDeniedFault of kms_access_denied_fault
+      | `KMSDisabledFault of kms_disabled_fault
+      | `KMSInvalidStateFault of kms_invalid_state_fault
+      | `KMSNotFoundFault of kms_not_found_fault
+      | `KMSThrottlingFault of kms_throttling_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `SNSInvalidTopicFault of sns_invalid_topic_fault
+      | `SNSNoAuthorizationFault of sns_no_authorization_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_event_subscription_message ->
@@ -5506,6 +6355,20 @@ module ModifyInstanceProfile : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_instance_profile_message,
+      modify_instance_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_instance_profile_message ->
@@ -5551,6 +6414,19 @@ module ModifyMigrationProject : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_migration_project_message,
+      modify_migration_project_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_migration_project_message ->
@@ -5593,6 +6469,20 @@ module ModifyReplicationConfig : sig
       replication_subnet_group_does_not_cover_enough_a_zs
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_replication_config_message,
+      modify_replication_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+        replication_subnet_group_does_not_cover_enough_a_zs
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5645,6 +6535,20 @@ module ModifyReplicationInstance : sig
     | `UpgradeDependencyFailureFault of upgrade_dependency_failure_fault ] ->
     string
 
+  val operation :
+    ( modify_replication_instance_message,
+      modify_replication_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InsufficientResourceCapacityFault of insufficient_resource_capacity_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `UpgradeDependencyFailureFault of upgrade_dependency_failure_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_replication_instance_message ->
@@ -5691,6 +6595,20 @@ module ModifyReplicationSubnetGroup : sig
     | `SubnetAlreadyInUse of subnet_already_in_use ] ->
     string
 
+  val operation :
+    ( modify_replication_subnet_group_message,
+      modify_replication_subnet_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidSubnet of invalid_subnet
+      | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+        replication_subnet_group_does_not_cover_enough_a_zs
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `SubnetAlreadyInUse of subnet_already_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_replication_subnet_group_message ->
@@ -5730,6 +6648,17 @@ module ModifyReplicationTask : sig
     | `ResourceAlreadyExistsFault of resource_already_exists_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_replication_task_message,
+      modify_replication_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5771,6 +6700,18 @@ module MoveReplicationTask : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( move_replication_task_message,
+      move_replication_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     move_replication_task_message ->
@@ -5808,6 +6749,15 @@ module RebootReplicationInstance : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( reboot_replication_instance_message,
+      reboot_replication_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reboot_replication_instance_message ->
@@ -5839,6 +6789,17 @@ module RefreshSchemas : sig
     | `ResourceNotFoundFault of resource_not_found_fault
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( refresh_schemas_message,
+      refresh_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5875,6 +6836,15 @@ module ReloadReplicationTables : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( reload_replication_tables_message,
+      reload_replication_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reload_replication_tables_message ->
@@ -5907,6 +6877,15 @@ module ReloadTables : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( reload_tables_message,
+      reload_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reload_tables_message ->
@@ -5937,6 +6916,15 @@ module RemoveTagsFromResource : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( remove_tags_from_resource_message,
+      remove_tags_from_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5969,6 +6957,15 @@ module RunFleetAdvisorLsaAnalysis : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      run_fleet_advisor_lsa_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6007,6 +7004,18 @@ module StartDataMigration : sig
     | `ResourceNotFoundFault of resource_not_found_fault
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( start_data_migration_message,
+      start_data_migration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidOperationFault of invalid_operation_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6047,6 +7056,21 @@ module StartExtensionPackAssociation : sig
     | `S3AccessDeniedFault of s3_access_denied_fault
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( start_extension_pack_association_message,
+      start_extension_pack_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6096,6 +7120,21 @@ module StartMetadataModelAssessment : sig
     | `S3AccessDeniedFault of s3_access_denied_fault
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( start_metadata_model_assessment_message,
+      start_metadata_model_assessment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6147,6 +7186,21 @@ module StartMetadataModelConversion : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_metadata_model_conversion_message,
+      start_metadata_model_conversion_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_metadata_model_conversion_message ->
@@ -6190,6 +7244,17 @@ module StartMetadataModelCreation : sig
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( start_metadata_model_creation_message,
+      start_metadata_model_creation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_metadata_model_creation_message ->
@@ -6231,6 +7296,21 @@ module StartMetadataModelExportAsScript : sig
     | `S3AccessDeniedFault of s3_access_denied_fault
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( start_metadata_model_export_as_script_message,
+      start_metadata_model_export_as_script_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6280,6 +7360,21 @@ module StartMetadataModelExportToTarget : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_metadata_model_export_to_target_message,
+      start_metadata_model_export_to_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_metadata_model_export_to_target_message ->
@@ -6326,6 +7421,21 @@ module StartMetadataModelImport : sig
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_metadata_model_import_message,
+      start_metadata_model_import_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_metadata_model_import_message ->
@@ -6369,6 +7479,16 @@ module StartRecommendations : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_recommendations_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_recommendations_request ->
@@ -6410,6 +7530,16 @@ module StartReplication : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_replication_message,
+      start_replication_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_replication_message ->
@@ -6445,6 +7575,16 @@ module StartReplicationTask : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_replication_task_message,
+      start_replication_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_replication_task_message ->
@@ -6478,6 +7618,15 @@ module StartReplicationTaskAssessment : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( start_replication_task_assessment_message,
+      start_replication_task_assessment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6526,6 +7675,25 @@ module StartReplicationTaskAssessmentRun : sig
     | `S3AccessDeniedFault of s3_access_denied_fault
     | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( start_replication_task_assessment_run_message,
+      start_replication_task_assessment_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSAccessDeniedFault of kms_access_denied_fault
+      | `KMSDisabledFault of kms_disabled_fault
+      | `KMSFault of kms_fault
+      | `KMSInvalidStateFault of kms_invalid_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `KMSNotFoundFault of kms_not_found_fault
+      | `ResourceAlreadyExistsFault of resource_already_exists_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `S3AccessDeniedFault of s3_access_denied_fault
+      | `S3ResourceNotFoundFault of s3_resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6583,6 +7751,16 @@ module StopDataMigration : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( stop_data_migration_message,
+      stop_data_migration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_data_migration_message ->
@@ -6613,6 +7791,16 @@ module StopReplication : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( stop_replication_message,
+      stop_replication_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6646,6 +7834,15 @@ module StopReplicationTask : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( stop_replication_task_message,
+      stop_replication_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_replication_task_message ->
@@ -6676,6 +7873,18 @@ module TestConnection : sig
     | `ResourceNotFoundFault of resource_not_found_fault
     | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( test_connection_message,
+      test_connection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceNotFoundFault of resource_not_found_fault
+      | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6711,6 +7920,15 @@ module UpdateSubscriptionsToEventBridge : sig
     | `AccessDeniedFault of access_denied_fault
     | `InvalidResourceStateFault of invalid_resource_state_fault ] ->
     string
+
+  val operation :
+    ( update_subscriptions_to_event_bridge_message,
+      update_subscriptions_to_event_bridge_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -1565,6 +1565,21 @@ module AssociateWebACL : sig
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
 
+  val operation :
+    ( associate_web_acl_request,
+      associate_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFFeatureNotIncludedInPricingPlanException of
+        waf_feature_not_included_in_pricing_plan_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_web_acl_request ->
@@ -1638,6 +1653,23 @@ module CheckCapacity : sig
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
 
+  val operation :
+    ( check_capacity_request,
+      check_capacity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFExpiredManagedRuleGroupVersionException of
+        waf_expired_managed_rule_group_version_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidResourceException of waf_invalid_resource_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     check_capacity_request ->
@@ -1695,6 +1727,17 @@ module CreateAPIKey : sig
     | `WAFLimitsExceededException of waf_limits_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_api_key_request,
+      create_api_key_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_api_key_request ->
@@ -1740,6 +1783,21 @@ module CreateIPSet : sig
     | `WAFTagOperationException of waf_tag_operation_exception
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
+
+  val operation :
+    ( create_ip_set_request,
+      create_ip_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1790,6 +1848,21 @@ module CreateRegexPatternSet : sig
     | `WAFTagOperationException of waf_tag_operation_exception
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
+
+  val operation :
+    ( create_regex_pattern_set_request,
+      create_regex_pattern_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1842,6 +1915,24 @@ module CreateRuleGroup : sig
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
+
+  val operation :
+    ( create_rule_group_request,
+      create_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1906,6 +1997,28 @@ module CreateWebACL : sig
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
+
+  val operation :
+    ( create_web_acl_request,
+      create_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFConfigurationWarningException of waf_configuration_warning_exception
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFExpiredManagedRuleGroupVersionException of
+        waf_expired_managed_rule_group_version_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidResourceException of waf_invalid_resource_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1974,6 +2087,18 @@ module DeleteAPIKey : sig
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
 
+  val operation :
+    ( delete_api_key_request,
+      delete_api_key_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_api_key_request ->
@@ -2013,6 +2138,18 @@ module DeleteFirewallManagerRuleGroups : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
+
+  val operation :
+    ( delete_firewall_manager_rule_groups_request,
+      delete_firewall_manager_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2058,6 +2195,21 @@ module DeleteIPSet : sig
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
 
+  val operation :
+    ( delete_ip_set_request,
+      delete_ip_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFAssociatedItemException of waf_associated_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_ip_set_request ->
@@ -2101,6 +2253,18 @@ module DeleteLoggingConfiguration : sig
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
 
+  val operation :
+    ( delete_logging_configuration_request,
+      delete_logging_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_logging_configuration_request ->
@@ -2135,6 +2299,16 @@ module DeletePermissionPolicy : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( delete_permission_policy_request,
+      delete_permission_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2173,6 +2347,21 @@ module DeleteRegexPatternSet : sig
     | `WAFTagOperationException of waf_tag_operation_exception
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
+
+  val operation :
+    ( delete_regex_pattern_set_request,
+      delete_regex_pattern_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFAssociatedItemException of waf_associated_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2220,6 +2409,21 @@ module DeleteRuleGroup : sig
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
 
+  val operation :
+    ( delete_rule_group_request,
+      delete_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFAssociatedItemException of waf_associated_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_rule_group_request ->
@@ -2265,6 +2469,21 @@ module DeleteWebACL : sig
     | `WAFTagOperationException of waf_tag_operation_exception
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
+
+  val operation :
+    ( delete_web_acl_request,
+      delete_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFAssociatedItemException of waf_associated_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2326,6 +2545,16 @@ module DescribeAllManagedProducts : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( describe_all_managed_products_request,
+      describe_all_managed_products_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_all_managed_products_request ->
@@ -2358,6 +2587,16 @@ module DescribeManagedProductsByVendor : sig
     | `WAFInvalidOperationException of waf_invalid_operation_exception
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( describe_managed_products_by_vendor_request,
+      describe_managed_products_by_vendor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2394,6 +2633,20 @@ module DescribeManagedRuleGroup : sig
     | `WAFInvalidResourceException of waf_invalid_resource_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( describe_managed_rule_group_request,
+      describe_managed_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFExpiredManagedRuleGroupVersionException of
+        waf_expired_managed_rule_group_version_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidResourceException of waf_invalid_resource_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2435,6 +2688,17 @@ module DisassociateWebACL : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( disassociate_web_acl_request,
+      disassociate_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2481,6 +2745,17 @@ module GenerateMobileSdkReleaseUrl : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( generate_mobile_sdk_release_url_request,
+      generate_mobile_sdk_release_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_mobile_sdk_release_url_request ->
@@ -2521,6 +2796,18 @@ module GetDecryptedAPIKey : sig
     | `WAFInvalidResourceException of waf_invalid_resource_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( get_decrypted_api_key_request,
+      get_decrypted_api_key_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidResourceException of waf_invalid_resource_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2565,6 +2852,17 @@ module GetIPSet : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_ip_set_request,
+      get_ip_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ip_set_request ->
@@ -2598,6 +2896,17 @@ module GetLoggingConfiguration : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( get_logging_configuration_request,
+      get_logging_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2634,6 +2943,17 @@ module GetManagedRuleSet : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( get_managed_rule_set_request,
+      get_managed_rule_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2676,6 +2996,17 @@ module GetMobileSdkRelease : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_mobile_sdk_release_request,
+      get_mobile_sdk_release_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_mobile_sdk_release_request ->
@@ -2715,6 +3046,16 @@ module GetPermissionPolicy : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_permission_policy_request,
+      get_permission_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_permission_policy_request ->
@@ -2749,6 +3090,19 @@ module GetRateBasedStatementManagedKeys : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception
     | `WAFUnsupportedAggregateKeyTypeException of waf_unsupported_aggregate_key_type_exception ] ->
     string
+
+  val operation :
+    ( get_rate_based_statement_managed_keys_request,
+      get_rate_based_statement_managed_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFUnsupportedAggregateKeyTypeException of waf_unsupported_aggregate_key_type_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2802,6 +3156,17 @@ module GetRegexPatternSet : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_regex_pattern_set_request,
+      get_regex_pattern_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_regex_pattern_set_request ->
@@ -2836,6 +3201,17 @@ module GetRevenueStatistics : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( get_revenue_statistics_request,
+      get_revenue_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2878,6 +3254,17 @@ module GetRevenueStatisticsSummary : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_revenue_statistics_summary_request,
+      get_revenue_statistics_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_revenue_statistics_summary_request ->
@@ -2916,6 +3303,17 @@ module GetRevenueStatisticsTimeSeries : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( get_revenue_statistics_time_series_request,
+      get_revenue_statistics_time_series_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2956,6 +3354,17 @@ module GetRuleGroup : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_rule_group_request,
+      get_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_rule_group_request ->
@@ -2988,6 +3397,16 @@ module GetSampledRequests : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( get_sampled_requests_request,
+      get_sampled_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3032,6 +3451,19 @@ module GetTopPathStatisticsByTraffic : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_top_path_statistics_by_traffic_request,
+      get_top_path_statistics_by_traffic_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFFeatureNotIncludedInPricingPlanException of
+        waf_feature_not_included_in_pricing_plan_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_top_path_statistics_by_traffic_request ->
@@ -3075,6 +3507,17 @@ module GetWebACL : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( get_web_acl_request,
+      get_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_web_acl_request ->
@@ -3109,6 +3552,18 @@ module GetWebACLForResource : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
+
+  val operation :
+    ( get_web_acl_for_resource_request,
+      get_web_acl_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3161,6 +3616,17 @@ module ListAPIKeys : sig
     | `WAFInvalidResourceException of waf_invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( list_api_keys_request,
+      list_api_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidResourceException of waf_invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_api_keys_request ->
@@ -3201,6 +3667,17 @@ module ListAvailableManagedRuleGroupVersions : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( list_available_managed_rule_group_versions_request,
+      list_available_managed_rule_group_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_available_managed_rule_group_versions_request ->
@@ -3233,6 +3710,16 @@ module ListAvailableManagedRuleGroups : sig
     | `WAFInvalidOperationException of waf_invalid_operation_exception
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( list_available_managed_rule_groups_request,
+      list_available_managed_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3268,6 +3755,16 @@ module ListIPSets : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_ip_sets_request,
+      list_ip_sets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ip_sets_request ->
@@ -3300,6 +3797,16 @@ module ListLoggingConfigurations : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_logging_configurations_request,
+      list_logging_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_logging_configurations_request ->
@@ -3330,6 +3837,16 @@ module ListManagedRuleSets : sig
     | `WAFInvalidOperationException of waf_invalid_operation_exception
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( list_managed_rule_sets_request,
+      list_managed_rule_sets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3369,6 +3886,16 @@ module ListMobileSdkReleases : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_mobile_sdk_releases_request,
+      list_mobile_sdk_releases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mobile_sdk_releases_request ->
@@ -3407,6 +3934,16 @@ module ListRegexPatternSets : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_regex_pattern_sets_request,
+      list_regex_pattern_sets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_regex_pattern_sets_request ->
@@ -3440,6 +3977,17 @@ module ListResourcesForWebACL : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( list_resources_for_web_acl_request,
+      list_resources_for_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3485,6 +4033,16 @@ module ListRuleGroups : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_rule_groups_request,
+      list_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_rule_groups_request ->
@@ -3518,6 +4076,17 @@ module ListSettlementRecords : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
+
+  val operation :
+    ( list_settlement_records_request,
+      list_settlement_records_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3559,6 +4128,19 @@ module ListTagsForResource : sig
     | `WAFTagOperationException of waf_tag_operation_exception
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3604,6 +4186,16 @@ module ListWebACLs : sig
     | `WAFInvalidParameterException of waf_invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_web_ac_ls_request,
+      list_web_ac_ls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_web_ac_ls_request ->
@@ -3642,6 +4234,23 @@ module PutLoggingConfiguration : sig
     | `WAFOptimisticLockException of waf_optimistic_lock_exception
     | `WAFServiceLinkedRoleErrorException of waf_service_linked_role_error_exception ] ->
     string
+
+  val operation :
+    ( put_logging_configuration_request,
+      put_logging_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFFeatureNotIncludedInPricingPlanException of
+        waf_feature_not_included_in_pricing_plan_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFLogDestinationPermissionIssueException of waf_log_destination_permission_issue_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFServiceLinkedRoleErrorException of waf_service_linked_role_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3719,6 +4328,18 @@ module PutManagedRuleSetVersions : sig
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
 
+  val operation :
+    ( put_managed_rule_set_versions_request,
+      put_managed_rule_set_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_managed_rule_set_versions_request ->
@@ -3771,6 +4392,17 @@ module PutPermissionPolicy : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception ] ->
     string
 
+  val operation :
+    ( put_permission_policy_request,
+      put_permission_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidPermissionPolicyException of waf_invalid_permission_policy_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_permission_policy_request ->
@@ -3819,6 +4451,20 @@ module TagResource : sig
     | `WAFTagOperationException of waf_tag_operation_exception
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3869,6 +4515,19 @@ module UntagResource : sig
     | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFTagOperationException of waf_tag_operation_exception
+      | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -3913,6 +4572,20 @@ module UpdateIPSet : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
+
+  val operation :
+    ( update_ip_set_request,
+      update_ip_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3976,6 +4649,18 @@ module UpdateManagedRuleSetVersionExpiryDate : sig
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
 
+  val operation :
+    ( update_managed_rule_set_version_expiry_date_request,
+      update_managed_rule_set_version_expiry_date_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_managed_rule_set_version_expiry_date_request ->
@@ -4024,6 +4709,20 @@ module UpdateRegexPatternSet : sig
     | `WAFNonexistentItemException of waf_nonexistent_item_exception
     | `WAFOptimisticLockException of waf_optimistic_lock_exception ] ->
     string
+
+  val operation :
+    ( update_regex_pattern_set_request,
+      update_regex_pattern_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4091,6 +4790,23 @@ module UpdateRuleGroup : sig
     | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
+
+  val operation :
+    ( update_rule_group_request,
+      update_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFConfigurationWarningException of waf_configuration_warning_exception
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4174,6 +4890,28 @@ module UpdateWebACL : sig
     | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
     | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] ->
     string
+
+  val operation :
+    ( update_web_acl_request,
+      update_web_acl_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `WAFConfigurationWarningException of waf_configuration_warning_exception
+      | `WAFDuplicateItemException of waf_duplicate_item_exception
+      | `WAFExpiredManagedRuleGroupVersionException of
+        waf_expired_managed_rule_group_version_exception
+      | `WAFFeatureNotIncludedInPricingPlanException of
+        waf_feature_not_included_in_pricing_plan_exception
+      | `WAFInternalErrorException of waf_internal_error_exception
+      | `WAFInvalidOperationException of waf_invalid_operation_exception
+      | `WAFInvalidParameterException of waf_invalid_parameter_exception
+      | `WAFInvalidResourceException of waf_invalid_resource_exception
+      | `WAFLimitsExceededException of waf_limits_exceeded_exception
+      | `WAFNonexistentItemException of waf_nonexistent_item_exception
+      | `WAFOptimisticLockException of waf_optimistic_lock_exception
+      | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+      | `WAFUnavailableEntityException of waf_unavailable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

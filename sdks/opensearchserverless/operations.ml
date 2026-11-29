@@ -27,19 +27,20 @@ module CreateAccessPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_access_policy_request) =
-    let input = Json_serializers.create_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateAccessPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_access_policy_request) -> [])
+      ~input_serializer:(fun (request : create_access_policy_request) ->
+        Json_serializers.create_access_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateAccessPolicy" ~service
       ~output_deserializer:Json_deserializers.create_access_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_access_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_access_policy_request) =
-    let input = Json_serializers.create_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateAccessPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_access_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCollection = struct
@@ -72,19 +73,20 @@ module CreateCollection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_collection_request) =
-    let input = Json_serializers.create_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateCollection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_collection_request) -> [])
+      ~input_serializer:(fun (request : create_collection_request) ->
+        Json_serializers.create_collection_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateCollection" ~service
       ~output_deserializer:Json_deserializers.create_collection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_collection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_collection_request) =
-    let input = Json_serializers.create_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateCollection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_collection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCollectionGroup = struct
@@ -113,19 +115,20 @@ module CreateCollectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_collection_group_request) =
-    let input = Json_serializers.create_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateCollectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_collection_group_request) -> [])
+      ~input_serializer:(fun (request : create_collection_group_request) ->
+        Json_serializers.create_collection_group_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateCollectionGroup" ~service
       ~output_deserializer:Json_deserializers.create_collection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_collection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_collection_group_request) =
-    let input = Json_serializers.create_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateCollectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_collection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateIndex = struct
@@ -153,17 +156,19 @@ module CreateIndex = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_index_request) =
-    let input = Json_serializers.create_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateIndex" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_index_request) -> [])
+      ~input_serializer:(fun (request : create_index_request) ->
+        Json_serializers.create_index_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateIndex" ~service
       ~output_deserializer:Json_deserializers.create_index_response_of_yojson ~error_deserializer
 
+  let request context (request : create_index_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_index_request) =
-    let input = Json_serializers.create_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateIndex" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_index_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSecurityConfig = struct
@@ -192,19 +197,20 @@ module CreateSecurityConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_security_config_request) =
-    let input = Json_serializers.create_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateSecurityConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_security_config_request) -> [])
+      ~input_serializer:(fun (request : create_security_config_request) ->
+        Json_serializers.create_security_config_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateSecurityConfig" ~service
       ~output_deserializer:Json_deserializers.create_security_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_security_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_security_config_request) =
-    let input = Json_serializers.create_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateSecurityConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_security_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVpcEndpoint = struct
@@ -233,19 +239,20 @@ module CreateVpcEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_vpc_endpoint_request) =
-    let input = Json_serializers.create_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateVpcEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_vpc_endpoint_request) -> [])
+      ~input_serializer:(fun (request : create_vpc_endpoint_request) ->
+        Json_serializers.create_vpc_endpoint_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateVpcEndpoint" ~service
       ~output_deserializer:Json_deserializers.create_vpc_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_vpc_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_vpc_endpoint_request) =
-    let input = Json_serializers.create_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateVpcEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_vpc_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAccessPolicy = struct
@@ -273,19 +280,20 @@ module DeleteAccessPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_access_policy_request) =
-    let input = Json_serializers.delete_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteAccessPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_access_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_access_policy_request) ->
+        Json_serializers.delete_access_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteAccessPolicy" ~service
       ~output_deserializer:Json_deserializers.delete_access_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_access_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_access_policy_request) =
-    let input = Json_serializers.delete_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteAccessPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_access_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCollection = struct
@@ -313,19 +321,20 @@ module DeleteCollection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_collection_request) =
-    let input = Json_serializers.delete_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteCollection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_collection_request) -> [])
+      ~input_serializer:(fun (request : delete_collection_request) ->
+        Json_serializers.delete_collection_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteCollection" ~service
       ~output_deserializer:Json_deserializers.delete_collection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_collection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_collection_request) =
-    let input = Json_serializers.delete_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteCollection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_collection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCollectionGroup = struct
@@ -353,19 +362,20 @@ module DeleteCollectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_collection_group_request) =
-    let input = Json_serializers.delete_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteCollectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_collection_group_request) -> [])
+      ~input_serializer:(fun (request : delete_collection_group_request) ->
+        Json_serializers.delete_collection_group_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteCollectionGroup" ~service
       ~output_deserializer:Json_deserializers.delete_collection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_collection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_collection_group_request) =
-    let input = Json_serializers.delete_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteCollectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_collection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteIndex = struct
@@ -390,17 +400,19 @@ module DeleteIndex = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_index_request) =
-    let input = Json_serializers.delete_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteIndex" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_index_request) -> [])
+      ~input_serializer:(fun (request : delete_index_request) ->
+        Json_serializers.delete_index_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteIndex" ~service
       ~output_deserializer:Json_deserializers.delete_index_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_index_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_index_request) =
-    let input = Json_serializers.delete_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteIndex" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_index_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLifecyclePolicy = struct
@@ -428,19 +440,20 @@ module DeleteLifecyclePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_lifecycle_policy_request) =
-    let input = Json_serializers.delete_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteLifecyclePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_lifecycle_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_lifecycle_policy_request) ->
+        Json_serializers.delete_lifecycle_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteLifecyclePolicy" ~service
       ~output_deserializer:Json_deserializers.delete_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_lifecycle_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_lifecycle_policy_request) =
-    let input = Json_serializers.delete_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteLifecyclePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_lifecycle_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSecurityConfig = struct
@@ -468,19 +481,20 @@ module DeleteSecurityConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_security_config_request) =
-    let input = Json_serializers.delete_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteSecurityConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_security_config_request) -> [])
+      ~input_serializer:(fun (request : delete_security_config_request) ->
+        Json_serializers.delete_security_config_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteSecurityConfig" ~service
       ~output_deserializer:Json_deserializers.delete_security_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_security_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_security_config_request) =
-    let input = Json_serializers.delete_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteSecurityConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_security_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSecurityPolicy = struct
@@ -508,19 +522,20 @@ module DeleteSecurityPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_security_policy_request) =
-    let input = Json_serializers.delete_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteSecurityPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_security_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_security_policy_request) ->
+        Json_serializers.delete_security_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteSecurityPolicy" ~service
       ~output_deserializer:Json_deserializers.delete_security_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_security_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_security_policy_request) =
-    let input = Json_serializers.delete_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteSecurityPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_security_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVpcEndpoint = struct
@@ -548,19 +563,20 @@ module DeleteVpcEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_vpc_endpoint_request) =
-    let input = Json_serializers.delete_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteVpcEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_vpc_endpoint_request) -> [])
+      ~input_serializer:(fun (request : delete_vpc_endpoint_request) ->
+        Json_serializers.delete_vpc_endpoint_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.DeleteVpcEndpoint" ~service
       ~output_deserializer:Json_deserializers.delete_vpc_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_vpc_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_vpc_endpoint_request) =
-    let input = Json_serializers.delete_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.DeleteVpcEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_vpc_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccessPolicy = struct
@@ -585,19 +601,20 @@ module GetAccessPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_access_policy_request) =
-    let input = Json_serializers.get_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetAccessPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_access_policy_request) -> [])
+      ~input_serializer:(fun (request : get_access_policy_request) ->
+        Json_serializers.get_access_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.GetAccessPolicy" ~service
       ~output_deserializer:Json_deserializers.get_access_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_access_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_access_policy_request) =
-    let input = Json_serializers.get_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetAccessPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_access_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIndex = struct
@@ -622,17 +639,19 @@ module GetIndex = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_index_request) =
-    let input = Json_serializers.get_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetIndex" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_index_request) -> [])
+      ~input_serializer:(fun (request : get_index_request) ->
+        Json_serializers.get_index_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.GetIndex" ~service
       ~output_deserializer:Json_deserializers.get_index_response_of_yojson ~error_deserializer
 
+  let request context (request : get_index_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_index_request) =
-    let input = Json_serializers.get_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetIndex" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_index_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSecurityConfig = struct
@@ -657,19 +676,20 @@ module GetSecurityConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_security_config_request) =
-    let input = Json_serializers.get_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetSecurityConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_security_config_request) -> [])
+      ~input_serializer:(fun (request : get_security_config_request) ->
+        Json_serializers.get_security_config_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.GetSecurityConfig" ~service
       ~output_deserializer:Json_deserializers.get_security_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_security_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_security_config_request) =
-    let input = Json_serializers.get_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetSecurityConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_security_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSecurityPolicy = struct
@@ -694,19 +714,20 @@ module GetSecurityPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_security_policy_request) =
-    let input = Json_serializers.get_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetSecurityPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_security_policy_request) -> [])
+      ~input_serializer:(fun (request : get_security_policy_request) ->
+        Json_serializers.get_security_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.GetSecurityPolicy" ~service
       ~output_deserializer:Json_deserializers.get_security_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_security_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_security_policy_request) =
-    let input = Json_serializers.get_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetSecurityPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_security_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccessPolicies = struct
@@ -727,19 +748,20 @@ module ListAccessPolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_access_policies_request) =
-    let input = Json_serializers.list_access_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListAccessPolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_access_policies_request) -> [])
+      ~input_serializer:(fun (request : list_access_policies_request) ->
+        Json_serializers.list_access_policies_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListAccessPolicies" ~service
       ~output_deserializer:Json_deserializers.list_access_policies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_access_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_access_policies_request) =
-    let input = Json_serializers.list_access_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListAccessPolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_access_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCollectionGroups = struct
@@ -760,19 +782,20 @@ module ListCollectionGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_collection_groups_request) =
-    let input = Json_serializers.list_collection_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListCollectionGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_collection_groups_request) -> [])
+      ~input_serializer:(fun (request : list_collection_groups_request) ->
+        Json_serializers.list_collection_groups_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListCollectionGroups" ~service
       ~output_deserializer:Json_deserializers.list_collection_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_collection_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_collection_groups_request) =
-    let input = Json_serializers.list_collection_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListCollectionGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_collection_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCollections = struct
@@ -793,19 +816,20 @@ module ListCollections = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_collections_request) =
-    let input = Json_serializers.list_collections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListCollections" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_collections_request) -> [])
+      ~input_serializer:(fun (request : list_collections_request) ->
+        Json_serializers.list_collections_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListCollections" ~service
       ~output_deserializer:Json_deserializers.list_collections_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_collections_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_collections_request) =
-    let input = Json_serializers.list_collections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListCollections" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_collections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLifecyclePolicies = struct
@@ -826,19 +850,20 @@ module ListLifecyclePolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_lifecycle_policies_request) =
-    let input = Json_serializers.list_lifecycle_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListLifecyclePolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_lifecycle_policies_request) -> [])
+      ~input_serializer:(fun (request : list_lifecycle_policies_request) ->
+        Json_serializers.list_lifecycle_policies_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListLifecyclePolicies" ~service
       ~output_deserializer:Json_deserializers.list_lifecycle_policies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_lifecycle_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_lifecycle_policies_request) =
-    let input = Json_serializers.list_lifecycle_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListLifecyclePolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_lifecycle_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSecurityConfigs = struct
@@ -859,19 +884,20 @@ module ListSecurityConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_security_configs_request) =
-    let input = Json_serializers.list_security_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListSecurityConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_security_configs_request) -> [])
+      ~input_serializer:(fun (request : list_security_configs_request) ->
+        Json_serializers.list_security_configs_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListSecurityConfigs" ~service
       ~output_deserializer:Json_deserializers.list_security_configs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_security_configs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_security_configs_request) =
-    let input = Json_serializers.list_security_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListSecurityConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_security_configs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSecurityPolicies = struct
@@ -892,19 +918,20 @@ module ListSecurityPolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_security_policies_request) =
-    let input = Json_serializers.list_security_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListSecurityPolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_security_policies_request) -> [])
+      ~input_serializer:(fun (request : list_security_policies_request) ->
+        Json_serializers.list_security_policies_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListSecurityPolicies" ~service
       ~output_deserializer:Json_deserializers.list_security_policies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_security_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_security_policies_request) =
-    let input = Json_serializers.list_security_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListSecurityPolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_security_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVpcEndpoints = struct
@@ -925,19 +952,20 @@ module ListVpcEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_vpc_endpoints_request) =
-    let input = Json_serializers.list_vpc_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListVpcEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vpc_endpoints_request) -> [])
+      ~input_serializer:(fun (request : list_vpc_endpoints_request) ->
+        Json_serializers.list_vpc_endpoints_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListVpcEndpoints" ~service
       ~output_deserializer:Json_deserializers.list_vpc_endpoints_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_vpc_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_vpc_endpoints_request) =
-    let input = Json_serializers.list_vpc_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListVpcEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_vpc_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetCollection = struct
@@ -958,19 +986,20 @@ module BatchGetCollection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_collection_request) =
-    let input = Json_serializers.batch_get_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetCollection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_collection_request) -> [])
+      ~input_serializer:(fun (request : batch_get_collection_request) ->
+        Json_serializers.batch_get_collection_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.BatchGetCollection" ~service
       ~output_deserializer:Json_deserializers.batch_get_collection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_collection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_collection_request) =
-    let input = Json_serializers.batch_get_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetCollection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_collection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetCollectionGroup = struct
@@ -991,19 +1020,20 @@ module BatchGetCollectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_collection_group_request) =
-    let input = Json_serializers.batch_get_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetCollectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_collection_group_request) -> [])
+      ~input_serializer:(fun (request : batch_get_collection_group_request) ->
+        Json_serializers.batch_get_collection_group_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.BatchGetCollectionGroup" ~service
       ~output_deserializer:Json_deserializers.batch_get_collection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_collection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_collection_group_request) =
-    let input = Json_serializers.batch_get_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetCollectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_collection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetEffectiveLifecyclePolicy = struct
@@ -1024,21 +1054,21 @@ module BatchGetEffectiveLifecyclePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_effective_lifecycle_policy_request) =
-    let input = Json_serializers.batch_get_effective_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetEffectiveLifecyclePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_effective_lifecycle_policy_request) -> [])
+      ~input_serializer:(fun (request : batch_get_effective_lifecycle_policy_request) ->
+        Json_serializers.batch_get_effective_lifecycle_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.BatchGetEffectiveLifecyclePolicy" ~service
       ~output_deserializer:
         Json_deserializers.batch_get_effective_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_effective_lifecycle_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_effective_lifecycle_policy_request) =
-    let input = Json_serializers.batch_get_effective_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetEffectiveLifecyclePolicy" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.batch_get_effective_lifecycle_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetLifecyclePolicy = struct
@@ -1059,19 +1089,20 @@ module BatchGetLifecyclePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_lifecycle_policy_request) =
-    let input = Json_serializers.batch_get_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetLifecyclePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_lifecycle_policy_request) -> [])
+      ~input_serializer:(fun (request : batch_get_lifecycle_policy_request) ->
+        Json_serializers.batch_get_lifecycle_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.BatchGetLifecyclePolicy" ~service
       ~output_deserializer:Json_deserializers.batch_get_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_lifecycle_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_lifecycle_policy_request) =
-    let input = Json_serializers.batch_get_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetLifecyclePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_lifecycle_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetVpcEndpoint = struct
@@ -1092,19 +1123,20 @@ module BatchGetVpcEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_vpc_endpoint_request) =
-    let input = Json_serializers.batch_get_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetVpcEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_vpc_endpoint_request) -> [])
+      ~input_serializer:(fun (request : batch_get_vpc_endpoint_request) ->
+        Json_serializers.batch_get_vpc_endpoint_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.BatchGetVpcEndpoint" ~service
       ~output_deserializer:Json_deserializers.batch_get_vpc_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_vpc_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_vpc_endpoint_request) =
-    let input = Json_serializers.batch_get_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.BatchGetVpcEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_vpc_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLifecyclePolicy = struct
@@ -1133,19 +1165,20 @@ module CreateLifecyclePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_lifecycle_policy_request) =
-    let input = Json_serializers.create_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateLifecyclePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_lifecycle_policy_request) -> [])
+      ~input_serializer:(fun (request : create_lifecycle_policy_request) ->
+        Json_serializers.create_lifecycle_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateLifecyclePolicy" ~service
       ~output_deserializer:Json_deserializers.create_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_lifecycle_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_lifecycle_policy_request) =
-    let input = Json_serializers.create_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateLifecyclePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_lifecycle_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSecurityPolicy = struct
@@ -1174,19 +1207,20 @@ module CreateSecurityPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_security_policy_request) =
-    let input = Json_serializers.create_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateSecurityPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_security_policy_request) -> [])
+      ~input_serializer:(fun (request : create_security_policy_request) ->
+        Json_serializers.create_security_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.CreateSecurityPolicy" ~service
       ~output_deserializer:Json_deserializers.create_security_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_security_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_security_policy_request) =
-    let input = Json_serializers.create_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.CreateSecurityPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_security_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccountSettings = struct
@@ -1207,19 +1241,20 @@ module GetAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_account_settings_request) =
-    let input = Json_serializers.get_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_account_settings_request) -> [])
+      ~input_serializer:(fun (request : get_account_settings_request) ->
+        Json_serializers.get_account_settings_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.GetAccountSettings" ~service
       ~output_deserializer:Json_deserializers.get_account_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_account_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_account_settings_request) =
-    let input = Json_serializers.get_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_account_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPoliciesStats = struct
@@ -1237,19 +1272,20 @@ module GetPoliciesStats = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_policies_stats_request) =
-    let input = Json_serializers.get_policies_stats_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetPoliciesStats" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_policies_stats_request) -> [])
+      ~input_serializer:(fun (request : get_policies_stats_request) ->
+        Json_serializers.get_policies_stats_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.GetPoliciesStats" ~service
       ~output_deserializer:Json_deserializers.get_policies_stats_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_policies_stats_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_policies_stats_request) =
-    let input = Json_serializers.get_policies_stats_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.GetPoliciesStats" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_policies_stats_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1274,19 +1310,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1319,17 +1356,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1357,17 +1396,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAccessPolicy = struct
@@ -1395,19 +1436,20 @@ module UpdateAccessPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_access_policy_request) =
-    let input = Json_serializers.update_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateAccessPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_access_policy_request) -> [])
+      ~input_serializer:(fun (request : update_access_policy_request) ->
+        Json_serializers.update_access_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateAccessPolicy" ~service
       ~output_deserializer:Json_deserializers.update_access_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_access_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_access_policy_request) =
-    let input = Json_serializers.update_access_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateAccessPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_access_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAccountSettings = struct
@@ -1433,19 +1475,20 @@ module UpdateAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_account_settings_request) =
-    let input = Json_serializers.update_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_account_settings_request) -> [])
+      ~input_serializer:(fun (request : update_account_settings_request) ->
+        Json_serializers.update_account_settings_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateAccountSettings" ~service
       ~output_deserializer:Json_deserializers.update_account_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_account_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_account_settings_request) =
-    let input = Json_serializers.update_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_account_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCollection = struct
@@ -1469,19 +1512,20 @@ module UpdateCollection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_collection_request) =
-    let input = Json_serializers.update_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateCollection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_collection_request) -> [])
+      ~input_serializer:(fun (request : update_collection_request) ->
+        Json_serializers.update_collection_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateCollection" ~service
       ~output_deserializer:Json_deserializers.update_collection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_collection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_collection_request) =
-    let input = Json_serializers.update_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateCollection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_collection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCollectionGroup = struct
@@ -1510,19 +1554,20 @@ module UpdateCollectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_collection_group_request) =
-    let input = Json_serializers.update_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateCollectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_collection_group_request) -> [])
+      ~input_serializer:(fun (request : update_collection_group_request) ->
+        Json_serializers.update_collection_group_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateCollectionGroup" ~service
       ~output_deserializer:Json_deserializers.update_collection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_collection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_collection_group_request) =
-    let input = Json_serializers.update_collection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateCollectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_collection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateIndex = struct
@@ -1547,17 +1592,19 @@ module UpdateIndex = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_index_request) =
-    let input = Json_serializers.update_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateIndex" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_index_request) -> [])
+      ~input_serializer:(fun (request : update_index_request) ->
+        Json_serializers.update_index_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateIndex" ~service
       ~output_deserializer:Json_deserializers.update_index_response_of_yojson ~error_deserializer
 
+  let request context (request : update_index_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_index_request) =
-    let input = Json_serializers.update_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateIndex" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_index_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLifecyclePolicy = struct
@@ -1590,19 +1637,20 @@ module UpdateLifecyclePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_lifecycle_policy_request) =
-    let input = Json_serializers.update_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateLifecyclePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_lifecycle_policy_request) -> [])
+      ~input_serializer:(fun (request : update_lifecycle_policy_request) ->
+        Json_serializers.update_lifecycle_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateLifecyclePolicy" ~service
       ~output_deserializer:Json_deserializers.update_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_lifecycle_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_lifecycle_policy_request) =
-    let input = Json_serializers.update_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateLifecyclePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_lifecycle_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSecurityConfig = struct
@@ -1630,19 +1678,20 @@ module UpdateSecurityConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_security_config_request) =
-    let input = Json_serializers.update_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateSecurityConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_security_config_request) -> [])
+      ~input_serializer:(fun (request : update_security_config_request) ->
+        Json_serializers.update_security_config_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateSecurityConfig" ~service
       ~output_deserializer:Json_deserializers.update_security_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_security_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_security_config_request) =
-    let input = Json_serializers.update_security_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateSecurityConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_security_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSecurityPolicy = struct
@@ -1675,19 +1724,20 @@ module UpdateSecurityPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_security_policy_request) =
-    let input = Json_serializers.update_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateSecurityPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_security_policy_request) -> [])
+      ~input_serializer:(fun (request : update_security_policy_request) ->
+        Json_serializers.update_security_policy_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateSecurityPolicy" ~service
       ~output_deserializer:Json_deserializers.update_security_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_security_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_security_policy_request) =
-    let input = Json_serializers.update_security_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateSecurityPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_security_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateVpcEndpoint = struct
@@ -1711,17 +1761,18 @@ module UpdateVpcEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_vpc_endpoint_request) =
-    let input = Json_serializers.update_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateVpcEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_vpc_endpoint_request) -> [])
+      ~input_serializer:(fun (request : update_vpc_endpoint_request) ->
+        Json_serializers.update_vpc_endpoint_request_to_yojson request)
+      ~shape_name:"OpenSearchServerless.UpdateVpcEndpoint" ~service
       ~output_deserializer:Json_deserializers.update_vpc_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_vpc_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_vpc_endpoint_request) =
-    let input = Json_serializers.update_vpc_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"OpenSearchServerless.UpdateVpcEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_vpc_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

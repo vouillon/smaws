@@ -7,6 +7,15 @@ module ActivateGateway : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( activate_gateway_input,
+      activate_gateway_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     activate_gateway_input ->
@@ -41,6 +50,15 @@ module AddCache : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( add_cache_input,
+      add_cache_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_cache_input ->
@@ -74,6 +92,15 @@ module AddTagsToResource : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( add_tags_to_resource_input,
+      add_tags_to_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -112,6 +139,15 @@ module AddUploadBuffer : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( add_upload_buffer_input,
+      add_upload_buffer_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_upload_buffer_input ->
@@ -143,6 +179,15 @@ module AddWorkingStorage : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( add_working_storage_input,
+      add_working_storage_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -179,6 +224,15 @@ module AssignTapePool : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( assign_tape_pool_input,
+      assign_tape_pool_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     assign_tape_pool_input ->
@@ -211,6 +265,15 @@ module AssociateFileSystem : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( associate_file_system_input,
+      associate_file_system_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_file_system_input ->
@@ -241,6 +304,15 @@ module AttachVolume : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( attach_volume_input,
+      attach_volume_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -274,6 +346,15 @@ module CancelArchival : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( cancel_archival_input,
+      cancel_archival_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_archival_input ->
@@ -303,6 +384,15 @@ module CancelCacheReport : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( cancel_cache_report_input,
+      cancel_cache_report_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -336,6 +426,15 @@ module CancelRetrieval : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( cancel_retrieval_input,
+      cancel_retrieval_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_retrieval_input ->
@@ -366,6 +465,15 @@ module CreateCachediSCSIVolume : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( create_cachedi_scsi_volume_input,
+      create_cachedi_scsi_volume_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -409,6 +517,15 @@ module CreateNFSFileShare : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( create_nfs_file_share_input,
+      create_nfs_file_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_nfs_file_share_input ->
@@ -449,6 +566,15 @@ module CreateSMBFileShare : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( create_smb_file_share_input,
+      create_smb_file_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -491,6 +617,16 @@ module CreateSnapshot : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception
     | `ServiceUnavailableError of service_unavailable_error ] ->
     string
+
+  val operation :
+    ( create_snapshot_input,
+      create_snapshot_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception
+      | `ServiceUnavailableError of service_unavailable_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -545,6 +681,16 @@ module CreateSnapshotFromVolumeRecoveryPoint : sig
     | `ServiceUnavailableError of service_unavailable_error ] ->
     string
 
+  val operation :
+    ( create_snapshot_from_volume_recovery_point_input,
+      create_snapshot_from_volume_recovery_point_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception
+      | `ServiceUnavailableError of service_unavailable_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_snapshot_from_volume_recovery_point_input ->
@@ -591,6 +737,15 @@ module CreateStorediSCSIVolume : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( create_storedi_scsi_volume_input,
+      create_storedi_scsi_volume_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_storedi_scsi_volume_input ->
@@ -628,6 +783,15 @@ module CreateTapePool : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( create_tape_pool_input,
+      create_tape_pool_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_tape_pool_input ->
@@ -657,6 +821,15 @@ module CreateTapes : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( create_tapes_input,
+      create_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -689,6 +862,15 @@ module CreateTapeWithBarcode : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( create_tape_with_barcode_input,
+      create_tape_with_barcode_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -724,6 +906,15 @@ module DeleteAutomaticTapeCreationPolicy : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_automatic_tape_creation_policy_input,
+      delete_automatic_tape_creation_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_automatic_tape_creation_policy_input ->
@@ -754,6 +945,15 @@ module DeleteBandwidthRateLimit : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( delete_bandwidth_rate_limit_input,
+      delete_bandwidth_rate_limit_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -788,6 +988,15 @@ module DeleteCacheReport : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_cache_report_input,
+      delete_cache_report_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cache_report_input ->
@@ -821,6 +1030,15 @@ module DeleteChapCredentials : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_chap_credentials_input,
+      delete_chap_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_chap_credentials_input ->
@@ -851,6 +1069,15 @@ module DeleteFileShare : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_file_share_input,
+      delete_file_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_file_share_input ->
@@ -880,6 +1107,15 @@ module DeleteGateway : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( delete_gateway_input,
+      delete_gateway_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -921,6 +1157,15 @@ module DeleteSnapshotSchedule : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_snapshot_schedule_input,
+      delete_snapshot_schedule_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_snapshot_schedule_input ->
@@ -959,6 +1204,15 @@ module DeleteTape : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_tape_input,
+      delete_tape_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_tape_input ->
@@ -987,6 +1241,15 @@ module DeleteTapeArchive : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( delete_tape_archive_input,
+      delete_tape_archive_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1018,6 +1281,15 @@ module DeleteTapePool : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( delete_tape_pool_input,
+      delete_tape_pool_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_tape_pool_input ->
@@ -1047,6 +1319,15 @@ module DeleteVolume : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( delete_volume_input,
+      delete_volume_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1089,6 +1370,15 @@ module DescribeAvailabilityMonitorTest : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_availability_monitor_test_input,
+      describe_availability_monitor_test_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_availability_monitor_test_input ->
@@ -1119,6 +1409,15 @@ module DescribeBandwidthRateLimit : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_bandwidth_rate_limit_input,
+      describe_bandwidth_rate_limit_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1155,6 +1454,15 @@ module DescribeBandwidthRateLimitSchedule : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_bandwidth_rate_limit_schedule_input,
+      describe_bandwidth_rate_limit_schedule_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1197,6 +1505,15 @@ module DescribeCache : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_cache_input,
+      describe_cache_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cache_input ->
@@ -1228,6 +1545,15 @@ module DescribeCachediSCSIVolumes : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_cachedi_scsi_volumes_input,
+      describe_cachedi_scsi_volumes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1261,6 +1587,15 @@ module DescribeCacheReport : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_cache_report_input,
+      describe_cache_report_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cache_report_input ->
@@ -1290,6 +1625,15 @@ module DescribeChapCredentials : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_chap_credentials_input,
+      describe_chap_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1322,6 +1666,15 @@ module DescribeFileSystemAssociations : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_file_system_associations_input,
+      describe_file_system_associations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_file_system_associations_input ->
@@ -1351,6 +1704,15 @@ module DescribeGatewayInformation : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_gateway_information_input,
+      describe_gateway_information_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1383,6 +1745,15 @@ module DescribeMaintenanceStartTime : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_maintenance_start_time_input,
+      describe_maintenance_start_time_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_maintenance_start_time_input ->
@@ -1414,6 +1785,15 @@ module DescribeNFSFileShares : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_nfs_file_shares_input,
+      describe_nfs_file_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_nfs_file_shares_input ->
@@ -1443,6 +1823,15 @@ module DescribeSMBFileShares : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_smb_file_shares_input,
+      describe_smb_file_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1474,6 +1863,15 @@ module DescribeSMBSettings : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_smb_settings_input,
+      describe_smb_settings_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_smb_settings_input ->
@@ -1503,6 +1901,15 @@ module DescribeSnapshotSchedule : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_snapshot_schedule_input,
+      describe_snapshot_schedule_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1534,6 +1941,15 @@ module DescribeStorediSCSIVolumes : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_storedi_scsi_volumes_input,
+      describe_storedi_scsi_volumes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1567,6 +1983,15 @@ module DescribeTapeArchives : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_tape_archives_input,
+      describe_tape_archives_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tape_archives_input ->
@@ -1598,6 +2023,15 @@ module DescribeTapeRecoveryPoints : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_tape_recovery_points_input,
+      describe_tape_recovery_points_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1631,6 +2065,15 @@ module DescribeTapes : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_tapes_input,
+      describe_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1670,6 +2113,15 @@ module DescribeUploadBuffer : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_upload_buffer_input,
+      describe_upload_buffer_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_upload_buffer_input ->
@@ -1702,6 +2154,15 @@ module DescribeVTLDevices : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( describe_vtl_devices_input,
+      describe_vtl_devices_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_vtl_devices_input ->
@@ -1732,6 +2193,15 @@ module DescribeWorkingStorage : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( describe_working_storage_input,
+      describe_working_storage_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1768,6 +2238,15 @@ module DetachVolume : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( detach_volume_input,
+      detach_volume_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_volume_input ->
@@ -1800,6 +2279,15 @@ module DisableGateway : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( disable_gateway_input,
+      disable_gateway_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1834,6 +2322,15 @@ module DisassociateFileSystem : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( disassociate_file_system_input,
+      disassociate_file_system_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_file_system_input ->
@@ -1864,6 +2361,15 @@ module EvictFilesFailingUpload : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( evict_files_failing_upload_input,
+      evict_files_failing_upload_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1902,6 +2408,15 @@ module JoinDomain : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( join_domain_input,
+      join_domain_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     join_domain_input ->
@@ -1938,6 +2453,15 @@ module ListAutomaticTapeCreationPolicies : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( list_automatic_tape_creation_policies_input,
+      list_automatic_tape_creation_policies_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_automatic_tape_creation_policies_input ->
@@ -1968,6 +2492,15 @@ module ListCacheReports : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( list_cache_reports_input,
+      list_cache_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2001,6 +2534,15 @@ module ListFileShares : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( list_file_shares_input,
+      list_file_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_file_shares_input ->
@@ -2032,6 +2574,15 @@ module ListFileSystemAssociations : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( list_file_system_associations_input,
+      list_file_system_associations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_file_system_associations_input ->
@@ -2061,6 +2612,15 @@ module ListGateways : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( list_gateways_input,
+      list_gateways_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2097,6 +2657,15 @@ module ListLocalDisks : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( list_local_disks_input,
+      list_local_disks_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_local_disks_input ->
@@ -2132,6 +2701,15 @@ module ListTagsForResource : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
@@ -2161,6 +2739,15 @@ module ListTapePools : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( list_tape_pools_input,
+      list_tape_pools_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2197,6 +2784,15 @@ module ListTapes : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( list_tapes_input,
+      list_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2235,6 +2831,15 @@ module ListVolumeInitiators : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( list_volume_initiators_input,
+      list_volume_initiators_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_volume_initiators_input ->
@@ -2265,6 +2870,15 @@ module ListVolumeRecoveryPoints : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( list_volume_recovery_points_input,
+      list_volume_recovery_points_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2299,6 +2913,15 @@ module ListVolumes : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( list_volumes_input,
+      list_volumes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2336,6 +2959,15 @@ module NotifyWhenUploaded : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( notify_when_uploaded_input,
+      notify_when_uploaded_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2375,6 +3007,15 @@ module RefreshCache : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( refresh_cache_input,
+      refresh_cache_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2435,6 +3076,15 @@ module RemoveTagsFromResource : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( remove_tags_from_resource_input,
+      remove_tags_from_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_from_resource_input ->
@@ -2464,6 +3114,15 @@ module ResetCache : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( reset_cache_input,
+      reset_cache_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2503,6 +3162,15 @@ module RetrieveTapeArchive : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( retrieve_tape_archive_input,
+      retrieve_tape_archive_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     retrieve_tape_archive_input ->
@@ -2537,6 +3205,15 @@ module RetrieveTapeRecoveryPoint : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( retrieve_tape_recovery_point_input,
+      retrieve_tape_recovery_point_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2574,6 +3251,15 @@ module SetLocalConsolePassword : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( set_local_console_password_input,
+      set_local_console_password_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_local_console_password_input ->
@@ -2605,6 +3291,15 @@ module SetSMBGuestPassword : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( set_smb_guest_password_input,
+      set_smb_guest_password_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_smb_guest_password_input ->
@@ -2635,6 +3330,15 @@ module ShutdownGateway : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( shutdown_gateway_input,
+      shutdown_gateway_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2681,6 +3385,15 @@ module StartAvailabilityMonitorTest : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( start_availability_monitor_test_input,
+      start_availability_monitor_test_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_availability_monitor_test_input ->
@@ -2713,6 +3426,15 @@ module StartCacheReport : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( start_cache_report_input,
+      start_cache_report_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2759,6 +3481,15 @@ module StartGateway : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( start_gateway_input,
+      start_gateway_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_gateway_input ->
@@ -2796,6 +3527,15 @@ module UpdateAutomaticTapeCreationPolicy : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_automatic_tape_creation_policy_input,
+      update_automatic_tape_creation_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_automatic_tape_creation_policy_input ->
@@ -2827,6 +3567,15 @@ module UpdateBandwidthRateLimit : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_bandwidth_rate_limit_input,
+      update_bandwidth_rate_limit_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2866,6 +3615,15 @@ module UpdateBandwidthRateLimitSchedule : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_bandwidth_rate_limit_schedule_input,
+      update_bandwidth_rate_limit_schedule_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_bandwidth_rate_limit_schedule_input ->
@@ -2898,6 +3656,15 @@ module UpdateChapCredentials : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_chap_credentials_input,
+      update_chap_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2932,6 +3699,15 @@ module UpdateFileSystemAssociation : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_file_system_association_input,
+      update_file_system_association_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_file_system_association_input ->
@@ -2960,6 +3736,15 @@ module UpdateGatewayInformation : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_gateway_information_input,
+      update_gateway_information_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2994,6 +3779,15 @@ module UpdateGatewaySoftwareNow : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_gateway_software_now_input,
+      update_gateway_software_now_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3034,6 +3828,15 @@ module UpdateMaintenanceStartTime : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_maintenance_start_time_input,
+      update_maintenance_start_time_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3076,6 +3879,15 @@ module UpdateNFSFileShare : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_nfs_file_share_input,
+      update_nfs_file_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_nfs_file_share_input ->
@@ -3111,6 +3923,15 @@ module UpdateSMBFileShare : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_smb_file_share_input,
+      update_smb_file_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3152,6 +3973,15 @@ module UpdateSMBFileShareVisibility : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_smb_file_share_visibility_input,
+      update_smb_file_share_visibility_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_smb_file_share_visibility_input ->
@@ -3182,6 +4012,15 @@ module UpdateSMBLocalGroups : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_smb_local_groups_input,
+      update_smb_local_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_smb_local_groups_input ->
@@ -3211,6 +4050,15 @@ module UpdateSMBSecurityStrategy : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_smb_security_strategy_input,
+      update_smb_security_strategy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3246,6 +4094,15 @@ module UpdateSnapshotSchedule : sig
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
 
+  val operation :
+    ( update_snapshot_schedule_input,
+      update_snapshot_schedule_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_snapshot_schedule_input ->
@@ -3280,6 +4137,15 @@ module UpdateVTLDeviceType : sig
     | `InternalServerError of internal_server_error
     | `InvalidGatewayRequestException of invalid_gateway_request_exception ] ->
     string
+
+  val operation :
+    ( update_vtl_device_type_input,
+      update_vtl_device_type_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

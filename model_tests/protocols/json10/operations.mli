@@ -3,6 +3,13 @@ open Types
 module ContentTypeParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( content_type_parameters_input,
+      content_type_parameters_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     content_type_parameters_input ->
@@ -21,6 +28,13 @@ end
 
 module EmptyInputAndEmptyOutput : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( empty_input_and_empty_output_input,
+      empty_input_and_empty_output_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -42,6 +56,13 @@ end
 module EndpointOperation : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -58,6 +79,13 @@ end
 
 module EndpointWithHostLabelOperation : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( endpoint_with_host_label_operation_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -80,6 +108,16 @@ module GreetingWithErrors : sig
     | `FooError of foo_error
     | `InvalidGreeting of invalid_greeting ] ->
     string
+
+  val operation :
+    ( greeting_with_errors_input,
+      greeting_with_errors_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ComplexError of complex_error
+      | `FooError of foo_error
+      | `InvalidGreeting of invalid_greeting ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -111,6 +149,13 @@ end
 module HostWithPathOperation : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -128,6 +173,13 @@ end
 module JsonUnions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( json_unions_input,
+      json_unions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     json_unions_input ->
@@ -144,6 +196,13 @@ end
 
 module NoInputAndNoOutput : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -165,6 +224,13 @@ end
 module NoInputAndOutput : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      no_input_and_output_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -185,6 +251,13 @@ end
 module OperationWithDefaults : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( operation_with_defaults_input,
+      operation_with_defaults_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     operation_with_defaults_input ->
@@ -201,6 +274,13 @@ end
 
 module OperationWithNestedStructure : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( operation_with_nested_structure_input,
+      operation_with_nested_structure_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -219,6 +299,13 @@ end
 module OperationWithRequiredMembers : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      operation_with_required_members_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -235,6 +322,13 @@ end
 
 module OperationWithRequiredMembersWithDefaults : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      operation_with_required_members_with_defaults_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -255,6 +349,13 @@ end
 module PutWithContentEncoding : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( put_with_content_encoding_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_with_content_encoding_input ->
@@ -272,6 +373,13 @@ end
 module QueryIncompatibleOperation : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -288,6 +396,13 @@ end
 
 module SimpleScalarProperties : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( simple_scalar_properties_input,
+      simple_scalar_properties_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

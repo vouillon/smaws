@@ -35,19 +35,20 @@ module CreateEnvironmentEC2 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_environment_ec2_request) =
-    let input = Json_serializers.create_environment_ec2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.CreateEnvironmentEC2" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_environment_ec2_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_environment_ec2_request) -> [])
+      ~input_serializer:(fun (request : create_environment_ec2_request) ->
+        Json_serializers.create_environment_ec2_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.CreateEnvironmentEC2" ~service
+      ~output_deserializer:Json_deserializers.create_environment_ec2_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_environment_ec2_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_environment_ec2_request) =
-    let input = Json_serializers.create_environment_ec2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.CreateEnvironmentEC2" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_environment_ec2_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEnvironmentMembership = struct
@@ -84,21 +85,20 @@ module CreateEnvironmentMembership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_environment_membership_request) =
-    let input = Json_serializers.create_environment_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_environment_membership_request) -> [])
+      ~input_serializer:(fun (request : create_environment_membership_request) ->
+        Json_serializers.create_environment_membership_request_to_yojson request)
       ~shape_name:"AWSCloud9WorkspaceManagementService.CreateEnvironmentMembership" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_membership_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_environment_membership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_environment_membership_request) =
-    let input = Json_serializers.create_environment_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.CreateEnvironmentMembership" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.create_environment_membership_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEnvironment = struct
@@ -135,19 +135,20 @@ module DeleteEnvironment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_environment_request) =
-    let input = Json_serializers.delete_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DeleteEnvironment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_environment_request) -> [])
+      ~input_serializer:(fun (request : delete_environment_request) ->
+        Json_serializers.delete_environment_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.DeleteEnvironment" ~service
       ~output_deserializer:Json_deserializers.delete_environment_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_environment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_environment_request) =
-    let input = Json_serializers.delete_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DeleteEnvironment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_environment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEnvironmentMembership = struct
@@ -184,21 +185,20 @@ module DeleteEnvironmentMembership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_environment_membership_request) =
-    let input = Json_serializers.delete_environment_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_environment_membership_request) -> [])
+      ~input_serializer:(fun (request : delete_environment_membership_request) ->
+        Json_serializers.delete_environment_membership_request_to_yojson request)
       ~shape_name:"AWSCloud9WorkspaceManagementService.DeleteEnvironmentMembership" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_membership_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_environment_membership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_environment_membership_request) =
-    let input = Json_serializers.delete_environment_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DeleteEnvironmentMembership" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.delete_environment_membership_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEnvironmentMemberships = struct
@@ -235,21 +235,20 @@ module DescribeEnvironmentMemberships = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_environment_memberships_request) =
-    let input = Json_serializers.describe_environment_memberships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_environment_memberships_request) -> [])
+      ~input_serializer:(fun (request : describe_environment_memberships_request) ->
+        Json_serializers.describe_environment_memberships_request_to_yojson request)
       ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironmentMemberships" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.describe_environment_memberships_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_environment_memberships_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_environment_memberships_request) =
-    let input = Json_serializers.describe_environment_memberships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironmentMemberships" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.describe_environment_memberships_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEnvironmentStatus = struct
@@ -286,19 +285,20 @@ module DescribeEnvironmentStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_environment_status_request) =
-    let input = Json_serializers.describe_environment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironmentStatus" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_environment_status_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_environment_status_request) -> [])
+      ~input_serializer:(fun (request : describe_environment_status_request) ->
+        Json_serializers.describe_environment_status_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironmentStatus" ~service
+      ~output_deserializer:Json_deserializers.describe_environment_status_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_environment_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_environment_status_request) =
-    let input = Json_serializers.describe_environment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironmentStatus" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_environment_status_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEnvironments = struct
@@ -335,19 +335,20 @@ module DescribeEnvironments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_environments_request) =
-    let input = Json_serializers.describe_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironments" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_environments_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_environments_request) -> [])
+      ~input_serializer:(fun (request : describe_environments_request) ->
+        Json_serializers.describe_environments_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironments" ~service
+      ~output_deserializer:Json_deserializers.describe_environments_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_environments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_environments_request) =
-    let input = Json_serializers.describe_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.DescribeEnvironments" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_environments_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEnvironments = struct
@@ -384,17 +385,19 @@ module ListEnvironments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_environments_request) =
-    let input = Json_serializers.list_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.ListEnvironments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_environments_request) -> [])
+      ~input_serializer:(fun (request : list_environments_request) ->
+        Json_serializers.list_environments_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.ListEnvironments" ~service
       ~output_deserializer:Json_deserializers.list_environments_result_of_yojson ~error_deserializer
 
+  let request context (request : list_environments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_environments_request) =
-    let input = Json_serializers.list_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.ListEnvironments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_environments_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -418,19 +421,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -458,17 +462,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -496,17 +502,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEnvironment = struct
@@ -543,19 +551,20 @@ module UpdateEnvironment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_environment_request) =
-    let input = Json_serializers.update_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.UpdateEnvironment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_environment_request) -> [])
+      ~input_serializer:(fun (request : update_environment_request) ->
+        Json_serializers.update_environment_request_to_yojson request)
+      ~shape_name:"AWSCloud9WorkspaceManagementService.UpdateEnvironment" ~service
       ~output_deserializer:Json_deserializers.update_environment_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_environment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_environment_request) =
-    let input = Json_serializers.update_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.UpdateEnvironment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_environment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEnvironmentMembership = struct
@@ -592,19 +601,18 @@ module UpdateEnvironmentMembership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_environment_membership_request) =
-    let input = Json_serializers.update_environment_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_environment_membership_request) -> [])
+      ~input_serializer:(fun (request : update_environment_membership_request) ->
+        Json_serializers.update_environment_membership_request_to_yojson request)
       ~shape_name:"AWSCloud9WorkspaceManagementService.UpdateEnvironmentMembership" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.update_environment_membership_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_environment_membership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_environment_membership_request) =
-    let input = Json_serializers.update_environment_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSCloud9WorkspaceManagementService.UpdateEnvironmentMembership" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.update_environment_membership_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

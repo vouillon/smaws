@@ -11,6 +11,19 @@ module AssociateDelegateToResource : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( associate_delegate_to_resource_request,
+      associate_delegate_to_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_delegate_to_resource_request ->
@@ -53,6 +66,22 @@ module AssociateMemberToGroup : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( associate_member_to_group_request,
+      associate_member_to_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -98,6 +127,17 @@ module AssumeImpersonationRole : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( assume_impersonation_role_request,
+      assume_impersonation_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     assume_impersonation_role_request ->
@@ -133,6 +173,17 @@ module CancelMailboxExportJob : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( cancel_mailbox_export_job_request,
+      cancel_mailbox_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -174,6 +225,22 @@ module CreateAlias : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( create_alias_request,
+      create_alias_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EmailAddressInUseException of email_address_in_use_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MailDomainNotFoundException of mail_domain_not_found_exception
+      | `MailDomainStateException of mail_domain_state_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -220,6 +287,18 @@ module CreateAvailabilityConfiguration : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( create_availability_configuration_request,
+      create_availability_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NameAvailabilityException of name_availability_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_availability_configuration_request ->
@@ -263,6 +342,22 @@ module CreateGroup : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( create_group_request,
+      create_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NameAvailabilityException of name_availability_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ReservedNameException of reserved_name_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_group_request ->
@@ -305,6 +400,14 @@ module CreateIdentityCenterApplication : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidParameterException of invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( create_identity_center_application_request,
+      create_identity_center_application_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_identity_center_application_request ->
@@ -337,6 +440,19 @@ module CreateImpersonationRole : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( create_impersonation_role_request,
+      create_impersonation_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -380,6 +496,17 @@ module CreateMobileDeviceAccessRule : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( create_mobile_device_access_rule_request,
+      create_mobile_device_access_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_mobile_device_access_rule_request ->
@@ -414,6 +541,18 @@ module CreateOrganization : sig
     | `LimitExceededException of limit_exceeded_exception
     | `NameAvailabilityException of name_availability_exception ] ->
     string
+
+  val operation :
+    ( create_organization_request,
+      create_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryInUseException of directory_in_use_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NameAvailabilityException of name_availability_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -472,6 +611,22 @@ module CreateResource : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( create_resource_request,
+      create_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NameAvailabilityException of name_availability_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ReservedNameException of reserved_name_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_resource_request ->
@@ -522,6 +677,23 @@ module CreateUser : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( create_user_request,
+      create_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `NameAvailabilityException of name_availability_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ReservedNameException of reserved_name_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_request ->
@@ -568,6 +740,15 @@ module DeleteAccessControlRule : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_access_control_rule_request,
+      delete_access_control_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_access_control_rule_request ->
@@ -601,6 +782,18 @@ module DeleteAlias : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( delete_alias_request,
+      delete_alias_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -636,6 +829,15 @@ module DeleteAvailabilityConfiguration : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_availability_configuration_request,
+      delete_availability_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_availability_configuration_request ->
@@ -666,6 +868,16 @@ module DeleteEmailMonitoringConfiguration : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( delete_email_monitoring_configuration_request,
+      delete_email_monitoring_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -702,6 +914,21 @@ module DeleteGroup : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_group_request,
+      delete_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -743,6 +970,15 @@ module DeleteIdentityCenterApplication : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_identity_center_application_request,
+      delete_identity_center_application_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_center_application_request ->
@@ -773,6 +1009,16 @@ module DeleteIdentityProviderConfiguration : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( delete_identity_provider_configuration_request,
+      delete_identity_provider_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -808,6 +1054,16 @@ module DeleteImpersonationRole : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_impersonation_role_request,
+      delete_impersonation_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_impersonation_role_request ->
@@ -840,6 +1096,18 @@ module DeleteMailboxPermissions : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( delete_mailbox_permissions_request,
+      delete_mailbox_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -876,6 +1144,17 @@ module DeleteMobileDeviceAccessOverride : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( delete_mobile_device_access_override_request,
+      delete_mobile_device_access_override_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -914,6 +1193,16 @@ module DeleteMobileDeviceAccessRule : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_mobile_device_access_rule_request,
+      delete_mobile_device_access_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_mobile_device_access_rule_request ->
@@ -947,6 +1236,16 @@ module DeleteOrganization : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( delete_organization_request,
+      delete_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -984,6 +1283,16 @@ module DeletePersonalAccessToken : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_personal_access_token_request,
+      delete_personal_access_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_personal_access_token_request ->
@@ -1016,6 +1325,18 @@ module DeleteResource : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_resource_request,
+      delete_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1052,6 +1373,16 @@ module DeleteRetentionPolicy : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( delete_retention_policy_request,
+      delete_retention_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_retention_policy_request ->
@@ -1087,6 +1418,21 @@ module DeleteUser : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_user_request,
+      delete_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1135,6 +1481,18 @@ module DeregisterFromWorkMail : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( deregister_from_work_mail_request,
+      deregister_from_work_mail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_from_work_mail_request ->
@@ -1175,6 +1533,18 @@ module DeregisterMailDomain : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( deregister_mail_domain_request,
+      deregister_mail_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidCustomSesConfigurationException of invalid_custom_ses_configuration_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MailDomainInUseException of mail_domain_in_use_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_mail_domain_request ->
@@ -1214,6 +1584,17 @@ module DescribeEmailMonitoringConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_email_monitoring_configuration_request,
+      describe_email_monitoring_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_email_monitoring_configuration_request ->
@@ -1247,6 +1628,17 @@ module DescribeEntity : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( describe_entity_request,
+      describe_entity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1282,6 +1674,17 @@ module DescribeGroup : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( describe_group_request,
+      describe_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_group_request ->
@@ -1316,6 +1719,17 @@ module DescribeIdentityProviderConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_identity_provider_configuration_request,
+      describe_identity_provider_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_identity_provider_configuration_request ->
@@ -1348,6 +1762,15 @@ module DescribeInboundDmarcSettings : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( describe_inbound_dmarc_settings_request,
+      describe_inbound_dmarc_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_inbound_dmarc_settings_request ->
@@ -1377,6 +1800,17 @@ module DescribeMailboxExportJob : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( describe_mailbox_export_job_request,
+      describe_mailbox_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1410,6 +1844,15 @@ module DescribeOrganization : sig
     | `OrganizationNotFoundException of organization_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_organization_request,
+      describe_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_organization_request ->
@@ -1440,6 +1883,18 @@ module DescribeResource : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( describe_resource_request,
+      describe_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1479,6 +1934,20 @@ module DescribeUser : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( describe_user_request,
+      describe_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1522,6 +1991,19 @@ module DisassociateDelegateFromResource : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( disassociate_delegate_from_resource_request,
+      disassociate_delegate_from_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_delegate_from_resource_request ->
@@ -1564,6 +2046,22 @@ module DisassociateMemberFromGroup : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( disassociate_member_from_group_request,
+      disassociate_member_from_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1610,6 +2108,18 @@ module GetAccessControlEffect : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_access_control_effect_request,
+      get_access_control_effect_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_access_control_effect_request ->
@@ -1649,6 +2159,17 @@ module GetDefaultRetentionPolicy : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( get_default_retention_policy_request,
+      get_default_retention_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_default_retention_policy_request ->
@@ -1682,6 +2203,17 @@ module GetImpersonationRole : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_impersonation_role_request,
+      get_impersonation_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1718,6 +2250,19 @@ module GetImpersonationRoleEffect : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_impersonation_role_effect_request,
+      get_impersonation_role_effect_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1757,6 +2302,17 @@ module GetMailboxDetails : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( get_mailbox_details_request,
+      get_mailbox_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_mailbox_details_request ->
@@ -1790,6 +2346,17 @@ module GetMailDomain : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( get_mail_domain_request,
+      get_mail_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MailDomainNotFoundException of mail_domain_not_found_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1826,6 +2393,16 @@ module GetMobileDeviceAccessEffect : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( get_mobile_device_access_effect_request,
+      get_mobile_device_access_effect_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_mobile_device_access_effect_request ->
@@ -1861,6 +2438,18 @@ module GetMobileDeviceAccessOverride : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_mobile_device_access_override_request,
+      get_mobile_device_access_override_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1899,6 +2488,17 @@ module GetPersonalAccessTokenMetadata : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_personal_access_token_metadata_request,
+      get_personal_access_token_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_personal_access_token_metadata_request ->
@@ -1932,6 +2532,15 @@ module ListAccessControlRules : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_access_control_rules_request,
+      list_access_control_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_access_control_rules_request ->
@@ -1962,6 +2571,18 @@ module ListAliases : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_aliases_request,
+      list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1998,6 +2619,16 @@ module ListAvailabilityConfigurations : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_availability_configurations_request,
+      list_availability_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_availability_configurations_request ->
@@ -2031,6 +2662,18 @@ module ListGroupMembers : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_group_members_request,
+      list_group_members_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2069,6 +2712,17 @@ module ListGroups : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_groups_request,
+      list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_groups_request ->
@@ -2103,6 +2757,18 @@ module ListGroupsForEntity : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_groups_for_entity_request,
+      list_groups_for_entity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2139,6 +2805,16 @@ module ListImpersonationRoles : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_impersonation_roles_request,
+      list_impersonation_roles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_impersonation_roles_request ->
@@ -2169,6 +2845,16 @@ module ListMailboxExportJobs : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_mailbox_export_jobs_request,
+      list_mailbox_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2203,6 +2889,17 @@ module ListMailboxPermissions : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_mailbox_permissions_request,
+      list_mailbox_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mailbox_permissions_request ->
@@ -2236,6 +2933,16 @@ module ListMailDomains : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_mail_domains_request,
+      list_mail_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mail_domains_request ->
@@ -2267,6 +2974,17 @@ module ListMobileDeviceAccessOverrides : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_mobile_device_access_overrides_request,
+      list_mobile_device_access_overrides_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2303,6 +3021,16 @@ module ListMobileDeviceAccessRules : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( list_mobile_device_access_rules_request,
+      list_mobile_device_access_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mobile_device_access_rules_request ->
@@ -2330,6 +3058,14 @@ module ListOrganizations : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidParameterException of invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( list_organizations_request,
+      list_organizations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2359,6 +3095,18 @@ module ListPersonalAccessTokens : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_personal_access_tokens_request,
+      list_personal_access_tokens_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2397,6 +3145,19 @@ module ListResourceDelegates : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( list_resource_delegates_request,
+      list_resource_delegates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2438,6 +3199,17 @@ module ListResources : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( list_resources_request,
+      list_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resources_request ->
@@ -2469,6 +3241,14 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -2495,6 +3275,16 @@ module ListUsers : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2529,6 +3319,19 @@ module PutAccessControlRule : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( put_access_control_rule_request,
+      put_access_control_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2572,6 +3375,17 @@ module PutEmailMonitoringConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( put_email_monitoring_configuration_request,
+      put_email_monitoring_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_email_monitoring_configuration_request ->
@@ -2605,6 +3419,17 @@ module PutIdentityProviderConfiguration : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( put_identity_provider_configuration_request,
+      put_identity_provider_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2642,6 +3467,15 @@ module PutInboundDmarcSettings : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( put_inbound_dmarc_settings_request,
+      put_inbound_dmarc_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_inbound_dmarc_settings_request ->
@@ -2672,6 +3506,18 @@ module PutMailboxPermissions : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( put_mailbox_permissions_request,
+      put_mailbox_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2711,6 +3557,18 @@ module PutMobileDeviceAccessOverride : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( put_mobile_device_access_override_request,
+      put_mobile_device_access_override_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_mobile_device_access_override_request ->
@@ -2749,6 +3607,17 @@ module PutRetentionPolicy : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( put_retention_policy_request,
+      put_retention_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_retention_policy_request ->
@@ -2783,6 +3652,18 @@ module RegisterMailDomain : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( register_mail_domain_request,
+      register_mail_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MailDomainInUseException of mail_domain_in_use_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2831,6 +3712,26 @@ module RegisterToWorkMail : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( register_to_work_mail_request,
+      register_to_work_mail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EmailAddressInUseException of email_address_in_use_exception
+      | `EntityAlreadyRegisteredException of entity_already_registered_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MailDomainNotFoundException of mail_domain_not_found_exception
+      | `MailDomainStateException of mail_domain_state_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2897,6 +3798,23 @@ module ResetPassword : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( reset_password_request,
+      reset_password_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_password_request ->
@@ -2944,6 +3862,18 @@ module StartMailboxExportJob : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( start_mailbox_export_job_request,
+      start_mailbox_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_mailbox_export_job_request ->
@@ -2984,6 +3914,17 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -3017,6 +3958,17 @@ module TestAvailabilityConfiguration : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( test_availability_configuration_request,
+      test_availability_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3061,6 +4013,14 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -3088,6 +4048,17 @@ module UpdateAvailabilityConfiguration : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_availability_configuration_request,
+      update_availability_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3125,6 +4096,18 @@ module UpdateDefaultMailDomain : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( update_default_mail_domain_request,
+      update_default_mail_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MailDomainNotFoundException of mail_domain_not_found_exception
+      | `MailDomainStateException of mail_domain_state_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3167,6 +4150,19 @@ module UpdateGroup : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( update_group_request,
+      update_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_group_request ->
@@ -3207,6 +4203,20 @@ module UpdateImpersonationRole : sig
     | `OrganizationStateException of organization_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_impersonation_role_request,
+      update_impersonation_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3249,6 +4259,18 @@ module UpdateMailboxQuota : sig
     | `OrganizationStateException of organization_state_exception ] ->
     string
 
+  val operation :
+    ( update_mailbox_quota_request,
+      update_mailbox_quota_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_mailbox_quota_request ->
@@ -3284,6 +4306,17 @@ module UpdateMobileDeviceAccessRule : sig
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationStateException of organization_state_exception ] ->
     string
+
+  val operation :
+    ( update_mobile_device_access_rule_request,
+      update_mobile_device_access_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3326,6 +4359,25 @@ module UpdatePrimaryEmailAddress : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( update_primary_email_address_request,
+      update_primary_email_address_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EmailAddressInUseException of email_address_in_use_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MailDomainNotFoundException of mail_domain_not_found_exception
+      | `MailDomainStateException of mail_domain_state_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3388,6 +4440,25 @@ module UpdateResource : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( update_resource_request,
+      update_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EmailAddressInUseException of email_address_in_use_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidConfigurationException of invalid_configuration_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MailDomainNotFoundException of mail_domain_not_found_exception
+      | `MailDomainStateException of mail_domain_state_exception
+      | `NameAvailabilityException of name_availability_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_resource_request ->
@@ -3445,6 +4516,22 @@ module UpdateUser : sig
     | `OrganizationStateException of organization_state_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( update_user_request,
+      update_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DirectoryServiceAuthenticationFailedException of
+        directory_service_authentication_failed_exception
+      | `DirectoryUnavailableException of directory_unavailable_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

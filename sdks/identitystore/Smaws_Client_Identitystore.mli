@@ -391,6 +391,15 @@ module GetGroupId : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_group_id_request,
+      get_group_id_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_group_id_request ->
@@ -424,6 +433,15 @@ module GetGroupMembershipId : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_group_membership_id_request,
+      get_group_membership_id_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -460,6 +478,15 @@ module GetUserId : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_user_id_request,
+      get_user_id_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_user_id_request ->
@@ -493,6 +520,15 @@ module IsMemberInGroups : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( is_member_in_groups_request,
+      is_member_in_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -528,6 +564,15 @@ module ListGroupMembershipsForMember : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_group_memberships_for_member_request,
+      list_group_memberships_for_member_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -568,6 +613,17 @@ module CreateGroupMembership : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_group_membership_request,
+      create_group_membership_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_group_membership_request ->
@@ -605,6 +661,16 @@ module DeleteGroupMembership : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_group_membership_request,
+      delete_group_membership_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_group_membership_request ->
@@ -636,6 +702,15 @@ module DescribeGroupMembership : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_group_membership_request,
+      describe_group_membership_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -671,6 +746,15 @@ module ListGroupMemberships : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_group_memberships_request,
+      list_group_memberships_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -711,6 +795,17 @@ module CreateGroup : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_group_request,
+      create_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_group_request ->
@@ -744,6 +839,16 @@ module DeleteGroup : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_group_request,
+      delete_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_group_request ->
@@ -774,6 +879,15 @@ module DescribeGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_group_request,
+      describe_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -809,6 +923,15 @@ module ListGroups : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_groups_request,
+      list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -848,6 +971,17 @@ module UpdateGroup : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_group_request,
+      update_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_group_request ->
@@ -884,6 +1018,17 @@ module CreateUser : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_user_request,
+      create_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_request ->
@@ -917,6 +1062,16 @@ module DeleteUser : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_user_request,
+      delete_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_request ->
@@ -947,6 +1102,15 @@ module DescribeUser : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_user_request,
+      describe_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -982,6 +1146,15 @@ module ListUsers : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1021,6 +1194,17 @@ module UpdateUser : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_user_request,
+      update_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

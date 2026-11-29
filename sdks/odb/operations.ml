@@ -36,19 +36,20 @@ module CreateAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_autonomous_database_input) =
-    let input = Json_serializers.create_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.CreateAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : create_autonomous_database_input) ->
+        Json_serializers.create_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.CreateAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.create_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_autonomous_database_input) =
-    let input = Json_serializers.create_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAutonomousDatabaseBackup = struct
@@ -86,19 +87,20 @@ module CreateAutonomousDatabaseBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_autonomous_database_backup_input) =
-    let input = Json_serializers.create_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.CreateAutonomousDatabaseBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_autonomous_database_backup_input) -> [])
+      ~input_serializer:(fun (request : create_autonomous_database_backup_input) ->
+        Json_serializers.create_autonomous_database_backup_input_to_yojson request)
+      ~shape_name:"Odb.CreateAutonomousDatabaseBackup" ~service
       ~output_deserializer:Json_deserializers.create_autonomous_database_backup_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_autonomous_database_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_autonomous_database_backup_input) =
-    let input = Json_serializers.create_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateAutonomousDatabaseBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_autonomous_database_backup_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAutonomousDatabaseWallet = struct
@@ -129,19 +131,20 @@ module CreateAutonomousDatabaseWallet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_autonomous_database_wallet_input) =
-    let input = Json_serializers.create_autonomous_database_wallet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.CreateAutonomousDatabaseWallet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_autonomous_database_wallet_input) -> [])
+      ~input_serializer:(fun (request : create_autonomous_database_wallet_input) ->
+        Json_serializers.create_autonomous_database_wallet_input_to_yojson request)
+      ~shape_name:"Odb.CreateAutonomousDatabaseWallet" ~service
       ~output_deserializer:Json_deserializers.create_autonomous_database_wallet_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_autonomous_database_wallet_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_autonomous_database_wallet_input) =
-    let input = Json_serializers.create_autonomous_database_wallet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateAutonomousDatabaseWallet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_autonomous_database_wallet_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCloudAutonomousVmCluster = struct
@@ -179,19 +182,20 @@ module CreateCloudAutonomousVmCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cloud_autonomous_vm_cluster_input) =
-    let input = Json_serializers.create_cloud_autonomous_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.CreateCloudAutonomousVmCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cloud_autonomous_vm_cluster_input) -> [])
+      ~input_serializer:(fun (request : create_cloud_autonomous_vm_cluster_input) ->
+        Json_serializers.create_cloud_autonomous_vm_cluster_input_to_yojson request)
+      ~shape_name:"Odb.CreateCloudAutonomousVmCluster" ~service
       ~output_deserializer:Json_deserializers.create_cloud_autonomous_vm_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cloud_autonomous_vm_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cloud_autonomous_vm_cluster_input) =
-    let input = Json_serializers.create_cloud_autonomous_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateCloudAutonomousVmCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cloud_autonomous_vm_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCloudExadataInfrastructure = struct
@@ -225,19 +229,20 @@ module CreateCloudExadataInfrastructure = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.create_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.CreateCloudExadataInfrastructure" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cloud_exadata_infrastructure_input) -> [])
+      ~input_serializer:(fun (request : create_cloud_exadata_infrastructure_input) ->
+        Json_serializers.create_cloud_exadata_infrastructure_input_to_yojson request)
+      ~shape_name:"Odb.CreateCloudExadataInfrastructure" ~service
       ~output_deserializer:Json_deserializers.create_cloud_exadata_infrastructure_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cloud_exadata_infrastructure_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.create_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateCloudExadataInfrastructure" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cloud_exadata_infrastructure_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCloudVmCluster = struct
@@ -275,19 +280,20 @@ module CreateCloudVmCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cloud_vm_cluster_input) =
-    let input = Json_serializers.create_cloud_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.CreateCloudVmCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cloud_vm_cluster_input) -> [])
+      ~input_serializer:(fun (request : create_cloud_vm_cluster_input) ->
+        Json_serializers.create_cloud_vm_cluster_input_to_yojson request)
+      ~shape_name:"Odb.CreateCloudVmCluster" ~service
       ~output_deserializer:Json_deserializers.create_cloud_vm_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cloud_vm_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cloud_vm_cluster_input) =
-    let input = Json_serializers.create_cloud_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateCloudVmCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cloud_vm_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateOdbNetwork = struct
@@ -321,19 +327,20 @@ module CreateOdbNetwork = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_odb_network_input) =
-    let input = Json_serializers.create_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.CreateOdbNetwork"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_odb_network_input) -> [])
+      ~input_serializer:(fun (request : create_odb_network_input) ->
+        Json_serializers.create_odb_network_input_to_yojson request)
+      ~shape_name:"Odb.CreateOdbNetwork" ~service
       ~output_deserializer:Json_deserializers.create_odb_network_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_odb_network_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_odb_network_input) =
-    let input = Json_serializers.create_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateOdbNetwork" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_odb_network_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateOdbPeeringConnection = struct
@@ -367,19 +374,20 @@ module CreateOdbPeeringConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_odb_peering_connection_input) =
-    let input = Json_serializers.create_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.CreateOdbPeeringConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_odb_peering_connection_input) -> [])
+      ~input_serializer:(fun (request : create_odb_peering_connection_input) ->
+        Json_serializers.create_odb_peering_connection_input_to_yojson request)
+      ~shape_name:"Odb.CreateOdbPeeringConnection" ~service
       ~output_deserializer:Json_deserializers.create_odb_peering_connection_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_odb_peering_connection_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_odb_peering_connection_input) =
-    let input = Json_serializers.create_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.CreateOdbPeeringConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_odb_peering_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAutonomousDatabase = struct
@@ -413,19 +421,20 @@ module DeleteAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_autonomous_database_input) =
-    let input = Json_serializers.delete_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : delete_autonomous_database_input) ->
+        Json_serializers.delete_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.DeleteAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.delete_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_autonomous_database_input) =
-    let input = Json_serializers.delete_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAutonomousDatabaseBackup = struct
@@ -459,19 +468,20 @@ module DeleteAutonomousDatabaseBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_autonomous_database_backup_input) =
-    let input = Json_serializers.delete_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteAutonomousDatabaseBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_autonomous_database_backup_input) -> [])
+      ~input_serializer:(fun (request : delete_autonomous_database_backup_input) ->
+        Json_serializers.delete_autonomous_database_backup_input_to_yojson request)
+      ~shape_name:"Odb.DeleteAutonomousDatabaseBackup" ~service
       ~output_deserializer:Json_deserializers.delete_autonomous_database_backup_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_autonomous_database_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_autonomous_database_backup_input) =
-    let input = Json_serializers.delete_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteAutonomousDatabaseBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_autonomous_database_backup_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCloudAutonomousVmCluster = struct
@@ -502,19 +512,20 @@ module DeleteCloudAutonomousVmCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cloud_autonomous_vm_cluster_input) =
-    let input = Json_serializers.delete_cloud_autonomous_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteCloudAutonomousVmCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cloud_autonomous_vm_cluster_input) -> [])
+      ~input_serializer:(fun (request : delete_cloud_autonomous_vm_cluster_input) ->
+        Json_serializers.delete_cloud_autonomous_vm_cluster_input_to_yojson request)
+      ~shape_name:"Odb.DeleteCloudAutonomousVmCluster" ~service
       ~output_deserializer:Json_deserializers.delete_cloud_autonomous_vm_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_cloud_autonomous_vm_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cloud_autonomous_vm_cluster_input) =
-    let input = Json_serializers.delete_cloud_autonomous_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteCloudAutonomousVmCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_cloud_autonomous_vm_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCloudExadataInfrastructure = struct
@@ -548,19 +559,20 @@ module DeleteCloudExadataInfrastructure = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.delete_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteCloudExadataInfrastructure" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cloud_exadata_infrastructure_input) -> [])
+      ~input_serializer:(fun (request : delete_cloud_exadata_infrastructure_input) ->
+        Json_serializers.delete_cloud_exadata_infrastructure_input_to_yojson request)
+      ~shape_name:"Odb.DeleteCloudExadataInfrastructure" ~service
       ~output_deserializer:Json_deserializers.delete_cloud_exadata_infrastructure_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_cloud_exadata_infrastructure_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.delete_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteCloudExadataInfrastructure" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_cloud_exadata_infrastructure_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCloudVmCluster = struct
@@ -591,19 +603,20 @@ module DeleteCloudVmCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cloud_vm_cluster_input) =
-    let input = Json_serializers.delete_cloud_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.DeleteCloudVmCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cloud_vm_cluster_input) -> [])
+      ~input_serializer:(fun (request : delete_cloud_vm_cluster_input) ->
+        Json_serializers.delete_cloud_vm_cluster_input_to_yojson request)
+      ~shape_name:"Odb.DeleteCloudVmCluster" ~service
       ~output_deserializer:Json_deserializers.delete_cloud_vm_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_cloud_vm_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cloud_vm_cluster_input) =
-    let input = Json_serializers.delete_cloud_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteCloudVmCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_cloud_vm_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteOdbNetwork = struct
@@ -634,19 +647,20 @@ module DeleteOdbNetwork = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_odb_network_input) =
-    let input = Json_serializers.delete_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.DeleteOdbNetwork"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_odb_network_input) -> [])
+      ~input_serializer:(fun (request : delete_odb_network_input) ->
+        Json_serializers.delete_odb_network_input_to_yojson request)
+      ~shape_name:"Odb.DeleteOdbNetwork" ~service
       ~output_deserializer:Json_deserializers.delete_odb_network_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_odb_network_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_odb_network_input) =
-    let input = Json_serializers.delete_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteOdbNetwork" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_odb_network_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteOdbPeeringConnection = struct
@@ -677,19 +691,20 @@ module DeleteOdbPeeringConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_odb_peering_connection_input) =
-    let input = Json_serializers.delete_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteOdbPeeringConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_odb_peering_connection_input) -> [])
+      ~input_serializer:(fun (request : delete_odb_peering_connection_input) ->
+        Json_serializers.delete_odb_peering_connection_input_to_yojson request)
+      ~shape_name:"Odb.DeleteOdbPeeringConnection" ~service
       ~output_deserializer:Json_deserializers.delete_odb_peering_connection_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_odb_peering_connection_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_odb_peering_connection_input) =
-    let input = Json_serializers.delete_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DeleteOdbPeeringConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_odb_peering_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module FailoverAutonomousDatabase = struct
@@ -723,19 +738,20 @@ module FailoverAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : failover_autonomous_database_input) =
-    let input = Json_serializers.failover_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.FailoverAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : failover_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : failover_autonomous_database_input) ->
+        Json_serializers.failover_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.FailoverAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.failover_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : failover_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : failover_autonomous_database_input) =
-    let input = Json_serializers.failover_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.FailoverAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.failover_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAutonomousDatabase = struct
@@ -766,19 +782,20 @@ module GetAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_autonomous_database_input) =
-    let input = Json_serializers.get_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.GetAutonomousDatabase"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : get_autonomous_database_input) ->
+        Json_serializers.get_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.GetAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.get_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_autonomous_database_input) =
-    let input = Json_serializers.get_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAutonomousDatabaseBackup = struct
@@ -809,19 +826,20 @@ module GetAutonomousDatabaseBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_autonomous_database_backup_input) =
-    let input = Json_serializers.get_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.GetAutonomousDatabaseBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_autonomous_database_backup_input) -> [])
+      ~input_serializer:(fun (request : get_autonomous_database_backup_input) ->
+        Json_serializers.get_autonomous_database_backup_input_to_yojson request)
+      ~shape_name:"Odb.GetAutonomousDatabaseBackup" ~service
       ~output_deserializer:Json_deserializers.get_autonomous_database_backup_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_autonomous_database_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_autonomous_database_backup_input) =
-    let input = Json_serializers.get_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetAutonomousDatabaseBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_autonomous_database_backup_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAutonomousDatabaseWalletDetails = struct
@@ -852,21 +870,21 @@ module GetAutonomousDatabaseWalletDetails = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_autonomous_database_wallet_details_input) =
-    let input = Json_serializers.get_autonomous_database_wallet_details_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.GetAutonomousDatabaseWalletDetails" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_autonomous_database_wallet_details_input) -> [])
+      ~input_serializer:(fun (request : get_autonomous_database_wallet_details_input) ->
+        Json_serializers.get_autonomous_database_wallet_details_input_to_yojson request)
+      ~shape_name:"Odb.GetAutonomousDatabaseWalletDetails" ~service
       ~output_deserializer:
         Json_deserializers.get_autonomous_database_wallet_details_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_autonomous_database_wallet_details_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_autonomous_database_wallet_details_input) =
-    let input = Json_serializers.get_autonomous_database_wallet_details_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetAutonomousDatabaseWalletDetails" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_autonomous_database_wallet_details_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCloudAutonomousVmCluster = struct
@@ -897,19 +915,20 @@ module GetCloudAutonomousVmCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cloud_autonomous_vm_cluster_input) =
-    let input = Json_serializers.get_cloud_autonomous_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudAutonomousVmCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cloud_autonomous_vm_cluster_input) -> [])
+      ~input_serializer:(fun (request : get_cloud_autonomous_vm_cluster_input) ->
+        Json_serializers.get_cloud_autonomous_vm_cluster_input_to_yojson request)
+      ~shape_name:"Odb.GetCloudAutonomousVmCluster" ~service
       ~output_deserializer:Json_deserializers.get_cloud_autonomous_vm_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cloud_autonomous_vm_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cloud_autonomous_vm_cluster_input) =
-    let input = Json_serializers.get_cloud_autonomous_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudAutonomousVmCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cloud_autonomous_vm_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCloudExadataInfrastructure = struct
@@ -940,19 +959,20 @@ module GetCloudExadataInfrastructure = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.get_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudExadataInfrastructure" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cloud_exadata_infrastructure_input) -> [])
+      ~input_serializer:(fun (request : get_cloud_exadata_infrastructure_input) ->
+        Json_serializers.get_cloud_exadata_infrastructure_input_to_yojson request)
+      ~shape_name:"Odb.GetCloudExadataInfrastructure" ~service
       ~output_deserializer:Json_deserializers.get_cloud_exadata_infrastructure_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cloud_exadata_infrastructure_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.get_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudExadataInfrastructure" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cloud_exadata_infrastructure_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCloudExadataInfrastructureUnallocatedResources = struct
@@ -983,28 +1003,25 @@ module GetCloudExadataInfrastructureUnallocatedResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cloud_exadata_infrastructure_unallocated_resources_input) =
-    let input =
-      Json_serializers.get_cloud_exadata_infrastructure_unallocated_resources_input_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudExadataInfrastructureUnallocatedResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cloud_exadata_infrastructure_unallocated_resources_input) ->
+        [])
+      ~input_serializer:(fun
+          (request : get_cloud_exadata_infrastructure_unallocated_resources_input) ->
+        Json_serializers.get_cloud_exadata_infrastructure_unallocated_resources_input_to_yojson
+          request)
+      ~shape_name:"Odb.GetCloudExadataInfrastructureUnallocatedResources" ~service
       ~output_deserializer:
         Json_deserializers.get_cloud_exadata_infrastructure_unallocated_resources_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cloud_exadata_infrastructure_unallocated_resources_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : get_cloud_exadata_infrastructure_unallocated_resources_input) =
-    let input =
-      Json_serializers.get_cloud_exadata_infrastructure_unallocated_resources_input_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudExadataInfrastructureUnallocatedResources" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_cloud_exadata_infrastructure_unallocated_resources_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCloudVmCluster = struct
@@ -1035,19 +1052,20 @@ module GetCloudVmCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cloud_vm_cluster_input) =
-    let input = Json_serializers.get_cloud_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.GetCloudVmCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cloud_vm_cluster_input) -> [])
+      ~input_serializer:(fun (request : get_cloud_vm_cluster_input) ->
+        Json_serializers.get_cloud_vm_cluster_input_to_yojson request)
+      ~shape_name:"Odb.GetCloudVmCluster" ~service
       ~output_deserializer:Json_deserializers.get_cloud_vm_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cloud_vm_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cloud_vm_cluster_input) =
-    let input = Json_serializers.get_cloud_vm_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetCloudVmCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cloud_vm_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDbNode = struct
@@ -1078,17 +1096,19 @@ module GetDbNode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_db_node_input) -> [])
+      ~input_serializer:(fun (request : get_db_node_input) ->
+        Json_serializers.get_db_node_input_to_yojson request)
+      ~shape_name:"Odb.GetDbNode" ~service
+      ~output_deserializer:Json_deserializers.get_db_node_output_of_yojson ~error_deserializer
+
   let request context (request : get_db_node_input) =
-    let input = Json_serializers.get_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.GetDbNode" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_db_node_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_db_node_input) =
-    let input = Json_serializers.get_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetDbNode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_db_node_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDbServer = struct
@@ -1119,17 +1139,19 @@ module GetDbServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_db_server_input) -> [])
+      ~input_serializer:(fun (request : get_db_server_input) ->
+        Json_serializers.get_db_server_input_to_yojson request)
+      ~shape_name:"Odb.GetDbServer" ~service
+      ~output_deserializer:Json_deserializers.get_db_server_output_of_yojson ~error_deserializer
+
   let request context (request : get_db_server_input) =
-    let input = Json_serializers.get_db_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.GetDbServer" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_db_server_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_db_server_input) =
-    let input = Json_serializers.get_db_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetDbServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_db_server_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOdbNetwork = struct
@@ -1160,17 +1182,19 @@ module GetOdbNetwork = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_odb_network_input) -> [])
+      ~input_serializer:(fun (request : get_odb_network_input) ->
+        Json_serializers.get_odb_network_input_to_yojson request)
+      ~shape_name:"Odb.GetOdbNetwork" ~service
+      ~output_deserializer:Json_deserializers.get_odb_network_output_of_yojson ~error_deserializer
+
   let request context (request : get_odb_network_input) =
-    let input = Json_serializers.get_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.GetOdbNetwork" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_odb_network_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_odb_network_input) =
-    let input = Json_serializers.get_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetOdbNetwork" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_odb_network_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOdbPeeringConnection = struct
@@ -1201,19 +1225,20 @@ module GetOdbPeeringConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_odb_peering_connection_input) =
-    let input = Json_serializers.get_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.GetOdbPeeringConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_odb_peering_connection_input) -> [])
+      ~input_serializer:(fun (request : get_odb_peering_connection_input) ->
+        Json_serializers.get_odb_peering_connection_input_to_yojson request)
+      ~shape_name:"Odb.GetOdbPeeringConnection" ~service
       ~output_deserializer:Json_deserializers.get_odb_peering_connection_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_odb_peering_connection_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_odb_peering_connection_input) =
-    let input = Json_serializers.get_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetOdbPeeringConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_odb_peering_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousDatabaseBackups = struct
@@ -1244,19 +1269,20 @@ module ListAutonomousDatabaseBackups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_database_backups_input) =
-    let input = Json_serializers.list_autonomous_database_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseBackups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_database_backups_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_database_backups_input) ->
+        Json_serializers.list_autonomous_database_backups_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousDatabaseBackups" ~service
       ~output_deserializer:Json_deserializers.list_autonomous_database_backups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_database_backups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_database_backups_input) =
-    let input = Json_serializers.list_autonomous_database_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseBackups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_autonomous_database_backups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousDatabaseClones = struct
@@ -1287,19 +1313,20 @@ module ListAutonomousDatabaseClones = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_database_clones_input) =
-    let input = Json_serializers.list_autonomous_database_clones_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseClones" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_database_clones_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_database_clones_input) ->
+        Json_serializers.list_autonomous_database_clones_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousDatabaseClones" ~service
       ~output_deserializer:Json_deserializers.list_autonomous_database_clones_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_database_clones_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_database_clones_input) =
-    let input = Json_serializers.list_autonomous_database_clones_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseClones" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_autonomous_database_clones_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousDatabasePeers = struct
@@ -1330,19 +1357,20 @@ module ListAutonomousDatabasePeers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_database_peers_input) =
-    let input = Json_serializers.list_autonomous_database_peers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabasePeers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_database_peers_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_database_peers_input) ->
+        Json_serializers.list_autonomous_database_peers_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousDatabasePeers" ~service
       ~output_deserializer:Json_deserializers.list_autonomous_database_peers_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_database_peers_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_database_peers_input) =
-    let input = Json_serializers.list_autonomous_database_peers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabasePeers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_autonomous_database_peers_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousDatabases = struct
@@ -1369,19 +1397,20 @@ module ListAutonomousDatabases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_databases_input) =
-    let input = Json_serializers.list_autonomous_databases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabases" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_databases_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_databases_input) ->
+        Json_serializers.list_autonomous_databases_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousDatabases" ~service
       ~output_deserializer:Json_deserializers.list_autonomous_databases_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_databases_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_databases_input) =
-    let input = Json_serializers.list_autonomous_databases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_autonomous_databases_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousVirtualMachines = struct
@@ -1412,19 +1441,20 @@ module ListAutonomousVirtualMachines = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_virtual_machines_input) =
-    let input = Json_serializers.list_autonomous_virtual_machines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousVirtualMachines" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_virtual_machines_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_virtual_machines_input) ->
+        Json_serializers.list_autonomous_virtual_machines_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousVirtualMachines" ~service
       ~output_deserializer:Json_deserializers.list_autonomous_virtual_machines_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_virtual_machines_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_virtual_machines_input) =
-    let input = Json_serializers.list_autonomous_virtual_machines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousVirtualMachines" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_autonomous_virtual_machines_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCloudAutonomousVmClusters = struct
@@ -1455,19 +1485,20 @@ module ListCloudAutonomousVmClusters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cloud_autonomous_vm_clusters_input) =
-    let input = Json_serializers.list_cloud_autonomous_vm_clusters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListCloudAutonomousVmClusters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cloud_autonomous_vm_clusters_input) -> [])
+      ~input_serializer:(fun (request : list_cloud_autonomous_vm_clusters_input) ->
+        Json_serializers.list_cloud_autonomous_vm_clusters_input_to_yojson request)
+      ~shape_name:"Odb.ListCloudAutonomousVmClusters" ~service
       ~output_deserializer:Json_deserializers.list_cloud_autonomous_vm_clusters_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cloud_autonomous_vm_clusters_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cloud_autonomous_vm_clusters_input) =
-    let input = Json_serializers.list_cloud_autonomous_vm_clusters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListCloudAutonomousVmClusters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cloud_autonomous_vm_clusters_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCloudExadataInfrastructures = struct
@@ -1494,19 +1525,20 @@ module ListCloudExadataInfrastructures = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cloud_exadata_infrastructures_input) =
-    let input = Json_serializers.list_cloud_exadata_infrastructures_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListCloudExadataInfrastructures" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cloud_exadata_infrastructures_input) -> [])
+      ~input_serializer:(fun (request : list_cloud_exadata_infrastructures_input) ->
+        Json_serializers.list_cloud_exadata_infrastructures_input_to_yojson request)
+      ~shape_name:"Odb.ListCloudExadataInfrastructures" ~service
       ~output_deserializer:Json_deserializers.list_cloud_exadata_infrastructures_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cloud_exadata_infrastructures_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cloud_exadata_infrastructures_input) =
-    let input = Json_serializers.list_cloud_exadata_infrastructures_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListCloudExadataInfrastructures" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cloud_exadata_infrastructures_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCloudVmClusters = struct
@@ -1537,19 +1569,20 @@ module ListCloudVmClusters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cloud_vm_clusters_input) =
-    let input = Json_serializers.list_cloud_vm_clusters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListCloudVmClusters"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cloud_vm_clusters_input) -> [])
+      ~input_serializer:(fun (request : list_cloud_vm_clusters_input) ->
+        Json_serializers.list_cloud_vm_clusters_input_to_yojson request)
+      ~shape_name:"Odb.ListCloudVmClusters" ~service
       ~output_deserializer:Json_deserializers.list_cloud_vm_clusters_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cloud_vm_clusters_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cloud_vm_clusters_input) =
-    let input = Json_serializers.list_cloud_vm_clusters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListCloudVmClusters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cloud_vm_clusters_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbNodes = struct
@@ -1580,17 +1613,19 @@ module ListDbNodes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_nodes_input) -> [])
+      ~input_serializer:(fun (request : list_db_nodes_input) ->
+        Json_serializers.list_db_nodes_input_to_yojson request)
+      ~shape_name:"Odb.ListDbNodes" ~service
+      ~output_deserializer:Json_deserializers.list_db_nodes_output_of_yojson ~error_deserializer
+
   let request context (request : list_db_nodes_input) =
-    let input = Json_serializers.list_db_nodes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListDbNodes" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_db_nodes_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_db_nodes_input) =
-    let input = Json_serializers.list_db_nodes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListDbNodes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_nodes_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbServers = struct
@@ -1621,17 +1656,19 @@ module ListDbServers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_servers_input) -> [])
+      ~input_serializer:(fun (request : list_db_servers_input) ->
+        Json_serializers.list_db_servers_input_to_yojson request)
+      ~shape_name:"Odb.ListDbServers" ~service
+      ~output_deserializer:Json_deserializers.list_db_servers_output_of_yojson ~error_deserializer
+
   let request context (request : list_db_servers_input) =
-    let input = Json_serializers.list_db_servers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListDbServers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_db_servers_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_db_servers_input) =
-    let input = Json_serializers.list_db_servers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListDbServers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_servers_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOdbNetworks = struct
@@ -1658,17 +1695,19 @@ module ListOdbNetworks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_odb_networks_input) =
-    let input = Json_serializers.list_odb_networks_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListOdbNetworks"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_odb_networks_input) -> [])
+      ~input_serializer:(fun (request : list_odb_networks_input) ->
+        Json_serializers.list_odb_networks_input_to_yojson request)
+      ~shape_name:"Odb.ListOdbNetworks" ~service
       ~output_deserializer:Json_deserializers.list_odb_networks_output_of_yojson ~error_deserializer
 
+  let request context (request : list_odb_networks_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_odb_networks_input) =
-    let input = Json_serializers.list_odb_networks_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListOdbNetworks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_odb_networks_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOdbPeeringConnections = struct
@@ -1699,19 +1738,20 @@ module ListOdbPeeringConnections = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_odb_peering_connections_input) =
-    let input = Json_serializers.list_odb_peering_connections_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListOdbPeeringConnections" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_odb_peering_connections_input) -> [])
+      ~input_serializer:(fun (request : list_odb_peering_connections_input) ->
+        Json_serializers.list_odb_peering_connections_input_to_yojson request)
+      ~shape_name:"Odb.ListOdbPeeringConnections" ~service
       ~output_deserializer:Json_deserializers.list_odb_peering_connections_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_odb_peering_connections_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_odb_peering_connections_input) =
-    let input = Json_serializers.list_odb_peering_connections_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListOdbPeeringConnections" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_odb_peering_connections_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AcceptMarketplaceRegistration = struct
@@ -1741,19 +1781,20 @@ module AcceptMarketplaceRegistration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_marketplace_registration_input) =
-    let input = Json_serializers.accept_marketplace_registration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.AcceptMarketplaceRegistration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_marketplace_registration_input) -> [])
+      ~input_serializer:(fun (request : accept_marketplace_registration_input) ->
+        Json_serializers.accept_marketplace_registration_input_to_yojson request)
+      ~shape_name:"Odb.AcceptMarketplaceRegistration" ~service
       ~output_deserializer:Json_deserializers.accept_marketplace_registration_output_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_marketplace_registration_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_marketplace_registration_input) =
-    let input = Json_serializers.accept_marketplace_registration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.AcceptMarketplaceRegistration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.accept_marketplace_registration_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateIamRoleToResource = struct
@@ -1787,19 +1828,20 @@ module AssociateIamRoleToResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_iam_role_to_resource_input) =
-    let input = Json_serializers.associate_iam_role_to_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.AssociateIamRoleToResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_iam_role_to_resource_input) -> [])
+      ~input_serializer:(fun (request : associate_iam_role_to_resource_input) ->
+        Json_serializers.associate_iam_role_to_resource_input_to_yojson request)
+      ~shape_name:"Odb.AssociateIamRoleToResource" ~service
       ~output_deserializer:Json_deserializers.associate_iam_role_to_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_iam_role_to_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_iam_role_to_resource_input) =
-    let input = Json_serializers.associate_iam_role_to_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.AssociateIamRoleToResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_iam_role_to_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateIamRoleFromResource = struct
@@ -1833,19 +1875,20 @@ module DisassociateIamRoleFromResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_iam_role_from_resource_input) =
-    let input = Json_serializers.disassociate_iam_role_from_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.DisassociateIamRoleFromResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_iam_role_from_resource_input) -> [])
+      ~input_serializer:(fun (request : disassociate_iam_role_from_resource_input) ->
+        Json_serializers.disassociate_iam_role_from_resource_input_to_yojson request)
+      ~shape_name:"Odb.DisassociateIamRoleFromResource" ~service
       ~output_deserializer:Json_deserializers.disassociate_iam_role_from_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_iam_role_from_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_iam_role_from_resource_input) =
-    let input = Json_serializers.disassociate_iam_role_from_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.DisassociateIamRoleFromResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_iam_role_from_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOciOnboardingStatus = struct
@@ -1872,19 +1915,20 @@ module GetOciOnboardingStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_oci_onboarding_status_input) =
-    let input = Json_serializers.get_oci_onboarding_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.GetOciOnboardingStatus"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_oci_onboarding_status_input) -> [])
+      ~input_serializer:(fun (request : get_oci_onboarding_status_input) ->
+        Json_serializers.get_oci_onboarding_status_input_to_yojson request)
+      ~shape_name:"Odb.GetOciOnboardingStatus" ~service
       ~output_deserializer:Json_deserializers.get_oci_onboarding_status_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_oci_onboarding_status_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_oci_onboarding_status_input) =
-    let input = Json_serializers.get_oci_onboarding_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.GetOciOnboardingStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_oci_onboarding_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module InitializeService = struct
@@ -1911,19 +1955,20 @@ module InitializeService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : initialize_service_input) =
-    let input = Json_serializers.initialize_service_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.InitializeService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : initialize_service_input) -> [])
+      ~input_serializer:(fun (request : initialize_service_input) ->
+        Json_serializers.initialize_service_input_to_yojson request)
+      ~shape_name:"Odb.InitializeService" ~service
       ~output_deserializer:Json_deserializers.initialize_service_output_of_yojson
       ~error_deserializer
 
+  let request context (request : initialize_service_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : initialize_service_input) =
-    let input = Json_serializers.initialize_service_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.InitializeService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.initialize_service_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousDatabaseCharacterSets = struct
@@ -1950,21 +1995,21 @@ module ListAutonomousDatabaseCharacterSets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_database_character_sets_input) =
-    let input = Json_serializers.list_autonomous_database_character_sets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseCharacterSets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_database_character_sets_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_database_character_sets_input) ->
+        Json_serializers.list_autonomous_database_character_sets_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousDatabaseCharacterSets" ~service
       ~output_deserializer:
         Json_deserializers.list_autonomous_database_character_sets_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_database_character_sets_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_database_character_sets_input) =
-    let input = Json_serializers.list_autonomous_database_character_sets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseCharacterSets" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_autonomous_database_character_sets_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutonomousDatabaseVersions = struct
@@ -1991,19 +2036,20 @@ module ListAutonomousDatabaseVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_autonomous_database_versions_input) =
-    let input = Json_serializers.list_autonomous_database_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_autonomous_database_versions_input) -> [])
+      ~input_serializer:(fun (request : list_autonomous_database_versions_input) ->
+        Json_serializers.list_autonomous_database_versions_input_to_yojson request)
+      ~shape_name:"Odb.ListAutonomousDatabaseVersions" ~service
       ~output_deserializer:Json_deserializers.list_autonomous_database_versions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_autonomous_database_versions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_autonomous_database_versions_input) =
-    let input = Json_serializers.list_autonomous_database_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListAutonomousDatabaseVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_autonomous_database_versions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbSystemShapes = struct
@@ -2030,19 +2076,20 @@ module ListDbSystemShapes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_db_system_shapes_input) =
-    let input = Json_serializers.list_db_system_shapes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListDbSystemShapes"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_system_shapes_input) -> [])
+      ~input_serializer:(fun (request : list_db_system_shapes_input) ->
+        Json_serializers.list_db_system_shapes_input_to_yojson request)
+      ~shape_name:"Odb.ListDbSystemShapes" ~service
       ~output_deserializer:Json_deserializers.list_db_system_shapes_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_db_system_shapes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_db_system_shapes_input) =
-    let input = Json_serializers.list_db_system_shapes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListDbSystemShapes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_system_shapes_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListGiVersions = struct
@@ -2069,17 +2116,19 @@ module ListGiVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_gi_versions_input) =
-    let input = Json_serializers.list_gi_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListGiVersions"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_gi_versions_input) -> [])
+      ~input_serializer:(fun (request : list_gi_versions_input) ->
+        Json_serializers.list_gi_versions_input_to_yojson request)
+      ~shape_name:"Odb.ListGiVersions" ~service
       ~output_deserializer:Json_deserializers.list_gi_versions_output_of_yojson ~error_deserializer
 
+  let request context (request : list_gi_versions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_gi_versions_input) =
-    let input = Json_serializers.list_gi_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListGiVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_gi_versions_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSystemVersions = struct
@@ -2110,19 +2159,20 @@ module ListSystemVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_system_versions_input) =
-    let input = Json_serializers.list_system_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListSystemVersions"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_system_versions_input) -> [])
+      ~input_serializer:(fun (request : list_system_versions_input) ->
+        Json_serializers.list_system_versions_input_to_yojson request)
+      ~shape_name:"Odb.ListSystemVersions" ~service
       ~output_deserializer:Json_deserializers.list_system_versions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_system_versions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_system_versions_input) =
-    let input = Json_serializers.list_system_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListSystemVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_system_versions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -2140,19 +2190,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.ListTagsForResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"Odb.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootAutonomousDatabase = struct
@@ -2186,19 +2237,20 @@ module RebootAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reboot_autonomous_database_input) =
-    let input = Json_serializers.reboot_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.RebootAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : reboot_autonomous_database_input) ->
+        Json_serializers.reboot_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.RebootAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.reboot_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : reboot_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_autonomous_database_input) =
-    let input = Json_serializers.reboot_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.RebootAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootDbNode = struct
@@ -2229,17 +2281,19 @@ module RebootDbNode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_db_node_input) -> [])
+      ~input_serializer:(fun (request : reboot_db_node_input) ->
+        Json_serializers.reboot_db_node_input_to_yojson request)
+      ~shape_name:"Odb.RebootDbNode" ~service
+      ~output_deserializer:Json_deserializers.reboot_db_node_output_of_yojson ~error_deserializer
+
   let request context (request : reboot_db_node_input) =
-    let input = Json_serializers.reboot_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.RebootDbNode" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.reboot_db_node_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : reboot_db_node_input) =
-    let input = Json_serializers.reboot_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.RebootDbNode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_db_node_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreAutonomousDatabase = struct
@@ -2273,19 +2327,20 @@ module RestoreAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_autonomous_database_input) =
-    let input = Json_serializers.restore_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.RestoreAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : restore_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : restore_autonomous_database_input) ->
+        Json_serializers.restore_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.RestoreAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.restore_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : restore_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_autonomous_database_input) =
-    let input = Json_serializers.restore_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.RestoreAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ShrinkAutonomousDatabase = struct
@@ -2319,19 +2374,20 @@ module ShrinkAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : shrink_autonomous_database_input) =
-    let input = Json_serializers.shrink_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.ShrinkAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : shrink_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : shrink_autonomous_database_input) ->
+        Json_serializers.shrink_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.ShrinkAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.shrink_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : shrink_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : shrink_autonomous_database_input) =
-    let input = Json_serializers.shrink_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.ShrinkAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.shrink_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartAutonomousDatabase = struct
@@ -2365,19 +2421,20 @@ module StartAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_autonomous_database_input) =
-    let input = Json_serializers.start_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.StartAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : start_autonomous_database_input) ->
+        Json_serializers.start_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.StartAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.start_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : start_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_autonomous_database_input) =
-    let input = Json_serializers.start_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.StartAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartDbNode = struct
@@ -2408,17 +2465,19 @@ module StartDbNode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_db_node_input) -> [])
+      ~input_serializer:(fun (request : start_db_node_input) ->
+        Json_serializers.start_db_node_input_to_yojson request)
+      ~shape_name:"Odb.StartDbNode" ~service
+      ~output_deserializer:Json_deserializers.start_db_node_output_of_yojson ~error_deserializer
+
   let request context (request : start_db_node_input) =
-    let input = Json_serializers.start_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.StartDbNode" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_db_node_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : start_db_node_input) =
-    let input = Json_serializers.start_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.StartDbNode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_db_node_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAutonomousDatabase = struct
@@ -2452,19 +2511,20 @@ module StopAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_autonomous_database_input) =
-    let input = Json_serializers.stop_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.StopAutonomousDatabase"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : stop_autonomous_database_input) ->
+        Json_serializers.stop_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.StopAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.stop_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_autonomous_database_input) =
-    let input = Json_serializers.stop_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.StopAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopDbNode = struct
@@ -2495,17 +2555,19 @@ module StopDbNode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_db_node_input) -> [])
+      ~input_serializer:(fun (request : stop_db_node_input) ->
+        Json_serializers.stop_db_node_input_to_yojson request)
+      ~shape_name:"Odb.StopDbNode" ~service
+      ~output_deserializer:Json_deserializers.stop_db_node_output_of_yojson ~error_deserializer
+
   let request context (request : stop_db_node_input) =
-    let input = Json_serializers.stop_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.StopDbNode" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_db_node_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : stop_db_node_input) =
-    let input = Json_serializers.stop_db_node_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.StopDbNode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_db_node_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SwitchoverAutonomousDatabase = struct
@@ -2539,19 +2601,20 @@ module SwitchoverAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : switchover_autonomous_database_input) =
-    let input = Json_serializers.switchover_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.SwitchoverAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : switchover_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : switchover_autonomous_database_input) ->
+        Json_serializers.switchover_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.SwitchoverAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.switchover_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : switchover_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : switchover_autonomous_database_input) =
-    let input = Json_serializers.switchover_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.SwitchoverAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.switchover_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2573,17 +2636,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"Odb.TagResource" ~service
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+
   let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2601,17 +2666,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"Odb.UntagResource" ~service
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+
   let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAutonomousDatabase = struct
@@ -2645,19 +2712,20 @@ module UpdateAutonomousDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_autonomous_database_input) =
-    let input = Json_serializers.update_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateAutonomousDatabase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_autonomous_database_input) -> [])
+      ~input_serializer:(fun (request : update_autonomous_database_input) ->
+        Json_serializers.update_autonomous_database_input_to_yojson request)
+      ~shape_name:"Odb.UpdateAutonomousDatabase" ~service
       ~output_deserializer:Json_deserializers.update_autonomous_database_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_autonomous_database_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_autonomous_database_input) =
-    let input = Json_serializers.update_autonomous_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateAutonomousDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_autonomous_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAutonomousDatabaseBackup = struct
@@ -2691,19 +2759,20 @@ module UpdateAutonomousDatabaseBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_autonomous_database_backup_input) =
-    let input = Json_serializers.update_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateAutonomousDatabaseBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_autonomous_database_backup_input) -> [])
+      ~input_serializer:(fun (request : update_autonomous_database_backup_input) ->
+        Json_serializers.update_autonomous_database_backup_input_to_yojson request)
+      ~shape_name:"Odb.UpdateAutonomousDatabaseBackup" ~service
       ~output_deserializer:Json_deserializers.update_autonomous_database_backup_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_autonomous_database_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_autonomous_database_backup_input) =
-    let input = Json_serializers.update_autonomous_database_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateAutonomousDatabaseBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_autonomous_database_backup_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCloudExadataInfrastructure = struct
@@ -2737,19 +2806,20 @@ module UpdateCloudExadataInfrastructure = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.update_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateCloudExadataInfrastructure" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cloud_exadata_infrastructure_input) -> [])
+      ~input_serializer:(fun (request : update_cloud_exadata_infrastructure_input) ->
+        Json_serializers.update_cloud_exadata_infrastructure_input_to_yojson request)
+      ~shape_name:"Odb.UpdateCloudExadataInfrastructure" ~service
       ~output_deserializer:Json_deserializers.update_cloud_exadata_infrastructure_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_cloud_exadata_infrastructure_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cloud_exadata_infrastructure_input) =
-    let input = Json_serializers.update_cloud_exadata_infrastructure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateCloudExadataInfrastructure" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cloud_exadata_infrastructure_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateOdbNetwork = struct
@@ -2783,19 +2853,20 @@ module UpdateOdbNetwork = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_odb_network_input) =
-    let input = Json_serializers.update_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Odb.UpdateOdbNetwork"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_odb_network_input) -> [])
+      ~input_serializer:(fun (request : update_odb_network_input) ->
+        Json_serializers.update_odb_network_input_to_yojson request)
+      ~shape_name:"Odb.UpdateOdbNetwork" ~service
       ~output_deserializer:Json_deserializers.update_odb_network_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_odb_network_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_odb_network_input) =
-    let input = Json_serializers.update_odb_network_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateOdbNetwork" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_odb_network_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateOdbPeeringConnection = struct
@@ -2829,17 +2900,18 @@ module UpdateOdbPeeringConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_odb_peering_connection_input) =
-    let input = Json_serializers.update_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateOdbPeeringConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_odb_peering_connection_input) -> [])
+      ~input_serializer:(fun (request : update_odb_peering_connection_input) ->
+        Json_serializers.update_odb_peering_connection_input_to_yojson request)
+      ~shape_name:"Odb.UpdateOdbPeeringConnection" ~service
       ~output_deserializer:Json_deserializers.update_odb_peering_connection_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_odb_peering_connection_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_odb_peering_connection_input) =
-    let input = Json_serializers.update_odb_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Odb.UpdateOdbPeeringConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_odb_peering_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

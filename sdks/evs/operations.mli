@@ -7,6 +7,15 @@ module GetVersions : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( get_versions_request,
+      get_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_versions_request ->
@@ -37,6 +46,14 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -64,6 +81,17 @@ module TagResource : sig
     | `TagPolicyException of tag_policy_exception
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `TagPolicyException of tag_policy_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -104,6 +132,15 @@ module UntagResource : sig
     | `TagPolicyException of tag_policy_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagPolicyException of tag_policy_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -134,6 +171,16 @@ module AssociateEipToVlan : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( associate_eip_to_vlan_request,
+      associate_eip_to_vlan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -168,6 +215,16 @@ module CreateEntitlement : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_entitlement_request,
+      create_entitlement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_entitlement_request ->
@@ -197,6 +254,13 @@ end
 module CreateEnvironment : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] -> string
+
+  val operation :
+    ( create_environment_request,
+      create_environment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -245,6 +309,16 @@ module CreateEnvironmentConnector : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_environment_connector_request,
+      create_environment_connector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_environment_connector_request ->
@@ -280,6 +354,15 @@ module CreateEnvironmentHost : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_environment_host_request,
+      create_environment_host_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -323,6 +406,16 @@ module DeleteEntitlement : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_entitlement_request,
+      delete_entitlement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_entitlement_request ->
@@ -354,6 +447,15 @@ module DeleteEnvironment : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_environment_request,
+      delete_environment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -390,6 +492,16 @@ module DeleteEnvironmentConnector : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_environment_connector_request,
+      delete_environment_connector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_environment_connector_request ->
@@ -422,6 +534,15 @@ module DeleteEnvironmentHost : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_environment_host_request,
+      delete_environment_host_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -456,6 +577,16 @@ module DisassociateEipFromVlan : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( disassociate_eip_from_vlan_request,
+      disassociate_eip_from_vlan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_eip_from_vlan_request ->
@@ -488,6 +619,16 @@ module GetDepotUrl : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_depot_url_request,
+      get_depot_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -524,6 +665,15 @@ module GetEnvironment : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_environment_request,
+      get_environment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_environment_request ->
@@ -551,6 +701,15 @@ module ListEnvironmentConnectors : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_environment_connectors_request,
+      list_environment_connectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -582,6 +741,15 @@ module ListEnvironmentHosts : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_environment_hosts_request,
+      list_environment_hosts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_environment_hosts_request ->
@@ -610,6 +778,15 @@ module ListEnvironmentVlans : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_environment_vlans_request,
+      list_environment_vlans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_environment_vlans_request ->
@@ -634,6 +811,13 @@ end
 module ListEnvironments : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] -> string
+
+  val operation :
+    ( list_environments_request,
+      list_environments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -660,6 +844,15 @@ module ListVmEntitlements : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_vm_entitlements_request,
+      list_vm_entitlements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -692,6 +885,16 @@ module UpdateEnvironmentConnector : sig
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_environment_connector_request,
+      update_environment_connector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

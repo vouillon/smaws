@@ -16,17 +16,19 @@ module CloseTunnel = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : close_tunnel_request) =
-    let input = Json_serializers.close_tunnel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.CloseTunnel" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : close_tunnel_request) -> [])
+      ~input_serializer:(fun (request : close_tunnel_request) ->
+        Json_serializers.close_tunnel_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.CloseTunnel" ~service
       ~output_deserializer:Json_deserializers.close_tunnel_response_of_yojson ~error_deserializer
 
+  let request context (request : close_tunnel_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : close_tunnel_request) =
-    let input = Json_serializers.close_tunnel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.CloseTunnel" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.close_tunnel_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTunnel = struct
@@ -44,17 +46,19 @@ module DescribeTunnel = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_tunnel_request) =
-    let input = Json_serializers.describe_tunnel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.DescribeTunnel" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_tunnel_request) -> [])
+      ~input_serializer:(fun (request : describe_tunnel_request) ->
+        Json_serializers.describe_tunnel_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.DescribeTunnel" ~service
       ~output_deserializer:Json_deserializers.describe_tunnel_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_tunnel_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_tunnel_request) =
-    let input = Json_serializers.describe_tunnel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.DescribeTunnel" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_tunnel_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -72,19 +76,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTunnels = struct
@@ -95,17 +100,19 @@ module ListTunnels = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tunnels_request) =
-    let input = Json_serializers.list_tunnels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.ListTunnels" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tunnels_request) -> [])
+      ~input_serializer:(fun (request : list_tunnels_request) ->
+        Json_serializers.list_tunnels_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.ListTunnels" ~service
       ~output_deserializer:Json_deserializers.list_tunnels_response_of_yojson ~error_deserializer
 
+  let request context (request : list_tunnels_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tunnels_request) =
-    let input = Json_serializers.list_tunnels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.ListTunnels" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tunnels_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module OpenTunnel = struct
@@ -122,17 +129,19 @@ module OpenTunnel = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : open_tunnel_request) =
-    let input = Json_serializers.open_tunnel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.OpenTunnel" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : open_tunnel_request) -> [])
+      ~input_serializer:(fun (request : open_tunnel_request) ->
+        Json_serializers.open_tunnel_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.OpenTunnel" ~service
       ~output_deserializer:Json_deserializers.open_tunnel_response_of_yojson ~error_deserializer
 
+  let request context (request : open_tunnel_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : open_tunnel_request) =
-    let input = Json_serializers.open_tunnel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.OpenTunnel" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.open_tunnel_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RotateTunnelAccessToken = struct
@@ -150,19 +159,20 @@ module RotateTunnelAccessToken = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : rotate_tunnel_access_token_request) =
-    let input = Json_serializers.rotate_tunnel_access_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.RotateTunnelAccessToken" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : rotate_tunnel_access_token_request) -> [])
+      ~input_serializer:(fun (request : rotate_tunnel_access_token_request) ->
+        Json_serializers.rotate_tunnel_access_token_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.RotateTunnelAccessToken" ~service
       ~output_deserializer:Json_deserializers.rotate_tunnel_access_token_response_of_yojson
       ~error_deserializer
 
+  let request context (request : rotate_tunnel_access_token_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : rotate_tunnel_access_token_request) =
-    let input = Json_serializers.rotate_tunnel_access_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.RotateTunnelAccessToken" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.rotate_tunnel_access_token_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -180,17 +190,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -208,15 +220,17 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"IoTSecuredTunneling.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"IoTSecuredTunneling.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

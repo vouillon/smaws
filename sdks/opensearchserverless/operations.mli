@@ -7,6 +7,15 @@ module BatchGetCollection : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( batch_get_collection_request,
+      batch_get_collection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_collection_request ->
@@ -38,6 +47,15 @@ module BatchGetCollectionGroup : sig
     | `InternalServerException of internal_server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( batch_get_collection_group_request,
+      batch_get_collection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -71,6 +89,15 @@ module BatchGetEffectiveLifecyclePolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( batch_get_effective_lifecycle_policy_request,
+      batch_get_effective_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_effective_lifecycle_policy_request ->
@@ -103,6 +130,15 @@ module BatchGetLifecyclePolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( batch_get_lifecycle_policy_request,
+      batch_get_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_lifecycle_policy_request ->
@@ -134,6 +170,15 @@ module BatchGetVpcEndpoint : sig
     | `InternalServerException of internal_server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( batch_get_vpc_endpoint_request,
+      batch_get_vpc_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -168,6 +213,17 @@ module CreateLifecyclePolicy : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_lifecycle_policy_request,
+      create_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -207,6 +263,17 @@ module CreateSecurityPolicy : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_security_policy_request,
+      create_security_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -248,6 +315,15 @@ module GetAccountSettings : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_account_settings_request,
+      get_account_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_account_settings_request ->
@@ -273,6 +349,14 @@ module GetPoliciesStats : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerException of internal_server_exception ] ->
     string
+
+  val operation :
+    ( get_policies_stats_request,
+      get_policies_stats_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerException of internal_server_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -301,6 +385,16 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -337,6 +431,18 @@ module TagResource : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -377,6 +483,17 @@ module UntagResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -413,6 +530,16 @@ module UpdateAccountSettings : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_account_settings_request,
+      update_account_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_account_settings_request ->
@@ -447,6 +574,16 @@ module UpdateVpcEndpoint : sig
     | `InternalServerException of internal_server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_vpc_endpoint_request,
+      update_vpc_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -484,6 +621,17 @@ module CreateAccessPolicy : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_access_policy_request,
+      create_access_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -524,6 +672,17 @@ module DeleteAccessPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_access_policy_request,
+      delete_access_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_access_policy_request ->
@@ -560,6 +719,16 @@ module GetAccessPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_access_policy_request,
+      get_access_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_access_policy_request ->
@@ -593,6 +762,15 @@ module ListAccessPolicies : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_access_policies_request,
+      list_access_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_access_policies_request ->
@@ -622,6 +800,17 @@ module UpdateAccessPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_access_policy_request,
+      update_access_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -663,6 +852,18 @@ module CreateCollection : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_collection_request,
+      create_collection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `OcuLimitExceededException of ocu_limit_exceeded_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_collection_request ->
@@ -702,6 +903,17 @@ module DeleteCollection : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_collection_request,
+      delete_collection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_collection_request ->
@@ -737,6 +949,15 @@ module ListCollections : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_collections_request,
+      list_collections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_collections_request ->
@@ -771,6 +992,16 @@ module UpdateCollection : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_collection_request,
+      update_collection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_collection_request ->
@@ -804,6 +1035,17 @@ module CreateCollectionGroup : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_collection_group_request,
+      create_collection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -845,6 +1087,17 @@ module DeleteCollectionGroup : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_collection_group_request,
+      delete_collection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_collection_group_request ->
@@ -881,6 +1134,15 @@ module ListCollectionGroups : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_collection_groups_request,
+      list_collection_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_collection_groups_request ->
@@ -913,6 +1175,17 @@ module UpdateCollectionGroup : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_collection_group_request,
+      update_collection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -949,6 +1222,17 @@ module CreateIndex : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_index_request,
+      create_index_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -988,6 +1272,16 @@ module DeleteIndex : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_index_request,
+      delete_index_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_index_request ->
@@ -1024,6 +1318,16 @@ module GetIndex : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_index_request,
+      get_index_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_index_request ->
@@ -1059,6 +1363,16 @@ module UpdateIndex : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_index_request,
+      update_index_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1099,6 +1413,17 @@ module DeleteLifecyclePolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_lifecycle_policy_request,
+      delete_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_lifecycle_policy_request ->
@@ -1134,6 +1459,15 @@ module ListLifecyclePolicies : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_lifecycle_policies_request,
+      list_lifecycle_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_lifecycle_policies_request ->
@@ -1167,6 +1501,18 @@ module UpdateLifecyclePolicy : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_lifecycle_policy_request,
+      update_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1209,6 +1555,17 @@ module CreateSecurityConfig : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_security_config_request,
+      create_security_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_security_config_request ->
@@ -1246,6 +1603,17 @@ module DeleteSecurityConfig : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_security_config_request,
+      delete_security_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_security_config_request ->
@@ -1282,6 +1650,16 @@ module GetSecurityConfig : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_security_config_request,
+      get_security_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_security_config_request ->
@@ -1316,6 +1694,15 @@ module ListSecurityConfigs : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_security_configs_request,
+      list_security_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_security_configs_request ->
@@ -1349,6 +1736,17 @@ module UpdateSecurityConfig : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_security_config_request,
+      update_security_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1389,6 +1787,17 @@ module DeleteSecurityPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_security_policy_request,
+      delete_security_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_security_policy_request ->
@@ -1421,6 +1830,16 @@ module GetSecurityPolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_security_policy_request,
+      get_security_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1458,6 +1877,15 @@ module ListSecurityPolicies : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_security_policies_request,
+      list_security_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_security_policies_request ->
@@ -1488,6 +1916,18 @@ module UpdateSecurityPolicy : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_security_policy_request,
+      update_security_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1532,6 +1972,17 @@ module CreateVpcEndpoint : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_vpc_endpoint_request,
+      create_vpc_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vpc_endpoint_request ->
@@ -1569,6 +2020,17 @@ module DeleteVpcEndpoint : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_vpc_endpoint_request,
+      delete_vpc_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vpc_endpoint_request ->
@@ -1603,6 +2065,15 @@ module ListVpcEndpoints : sig
     | `InternalServerException of internal_server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_vpc_endpoints_request,
+      list_vpc_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

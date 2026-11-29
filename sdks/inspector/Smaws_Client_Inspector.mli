@@ -584,6 +584,18 @@ module AddAttributesToFindings : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( add_attributes_to_findings_request,
+      add_attributes_to_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_attributes_to_findings_request ->
@@ -624,6 +636,20 @@ module CreateAssessmentTarget : sig
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( create_assessment_target_request,
+      create_assessment_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -677,6 +703,19 @@ module CreateAssessmentTemplate : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( create_assessment_template_request,
+      create_assessment_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_assessment_template_request ->
@@ -722,6 +761,19 @@ module CreateExclusionsPreview : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( create_exclusions_preview_request,
+      create_exclusions_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `PreviewGenerationInProgressException of preview_generation_in_progress_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_exclusions_preview_request ->
@@ -763,6 +815,18 @@ module CreateResourceGroup : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( create_resource_group_request,
+      create_resource_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -806,6 +870,19 @@ module DeleteAssessmentRun : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_assessment_run_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_assessment_run_request ->
@@ -845,6 +922,19 @@ module DeleteAssessmentTarget : sig
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( delete_assessment_target_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -886,6 +976,19 @@ module DeleteAssessmentTemplate : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_assessment_template_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_assessment_template_request ->
@@ -923,6 +1026,15 @@ module DescribeAssessmentRuns : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_assessment_runs_request,
+      describe_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_assessment_runs_request ->
@@ -950,6 +1062,15 @@ module DescribeAssessmentTargets : sig
     | `InternalException of internal_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( describe_assessment_targets_request,
+      describe_assessment_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -980,6 +1101,15 @@ module DescribeAssessmentTemplates : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_assessment_templates_request,
+      describe_assessment_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_assessment_templates_request ->
@@ -1006,6 +1136,13 @@ module DescribeCrossAccountAccessRole : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      describe_cross_account_access_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -1029,6 +1166,15 @@ module DescribeExclusions : sig
     | `InternalException of internal_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( describe_exclusions_request,
+      describe_exclusions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1058,6 +1204,15 @@ module DescribeFindings : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_findings_request,
+      describe_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_findings_request ->
@@ -1086,6 +1241,15 @@ module DescribeResourceGroups : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_resource_groups_request,
+      describe_resource_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_resource_groups_request ->
@@ -1113,6 +1277,15 @@ module DescribeRulesPackages : sig
     | `InternalException of internal_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( describe_rules_packages_request,
+      describe_rules_packages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1146,6 +1319,20 @@ module GetAssessmentReport : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( get_assessment_report_request,
+      get_assessment_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1189,6 +1376,17 @@ module GetExclusionsPreview : sig
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
 
+  val operation :
+    ( get_exclusions_preview_request,
+      get_exclusions_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_exclusions_preview_request ->
@@ -1225,6 +1423,17 @@ module GetTelemetryMetadata : sig
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
 
+  val operation :
+    ( get_telemetry_metadata_request,
+      get_telemetry_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_telemetry_metadata_request ->
@@ -1258,6 +1467,17 @@ module ListAssessmentRunAgents : sig
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
+
+  val operation :
+    ( list_assessment_run_agents_request,
+      list_assessment_run_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1294,6 +1514,17 @@ module ListAssessmentRuns : sig
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
 
+  val operation :
+    ( list_assessment_runs_request,
+      list_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_assessment_runs_request ->
@@ -1328,6 +1559,16 @@ module ListAssessmentTargets : sig
     | `InternalException of internal_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( list_assessment_targets_request,
+      list_assessment_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1365,6 +1606,17 @@ module ListAssessmentTemplates : sig
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
 
+  val operation :
+    ( list_assessment_templates_request,
+      list_assessment_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_assessment_templates_request ->
@@ -1400,6 +1652,17 @@ module ListEventSubscriptions : sig
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
+
+  val operation :
+    ( list_event_subscriptions_request,
+      list_event_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1438,6 +1701,17 @@ module ListExclusions : sig
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
 
+  val operation :
+    ( list_exclusions_request,
+      list_exclusions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_exclusions_request ->
@@ -1471,6 +1745,17 @@ module ListFindings : sig
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
+
+  val operation :
+    ( list_findings_request,
+      list_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1507,6 +1792,16 @@ module ListRulesPackages : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_rules_packages_request,
+      list_rules_packages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_rules_packages_request ->
@@ -1538,6 +1833,17 @@ module ListTagsForResource : sig
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1573,6 +1879,18 @@ module PreviewAgents : sig
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception ] ->
     string
+
+  val operation :
+    ( preview_agents_request,
+      preview_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1613,6 +1931,18 @@ module RegisterCrossAccountAccessRole : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( register_cross_account_access_role_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_cross_account_access_role_request ->
@@ -1652,6 +1982,18 @@ module RemoveAttributesFromFindings : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( remove_attributes_from_findings_request,
+      remove_attributes_from_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_attributes_from_findings_request ->
@@ -1690,6 +2032,18 @@ module SetTagsForResource : sig
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( set_tags_for_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1732,6 +2086,21 @@ module StartAssessmentRun : sig
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( start_assessment_run_request,
+      start_assessment_run_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AgentsAlreadyRunningAssessmentException of agents_already_running_assessment_exception
+      | `InternalException of internal_exception
+      | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1779,6 +2148,18 @@ module StopAssessmentRun : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( stop_assessment_run_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_assessment_run_request ->
@@ -1816,6 +2197,19 @@ module SubscribeToEvent : sig
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( subscribe_to_event_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1858,6 +2252,18 @@ module UnsubscribeFromEvent : sig
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
 
+  val operation :
+    ( unsubscribe_from_event_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     unsubscribe_from_event_request ->
@@ -1897,6 +2303,18 @@ module UpdateAssessmentTarget : sig
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] ->
     string
+
+  val operation :
+    ( update_assessment_target_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

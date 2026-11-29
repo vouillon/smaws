@@ -36,19 +36,20 @@ module CreateCapability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_capability_request) =
-    let input = Json_serializers.create_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.CreateCapability"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_capability_request) -> [])
+      ~input_serializer:(fun (request : create_capability_request) ->
+        Json_serializers.create_capability_request_to_yojson request)
+      ~shape_name:"B2BI.CreateCapability" ~service
       ~output_deserializer:Json_deserializers.create_capability_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_capability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_capability_request) =
-    let input = Json_serializers.create_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.CreateCapability" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_capability_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePartnership = struct
@@ -86,19 +87,20 @@ module CreatePartnership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_partnership_request) =
-    let input = Json_serializers.create_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.CreatePartnership"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_partnership_request) -> [])
+      ~input_serializer:(fun (request : create_partnership_request) ->
+        Json_serializers.create_partnership_request_to_yojson request)
+      ~shape_name:"B2BI.CreatePartnership" ~service
       ~output_deserializer:Json_deserializers.create_partnership_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_partnership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_partnership_request) =
-    let input = Json_serializers.create_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.CreatePartnership" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_partnership_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProfile = struct
@@ -136,17 +138,19 @@ module CreateProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_profile_request) =
-    let input = Json_serializers.create_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.CreateProfile"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_profile_request) -> [])
+      ~input_serializer:(fun (request : create_profile_request) ->
+        Json_serializers.create_profile_request_to_yojson request)
+      ~shape_name:"B2BI.CreateProfile" ~service
       ~output_deserializer:Json_deserializers.create_profile_response_of_yojson ~error_deserializer
 
+  let request context (request : create_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_profile_request) =
-    let input = Json_serializers.create_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.CreateProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_profile_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateStarterMappingTemplate = struct
@@ -174,19 +178,20 @@ module CreateStarterMappingTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_starter_mapping_template_request) =
-    let input = Json_serializers.create_starter_mapping_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"B2BI.CreateStarterMappingTemplate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_starter_mapping_template_request) -> [])
+      ~input_serializer:(fun (request : create_starter_mapping_template_request) ->
+        Json_serializers.create_starter_mapping_template_request_to_yojson request)
+      ~shape_name:"B2BI.CreateStarterMappingTemplate" ~service
       ~output_deserializer:Json_deserializers.create_starter_mapping_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_starter_mapping_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_starter_mapping_template_request) =
-    let input = Json_serializers.create_starter_mapping_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.CreateStarterMappingTemplate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_starter_mapping_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTransformer = struct
@@ -224,19 +229,20 @@ module CreateTransformer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_transformer_request) =
-    let input = Json_serializers.create_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.CreateTransformer"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_transformer_request) -> [])
+      ~input_serializer:(fun (request : create_transformer_request) ->
+        Json_serializers.create_transformer_request_to_yojson request)
+      ~shape_name:"B2BI.CreateTransformer" ~service
       ~output_deserializer:Json_deserializers.create_transformer_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_transformer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_transformer_request) =
-    let input = Json_serializers.create_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.CreateTransformer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_transformer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCapability = struct
@@ -270,19 +276,20 @@ module DeleteCapability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_capability_request) =
-    let input = Json_serializers.delete_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.DeleteCapability"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_capability_request) -> [])
+      ~input_serializer:(fun (request : delete_capability_request) ->
+        Json_serializers.delete_capability_request_to_yojson request)
+      ~shape_name:"B2BI.DeleteCapability" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_capability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_capability_request) =
-    let input = Json_serializers.delete_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.DeleteCapability" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePartnership = struct
@@ -316,19 +323,20 @@ module DeletePartnership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_partnership_request) =
-    let input = Json_serializers.delete_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.DeletePartnership"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_partnership_request) -> [])
+      ~input_serializer:(fun (request : delete_partnership_request) ->
+        Json_serializers.delete_partnership_request_to_yojson request)
+      ~shape_name:"B2BI.DeletePartnership" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_partnership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_partnership_request) =
-    let input = Json_serializers.delete_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.DeletePartnership" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProfile = struct
@@ -362,19 +370,20 @@ module DeleteProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_profile_request) =
-    let input = Json_serializers.delete_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.DeleteProfile"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_profile_request) ->
+        Json_serializers.delete_profile_request_to_yojson request)
+      ~shape_name:"B2BI.DeleteProfile" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_profile_request) =
-    let input = Json_serializers.delete_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.DeleteProfile" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTransformer = struct
@@ -408,19 +417,20 @@ module DeleteTransformer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_transformer_request) =
-    let input = Json_serializers.delete_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.DeleteTransformer"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_transformer_request) -> [])
+      ~input_serializer:(fun (request : delete_transformer_request) ->
+        Json_serializers.delete_transformer_request_to_yojson request)
+      ~shape_name:"B2BI.DeleteTransformer" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_transformer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_transformer_request) =
-    let input = Json_serializers.delete_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.DeleteTransformer" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateMapping = struct
@@ -447,19 +457,20 @@ module GenerateMapping = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_mapping_request) =
-    let input = Json_serializers.generate_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.GenerateMapping"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_mapping_request) -> [])
+      ~input_serializer:(fun (request : generate_mapping_request) ->
+        Json_serializers.generate_mapping_request_to_yojson request)
+      ~shape_name:"B2BI.GenerateMapping" ~service
       ~output_deserializer:Json_deserializers.generate_mapping_response_of_yojson
       ~error_deserializer
 
+  let request context (request : generate_mapping_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_mapping_request) =
-    let input = Json_serializers.generate_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.GenerateMapping" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_mapping_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCapability = struct
@@ -490,17 +501,19 @@ module GetCapability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_capability_request) =
-    let input = Json_serializers.get_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.GetCapability"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_capability_request) -> [])
+      ~input_serializer:(fun (request : get_capability_request) ->
+        Json_serializers.get_capability_request_to_yojson request)
+      ~shape_name:"B2BI.GetCapability" ~service
       ~output_deserializer:Json_deserializers.get_capability_response_of_yojson ~error_deserializer
 
+  let request context (request : get_capability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_capability_request) =
-    let input = Json_serializers.get_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.GetCapability" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_capability_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPartnership = struct
@@ -531,17 +544,19 @@ module GetPartnership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_partnership_request) =
-    let input = Json_serializers.get_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.GetPartnership"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_partnership_request) -> [])
+      ~input_serializer:(fun (request : get_partnership_request) ->
+        Json_serializers.get_partnership_request_to_yojson request)
+      ~shape_name:"B2BI.GetPartnership" ~service
       ~output_deserializer:Json_deserializers.get_partnership_response_of_yojson ~error_deserializer
 
+  let request context (request : get_partnership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_partnership_request) =
-    let input = Json_serializers.get_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.GetPartnership" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_partnership_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetProfile = struct
@@ -572,17 +587,19 @@ module GetProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_profile_request) -> [])
+      ~input_serializer:(fun (request : get_profile_request) ->
+        Json_serializers.get_profile_request_to_yojson request)
+      ~shape_name:"B2BI.GetProfile" ~service
+      ~output_deserializer:Json_deserializers.get_profile_response_of_yojson ~error_deserializer
+
   let request context (request : get_profile_request) =
-    let input = Json_serializers.get_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.GetProfile" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_profile_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_profile_request) =
-    let input = Json_serializers.get_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.GetProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_profile_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTransformer = struct
@@ -613,17 +630,19 @@ module GetTransformer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_transformer_request) =
-    let input = Json_serializers.get_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.GetTransformer"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_transformer_request) -> [])
+      ~input_serializer:(fun (request : get_transformer_request) ->
+        Json_serializers.get_transformer_request_to_yojson request)
+      ~shape_name:"B2BI.GetTransformer" ~service
       ~output_deserializer:Json_deserializers.get_transformer_response_of_yojson ~error_deserializer
 
+  let request context (request : get_transformer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_transformer_request) =
-    let input = Json_serializers.get_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.GetTransformer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_transformer_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTransformerJob = struct
@@ -654,19 +673,20 @@ module GetTransformerJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_transformer_job_request) =
-    let input = Json_serializers.get_transformer_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.GetTransformerJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_transformer_job_request) -> [])
+      ~input_serializer:(fun (request : get_transformer_job_request) ->
+        Json_serializers.get_transformer_job_request_to_yojson request)
+      ~shape_name:"B2BI.GetTransformerJob" ~service
       ~output_deserializer:Json_deserializers.get_transformer_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_transformer_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_transformer_job_request) =
-    let input = Json_serializers.get_transformer_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.GetTransformerJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_transformer_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCapabilities = struct
@@ -693,19 +713,20 @@ module ListCapabilities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_capabilities_request) =
-    let input = Json_serializers.list_capabilities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.ListCapabilities"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_capabilities_request) -> [])
+      ~input_serializer:(fun (request : list_capabilities_request) ->
+        Json_serializers.list_capabilities_request_to_yojson request)
+      ~shape_name:"B2BI.ListCapabilities" ~service
       ~output_deserializer:Json_deserializers.list_capabilities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_capabilities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_capabilities_request) =
-    let input = Json_serializers.list_capabilities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.ListCapabilities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_capabilities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPartnerships = struct
@@ -736,19 +757,20 @@ module ListPartnerships = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_partnerships_request) =
-    let input = Json_serializers.list_partnerships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.ListPartnerships"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_partnerships_request) -> [])
+      ~input_serializer:(fun (request : list_partnerships_request) ->
+        Json_serializers.list_partnerships_request_to_yojson request)
+      ~shape_name:"B2BI.ListPartnerships" ~service
       ~output_deserializer:Json_deserializers.list_partnerships_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_partnerships_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_partnerships_request) =
-    let input = Json_serializers.list_partnerships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.ListPartnerships" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_partnerships_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProfiles = struct
@@ -775,17 +797,19 @@ module ListProfiles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_profiles_request) -> [])
+      ~input_serializer:(fun (request : list_profiles_request) ->
+        Json_serializers.list_profiles_request_to_yojson request)
+      ~shape_name:"B2BI.ListProfiles" ~service
+      ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson ~error_deserializer
+
   let request context (request : list_profiles_request) =
-    let input = Json_serializers.list_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.ListProfiles" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_profiles_request) =
-    let input = Json_serializers.list_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.ListProfiles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -810,19 +834,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.ListTagsForResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"B2BI.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTransformers = struct
@@ -849,19 +874,20 @@ module ListTransformers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_transformers_request) =
-    let input = Json_serializers.list_transformers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.ListTransformers"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_transformers_request) -> [])
+      ~input_serializer:(fun (request : list_transformers_request) ->
+        Json_serializers.list_transformers_request_to_yojson request)
+      ~shape_name:"B2BI.ListTransformers" ~service
       ~output_deserializer:Json_deserializers.list_transformers_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_transformers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_transformers_request) =
-    let input = Json_serializers.list_transformers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.ListTransformers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_transformers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartTransformerJob = struct
@@ -895,19 +921,20 @@ module StartTransformerJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_transformer_job_request) =
-    let input = Json_serializers.start_transformer_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.StartTransformerJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_transformer_job_request) -> [])
+      ~input_serializer:(fun (request : start_transformer_job_request) ->
+        Json_serializers.start_transformer_job_request_to_yojson request)
+      ~shape_name:"B2BI.StartTransformerJob" ~service
       ~output_deserializer:Json_deserializers.start_transformer_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_transformer_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_transformer_job_request) =
-    let input = Json_serializers.start_transformer_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.StartTransformerJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_transformer_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -935,18 +962,20 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.TagResource" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"B2BI.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
+
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : tag_resource_request) =
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestConversion = struct
@@ -977,17 +1006,19 @@ module TestConversion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : test_conversion_request) =
-    let input = Json_serializers.test_conversion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.TestConversion"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : test_conversion_request) -> [])
+      ~input_serializer:(fun (request : test_conversion_request) ->
+        Json_serializers.test_conversion_request_to_yojson request)
+      ~shape_name:"B2BI.TestConversion" ~service
       ~output_deserializer:Json_deserializers.test_conversion_response_of_yojson ~error_deserializer
 
+  let request context (request : test_conversion_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : test_conversion_request) =
-    let input = Json_serializers.test_conversion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.TestConversion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.test_conversion_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestMapping = struct
@@ -1018,17 +1049,19 @@ module TestMapping = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : test_mapping_request) -> [])
+      ~input_serializer:(fun (request : test_mapping_request) ->
+        Json_serializers.test_mapping_request_to_yojson request)
+      ~shape_name:"B2BI.TestMapping" ~service
+      ~output_deserializer:Json_deserializers.test_mapping_response_of_yojson ~error_deserializer
+
   let request context (request : test_mapping_request) =
-    let input = Json_serializers.test_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.TestMapping" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.test_mapping_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : test_mapping_request) =
-    let input = Json_serializers.test_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.TestMapping" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.test_mapping_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestParsing = struct
@@ -1059,17 +1092,19 @@ module TestParsing = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : test_parsing_request) -> [])
+      ~input_serializer:(fun (request : test_parsing_request) ->
+        Json_serializers.test_parsing_request_to_yojson request)
+      ~shape_name:"B2BI.TestParsing" ~service
+      ~output_deserializer:Json_deserializers.test_parsing_response_of_yojson ~error_deserializer
+
   let request context (request : test_parsing_request) =
-    let input = Json_serializers.test_parsing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.TestParsing" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.test_parsing_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : test_parsing_request) =
-    let input = Json_serializers.test_parsing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.TestParsing" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.test_parsing_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1094,19 +1129,20 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"B2BI.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCapability = struct
@@ -1144,19 +1180,20 @@ module UpdateCapability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_capability_request) =
-    let input = Json_serializers.update_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.UpdateCapability"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_capability_request) -> [])
+      ~input_serializer:(fun (request : update_capability_request) ->
+        Json_serializers.update_capability_request_to_yojson request)
+      ~shape_name:"B2BI.UpdateCapability" ~service
       ~output_deserializer:Json_deserializers.update_capability_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_capability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_capability_request) =
-    let input = Json_serializers.update_capability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.UpdateCapability" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_capability_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePartnership = struct
@@ -1194,19 +1231,20 @@ module UpdatePartnership = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_partnership_request) =
-    let input = Json_serializers.update_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.UpdatePartnership"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_partnership_request) -> [])
+      ~input_serializer:(fun (request : update_partnership_request) ->
+        Json_serializers.update_partnership_request_to_yojson request)
+      ~shape_name:"B2BI.UpdatePartnership" ~service
       ~output_deserializer:Json_deserializers.update_partnership_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_partnership_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_partnership_request) =
-    let input = Json_serializers.update_partnership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.UpdatePartnership" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_partnership_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProfile = struct
@@ -1244,17 +1282,19 @@ module UpdateProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_profile_request) =
-    let input = Json_serializers.update_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.UpdateProfile"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_profile_request) -> [])
+      ~input_serializer:(fun (request : update_profile_request) ->
+        Json_serializers.update_profile_request_to_yojson request)
+      ~shape_name:"B2BI.UpdateProfile" ~service
       ~output_deserializer:Json_deserializers.update_profile_response_of_yojson ~error_deserializer
 
+  let request context (request : update_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_profile_request) =
-    let input = Json_serializers.update_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.UpdateProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_profile_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTransformer = struct
@@ -1292,17 +1332,18 @@ module UpdateTransformer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_transformer_request) =
-    let input = Json_serializers.update_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"B2BI.UpdateTransformer"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_transformer_request) -> [])
+      ~input_serializer:(fun (request : update_transformer_request) ->
+        Json_serializers.update_transformer_request_to_yojson request)
+      ~shape_name:"B2BI.UpdateTransformer" ~service
       ~output_deserializer:Json_deserializers.update_transformer_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_transformer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_transformer_request) =
-    let input = Json_serializers.update_transformer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"B2BI.UpdateTransformer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_transformer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

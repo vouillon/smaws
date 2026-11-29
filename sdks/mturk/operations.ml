@@ -16,19 +16,20 @@ module AcceptQualificationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_qualification_request_request) =
-    let input = Json_serializers.accept_qualification_request_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.AcceptQualificationRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.accept_qualification_request_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_qualification_request_request) -> [])
+      ~input_serializer:(fun (request : accept_qualification_request_request) ->
+        Json_serializers.accept_qualification_request_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.AcceptQualificationRequest" ~service
+      ~output_deserializer:Json_deserializers.accept_qualification_request_response_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_qualification_request_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_qualification_request_request) =
-    let input = Json_serializers.accept_qualification_request_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.AcceptQualificationRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.accept_qualification_request_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ApproveAssignment = struct
@@ -46,19 +47,20 @@ module ApproveAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : approve_assignment_request) =
-    let input = Json_serializers.approve_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ApproveAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : approve_assignment_request) -> [])
+      ~input_serializer:(fun (request : approve_assignment_request) ->
+        Json_serializers.approve_assignment_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ApproveAssignment" ~service
       ~output_deserializer:Json_deserializers.approve_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : approve_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : approve_assignment_request) =
-    let input = Json_serializers.approve_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ApproveAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.approve_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateQualificationWithWorker = struct
@@ -76,21 +78,20 @@ module AssociateQualificationWithWorker = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_qualification_with_worker_request) =
-    let input = Json_serializers.associate_qualification_with_worker_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_qualification_with_worker_request) -> [])
+      ~input_serializer:(fun (request : associate_qualification_with_worker_request) ->
+        Json_serializers.associate_qualification_with_worker_request_to_yojson request)
       ~shape_name:"MTurkRequesterServiceV20170117.AssociateQualificationWithWorker" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.associate_qualification_with_worker_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_qualification_with_worker_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_qualification_with_worker_request) =
-    let input = Json_serializers.associate_qualification_with_worker_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.AssociateQualificationWithWorker" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.associate_qualification_with_worker_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAdditionalAssignmentsForHIT = struct
@@ -108,23 +109,21 @@ module CreateAdditionalAssignmentsForHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_additional_assignments_for_hit_request) =
-    let input = Json_serializers.create_additional_assignments_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_additional_assignments_for_hit_request) -> [])
+      ~input_serializer:(fun (request : create_additional_assignments_for_hit_request) ->
+        Json_serializers.create_additional_assignments_for_hit_request_to_yojson request)
       ~shape_name:"MTurkRequesterServiceV20170117.CreateAdditionalAssignmentsForHIT" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.create_additional_assignments_for_hit_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_additional_assignments_for_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_additional_assignments_for_hit_request) =
-    let input = Json_serializers.create_additional_assignments_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateAdditionalAssignmentsForHIT" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_additional_assignments_for_hit_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHIT = struct
@@ -142,17 +141,19 @@ module CreateHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hit_request) =
-    let input = Json_serializers.create_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateHIT" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hit_request) -> [])
+      ~input_serializer:(fun (request : create_hit_request) ->
+        Json_serializers.create_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.CreateHIT" ~service
       ~output_deserializer:Json_deserializers.create_hit_response_of_yojson ~error_deserializer
 
+  let request context (request : create_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hit_request) =
-    let input = Json_serializers.create_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateHIT" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hit_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHITType = struct
@@ -170,17 +171,19 @@ module CreateHITType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hit_type_request) =
-    let input = Json_serializers.create_hit_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateHITType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hit_type_request) -> [])
+      ~input_serializer:(fun (request : create_hit_type_request) ->
+        Json_serializers.create_hit_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.CreateHITType" ~service
       ~output_deserializer:Json_deserializers.create_hit_type_response_of_yojson ~error_deserializer
 
+  let request context (request : create_hit_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hit_type_request) =
-    let input = Json_serializers.create_hit_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateHITType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hit_type_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHITWithHITType = struct
@@ -198,19 +201,20 @@ module CreateHITWithHITType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hit_with_hit_type_request) =
-    let input = Json_serializers.create_hit_with_hit_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateHITWithHITType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hit_with_hit_type_request) -> [])
+      ~input_serializer:(fun (request : create_hit_with_hit_type_request) ->
+        Json_serializers.create_hit_with_hit_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.CreateHITWithHITType" ~service
       ~output_deserializer:Json_deserializers.create_hit_with_hit_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_hit_with_hit_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hit_with_hit_type_request) =
-    let input = Json_serializers.create_hit_with_hit_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateHITWithHITType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hit_with_hit_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateQualificationType = struct
@@ -228,19 +232,20 @@ module CreateQualificationType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_qualification_type_request) =
-    let input = Json_serializers.create_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateQualificationType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_qualification_type_request) -> [])
+      ~input_serializer:(fun (request : create_qualification_type_request) ->
+        Json_serializers.create_qualification_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.CreateQualificationType" ~service
       ~output_deserializer:Json_deserializers.create_qualification_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_qualification_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_qualification_type_request) =
-    let input = Json_serializers.create_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateQualificationType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_qualification_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWorkerBlock = struct
@@ -258,19 +263,20 @@ module CreateWorkerBlock = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_worker_block_request) =
-    let input = Json_serializers.create_worker_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateWorkerBlock" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_worker_block_request) -> [])
+      ~input_serializer:(fun (request : create_worker_block_request) ->
+        Json_serializers.create_worker_block_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.CreateWorkerBlock" ~service
       ~output_deserializer:Json_deserializers.create_worker_block_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_worker_block_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_worker_block_request) =
-    let input = Json_serializers.create_worker_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.CreateWorkerBlock" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_worker_block_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHIT = struct
@@ -288,17 +294,19 @@ module DeleteHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hit_request) =
-    let input = Json_serializers.delete_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DeleteHIT" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hit_request) -> [])
+      ~input_serializer:(fun (request : delete_hit_request) ->
+        Json_serializers.delete_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.DeleteHIT" ~service
       ~output_deserializer:Json_deserializers.delete_hit_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hit_request) =
-    let input = Json_serializers.delete_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DeleteHIT" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_hit_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteQualificationType = struct
@@ -316,19 +324,20 @@ module DeleteQualificationType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_qualification_type_request) =
-    let input = Json_serializers.delete_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DeleteQualificationType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_qualification_type_request) -> [])
+      ~input_serializer:(fun (request : delete_qualification_type_request) ->
+        Json_serializers.delete_qualification_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.DeleteQualificationType" ~service
       ~output_deserializer:Json_deserializers.delete_qualification_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_qualification_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_qualification_type_request) =
-    let input = Json_serializers.delete_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DeleteQualificationType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_qualification_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWorkerBlock = struct
@@ -346,19 +355,20 @@ module DeleteWorkerBlock = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_worker_block_request) =
-    let input = Json_serializers.delete_worker_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DeleteWorkerBlock" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_worker_block_request) -> [])
+      ~input_serializer:(fun (request : delete_worker_block_request) ->
+        Json_serializers.delete_worker_block_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.DeleteWorkerBlock" ~service
       ~output_deserializer:Json_deserializers.delete_worker_block_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_worker_block_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_worker_block_request) =
-    let input = Json_serializers.delete_worker_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DeleteWorkerBlock" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_worker_block_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateQualificationFromWorker = struct
@@ -376,23 +386,21 @@ module DisassociateQualificationFromWorker = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_qualification_from_worker_request) =
-    let input = Json_serializers.disassociate_qualification_from_worker_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_qualification_from_worker_request) -> [])
+      ~input_serializer:(fun (request : disassociate_qualification_from_worker_request) ->
+        Json_serializers.disassociate_qualification_from_worker_request_to_yojson request)
       ~shape_name:"MTurkRequesterServiceV20170117.DisassociateQualificationFromWorker" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.disassociate_qualification_from_worker_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_qualification_from_worker_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_qualification_from_worker_request) =
-    let input = Json_serializers.disassociate_qualification_from_worker_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.DisassociateQualificationFromWorker" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.disassociate_qualification_from_worker_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccountBalance = struct
@@ -410,19 +418,20 @@ module GetAccountBalance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_account_balance_request) =
-    let input = Json_serializers.get_account_balance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetAccountBalance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_account_balance_request) -> [])
+      ~input_serializer:(fun (request : get_account_balance_request) ->
+        Json_serializers.get_account_balance_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.GetAccountBalance" ~service
       ~output_deserializer:Json_deserializers.get_account_balance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_account_balance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_account_balance_request) =
-    let input = Json_serializers.get_account_balance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetAccountBalance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_account_balance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAssignment = struct
@@ -440,17 +449,19 @@ module GetAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_assignment_request) =
-    let input = Json_serializers.get_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_assignment_request) -> [])
+      ~input_serializer:(fun (request : get_assignment_request) ->
+        Json_serializers.get_assignment_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.GetAssignment" ~service
       ~output_deserializer:Json_deserializers.get_assignment_response_of_yojson ~error_deserializer
 
+  let request context (request : get_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_assignment_request) =
-    let input = Json_serializers.get_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_assignment_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetFileUploadURL = struct
@@ -468,19 +479,20 @@ module GetFileUploadURL = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_file_upload_url_request) =
-    let input = Json_serializers.get_file_upload_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetFileUploadURL" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_file_upload_url_request) -> [])
+      ~input_serializer:(fun (request : get_file_upload_url_request) ->
+        Json_serializers.get_file_upload_url_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.GetFileUploadURL" ~service
       ~output_deserializer:Json_deserializers.get_file_upload_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_file_upload_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_file_upload_url_request) =
-    let input = Json_serializers.get_file_upload_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetFileUploadURL" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_file_upload_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetHIT = struct
@@ -498,17 +510,19 @@ module GetHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_hit_request) =
-    let input = Json_serializers.get_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetHIT" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_hit_request) -> [])
+      ~input_serializer:(fun (request : get_hit_request) ->
+        Json_serializers.get_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.GetHIT" ~service
       ~output_deserializer:Json_deserializers.get_hit_response_of_yojson ~error_deserializer
 
+  let request context (request : get_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_hit_request) =
-    let input = Json_serializers.get_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetHIT" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_hit_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQualificationScore = struct
@@ -526,19 +540,20 @@ module GetQualificationScore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_qualification_score_request) =
-    let input = Json_serializers.get_qualification_score_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetQualificationScore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_qualification_score_request) -> [])
+      ~input_serializer:(fun (request : get_qualification_score_request) ->
+        Json_serializers.get_qualification_score_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.GetQualificationScore" ~service
       ~output_deserializer:Json_deserializers.get_qualification_score_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_qualification_score_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_qualification_score_request) =
-    let input = Json_serializers.get_qualification_score_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetQualificationScore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_qualification_score_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQualificationType = struct
@@ -556,19 +571,20 @@ module GetQualificationType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_qualification_type_request) =
-    let input = Json_serializers.get_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetQualificationType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_qualification_type_request) -> [])
+      ~input_serializer:(fun (request : get_qualification_type_request) ->
+        Json_serializers.get_qualification_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.GetQualificationType" ~service
       ~output_deserializer:Json_deserializers.get_qualification_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_qualification_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_qualification_type_request) =
-    let input = Json_serializers.get_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.GetQualificationType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_qualification_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAssignmentsForHIT = struct
@@ -586,19 +602,20 @@ module ListAssignmentsForHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_assignments_for_hit_request) =
-    let input = Json_serializers.list_assignments_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListAssignmentsForHIT" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_assignments_for_hit_request) -> [])
+      ~input_serializer:(fun (request : list_assignments_for_hit_request) ->
+        Json_serializers.list_assignments_for_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListAssignmentsForHIT" ~service
       ~output_deserializer:Json_deserializers.list_assignments_for_hit_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_assignments_for_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_assignments_for_hit_request) =
-    let input = Json_serializers.list_assignments_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListAssignmentsForHIT" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_assignments_for_hit_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBonusPayments = struct
@@ -616,19 +633,20 @@ module ListBonusPayments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_bonus_payments_request) =
-    let input = Json_serializers.list_bonus_payments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListBonusPayments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_bonus_payments_request) -> [])
+      ~input_serializer:(fun (request : list_bonus_payments_request) ->
+        Json_serializers.list_bonus_payments_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListBonusPayments" ~service
       ~output_deserializer:Json_deserializers.list_bonus_payments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_bonus_payments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_bonus_payments_request) =
-    let input = Json_serializers.list_bonus_payments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListBonusPayments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_bonus_payments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHITs = struct
@@ -646,17 +664,19 @@ module ListHITs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hi_ts_request) =
-    let input = Json_serializers.list_hi_ts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListHITs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hi_ts_request) -> [])
+      ~input_serializer:(fun (request : list_hi_ts_request) ->
+        Json_serializers.list_hi_ts_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListHITs" ~service
       ~output_deserializer:Json_deserializers.list_hi_ts_response_of_yojson ~error_deserializer
 
+  let request context (request : list_hi_ts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hi_ts_request) =
-    let input = Json_serializers.list_hi_ts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListHITs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hi_ts_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHITsForQualificationType = struct
@@ -674,21 +694,20 @@ module ListHITsForQualificationType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hi_ts_for_qualification_type_request) =
-    let input = Json_serializers.list_hi_ts_for_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListHITsForQualificationType" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hi_ts_for_qualification_type_request) -> [])
+      ~input_serializer:(fun (request : list_hi_ts_for_qualification_type_request) ->
+        Json_serializers.list_hi_ts_for_qualification_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListHITsForQualificationType" ~service
       ~output_deserializer:Json_deserializers.list_hi_ts_for_qualification_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_hi_ts_for_qualification_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hi_ts_for_qualification_type_request) =
-    let input = Json_serializers.list_hi_ts_for_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListHITsForQualificationType" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_hi_ts_for_qualification_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListQualificationRequests = struct
@@ -706,19 +725,20 @@ module ListQualificationRequests = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_qualification_requests_request) =
-    let input = Json_serializers.list_qualification_requests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListQualificationRequests" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_qualification_requests_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_qualification_requests_request) -> [])
+      ~input_serializer:(fun (request : list_qualification_requests_request) ->
+        Json_serializers.list_qualification_requests_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListQualificationRequests" ~service
+      ~output_deserializer:Json_deserializers.list_qualification_requests_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_qualification_requests_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_qualification_requests_request) =
-    let input = Json_serializers.list_qualification_requests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListQualificationRequests" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_qualification_requests_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListQualificationTypes = struct
@@ -736,19 +756,20 @@ module ListQualificationTypes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_qualification_types_request) =
-    let input = Json_serializers.list_qualification_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListQualificationTypes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_qualification_types_request) -> [])
+      ~input_serializer:(fun (request : list_qualification_types_request) ->
+        Json_serializers.list_qualification_types_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListQualificationTypes" ~service
       ~output_deserializer:Json_deserializers.list_qualification_types_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_qualification_types_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_qualification_types_request) =
-    let input = Json_serializers.list_qualification_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListQualificationTypes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_qualification_types_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReviewableHITs = struct
@@ -766,19 +787,20 @@ module ListReviewableHITs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_reviewable_hi_ts_request) =
-    let input = Json_serializers.list_reviewable_hi_ts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListReviewableHITs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_reviewable_hi_ts_request) -> [])
+      ~input_serializer:(fun (request : list_reviewable_hi_ts_request) ->
+        Json_serializers.list_reviewable_hi_ts_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListReviewableHITs" ~service
       ~output_deserializer:Json_deserializers.list_reviewable_hi_ts_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_reviewable_hi_ts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_reviewable_hi_ts_request) =
-    let input = Json_serializers.list_reviewable_hi_ts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListReviewableHITs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_reviewable_hi_ts_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReviewPolicyResultsForHIT = struct
@@ -796,21 +818,20 @@ module ListReviewPolicyResultsForHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_review_policy_results_for_hit_request) =
-    let input = Json_serializers.list_review_policy_results_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListReviewPolicyResultsForHIT" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_review_policy_results_for_hit_request) -> [])
+      ~input_serializer:(fun (request : list_review_policy_results_for_hit_request) ->
+        Json_serializers.list_review_policy_results_for_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListReviewPolicyResultsForHIT" ~service
       ~output_deserializer:Json_deserializers.list_review_policy_results_for_hit_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_review_policy_results_for_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_review_policy_results_for_hit_request) =
-    let input = Json_serializers.list_review_policy_results_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListReviewPolicyResultsForHIT" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_review_policy_results_for_hit_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkerBlocks = struct
@@ -828,19 +849,20 @@ module ListWorkerBlocks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_worker_blocks_request) =
-    let input = Json_serializers.list_worker_blocks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListWorkerBlocks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_worker_blocks_request) -> [])
+      ~input_serializer:(fun (request : list_worker_blocks_request) ->
+        Json_serializers.list_worker_blocks_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.ListWorkerBlocks" ~service
       ~output_deserializer:Json_deserializers.list_worker_blocks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_worker_blocks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_worker_blocks_request) =
-    let input = Json_serializers.list_worker_blocks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListWorkerBlocks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_worker_blocks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkersWithQualificationType = struct
@@ -858,23 +880,21 @@ module ListWorkersWithQualificationType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_workers_with_qualification_type_request) =
-    let input = Json_serializers.list_workers_with_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workers_with_qualification_type_request) -> [])
+      ~input_serializer:(fun (request : list_workers_with_qualification_type_request) ->
+        Json_serializers.list_workers_with_qualification_type_request_to_yojson request)
       ~shape_name:"MTurkRequesterServiceV20170117.ListWorkersWithQualificationType" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.list_workers_with_qualification_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_workers_with_qualification_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_workers_with_qualification_type_request) =
-    let input = Json_serializers.list_workers_with_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.ListWorkersWithQualificationType" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_workers_with_qualification_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module NotifyWorkers = struct
@@ -892,17 +912,19 @@ module NotifyWorkers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : notify_workers_request) =
-    let input = Json_serializers.notify_workers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.NotifyWorkers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : notify_workers_request) -> [])
+      ~input_serializer:(fun (request : notify_workers_request) ->
+        Json_serializers.notify_workers_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.NotifyWorkers" ~service
       ~output_deserializer:Json_deserializers.notify_workers_response_of_yojson ~error_deserializer
 
+  let request context (request : notify_workers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : notify_workers_request) =
-    let input = Json_serializers.notify_workers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.NotifyWorkers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.notify_workers_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectAssignment = struct
@@ -920,19 +942,20 @@ module RejectAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_assignment_request) =
-    let input = Json_serializers.reject_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.RejectAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_assignment_request) -> [])
+      ~input_serializer:(fun (request : reject_assignment_request) ->
+        Json_serializers.reject_assignment_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.RejectAssignment" ~service
       ~output_deserializer:Json_deserializers.reject_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : reject_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reject_assignment_request) =
-    let input = Json_serializers.reject_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.RejectAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reject_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectQualificationRequest = struct
@@ -950,19 +973,20 @@ module RejectQualificationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_qualification_request_request) =
-    let input = Json_serializers.reject_qualification_request_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.RejectQualificationRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.reject_qualification_request_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_qualification_request_request) -> [])
+      ~input_serializer:(fun (request : reject_qualification_request_request) ->
+        Json_serializers.reject_qualification_request_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.RejectQualificationRequest" ~service
+      ~output_deserializer:Json_deserializers.reject_qualification_request_response_of_yojson
       ~error_deserializer
 
+  let request context (request : reject_qualification_request_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reject_qualification_request_request) =
-    let input = Json_serializers.reject_qualification_request_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.RejectQualificationRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.reject_qualification_request_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendBonus = struct
@@ -980,17 +1004,19 @@ module SendBonus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_bonus_request) =
-    let input = Json_serializers.send_bonus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.SendBonus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_bonus_request) -> [])
+      ~input_serializer:(fun (request : send_bonus_request) ->
+        Json_serializers.send_bonus_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.SendBonus" ~service
       ~output_deserializer:Json_deserializers.send_bonus_response_of_yojson ~error_deserializer
 
+  let request context (request : send_bonus_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_bonus_request) =
-    let input = Json_serializers.send_bonus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.SendBonus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.send_bonus_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendTestEventNotification = struct
@@ -1008,19 +1034,20 @@ module SendTestEventNotification = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_test_event_notification_request) =
-    let input = Json_serializers.send_test_event_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.SendTestEventNotification" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.send_test_event_notification_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_test_event_notification_request) -> [])
+      ~input_serializer:(fun (request : send_test_event_notification_request) ->
+        Json_serializers.send_test_event_notification_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.SendTestEventNotification" ~service
+      ~output_deserializer:Json_deserializers.send_test_event_notification_response_of_yojson
       ~error_deserializer
 
+  let request context (request : send_test_event_notification_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_test_event_notification_request) =
-    let input = Json_serializers.send_test_event_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.SendTestEventNotification" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.send_test_event_notification_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateExpirationForHIT = struct
@@ -1038,19 +1065,20 @@ module UpdateExpirationForHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_expiration_for_hit_request) =
-    let input = Json_serializers.update_expiration_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateExpirationForHIT" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_expiration_for_hit_request) -> [])
+      ~input_serializer:(fun (request : update_expiration_for_hit_request) ->
+        Json_serializers.update_expiration_for_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.UpdateExpirationForHIT" ~service
       ~output_deserializer:Json_deserializers.update_expiration_for_hit_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_expiration_for_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_expiration_for_hit_request) =
-    let input = Json_serializers.update_expiration_for_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateExpirationForHIT" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_expiration_for_hit_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHITReviewStatus = struct
@@ -1068,19 +1096,20 @@ module UpdateHITReviewStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_hit_review_status_request) =
-    let input = Json_serializers.update_hit_review_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateHITReviewStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hit_review_status_request) -> [])
+      ~input_serializer:(fun (request : update_hit_review_status_request) ->
+        Json_serializers.update_hit_review_status_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.UpdateHITReviewStatus" ~service
       ~output_deserializer:Json_deserializers.update_hit_review_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_hit_review_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_hit_review_status_request) =
-    let input = Json_serializers.update_hit_review_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateHITReviewStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hit_review_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHITTypeOfHIT = struct
@@ -1098,19 +1127,20 @@ module UpdateHITTypeOfHIT = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_hit_type_of_hit_request) =
-    let input = Json_serializers.update_hit_type_of_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateHITTypeOfHIT" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hit_type_of_hit_request) -> [])
+      ~input_serializer:(fun (request : update_hit_type_of_hit_request) ->
+        Json_serializers.update_hit_type_of_hit_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.UpdateHITTypeOfHIT" ~service
       ~output_deserializer:Json_deserializers.update_hit_type_of_hit_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_hit_type_of_hit_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_hit_type_of_hit_request) =
-    let input = Json_serializers.update_hit_type_of_hit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateHITTypeOfHIT" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hit_type_of_hit_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNotificationSettings = struct
@@ -1128,19 +1158,20 @@ module UpdateNotificationSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_notification_settings_request) =
-    let input = Json_serializers.update_notification_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateNotificationSettings" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_notification_settings_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_notification_settings_request) -> [])
+      ~input_serializer:(fun (request : update_notification_settings_request) ->
+        Json_serializers.update_notification_settings_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.UpdateNotificationSettings" ~service
+      ~output_deserializer:Json_deserializers.update_notification_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_notification_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_notification_settings_request) =
-    let input = Json_serializers.update_notification_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateNotificationSettings" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_notification_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateQualificationType = struct
@@ -1158,17 +1189,18 @@ module UpdateQualificationType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_qualification_type_request) =
-    let input = Json_serializers.update_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateQualificationType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_qualification_type_request) -> [])
+      ~input_serializer:(fun (request : update_qualification_type_request) ->
+        Json_serializers.update_qualification_type_request_to_yojson request)
+      ~shape_name:"MTurkRequesterServiceV20170117.UpdateQualificationType" ~service
       ~output_deserializer:Json_deserializers.update_qualification_type_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_qualification_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_qualification_type_request) =
-    let input = Json_serializers.update_qualification_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MTurkRequesterServiceV20170117.UpdateQualificationType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_qualification_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -29,19 +29,20 @@ module AddPermission = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_permission_request) =
-    let input = Json_serializers.add_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.AddPermission"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_permission_request) -> [])
+      ~input_serializer:(fun (request : add_permission_request) ->
+        Json_serializers.add_permission_request_to_yojson request)
+      ~shape_name:"AmazonSQS.AddPermission" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : add_permission_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_permission_request) =
-    let input = Json_serializers.add_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.AddPermission" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelMessageMoveTask = struct
@@ -71,19 +72,20 @@ module CancelMessageMoveTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_message_move_task_request) =
-    let input = Json_serializers.cancel_message_move_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.CancelMessageMoveTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_message_move_task_request) -> [])
+      ~input_serializer:(fun (request : cancel_message_move_task_request) ->
+        Json_serializers.cancel_message_move_task_request_to_yojson request)
+      ~shape_name:"AmazonSQS.CancelMessageMoveTask" ~service
       ~output_deserializer:Json_deserializers.cancel_message_move_task_result_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_message_move_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_message_move_task_request) =
-    let input = Json_serializers.cancel_message_move_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.CancelMessageMoveTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_message_move_task_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ChangeMessageVisibility = struct
@@ -118,19 +120,20 @@ module ChangeMessageVisibility = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : change_message_visibility_request) =
-    let input = Json_serializers.change_message_visibility_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ChangeMessageVisibility" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : change_message_visibility_request) -> [])
+      ~input_serializer:(fun (request : change_message_visibility_request) ->
+        Json_serializers.change_message_visibility_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ChangeMessageVisibility" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : change_message_visibility_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : change_message_visibility_request) =
-    let input = Json_serializers.change_message_visibility_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ChangeMessageVisibility" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ChangeMessageVisibilityBatch = struct
@@ -173,19 +176,20 @@ module ChangeMessageVisibilityBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : change_message_visibility_batch_request) =
-    let input = Json_serializers.change_message_visibility_batch_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ChangeMessageVisibilityBatch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : change_message_visibility_batch_request) -> [])
+      ~input_serializer:(fun (request : change_message_visibility_batch_request) ->
+        Json_serializers.change_message_visibility_batch_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ChangeMessageVisibilityBatch" ~service
       ~output_deserializer:Json_deserializers.change_message_visibility_batch_result_of_yojson
       ~error_deserializer
 
+  let request context (request : change_message_visibility_batch_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : change_message_visibility_batch_request) =
-    let input = Json_serializers.change_message_visibility_batch_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ChangeMessageVisibilityBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.change_message_visibility_batch_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateQueue = struct
@@ -223,17 +227,19 @@ module CreateQueue = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_queue_request) -> [])
+      ~input_serializer:(fun (request : create_queue_request) ->
+        Json_serializers.create_queue_request_to_yojson request)
+      ~shape_name:"AmazonSQS.CreateQueue" ~service
+      ~output_deserializer:Json_deserializers.create_queue_result_of_yojson ~error_deserializer
+
   let request context (request : create_queue_request) =
-    let input = Json_serializers.create_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.CreateQueue"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_queue_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_queue_request) =
-    let input = Json_serializers.create_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.CreateQueue" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_queue_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteMessage = struct
@@ -268,19 +274,20 @@ module DeleteMessage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_message_request) =
-    let input = Json_serializers.delete_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.DeleteMessage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_message_request) -> [])
+      ~input_serializer:(fun (request : delete_message_request) ->
+        Json_serializers.delete_message_request_to_yojson request)
+      ~shape_name:"AmazonSQS.DeleteMessage" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_message_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_message_request) =
-    let input = Json_serializers.delete_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.DeleteMessage" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteMessageBatch = struct
@@ -323,19 +330,20 @@ module DeleteMessageBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_message_batch_request) =
-    let input = Json_serializers.delete_message_batch_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.DeleteMessageBatch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_message_batch_request) -> [])
+      ~input_serializer:(fun (request : delete_message_batch_request) ->
+        Json_serializers.delete_message_batch_request_to_yojson request)
+      ~shape_name:"AmazonSQS.DeleteMessageBatch" ~service
       ~output_deserializer:Json_deserializers.delete_message_batch_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_message_batch_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_message_batch_request) =
-    let input = Json_serializers.delete_message_batch_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.DeleteMessageBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_message_batch_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteQueue = struct
@@ -364,19 +372,20 @@ module DeleteQueue = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_queue_request) =
-    let input = Json_serializers.delete_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.DeleteQueue"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_queue_request) -> [])
+      ~input_serializer:(fun (request : delete_queue_request) ->
+        Json_serializers.delete_queue_request_to_yojson request)
+      ~shape_name:"AmazonSQS.DeleteQueue" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_queue_request) =
-    let input = Json_serializers.delete_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.DeleteQueue" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQueueAttributes = struct
@@ -408,19 +417,20 @@ module GetQueueAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_queue_attributes_request) =
-    let input = Json_serializers.get_queue_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.GetQueueAttributes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_queue_attributes_request) -> [])
+      ~input_serializer:(fun (request : get_queue_attributes_request) ->
+        Json_serializers.get_queue_attributes_request_to_yojson request)
+      ~shape_name:"AmazonSQS.GetQueueAttributes" ~service
       ~output_deserializer:Json_deserializers.get_queue_attributes_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_queue_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_queue_attributes_request) =
-    let input = Json_serializers.get_queue_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.GetQueueAttributes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_queue_attributes_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQueueUrl = struct
@@ -449,17 +459,19 @@ module GetQueueUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_queue_url_request) =
-    let input = Json_serializers.get_queue_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.GetQueueUrl"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_queue_url_request) -> [])
+      ~input_serializer:(fun (request : get_queue_url_request) ->
+        Json_serializers.get_queue_url_request_to_yojson request)
+      ~shape_name:"AmazonSQS.GetQueueUrl" ~service
       ~output_deserializer:Json_deserializers.get_queue_url_result_of_yojson ~error_deserializer
 
+  let request context (request : get_queue_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_queue_url_request) =
-    let input = Json_serializers.get_queue_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.GetQueueUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_queue_url_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDeadLetterSourceQueues = struct
@@ -488,19 +500,20 @@ module ListDeadLetterSourceQueues = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_dead_letter_source_queues_request) =
-    let input = Json_serializers.list_dead_letter_source_queues_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ListDeadLetterSourceQueues" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_dead_letter_source_queues_request) -> [])
+      ~input_serializer:(fun (request : list_dead_letter_source_queues_request) ->
+        Json_serializers.list_dead_letter_source_queues_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ListDeadLetterSourceQueues" ~service
       ~output_deserializer:Json_deserializers.list_dead_letter_source_queues_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_dead_letter_source_queues_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_dead_letter_source_queues_request) =
-    let input = Json_serializers.list_dead_letter_source_queues_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ListDeadLetterSourceQueues" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_dead_letter_source_queues_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMessageMoveTasks = struct
@@ -530,19 +543,20 @@ module ListMessageMoveTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_message_move_tasks_request) =
-    let input = Json_serializers.list_message_move_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ListMessageMoveTasks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_message_move_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_message_move_tasks_request) ->
+        Json_serializers.list_message_move_tasks_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ListMessageMoveTasks" ~service
       ~output_deserializer:Json_deserializers.list_message_move_tasks_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_message_move_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_message_move_tasks_request) =
-    let input = Json_serializers.list_message_move_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ListMessageMoveTasks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_message_move_tasks_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListQueueTags = struct
@@ -571,17 +585,19 @@ module ListQueueTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_queue_tags_request) =
-    let input = Json_serializers.list_queue_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.ListQueueTags"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_queue_tags_request) -> [])
+      ~input_serializer:(fun (request : list_queue_tags_request) ->
+        Json_serializers.list_queue_tags_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ListQueueTags" ~service
       ~output_deserializer:Json_deserializers.list_queue_tags_result_of_yojson ~error_deserializer
 
+  let request context (request : list_queue_tags_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_queue_tags_request) =
-    let input = Json_serializers.list_queue_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ListQueueTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_queue_tags_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListQueues = struct
@@ -607,17 +623,19 @@ module ListQueues = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_queues_request) -> [])
+      ~input_serializer:(fun (request : list_queues_request) ->
+        Json_serializers.list_queues_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ListQueues" ~service
+      ~output_deserializer:Json_deserializers.list_queues_result_of_yojson ~error_deserializer
+
   let request context (request : list_queues_request) =
-    let input = Json_serializers.list_queues_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.ListQueues"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_queues_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_queues_request) =
-    let input = Json_serializers.list_queues_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ListQueues" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_queues_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PurgeQueue = struct
@@ -649,19 +667,20 @@ module PurgeQueue = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : purge_queue_request) =
-    let input = Json_serializers.purge_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.PurgeQueue"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : purge_queue_request) -> [])
+      ~input_serializer:(fun (request : purge_queue_request) ->
+        Json_serializers.purge_queue_request_to_yojson request)
+      ~shape_name:"AmazonSQS.PurgeQueue" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : purge_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : purge_queue_request) =
-    let input = Json_serializers.purge_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.PurgeQueue" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ReceiveMessage = struct
@@ -710,17 +729,19 @@ module ReceiveMessage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : receive_message_request) =
-    let input = Json_serializers.receive_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.ReceiveMessage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : receive_message_request) -> [])
+      ~input_serializer:(fun (request : receive_message_request) ->
+        Json_serializers.receive_message_request_to_yojson request)
+      ~shape_name:"AmazonSQS.ReceiveMessage" ~service
       ~output_deserializer:Json_deserializers.receive_message_result_of_yojson ~error_deserializer
 
+  let request context (request : receive_message_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : receive_message_request) =
-    let input = Json_serializers.receive_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.ReceiveMessage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.receive_message_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemovePermission = struct
@@ -749,19 +770,20 @@ module RemovePermission = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_permission_request) =
-    let input = Json_serializers.remove_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.RemovePermission"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_permission_request) -> [])
+      ~input_serializer:(fun (request : remove_permission_request) ->
+        Json_serializers.remove_permission_request_to_yojson request)
+      ~shape_name:"AmazonSQS.RemovePermission" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : remove_permission_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_permission_request) =
-    let input = Json_serializers.remove_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.RemovePermission" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendMessage = struct
@@ -811,17 +833,19 @@ module SendMessage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_message_request) -> [])
+      ~input_serializer:(fun (request : send_message_request) ->
+        Json_serializers.send_message_request_to_yojson request)
+      ~shape_name:"AmazonSQS.SendMessage" ~service
+      ~output_deserializer:Json_deserializers.send_message_result_of_yojson ~error_deserializer
+
   let request context (request : send_message_request) =
-    let input = Json_serializers.send_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.SendMessage"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.send_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : send_message_request) =
-    let input = Json_serializers.send_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.SendMessage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.send_message_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendMessageBatch = struct
@@ -885,19 +909,20 @@ module SendMessageBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_message_batch_request) =
-    let input = Json_serializers.send_message_batch_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.SendMessageBatch"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_message_batch_request) -> [])
+      ~input_serializer:(fun (request : send_message_batch_request) ->
+        Json_serializers.send_message_batch_request_to_yojson request)
+      ~shape_name:"AmazonSQS.SendMessageBatch" ~service
       ~output_deserializer:Json_deserializers.send_message_batch_result_of_yojson
       ~error_deserializer
 
+  let request context (request : send_message_batch_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_message_batch_request) =
-    let input = Json_serializers.send_message_batch_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.SendMessageBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.send_message_batch_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetQueueAttributes = struct
@@ -934,19 +959,20 @@ module SetQueueAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : set_queue_attributes_request) =
-    let input = Json_serializers.set_queue_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.SetQueueAttributes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : set_queue_attributes_request) -> [])
+      ~input_serializer:(fun (request : set_queue_attributes_request) ->
+        Json_serializers.set_queue_attributes_request_to_yojson request)
+      ~shape_name:"AmazonSQS.SetQueueAttributes" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : set_queue_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_queue_attributes_request) =
-    let input = Json_serializers.set_queue_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.SetQueueAttributes" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartMessageMoveTask = struct
@@ -976,19 +1002,20 @@ module StartMessageMoveTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_message_move_task_request) =
-    let input = Json_serializers.start_message_move_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.StartMessageMoveTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_message_move_task_request) -> [])
+      ~input_serializer:(fun (request : start_message_move_task_request) ->
+        Json_serializers.start_message_move_task_request_to_yojson request)
+      ~shape_name:"AmazonSQS.StartMessageMoveTask" ~service
       ~output_deserializer:Json_deserializers.start_message_move_task_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_message_move_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_message_move_task_request) =
-    let input = Json_serializers.start_message_move_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.StartMessageMoveTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_message_move_task_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagQueue = struct
@@ -1017,19 +1044,20 @@ module TagQueue = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_queue_request) =
-    let input = Json_serializers.tag_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.TagQueue"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_queue_request) -> [])
+      ~input_serializer:(fun (request : tag_queue_request) ->
+        Json_serializers.tag_queue_request_to_yojson request)
+      ~shape_name:"AmazonSQS.TagQueue" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_queue_request) =
-    let input = Json_serializers.tag_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.TagQueue" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagQueue = struct
@@ -1058,17 +1086,18 @@ module UntagQueue = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_queue_request) =
-    let input = Json_serializers.untag_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonSQS.UntagQueue"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_queue_request) -> [])
+      ~input_serializer:(fun (request : untag_queue_request) ->
+        Json_serializers.untag_queue_request_to_yojson request)
+      ~shape_name:"AmazonSQS.UntagQueue" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_queue_request) =
-    let input = Json_serializers.untag_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonSQS.UntagQueue" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

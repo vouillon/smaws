@@ -1856,6 +1856,16 @@ module AssociateResourceTypes : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( associate_resource_types_request,
+      associate_resource_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_resource_types_request ->
@@ -1894,6 +1904,15 @@ module BatchGetAggregateResourceConfig : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( batch_get_aggregate_resource_config_request,
+      batch_get_aggregate_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_aggregate_resource_config_request ->
@@ -1928,6 +1947,15 @@ module BatchGetResourceConfig : sig
     | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( batch_get_resource_config_request,
+      batch_get_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1964,6 +1992,14 @@ module DeleteAggregationAuthorization : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( delete_aggregation_authorization_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_aggregation_authorization_request ->
@@ -1991,6 +2027,15 @@ module DeleteConfigRule : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( delete_config_rule_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigRuleException of no_such_config_rule_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2036,6 +2081,14 @@ module DeleteConfigurationAggregator : sig
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] ->
     string
 
+  val operation :
+    ( delete_configuration_aggregator_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_aggregator_request ->
@@ -2063,6 +2116,15 @@ module DeleteConfigurationRecorder : sig
     | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
     | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
     string
+
+  val operation :
+    ( delete_configuration_recorder_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2097,6 +2159,15 @@ module DeleteConformancePack : sig
     | `NoSuchConformancePackException of no_such_conformance_pack_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( delete_conformance_pack_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2141,6 +2212,15 @@ module DeleteDeliveryChannel : sig
     | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] ->
     string
 
+  val operation :
+    ( delete_delivery_channel_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LastDeliveryChannelDeleteFailedException of last_delivery_channel_delete_failed_exception
+      | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_delivery_channel_request ->
@@ -2172,6 +2252,15 @@ module DeleteEvaluationResults : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( delete_evaluation_results_request,
+      delete_evaluation_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigRuleException of no_such_config_rule_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2205,6 +2294,16 @@ module DeleteOrganizationConfigRule : sig
     | `OrganizationAccessDeniedException of organization_access_denied_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( delete_organization_config_rule_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2255,6 +2354,17 @@ module DeleteOrganizationConformancePack : sig
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
 
+  val operation :
+    ( delete_organization_conformance_pack_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_organization_conformance_pack_request ->
@@ -2304,6 +2414,14 @@ module DeletePendingAggregationRequest : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( delete_pending_aggregation_request_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_pending_aggregation_request_request ->
@@ -2332,6 +2450,17 @@ module DeleteRemediationConfiguration : sig
     | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception
     | `RemediationInProgressException of remediation_in_progress_exception ] ->
     string
+
+  val operation :
+    ( delete_remediation_configuration_request,
+      delete_remediation_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception
+      | `RemediationInProgressException of remediation_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2364,6 +2493,14 @@ module DeleteRemediationExceptions : sig
     | `NoSuchRemediationExceptionException of no_such_remediation_exception_exception ] ->
     string
 
+  val operation :
+    ( delete_remediation_exceptions_request,
+      delete_remediation_exceptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchRemediationExceptionException of no_such_remediation_exception_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_remediation_exceptions_request ->
@@ -2393,6 +2530,15 @@ module DeleteResourceConfig : sig
     | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_resource_config_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2425,6 +2571,15 @@ module DeleteRetentionConfiguration : sig
     | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ] ->
     string
 
+  val operation :
+    ( delete_retention_configuration_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_retention_configuration_request ->
@@ -2453,6 +2608,16 @@ module DeleteServiceLinkedConfigurationRecorder : sig
     | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_service_linked_configuration_recorder_request,
+      delete_service_linked_configuration_recorder_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2495,6 +2660,15 @@ module DeleteStoredQuery : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_stored_query_request,
+      delete_stored_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_stored_query_request ->
@@ -2525,6 +2699,16 @@ module DeliverConfigSnapshot : sig
     | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
     | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] ->
     string
+
+  val operation :
+    ( deliver_config_snapshot_request,
+      deliver_config_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+      | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2565,6 +2749,17 @@ module DescribeAggregateComplianceByConfigRules : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_aggregate_compliance_by_config_rules_request,
+      describe_aggregate_compliance_by_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_aggregate_compliance_by_config_rules_request ->
@@ -2602,6 +2797,17 @@ module DescribeAggregateComplianceByConformancePacks : sig
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_aggregate_compliance_by_conformance_packs_request,
+      describe_aggregate_compliance_by_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2642,6 +2848,16 @@ module DescribeAggregationAuthorizations : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_aggregation_authorizations_request,
+      describe_aggregation_authorizations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_aggregation_authorizations_request ->
@@ -2672,6 +2888,16 @@ module DescribeComplianceByConfigRule : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
+
+  val operation :
+    ( describe_compliance_by_config_rule_request,
+      describe_compliance_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2719,6 +2945,15 @@ module DescribeComplianceByResource : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_compliance_by_resource_request,
+      describe_compliance_by_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_compliance_by_resource_request ->
@@ -2765,6 +3000,16 @@ module DescribeConfigRuleEvaluationStatus : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
 
+  val operation :
+    ( describe_config_rule_evaluation_status_request,
+      describe_config_rule_evaluation_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_config_rule_evaluation_status_request ->
@@ -2799,6 +3044,16 @@ module DescribeConfigRules : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
 
+  val operation :
+    ( describe_config_rules_request,
+      describe_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_config_rules_request ->
@@ -2830,6 +3085,17 @@ module DescribeConfigurationAggregators : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] ->
     string
+
+  val operation :
+    ( describe_configuration_aggregators_request,
+      describe_configuration_aggregators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2868,6 +3134,17 @@ module DescribeConfigurationAggregatorSourcesStatus : sig
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] ->
     string
 
+  val operation :
+    ( describe_configuration_aggregator_sources_status_request,
+      describe_configuration_aggregator_sources_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_aggregator_sources_status_request ->
@@ -2903,6 +3180,15 @@ module DescribeConfigurationRecorders : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_configuration_recorders_request,
+      describe_configuration_recorders_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_recorders_request ->
@@ -2934,6 +3220,15 @@ module DescribeConfigurationRecorderStatus : sig
     | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_configuration_recorder_status_request,
+      describe_configuration_recorder_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2973,6 +3268,19 @@ module DescribeConformancePackCompliance : sig
       no_such_config_rule_in_conformance_pack_exception
     | `NoSuchConformancePackException of no_such_conformance_pack_exception ] ->
     string
+
+  val operation :
+    ( describe_conformance_pack_compliance_request,
+      describe_conformance_pack_compliance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleInConformancePackException of
+        no_such_config_rule_in_conformance_pack_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3014,6 +3322,17 @@ module DescribeConformancePacks : sig
     | `NoSuchConformancePackException of no_such_conformance_pack_exception ] ->
     string
 
+  val operation :
+    ( describe_conformance_packs_request,
+      describe_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_conformance_packs_request ->
@@ -3047,6 +3366,16 @@ module DescribeConformancePackStatus : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_conformance_pack_status_request,
+      describe_conformance_pack_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_conformance_pack_status_request ->
@@ -3078,6 +3407,14 @@ module DescribeDeliveryChannels : sig
     | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] ->
     string
 
+  val operation :
+    ( describe_delivery_channels_request,
+      describe_delivery_channels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_delivery_channels_request ->
@@ -3105,6 +3442,14 @@ module DescribeDeliveryChannelStatus : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] ->
     string
+
+  val operation :
+    ( describe_delivery_channel_status_request,
+      describe_delivery_channel_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3137,6 +3482,17 @@ module DescribeOrganizationConfigRules : sig
     | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
+
+  val operation :
+    ( describe_organization_config_rules_request,
+      describe_organization_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3186,6 +3542,17 @@ module DescribeOrganizationConfigRuleStatuses : sig
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
 
+  val operation :
+    ( describe_organization_config_rule_statuses_request,
+      describe_organization_config_rule_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_organization_config_rule_statuses_request ->
@@ -3225,6 +3592,18 @@ module DescribeOrganizationConformancePacks : sig
     | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
+
+  val operation :
+    ( describe_organization_conformance_packs_request,
+      describe_organization_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3276,6 +3655,18 @@ module DescribeOrganizationConformancePackStatuses : sig
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
 
+  val operation :
+    ( describe_organization_conformance_pack_statuses_request,
+      describe_organization_conformance_pack_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_organization_conformance_pack_statuses_request ->
@@ -3317,6 +3708,16 @@ module DescribePendingAggregationRequests : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_pending_aggregation_requests_request,
+      describe_pending_aggregation_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_pending_aggregation_requests_request ->
@@ -3343,6 +3744,13 @@ end
 module DescribeRemediationConfigurations : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_remediation_configurations_request,
+      describe_remediation_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_remediation_configurations_request ->
@@ -3363,6 +3771,15 @@ module DescribeRemediationExceptions : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( describe_remediation_exceptions_request,
+      describe_remediation_exceptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3403,6 +3820,17 @@ module DescribeRemediationExecutionStatus : sig
     | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ] ->
     string
 
+  val operation :
+    ( describe_remediation_execution_status_request,
+      describe_remediation_execution_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_remediation_execution_status_request ->
@@ -3439,6 +3867,16 @@ module DescribeRetentionConfigurations : sig
     | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ] ->
     string
 
+  val operation :
+    ( describe_retention_configurations_request,
+      describe_retention_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_retention_configurations_request ->
@@ -3473,6 +3911,16 @@ module DisassociateResourceTypes : sig
     | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( disassociate_resource_types_request,
+      disassociate_resource_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3514,6 +3962,17 @@ module GetAggregateComplianceDetailsByConfigRule : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_aggregate_compliance_details_by_config_rule_request,
+      get_aggregate_compliance_details_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_aggregate_compliance_details_by_config_rule_request ->
@@ -3553,6 +4012,17 @@ module GetAggregateConfigRuleComplianceSummary : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_aggregate_config_rule_compliance_summary_request,
+      get_aggregate_config_rule_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_aggregate_config_rule_compliance_summary_request ->
@@ -3590,6 +4060,17 @@ module GetAggregateConformancePackComplianceSummary : sig
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_aggregate_conformance_pack_compliance_summary_request,
+      get_aggregate_conformance_pack_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3629,6 +4110,17 @@ module GetAggregateDiscoveredResourceCounts : sig
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_aggregate_discovered_resource_counts_request,
+      get_aggregate_discovered_resource_counts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3670,6 +4162,17 @@ module GetAggregateResourceConfig : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_aggregate_resource_config_request,
+      get_aggregate_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `OversizedConfigurationItemException of oversized_configuration_item_exception
+      | `ResourceNotDiscoveredException of resource_not_discovered_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_aggregate_resource_config_request ->
@@ -3706,6 +4209,16 @@ module GetComplianceDetailsByConfigRule : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
 
+  val operation :
+    ( get_compliance_details_by_config_rule_request,
+      get_compliance_details_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_compliance_details_by_config_rule_request ->
@@ -3738,6 +4251,14 @@ module GetComplianceDetailsByResource : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( get_compliance_details_by_resource_request,
+      get_compliance_details_by_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_compliance_details_by_resource_request ->
@@ -3763,6 +4284,13 @@ end
 module GetComplianceSummaryByConfigRule : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      get_compliance_summary_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -3784,6 +4312,14 @@ module GetComplianceSummaryByResourceType : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( get_compliance_summary_by_resource_type_request,
+      get_compliance_summary_by_resource_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3817,6 +4353,19 @@ module GetConformancePackComplianceDetails : sig
       no_such_config_rule_in_conformance_pack_exception
     | `NoSuchConformancePackException of no_such_conformance_pack_exception ] ->
     string
+
+  val operation :
+    ( get_conformance_pack_compliance_details_request,
+      get_conformance_pack_compliance_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleInConformancePackException of
+        no_such_config_rule_in_conformance_pack_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3857,6 +4406,16 @@ module GetConformancePackComplianceSummary : sig
     | `NoSuchConformancePackException of no_such_conformance_pack_exception ] ->
     string
 
+  val operation :
+    ( get_conformance_pack_compliance_summary_request,
+      get_conformance_pack_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_conformance_pack_compliance_summary_request ->
@@ -3888,6 +4447,14 @@ module GetCustomRulePolicy : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
 
+  val operation :
+    ( get_custom_rule_policy_request,
+      get_custom_rule_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_custom_rule_policy_request ->
@@ -3915,6 +4482,16 @@ module GetDiscoveredResourceCounts : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_discovered_resource_counts_request,
+      get_discovered_resource_counts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3971,6 +4548,17 @@ module GetOrganizationConfigRuleDetailedStatus : sig
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
 
+  val operation :
+    ( get_organization_config_rule_detailed_status_request,
+      get_organization_config_rule_detailed_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_organization_config_rule_detailed_status_request ->
@@ -4006,6 +4594,18 @@ module GetOrganizationConformancePackDetailedStatus : sig
     | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
+
+  val operation :
+    ( get_organization_conformance_pack_detailed_status_request,
+      get_organization_conformance_pack_detailed_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4043,6 +4643,15 @@ module GetOrganizationCustomRulePolicy : sig
     | `OrganizationAccessDeniedException of organization_access_denied_exception ] ->
     string
 
+  val operation :
+    ( get_organization_custom_rule_policy_request,
+      get_organization_custom_rule_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_organization_custom_rule_policy_request ->
@@ -4076,6 +4685,19 @@ module GetResourceConfigHistory : sig
     | `ResourceNotDiscoveredException of resource_not_discovered_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_resource_config_history_request,
+      get_resource_config_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ResourceNotDiscoveredException of resource_not_discovered_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4133,6 +4755,14 @@ module GetResourceEvaluationSummary : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_resource_evaluation_summary_request,
+      get_resource_evaluation_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_evaluation_summary_request ->
@@ -4169,6 +4799,15 @@ module GetStoredQuery : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_stored_query_request,
+      get_stored_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_stored_query_request ->
@@ -4198,6 +4837,17 @@ module ListAggregateDiscoveredResources : sig
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_aggregate_discovered_resources_request,
+      list_aggregate_discovered_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4236,6 +4886,13 @@ module ListConfigurationRecorders : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] -> string
 
+  val operation :
+    ( list_configuration_recorders_request,
+      list_configuration_recorders_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_configuration_recorders_request ->
@@ -4260,6 +4917,16 @@ module ListConformancePackComplianceScores : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( list_conformance_pack_compliance_scores_request,
+      list_conformance_pack_compliance_scores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4299,6 +4966,17 @@ module ListDiscoveredResources : sig
     | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_discovered_resources_request,
+      list_discovered_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4350,6 +5028,16 @@ module ListResourceEvaluations : sig
     | `InvalidTimeRangeException of invalid_time_range_exception ] ->
     string
 
+  val operation :
+    ( list_resource_evaluations_request,
+      list_resource_evaluations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_evaluations_request ->
@@ -4379,6 +5067,15 @@ module ListStoredQueries : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_stored_queries_request,
+      list_stored_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4412,6 +5109,17 @@ module ListTagsForResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -4442,6 +5150,14 @@ module PutAggregationAuthorization : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( put_aggregation_authorization_request,
+      put_aggregation_authorization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4482,6 +5198,18 @@ module PutConfigRule : sig
     | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( put_config_rule_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MaxNumberOfConfigRulesExceededException of max_number_of_config_rules_exceeded_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4565,6 +5293,20 @@ module PutConfigurationAggregator : sig
     ] ->
     string
 
+  val operation :
+    ( put_configuration_aggregator_request,
+      put_configuration_aggregator_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NoAvailableOrganizationException of no_available_organization_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception
+      | `OrganizationAllFeaturesNotEnabledException of
+        organization_all_features_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_configuration_aggregator_request ->
@@ -4631,6 +5373,20 @@ module PutConfigurationRecorder : sig
     | `UnmodifiableEntityException of unmodifiable_entity_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_configuration_recorder_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidConfigurationRecorderNameException of invalid_configuration_recorder_name_exception
+      | `InvalidRecordingGroupException of invalid_recording_group_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `MaxNumberOfConfigurationRecordersExceededException of
+        max_number_of_configuration_recorders_exceeded_exception
+      | `UnmodifiableEntityException of unmodifiable_entity_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4702,6 +5458,20 @@ module PutConformancePack : sig
       max_number_of_conformance_packs_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( put_conformance_pack_request,
+      put_conformance_pack_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConformancePackTemplateValidationException of
+        conformance_pack_template_validation_exception
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MaxNumberOfConformancePacksExceededException of
+        max_number_of_conformance_packs_exceeded_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4776,6 +5546,22 @@ module PutDeliveryChannel : sig
     | `NoSuchBucketException of no_such_bucket_exception ] ->
     string
 
+  val operation :
+    ( put_delivery_channel_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientDeliveryPolicyException of insufficient_delivery_policy_exception
+      | `InvalidDeliveryChannelNameException of invalid_delivery_channel_name_exception
+      | `InvalidS3KeyPrefixException of invalid_s3_key_prefix_exception
+      | `InvalidS3KmsKeyArnException of invalid_s3_kms_key_arn_exception
+      | `InvalidSNSTopicARNException of invalid_sns_topic_arn_exception
+      | `MaxNumberOfDeliveryChannelsExceededException of
+        max_number_of_delivery_channels_exceeded_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `NoSuchBucketException of no_such_bucket_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_delivery_channel_request ->
@@ -4828,6 +5614,16 @@ module PutEvaluations : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
 
+  val operation :
+    ( put_evaluations_request,
+      put_evaluations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidResultTokenException of invalid_result_token_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_evaluations_request ->
@@ -4859,6 +5655,15 @@ module PutExternalEvaluation : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `NoSuchConfigRuleException of no_such_config_rule_exception ] ->
     string
+
+  val operation :
+    ( put_external_evaluation_request,
+      put_external_evaluation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4896,6 +5701,23 @@ module PutOrganizationConfigRule : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_organization_config_rule_request,
+      put_organization_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MaxNumberOfOrganizationConfigRulesExceededException of
+        max_number_of_organization_config_rules_exceeded_exception
+      | `NoAvailableOrganizationException of no_available_organization_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception
+      | `OrganizationAllFeaturesNotEnabledException of
+        organization_all_features_not_enabled_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4997,6 +5819,24 @@ module PutOrganizationConformancePack : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_organization_conformance_pack_request,
+      put_organization_conformance_pack_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `MaxNumberOfOrganizationConformancePacksExceededException of
+        max_number_of_organization_conformance_packs_exceeded_exception
+      | `NoAvailableOrganizationException of no_available_organization_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception
+      | `OrganizationAllFeaturesNotEnabledException of
+        organization_all_features_not_enabled_exception
+      | `OrganizationConformancePackTemplateValidationException of
+        organization_conformance_pack_template_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_organization_conformance_pack_request ->
@@ -5076,6 +5916,15 @@ module PutRemediationConfigurations : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( put_remediation_configurations_request,
+      put_remediation_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_remediation_configurations_request ->
@@ -5131,6 +5980,15 @@ module PutRemediationExceptions : sig
     | `InsufficientPermissionsException of insufficient_permissions_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( put_remediation_exceptions_request,
+      put_remediation_exceptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5197,6 +6055,17 @@ module PutResourceConfig : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_resource_config_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `MaxActiveResourcesExceededException of max_active_resources_exceeded_exception
+      | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_config_request ->
@@ -5239,6 +6108,16 @@ module PutRetentionConfiguration : sig
       max_number_of_retention_configurations_exceeded_exception ] ->
     string
 
+  val operation :
+    ( put_retention_configuration_request,
+      put_retention_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MaxNumberOfRetentionConfigurationsExceededException of
+        max_number_of_retention_configurations_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_retention_configuration_request ->
@@ -5277,6 +6156,17 @@ module PutServiceLinkedConfigurationRecorder : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_service_linked_configuration_recorder_request,
+      put_service_linked_configuration_recorder_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5330,6 +6220,16 @@ module PutStoredQuery : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_stored_query_request,
+      put_stored_query_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceConcurrentModificationException of resource_concurrent_modification_exception
+      | `TooManyTagsException of too_many_tags_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_stored_query_request ->
@@ -5370,6 +6270,17 @@ module SelectAggregateResourceConfig : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] ->
     string
+
+  val operation :
+    ( select_aggregate_resource_config_request,
+      select_aggregate_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidExpressionException of invalid_expression_exception
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5422,6 +6333,16 @@ module SelectResourceConfig : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( select_resource_config_request,
+      select_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidExpressionException of invalid_expression_exception
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     select_resource_config_request ->
@@ -5458,6 +6379,17 @@ module StartConfigRulesEvaluation : sig
     | `NoSuchConfigRuleException of no_such_config_rule_exception
     | `ResourceInUseException of resource_in_use_exception ] ->
     string
+
+  val operation :
+    ( start_config_rules_evaluation_request,
+      start_config_rules_evaluation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception
+      | `ResourceInUseException of resource_in_use_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5512,6 +6444,16 @@ module StartConfigurationRecorder : sig
     | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
     string
 
+  val operation :
+    ( start_configuration_recorder_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoAvailableDeliveryChannelException of no_available_delivery_channel_exception
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_configuration_recorder_request ->
@@ -5549,6 +6491,17 @@ module StartRemediationExecution : sig
     | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ] ->
     string
 
+  val operation :
+    ( start_remediation_execution_request,
+      start_remediation_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientPermissionsException of insufficient_permissions_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_remediation_execution_request ->
@@ -5584,6 +6537,15 @@ module StartResourceEvaluation : sig
     | `IdempotentParameterMismatch of idempotent_parameter_mismatch
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( start_resource_evaluation_request,
+      start_resource_evaluation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatch of idempotent_parameter_mismatch
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5630,6 +6592,15 @@ module StopConfigurationRecorder : sig
     | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
     string
 
+  val operation :
+    ( stop_configuration_recorder_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_configuration_recorder_request ->
@@ -5660,6 +6631,16 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagsException of too_many_tags_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5696,6 +6677,15 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

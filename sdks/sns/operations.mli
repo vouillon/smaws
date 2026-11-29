@@ -9,6 +9,17 @@ module AddPermission : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( add_permission_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_permission_input ->
@@ -47,6 +58,17 @@ module CheckIfPhoneNumberIsOptedOut : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( check_if_phone_number_is_opted_out_input,
+      check_if_phone_number_is_opted_out_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -89,6 +111,20 @@ module ConfirmSubscription : sig
     | `ReplayLimitExceededException of replay_limit_exceeded_exception
     | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( confirm_subscription_input,
+      confirm_subscription_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ReplayLimitExceededException of replay_limit_exceeded_exception
+      | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -133,6 +169,16 @@ module CreatePlatformApplication : sig
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( create_platform_application_input,
+      create_platform_application_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -189,6 +235,17 @@ module CreatePlatformEndpoint : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( create_platform_endpoint_input,
+      create_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_platform_endpoint_input ->
@@ -238,6 +295,19 @@ module CreateSMSSandboxPhoneNumber : sig
     | `ThrottledException of throttled_exception
     | `UserErrorException of user_error_exception ] ->
     string
+
+  val operation :
+    ( create_sms_sandbox_phone_number_input,
+      create_sms_sandbox_phone_number_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptedOutException of opted_out_exception
+      | `ThrottledException of throttled_exception
+      | `UserErrorException of user_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -292,6 +362,22 @@ module CreateTopic : sig
     | `TopicLimitExceededException of topic_limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_topic_input,
+      create_topic_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `StaleTagException of stale_tag_exception
+      | `TagLimitExceededException of tag_limit_exceeded_exception
+      | `TagPolicyException of tag_policy_exception
+      | `TopicLimitExceededException of topic_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_topic_input ->
@@ -341,6 +427,16 @@ module DeleteEndpoint : sig
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( delete_endpoint_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_endpoint_input ->
@@ -376,6 +472,16 @@ module DeletePlatformApplication : sig
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( delete_platform_application_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -414,6 +520,19 @@ module DeleteSMSSandboxPhoneNumber : sig
     | `ThrottledException of throttled_exception
     | `UserErrorException of user_error_exception ] ->
     string
+
+  val operation :
+    ( delete_sms_sandbox_phone_number_input,
+      delete_sms_sandbox_phone_number_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottledException of throttled_exception
+      | `UserErrorException of user_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -466,6 +585,21 @@ module DeleteTopic : sig
     | `TagPolicyException of tag_policy_exception ] ->
     string
 
+  val operation :
+    ( delete_topic_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidStateException of invalid_state_exception
+      | `NotFoundException of not_found_exception
+      | `StaleTagException of stale_tag_exception
+      | `TagPolicyException of tag_policy_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_topic_input ->
@@ -512,6 +646,18 @@ module GetDataProtectionPolicy : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( get_data_protection_policy_input,
+      get_data_protection_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_protection_policy_input ->
@@ -551,6 +697,17 @@ module GetEndpointAttributes : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( get_endpoint_attributes_input,
+      get_endpoint_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_endpoint_attributes_input ->
@@ -588,6 +745,17 @@ module GetPlatformApplicationAttributes : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( get_platform_application_attributes_input,
+      get_platform_application_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -627,6 +795,17 @@ module GetSMSAttributes : sig
     | `ThrottledException of throttled_exception ] ->
     string
 
+  val operation :
+    ( get_sms_attributes_input,
+      get_sms_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_sms_attributes_input ->
@@ -661,6 +840,16 @@ module GetSMSSandboxAccountStatus : sig
     | `InternalErrorException of internal_error_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( get_sms_sandbox_account_status_input,
+      get_sms_sandbox_account_status_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -704,6 +893,17 @@ module GetSubscriptionAttributes : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( get_subscription_attributes_input,
+      get_subscription_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_subscription_attributes_input ->
@@ -738,6 +938,18 @@ module GetTopicAttributes : sig
     | `InvalidSecurityException of invalid_security_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( get_topic_attributes_input,
+      get_topic_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -776,6 +988,17 @@ module ListEndpointsByPlatformApplication : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( list_endpoints_by_platform_application_input,
+      list_endpoints_by_platform_application_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -822,6 +1045,18 @@ module ListOriginationNumbers : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_origination_numbers_request,
+      list_origination_numbers_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_origination_numbers_request ->
@@ -862,6 +1097,17 @@ module ListPhoneNumbersOptedOut : sig
     | `ThrottledException of throttled_exception ] ->
     string
 
+  val operation :
+    ( list_phone_numbers_opted_out_input,
+      list_phone_numbers_opted_out_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_phone_numbers_opted_out_input ->
@@ -901,6 +1147,16 @@ module ListPlatformApplications : sig
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( list_platform_applications_input,
+      list_platform_applications_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -944,6 +1200,18 @@ module ListSMSSandboxPhoneNumbers : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( list_sms_sandbox_phone_numbers_input,
+      list_sms_sandbox_phone_numbers_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -990,6 +1258,16 @@ module ListSubscriptions : sig
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_subscriptions_input,
+      list_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_subscriptions_input ->
@@ -1027,6 +1305,17 @@ module ListSubscriptionsByTopic : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( list_subscriptions_by_topic_input,
+      list_subscriptions_by_topic_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1069,6 +1358,18 @@ module ListTagsForResource : sig
     | `TagPolicyException of tag_policy_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagPolicyException of tag_policy_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -1107,6 +1408,16 @@ module ListTopics : sig
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_topics_input,
+      list_topics_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_topics_input ->
@@ -1143,6 +1454,17 @@ module OptInPhoneNumber : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( opt_in_phone_number_input,
+      opt_in_phone_number_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1191,6 +1513,28 @@ module Publish : sig
     | `PlatformApplicationDisabledException of platform_application_disabled_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( publish_input,
+      publish_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `EndpointDisabledException of endpoint_disabled_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `KMSAccessDeniedException of kms_access_denied_exception
+      | `KMSDisabledException of kms_disabled_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `KMSNotFoundException of kms_not_found_exception
+      | `KMSOptInRequired of kms_opt_in_required
+      | `KMSThrottlingException of kms_throttling_exception
+      | `NotFoundException of not_found_exception
+      | `PlatformApplicationDisabledException of platform_application_disabled_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1279,6 +1623,33 @@ module PublishBatch : sig
     | `TooManyEntriesInBatchRequestException of too_many_entries_in_batch_request_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( publish_batch_input,
+      publish_batch_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `BatchEntryIdsNotDistinctException of batch_entry_ids_not_distinct_exception
+      | `BatchRequestTooLongException of batch_request_too_long_exception
+      | `EmptyBatchRequestException of empty_batch_request_exception
+      | `EndpointDisabledException of endpoint_disabled_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidBatchEntryIdException of invalid_batch_entry_id_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `KMSAccessDeniedException of kms_access_denied_exception
+      | `KMSDisabledException of kms_disabled_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `KMSNotFoundException of kms_not_found_exception
+      | `KMSOptInRequired of kms_opt_in_required
+      | `KMSThrottlingException of kms_throttling_exception
+      | `NotFoundException of not_found_exception
+      | `PlatformApplicationDisabledException of platform_application_disabled_exception
+      | `TooManyEntriesInBatchRequestException of too_many_entries_in_batch_request_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1371,6 +1742,18 @@ module PutDataProtectionPolicy : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( put_data_protection_policy_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_data_protection_policy_input ->
@@ -1407,6 +1790,17 @@ module RemovePermission : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( remove_permission_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1446,6 +1840,17 @@ module SetEndpointAttributes : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( set_endpoint_attributes_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_endpoint_attributes_input ->
@@ -1483,6 +1888,17 @@ module SetPlatformApplicationAttributes : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( set_platform_application_attributes_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1523,6 +1939,17 @@ module SetSMSAttributes : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( set_sms_attributes_input,
+      set_sms_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1568,6 +1995,19 @@ module SetSubscriptionAttributes : sig
     | `ReplayLimitExceededException of replay_limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( set_subscription_attributes_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ReplayLimitExceededException of replay_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_subscription_attributes_input ->
@@ -1606,6 +2046,18 @@ module SetTopicAttributes : sig
     | `InvalidSecurityException of invalid_security_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( set_topic_attributes_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1650,6 +2102,21 @@ module Subscribe : sig
     | `ReplayLimitExceededException of replay_limit_exceeded_exception
     | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( subscribe_input,
+      subscribe_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `NotFoundException of not_found_exception
+      | `ReplayLimitExceededException of replay_limit_exceeded_exception
+      | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1701,6 +2168,20 @@ module TagResource : sig
     | `TagLimitExceededException of tag_limit_exceeded_exception
     | `TagPolicyException of tag_policy_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `StaleTagException of stale_tag_exception
+      | `TagLimitExceededException of tag_limit_exceeded_exception
+      | `TagPolicyException of tag_policy_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1755,6 +2236,18 @@ module Unsubscribe : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( unsubscribe_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSecurityException of invalid_security_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     unsubscribe_input ->
@@ -1801,6 +2294,20 @@ module UntagResource : sig
     | `TagPolicyException of tag_policy_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `StaleTagException of stale_tag_exception
+      | `TagLimitExceededException of tag_limit_exceeded_exception
+      | `TagPolicyException of tag_policy_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -1845,6 +2352,19 @@ module VerifySMSSandboxPhoneNumber : sig
     | `ThrottledException of throttled_exception
     | `VerificationException of verification_exception ] ->
     string
+
+  val operation :
+    ( verify_sms_sandbox_phone_number_input,
+      verify_sms_sandbox_phone_number_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottledException of throttled_exception
+      | `VerificationException of verification_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

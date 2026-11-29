@@ -33,21 +33,20 @@ module CreateRescoreExecutionPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_rescore_execution_plan_request) =
-    let input = Json_serializers.create_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.CreateRescoreExecutionPlan" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_rescore_execution_plan_request) -> [])
+      ~input_serializer:(fun (request : create_rescore_execution_plan_request) ->
+        Json_serializers.create_rescore_execution_plan_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.CreateRescoreExecutionPlan" ~service
       ~output_deserializer:Json_deserializers.create_rescore_execution_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_rescore_execution_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_rescore_execution_plan_request) =
-    let input = Json_serializers.create_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.CreateRescoreExecutionPlan" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_rescore_execution_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRescoreExecutionPlan = struct
@@ -81,19 +80,20 @@ module DeleteRescoreExecutionPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_rescore_execution_plan_request) =
-    let input = Json_serializers.delete_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.DeleteRescoreExecutionPlan" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_rescore_execution_plan_request) -> [])
+      ~input_serializer:(fun (request : delete_rescore_execution_plan_request) ->
+        Json_serializers.delete_rescore_execution_plan_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.DeleteRescoreExecutionPlan" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_rescore_execution_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_rescore_execution_plan_request) =
-    let input = Json_serializers.delete_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.DeleteRescoreExecutionPlan" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeRescoreExecutionPlan = struct
@@ -124,21 +124,20 @@ module DescribeRescoreExecutionPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_rescore_execution_plan_request) =
-    let input = Json_serializers.describe_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.DescribeRescoreExecutionPlan" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_rescore_execution_plan_request) -> [])
+      ~input_serializer:(fun (request : describe_rescore_execution_plan_request) ->
+        Json_serializers.describe_rescore_execution_plan_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.DescribeRescoreExecutionPlan" ~service
       ~output_deserializer:Json_deserializers.describe_rescore_execution_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_rescore_execution_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_rescore_execution_plan_request) =
-    let input = Json_serializers.describe_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.DescribeRescoreExecutionPlan" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_rescore_execution_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRescoreExecutionPlans = struct
@@ -165,19 +164,20 @@ module ListRescoreExecutionPlans = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_rescore_execution_plans_request) =
-    let input = Json_serializers.list_rescore_execution_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.ListRescoreExecutionPlans" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_rescore_execution_plans_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_rescore_execution_plans_request) -> [])
+      ~input_serializer:(fun (request : list_rescore_execution_plans_request) ->
+        Json_serializers.list_rescore_execution_plans_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.ListRescoreExecutionPlans" ~service
+      ~output_deserializer:Json_deserializers.list_rescore_execution_plans_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_rescore_execution_plans_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_rescore_execution_plans_request) =
-    let input = Json_serializers.list_rescore_execution_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.ListRescoreExecutionPlans" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_rescore_execution_plans_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -208,19 +208,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Rescore = struct
@@ -254,17 +255,19 @@ module Rescore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : rescore_request) =
-    let input = Json_serializers.rescore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.Rescore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : rescore_request) -> [])
+      ~input_serializer:(fun (request : rescore_request) ->
+        Json_serializers.rescore_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.Rescore" ~service
       ~output_deserializer:Json_deserializers.rescore_result_of_yojson ~error_deserializer
 
+  let request context (request : rescore_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : rescore_request) =
-    let input = Json_serializers.rescore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.Rescore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.rescore_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -295,17 +298,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -336,17 +341,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRescoreExecutionPlan = struct
@@ -385,17 +392,18 @@ module UpdateRescoreExecutionPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_rescore_execution_plan_request) =
-    let input = Json_serializers.update_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.UpdateRescoreExecutionPlan" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_rescore_execution_plan_request) -> [])
+      ~input_serializer:(fun (request : update_rescore_execution_plan_request) ->
+        Json_serializers.update_rescore_execution_plan_request_to_yojson request)
+      ~shape_name:"AWSKendraRerankingFrontendService.UpdateRescoreExecutionPlan" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_rescore_execution_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_rescore_execution_plan_request) =
-    let input = Json_serializers.update_rescore_execution_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSKendraRerankingFrontendService.UpdateRescoreExecutionPlan" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -15,19 +15,20 @@ module CreateAnomalyMonitor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_anomaly_monitor_request) =
-    let input = Json_serializers.create_anomaly_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.CreateAnomalyMonitor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_anomaly_monitor_request) -> [])
+      ~input_serializer:(fun (request : create_anomaly_monitor_request) ->
+        Json_serializers.create_anomaly_monitor_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.CreateAnomalyMonitor" ~service
       ~output_deserializer:Json_deserializers.create_anomaly_monitor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_anomaly_monitor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_anomaly_monitor_request) =
-    let input = Json_serializers.create_anomaly_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.CreateAnomalyMonitor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_anomaly_monitor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAnomalySubscription = struct
@@ -48,19 +49,20 @@ module CreateAnomalySubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_anomaly_subscription_request) =
-    let input = Json_serializers.create_anomaly_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.CreateAnomalySubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_anomaly_subscription_request) -> [])
+      ~input_serializer:(fun (request : create_anomaly_subscription_request) ->
+        Json_serializers.create_anomaly_subscription_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.CreateAnomalySubscription" ~service
       ~output_deserializer:Json_deserializers.create_anomaly_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_anomaly_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_anomaly_subscription_request) =
-    let input = Json_serializers.create_anomaly_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.CreateAnomalySubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_anomaly_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCostCategoryDefinition = struct
@@ -81,19 +83,20 @@ module CreateCostCategoryDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cost_category_definition_request) =
-    let input = Json_serializers.create_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.CreateCostCategoryDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cost_category_definition_request) -> [])
+      ~input_serializer:(fun (request : create_cost_category_definition_request) ->
+        Json_serializers.create_cost_category_definition_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.CreateCostCategoryDefinition" ~service
       ~output_deserializer:Json_deserializers.create_cost_category_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cost_category_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cost_category_definition_request) =
-    let input = Json_serializers.create_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.CreateCostCategoryDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cost_category_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAnomalyMonitor = struct
@@ -114,19 +117,20 @@ module DeleteAnomalyMonitor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_anomaly_monitor_request) =
-    let input = Json_serializers.delete_anomaly_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DeleteAnomalyMonitor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_anomaly_monitor_request) -> [])
+      ~input_serializer:(fun (request : delete_anomaly_monitor_request) ->
+        Json_serializers.delete_anomaly_monitor_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.DeleteAnomalyMonitor" ~service
       ~output_deserializer:Json_deserializers.delete_anomaly_monitor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_anomaly_monitor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_anomaly_monitor_request) =
-    let input = Json_serializers.delete_anomaly_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DeleteAnomalyMonitor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_anomaly_monitor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAnomalySubscription = struct
@@ -147,19 +151,20 @@ module DeleteAnomalySubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_anomaly_subscription_request) =
-    let input = Json_serializers.delete_anomaly_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DeleteAnomalySubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_anomaly_subscription_request) -> [])
+      ~input_serializer:(fun (request : delete_anomaly_subscription_request) ->
+        Json_serializers.delete_anomaly_subscription_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.DeleteAnomalySubscription" ~service
       ~output_deserializer:Json_deserializers.delete_anomaly_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_anomaly_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_anomaly_subscription_request) =
-    let input = Json_serializers.delete_anomaly_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DeleteAnomalySubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_anomaly_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCostCategoryDefinition = struct
@@ -180,19 +185,20 @@ module DeleteCostCategoryDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cost_category_definition_request) =
-    let input = Json_serializers.delete_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DeleteCostCategoryDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cost_category_definition_request) -> [])
+      ~input_serializer:(fun (request : delete_cost_category_definition_request) ->
+        Json_serializers.delete_cost_category_definition_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.DeleteCostCategoryDefinition" ~service
       ~output_deserializer:Json_deserializers.delete_cost_category_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_cost_category_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cost_category_definition_request) =
-    let input = Json_serializers.delete_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DeleteCostCategoryDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_cost_category_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCostCategoryDefinition = struct
@@ -213,19 +219,20 @@ module DescribeCostCategoryDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_cost_category_definition_request) =
-    let input = Json_serializers.describe_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DescribeCostCategoryDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_cost_category_definition_request) -> [])
+      ~input_serializer:(fun (request : describe_cost_category_definition_request) ->
+        Json_serializers.describe_cost_category_definition_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.DescribeCostCategoryDefinition" ~service
       ~output_deserializer:Json_deserializers.describe_cost_category_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_cost_category_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cost_category_definition_request) =
-    let input = Json_serializers.describe_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.DescribeCostCategoryDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_cost_category_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAnomalies = struct
@@ -246,17 +253,19 @@ module GetAnomalies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_anomalies_request) =
-    let input = Json_serializers.get_anomalies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetAnomalies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_anomalies_request) -> [])
+      ~input_serializer:(fun (request : get_anomalies_request) ->
+        Json_serializers.get_anomalies_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetAnomalies" ~service
       ~output_deserializer:Json_deserializers.get_anomalies_response_of_yojson ~error_deserializer
 
+  let request context (request : get_anomalies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_anomalies_request) =
-    let input = Json_serializers.get_anomalies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetAnomalies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_anomalies_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAnomalyMonitors = struct
@@ -281,19 +290,20 @@ module GetAnomalyMonitors = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_anomaly_monitors_request) =
-    let input = Json_serializers.get_anomaly_monitors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetAnomalyMonitors" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_anomaly_monitors_request) -> [])
+      ~input_serializer:(fun (request : get_anomaly_monitors_request) ->
+        Json_serializers.get_anomaly_monitors_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetAnomalyMonitors" ~service
       ~output_deserializer:Json_deserializers.get_anomaly_monitors_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_anomaly_monitors_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_anomaly_monitors_request) =
-    let input = Json_serializers.get_anomaly_monitors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetAnomalyMonitors" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_anomaly_monitors_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAnomalySubscriptions = struct
@@ -318,19 +328,20 @@ module GetAnomalySubscriptions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_anomaly_subscriptions_request) =
-    let input = Json_serializers.get_anomaly_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetAnomalySubscriptions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_anomaly_subscriptions_request) -> [])
+      ~input_serializer:(fun (request : get_anomaly_subscriptions_request) ->
+        Json_serializers.get_anomaly_subscriptions_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetAnomalySubscriptions" ~service
       ~output_deserializer:Json_deserializers.get_anomaly_subscriptions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_anomaly_subscriptions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_anomaly_subscriptions_request) =
-    let input = Json_serializers.get_anomaly_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetAnomalySubscriptions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_anomaly_subscriptions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetApproximateUsageRecords = struct
@@ -351,19 +362,20 @@ module GetApproximateUsageRecords = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_approximate_usage_records_request) =
-    let input = Json_serializers.get_approximate_usage_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetApproximateUsageRecords" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_approximate_usage_records_request) -> [])
+      ~input_serializer:(fun (request : get_approximate_usage_records_request) ->
+        Json_serializers.get_approximate_usage_records_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetApproximateUsageRecords" ~service
       ~output_deserializer:Json_deserializers.get_approximate_usage_records_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_approximate_usage_records_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_approximate_usage_records_request) =
-    let input = Json_serializers.get_approximate_usage_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetApproximateUsageRecords" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_approximate_usage_records_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCommitmentPurchaseAnalysis = struct
@@ -388,19 +400,20 @@ module GetCommitmentPurchaseAnalysis = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_commitment_purchase_analysis_request) =
-    let input = Json_serializers.get_commitment_purchase_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCommitmentPurchaseAnalysis" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_commitment_purchase_analysis_request) -> [])
+      ~input_serializer:(fun (request : get_commitment_purchase_analysis_request) ->
+        Json_serializers.get_commitment_purchase_analysis_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCommitmentPurchaseAnalysis" ~service
       ~output_deserializer:Json_deserializers.get_commitment_purchase_analysis_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_commitment_purchase_analysis_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_commitment_purchase_analysis_request) =
-    let input = Json_serializers.get_commitment_purchase_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCommitmentPurchaseAnalysis" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_commitment_purchase_analysis_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostAndUsage = struct
@@ -442,19 +455,20 @@ module GetCostAndUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_and_usage_request) =
-    let input = Json_serializers.get_cost_and_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostAndUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_and_usage_request) -> [])
+      ~input_serializer:(fun (request : get_cost_and_usage_request) ->
+        Json_serializers.get_cost_and_usage_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCostAndUsage" ~service
       ~output_deserializer:Json_deserializers.get_cost_and_usage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cost_and_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_and_usage_request) =
-    let input = Json_serializers.get_cost_and_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostAndUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_and_usage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostAndUsageComparisons = struct
@@ -488,19 +502,20 @@ module GetCostAndUsageComparisons = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_and_usage_comparisons_request) =
-    let input = Json_serializers.get_cost_and_usage_comparisons_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostAndUsageComparisons" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_and_usage_comparisons_request) -> [])
+      ~input_serializer:(fun (request : get_cost_and_usage_comparisons_request) ->
+        Json_serializers.get_cost_and_usage_comparisons_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCostAndUsageComparisons" ~service
       ~output_deserializer:Json_deserializers.get_cost_and_usage_comparisons_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cost_and_usage_comparisons_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_and_usage_comparisons_request) =
-    let input = Json_serializers.get_cost_and_usage_comparisons_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostAndUsageComparisons" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_and_usage_comparisons_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostAndUsageWithResources = struct
@@ -542,19 +557,20 @@ module GetCostAndUsageWithResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_and_usage_with_resources_request) =
-    let input = Json_serializers.get_cost_and_usage_with_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostAndUsageWithResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_and_usage_with_resources_request) -> [])
+      ~input_serializer:(fun (request : get_cost_and_usage_with_resources_request) ->
+        Json_serializers.get_cost_and_usage_with_resources_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCostAndUsageWithResources" ~service
       ~output_deserializer:Json_deserializers.get_cost_and_usage_with_resources_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cost_and_usage_with_resources_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_and_usage_with_resources_request) =
-    let input = Json_serializers.get_cost_and_usage_with_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostAndUsageWithResources" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_and_usage_with_resources_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostCategories = struct
@@ -596,19 +612,20 @@ module GetCostCategories = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_categories_request) =
-    let input = Json_serializers.get_cost_categories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostCategories" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_categories_request) -> [])
+      ~input_serializer:(fun (request : get_cost_categories_request) ->
+        Json_serializers.get_cost_categories_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCostCategories" ~service
       ~output_deserializer:Json_deserializers.get_cost_categories_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cost_categories_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_categories_request) =
-    let input = Json_serializers.get_cost_categories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostCategories" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_categories_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostComparisonDrivers = struct
@@ -642,19 +659,20 @@ module GetCostComparisonDrivers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_comparison_drivers_request) =
-    let input = Json_serializers.get_cost_comparison_drivers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostComparisonDrivers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_comparison_drivers_request) -> [])
+      ~input_serializer:(fun (request : get_cost_comparison_drivers_request) ->
+        Json_serializers.get_cost_comparison_drivers_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCostComparisonDrivers" ~service
       ~output_deserializer:Json_deserializers.get_cost_comparison_drivers_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cost_comparison_drivers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_comparison_drivers_request) =
-    let input = Json_serializers.get_cost_comparison_drivers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostComparisonDrivers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_comparison_drivers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCostForecast = struct
@@ -684,19 +702,20 @@ module GetCostForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_cost_forecast_request) =
-    let input = Json_serializers.get_cost_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_cost_forecast_request) -> [])
+      ~input_serializer:(fun (request : get_cost_forecast_request) ->
+        Json_serializers.get_cost_forecast_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetCostForecast" ~service
       ~output_deserializer:Json_deserializers.get_cost_forecast_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_cost_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_cost_forecast_request) =
-    let input = Json_serializers.get_cost_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetCostForecast" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_cost_forecast_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDimensionValues = struct
@@ -738,19 +757,20 @@ module GetDimensionValues = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_dimension_values_request) =
-    let input = Json_serializers.get_dimension_values_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetDimensionValues" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_dimension_values_request) -> [])
+      ~input_serializer:(fun (request : get_dimension_values_request) ->
+        Json_serializers.get_dimension_values_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetDimensionValues" ~service
       ~output_deserializer:Json_deserializers.get_dimension_values_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_dimension_values_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_dimension_values_request) =
-    let input = Json_serializers.get_dimension_values_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetDimensionValues" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_dimension_values_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetReservationCoverage = struct
@@ -775,19 +795,20 @@ module GetReservationCoverage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_reservation_coverage_request) =
-    let input = Json_serializers.get_reservation_coverage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetReservationCoverage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_reservation_coverage_request) -> [])
+      ~input_serializer:(fun (request : get_reservation_coverage_request) ->
+        Json_serializers.get_reservation_coverage_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetReservationCoverage" ~service
       ~output_deserializer:Json_deserializers.get_reservation_coverage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_reservation_coverage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_reservation_coverage_request) =
-    let input = Json_serializers.get_reservation_coverage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetReservationCoverage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_reservation_coverage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetReservationPurchaseRecommendation = struct
@@ -812,27 +833,21 @@ module GetReservationPurchaseRecommendation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_reservation_purchase_recommendation_request) =
-    let input =
-      Json_serializers.get_reservation_purchase_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetReservationPurchaseRecommendation" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_reservation_purchase_recommendation_request) -> [])
+      ~input_serializer:(fun (request : get_reservation_purchase_recommendation_request) ->
+        Json_serializers.get_reservation_purchase_recommendation_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetReservationPurchaseRecommendation" ~service
       ~output_deserializer:
         Json_deserializers.get_reservation_purchase_recommendation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_reservation_purchase_recommendation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_reservation_purchase_recommendation_request) =
-    let input =
-      Json_serializers.get_reservation_purchase_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetReservationPurchaseRecommendation" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_reservation_purchase_recommendation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetReservationUtilization = struct
@@ -857,19 +872,20 @@ module GetReservationUtilization = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_reservation_utilization_request) =
-    let input = Json_serializers.get_reservation_utilization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetReservationUtilization" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_reservation_utilization_request) -> [])
+      ~input_serializer:(fun (request : get_reservation_utilization_request) ->
+        Json_serializers.get_reservation_utilization_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetReservationUtilization" ~service
       ~output_deserializer:Json_deserializers.get_reservation_utilization_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_reservation_utilization_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_reservation_utilization_request) =
-    let input = Json_serializers.get_reservation_utilization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetReservationUtilization" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_reservation_utilization_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRightsizingRecommendation = struct
@@ -890,19 +906,20 @@ module GetRightsizingRecommendation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_rightsizing_recommendation_request) =
-    let input = Json_serializers.get_rightsizing_recommendation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetRightsizingRecommendation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_rightsizing_recommendation_request) -> [])
+      ~input_serializer:(fun (request : get_rightsizing_recommendation_request) ->
+        Json_serializers.get_rightsizing_recommendation_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetRightsizingRecommendation" ~service
       ~output_deserializer:Json_deserializers.get_rightsizing_recommendation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_rightsizing_recommendation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_rightsizing_recommendation_request) =
-    let input = Json_serializers.get_rightsizing_recommendation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetRightsizingRecommendation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_rightsizing_recommendation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSavingsPlanPurchaseRecommendationDetails = struct
@@ -923,28 +940,22 @@ module GetSavingsPlanPurchaseRecommendationDetails = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_savings_plan_purchase_recommendation_details_request) =
-    let input =
-      Json_serializers.get_savings_plan_purchase_recommendation_details_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_savings_plan_purchase_recommendation_details_request) -> [])
+      ~input_serializer:(fun (request : get_savings_plan_purchase_recommendation_details_request) ->
+        Json_serializers.get_savings_plan_purchase_recommendation_details_request_to_yojson request)
       ~shape_name:"AWSInsightsIndexService.GetSavingsPlanPurchaseRecommendationDetails" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.get_savings_plan_purchase_recommendation_details_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_savings_plan_purchase_recommendation_details_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : get_savings_plan_purchase_recommendation_details_request) =
-    let input =
-      Json_serializers.get_savings_plan_purchase_recommendation_details_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlanPurchaseRecommendationDetails" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_savings_plan_purchase_recommendation_details_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSavingsPlansCoverage = struct
@@ -969,19 +980,20 @@ module GetSavingsPlansCoverage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_savings_plans_coverage_request) =
-    let input = Json_serializers.get_savings_plans_coverage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansCoverage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_savings_plans_coverage_request) -> [])
+      ~input_serializer:(fun (request : get_savings_plans_coverage_request) ->
+        Json_serializers.get_savings_plans_coverage_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansCoverage" ~service
       ~output_deserializer:Json_deserializers.get_savings_plans_coverage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_savings_plans_coverage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_savings_plans_coverage_request) =
-    let input = Json_serializers.get_savings_plans_coverage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansCoverage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_savings_plans_coverage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSavingsPlansPurchaseRecommendation = struct
@@ -1002,27 +1014,21 @@ module GetSavingsPlansPurchaseRecommendation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_savings_plans_purchase_recommendation_request) =
-    let input =
-      Json_serializers.get_savings_plans_purchase_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansPurchaseRecommendation" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_savings_plans_purchase_recommendation_request) -> [])
+      ~input_serializer:(fun (request : get_savings_plans_purchase_recommendation_request) ->
+        Json_serializers.get_savings_plans_purchase_recommendation_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansPurchaseRecommendation" ~service
       ~output_deserializer:
         Json_deserializers.get_savings_plans_purchase_recommendation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_savings_plans_purchase_recommendation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_savings_plans_purchase_recommendation_request) =
-    let input =
-      Json_serializers.get_savings_plans_purchase_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansPurchaseRecommendation" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_savings_plans_purchase_recommendation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSavingsPlansUtilization = struct
@@ -1043,19 +1049,20 @@ module GetSavingsPlansUtilization = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_savings_plans_utilization_request) =
-    let input = Json_serializers.get_savings_plans_utilization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansUtilization" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_savings_plans_utilization_request) -> [])
+      ~input_serializer:(fun (request : get_savings_plans_utilization_request) ->
+        Json_serializers.get_savings_plans_utilization_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansUtilization" ~service
       ~output_deserializer:Json_deserializers.get_savings_plans_utilization_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_savings_plans_utilization_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_savings_plans_utilization_request) =
-    let input = Json_serializers.get_savings_plans_utilization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansUtilization" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_savings_plans_utilization_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSavingsPlansUtilizationDetails = struct
@@ -1080,23 +1087,21 @@ module GetSavingsPlansUtilizationDetails = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_savings_plans_utilization_details_request) =
-    let input = Json_serializers.get_savings_plans_utilization_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansUtilizationDetails" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_savings_plans_utilization_details_request) -> [])
+      ~input_serializer:(fun (request : get_savings_plans_utilization_details_request) ->
+        Json_serializers.get_savings_plans_utilization_details_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansUtilizationDetails" ~service
       ~output_deserializer:
         Json_deserializers.get_savings_plans_utilization_details_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_savings_plans_utilization_details_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_savings_plans_utilization_details_request) =
-    let input = Json_serializers.get_savings_plans_utilization_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetSavingsPlansUtilizationDetails" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_savings_plans_utilization_details_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTags = struct
@@ -1138,17 +1143,19 @@ module GetTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_tags_request) =
-    let input = Json_serializers.get_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetTags" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_tags_request) -> [])
+      ~input_serializer:(fun (request : get_tags_request) ->
+        Json_serializers.get_tags_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetTags" ~service
       ~output_deserializer:Json_deserializers.get_tags_response_of_yojson ~error_deserializer
 
+  let request context (request : get_tags_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_tags_request) =
-    let input = Json_serializers.get_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_tags_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetUsageForecast = struct
@@ -1183,19 +1190,20 @@ module GetUsageForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_usage_forecast_request) =
-    let input = Json_serializers.get_usage_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetUsageForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_usage_forecast_request) -> [])
+      ~input_serializer:(fun (request : get_usage_forecast_request) ->
+        Json_serializers.get_usage_forecast_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.GetUsageForecast" ~service
       ~output_deserializer:Json_deserializers.get_usage_forecast_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_usage_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_usage_forecast_request) =
-    let input = Json_serializers.get_usage_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.GetUsageForecast" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_usage_forecast_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCommitmentPurchaseAnalyses = struct
@@ -1220,19 +1228,20 @@ module ListCommitmentPurchaseAnalyses = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_commitment_purchase_analyses_request) =
-    let input = Json_serializers.list_commitment_purchase_analyses_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCommitmentPurchaseAnalyses" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_commitment_purchase_analyses_request) -> [])
+      ~input_serializer:(fun (request : list_commitment_purchase_analyses_request) ->
+        Json_serializers.list_commitment_purchase_analyses_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ListCommitmentPurchaseAnalyses" ~service
       ~output_deserializer:Json_deserializers.list_commitment_purchase_analyses_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_commitment_purchase_analyses_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_commitment_purchase_analyses_request) =
-    let input = Json_serializers.list_commitment_purchase_analyses_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCommitmentPurchaseAnalyses" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_commitment_purchase_analyses_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCostAllocationTagBackfillHistory = struct
@@ -1253,27 +1262,21 @@ module ListCostAllocationTagBackfillHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cost_allocation_tag_backfill_history_request) =
-    let input =
-      Json_serializers.list_cost_allocation_tag_backfill_history_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostAllocationTagBackfillHistory" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cost_allocation_tag_backfill_history_request) -> [])
+      ~input_serializer:(fun (request : list_cost_allocation_tag_backfill_history_request) ->
+        Json_serializers.list_cost_allocation_tag_backfill_history_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ListCostAllocationTagBackfillHistory" ~service
       ~output_deserializer:
         Json_deserializers.list_cost_allocation_tag_backfill_history_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cost_allocation_tag_backfill_history_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cost_allocation_tag_backfill_history_request) =
-    let input =
-      Json_serializers.list_cost_allocation_tag_backfill_history_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostAllocationTagBackfillHistory" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_cost_allocation_tag_backfill_history_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCostAllocationTags = struct
@@ -1294,19 +1297,20 @@ module ListCostAllocationTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cost_allocation_tags_request) =
-    let input = Json_serializers.list_cost_allocation_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostAllocationTags" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cost_allocation_tags_request) -> [])
+      ~input_serializer:(fun (request : list_cost_allocation_tags_request) ->
+        Json_serializers.list_cost_allocation_tags_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ListCostAllocationTags" ~service
       ~output_deserializer:Json_deserializers.list_cost_allocation_tags_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cost_allocation_tags_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cost_allocation_tags_request) =
-    let input = Json_serializers.list_cost_allocation_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostAllocationTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cost_allocation_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCostCategoryDefinitions = struct
@@ -1323,19 +1327,20 @@ module ListCostCategoryDefinitions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cost_category_definitions_request) =
-    let input = Json_serializers.list_cost_category_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostCategoryDefinitions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cost_category_definitions_request) -> [])
+      ~input_serializer:(fun (request : list_cost_category_definitions_request) ->
+        Json_serializers.list_cost_category_definitions_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ListCostCategoryDefinitions" ~service
       ~output_deserializer:Json_deserializers.list_cost_category_definitions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cost_category_definitions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cost_category_definitions_request) =
-    let input = Json_serializers.list_cost_category_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostCategoryDefinitions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cost_category_definitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCostCategoryResourceAssociations = struct
@@ -1356,27 +1361,21 @@ module ListCostCategoryResourceAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cost_category_resource_associations_request) =
-    let input =
-      Json_serializers.list_cost_category_resource_associations_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostCategoryResourceAssociations" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cost_category_resource_associations_request) -> [])
+      ~input_serializer:(fun (request : list_cost_category_resource_associations_request) ->
+        Json_serializers.list_cost_category_resource_associations_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ListCostCategoryResourceAssociations" ~service
       ~output_deserializer:
         Json_deserializers.list_cost_category_resource_associations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cost_category_resource_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cost_category_resource_associations_request) =
-    let input =
-      Json_serializers.list_cost_category_resource_associations_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListCostCategoryResourceAssociations" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_cost_category_resource_associations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSavingsPlansPurchaseRecommendationGeneration = struct
@@ -1401,30 +1400,26 @@ module ListSavingsPlansPurchaseRecommendationGeneration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_savings_plans_purchase_recommendation_generation_request) =
-    let input =
-      Json_serializers.list_savings_plans_purchase_recommendation_generation_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_savings_plans_purchase_recommendation_generation_request) ->
+        [])
+      ~input_serializer:(fun
+          (request : list_savings_plans_purchase_recommendation_generation_request) ->
+        Json_serializers.list_savings_plans_purchase_recommendation_generation_request_to_yojson
+          request)
       ~shape_name:"AWSInsightsIndexService.ListSavingsPlansPurchaseRecommendationGeneration"
-      ~service ~context ~input
+      ~service
       ~output_deserializer:
         Json_deserializers.list_savings_plans_purchase_recommendation_generation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_savings_plans_purchase_recommendation_generation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_savings_plans_purchase_recommendation_generation_request) =
-    let input =
-      Json_serializers.list_savings_plans_purchase_recommendation_generation_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListSavingsPlansPurchaseRecommendationGeneration"
-      ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_savings_plans_purchase_recommendation_generation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1445,19 +1440,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ProvideAnomalyFeedback = struct
@@ -1474,19 +1470,20 @@ module ProvideAnomalyFeedback = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : provide_anomaly_feedback_request) =
-    let input = Json_serializers.provide_anomaly_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ProvideAnomalyFeedback" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : provide_anomaly_feedback_request) -> [])
+      ~input_serializer:(fun (request : provide_anomaly_feedback_request) ->
+        Json_serializers.provide_anomaly_feedback_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.ProvideAnomalyFeedback" ~service
       ~output_deserializer:Json_deserializers.provide_anomaly_feedback_response_of_yojson
       ~error_deserializer
 
+  let request context (request : provide_anomaly_feedback_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : provide_anomaly_feedback_request) =
-    let input = Json_serializers.provide_anomaly_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.ProvideAnomalyFeedback" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.provide_anomaly_feedback_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartCommitmentPurchaseAnalysis = struct
@@ -1515,19 +1512,20 @@ module StartCommitmentPurchaseAnalysis = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_commitment_purchase_analysis_request) =
-    let input = Json_serializers.start_commitment_purchase_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.StartCommitmentPurchaseAnalysis" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_commitment_purchase_analysis_request) -> [])
+      ~input_serializer:(fun (request : start_commitment_purchase_analysis_request) ->
+        Json_serializers.start_commitment_purchase_analysis_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.StartCommitmentPurchaseAnalysis" ~service
       ~output_deserializer:Json_deserializers.start_commitment_purchase_analysis_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_commitment_purchase_analysis_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_commitment_purchase_analysis_request) =
-    let input = Json_serializers.start_commitment_purchase_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.StartCommitmentPurchaseAnalysis" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_commitment_purchase_analysis_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartCostAllocationTagBackfill = struct
@@ -1549,19 +1547,20 @@ module StartCostAllocationTagBackfill = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_cost_allocation_tag_backfill_request) =
-    let input = Json_serializers.start_cost_allocation_tag_backfill_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.StartCostAllocationTagBackfill" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_cost_allocation_tag_backfill_request) -> [])
+      ~input_serializer:(fun (request : start_cost_allocation_tag_backfill_request) ->
+        Json_serializers.start_cost_allocation_tag_backfill_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.StartCostAllocationTagBackfill" ~service
       ~output_deserializer:Json_deserializers.start_cost_allocation_tag_backfill_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_cost_allocation_tag_backfill_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_cost_allocation_tag_backfill_request) =
-    let input = Json_serializers.start_cost_allocation_tag_backfill_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.StartCostAllocationTagBackfill" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_cost_allocation_tag_backfill_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSavingsPlansPurchaseRecommendationGeneration = struct
@@ -1590,30 +1589,26 @@ module StartSavingsPlansPurchaseRecommendationGeneration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_savings_plans_purchase_recommendation_generation_request) =
-    let input =
-      Json_serializers.start_savings_plans_purchase_recommendation_generation_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_savings_plans_purchase_recommendation_generation_request) ->
+        [])
+      ~input_serializer:(fun
+          (request : start_savings_plans_purchase_recommendation_generation_request) ->
+        Json_serializers.start_savings_plans_purchase_recommendation_generation_request_to_yojson
+          request)
       ~shape_name:"AWSInsightsIndexService.StartSavingsPlansPurchaseRecommendationGeneration"
-      ~service ~context ~input
+      ~service
       ~output_deserializer:
         Json_deserializers.start_savings_plans_purchase_recommendation_generation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_savings_plans_purchase_recommendation_generation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : start_savings_plans_purchase_recommendation_generation_request) =
-    let input =
-      Json_serializers.start_savings_plans_purchase_recommendation_generation_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.StartSavingsPlansPurchaseRecommendationGeneration"
-      ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.start_savings_plans_purchase_recommendation_generation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1637,17 +1632,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1668,17 +1665,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAnomalyMonitor = struct
@@ -1699,19 +1698,20 @@ module UpdateAnomalyMonitor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_anomaly_monitor_request) =
-    let input = Json_serializers.update_anomaly_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateAnomalyMonitor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_anomaly_monitor_request) -> [])
+      ~input_serializer:(fun (request : update_anomaly_monitor_request) ->
+        Json_serializers.update_anomaly_monitor_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.UpdateAnomalyMonitor" ~service
       ~output_deserializer:Json_deserializers.update_anomaly_monitor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_anomaly_monitor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_anomaly_monitor_request) =
-    let input = Json_serializers.update_anomaly_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateAnomalyMonitor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_anomaly_monitor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAnomalySubscription = struct
@@ -1736,19 +1736,20 @@ module UpdateAnomalySubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_anomaly_subscription_request) =
-    let input = Json_serializers.update_anomaly_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateAnomalySubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_anomaly_subscription_request) -> [])
+      ~input_serializer:(fun (request : update_anomaly_subscription_request) ->
+        Json_serializers.update_anomaly_subscription_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.UpdateAnomalySubscription" ~service
       ~output_deserializer:Json_deserializers.update_anomaly_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_anomaly_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_anomaly_subscription_request) =
-    let input = Json_serializers.update_anomaly_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateAnomalySubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_anomaly_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCostAllocationTagsStatus = struct
@@ -1765,19 +1766,20 @@ module UpdateCostAllocationTagsStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cost_allocation_tags_status_request) =
-    let input = Json_serializers.update_cost_allocation_tags_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateCostAllocationTagsStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cost_allocation_tags_status_request) -> [])
+      ~input_serializer:(fun (request : update_cost_allocation_tags_status_request) ->
+        Json_serializers.update_cost_allocation_tags_status_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.UpdateCostAllocationTagsStatus" ~service
       ~output_deserializer:Json_deserializers.update_cost_allocation_tags_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_cost_allocation_tags_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cost_allocation_tags_status_request) =
-    let input = Json_serializers.update_cost_allocation_tags_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateCostAllocationTagsStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cost_allocation_tags_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCostCategoryDefinition = struct
@@ -1802,17 +1804,18 @@ module UpdateCostCategoryDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cost_category_definition_request) =
-    let input = Json_serializers.update_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateCostCategoryDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cost_category_definition_request) -> [])
+      ~input_serializer:(fun (request : update_cost_category_definition_request) ->
+        Json_serializers.update_cost_category_definition_request_to_yojson request)
+      ~shape_name:"AWSInsightsIndexService.UpdateCostCategoryDefinition" ~service
       ~output_deserializer:Json_deserializers.update_cost_category_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_cost_category_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cost_category_definition_request) =
-    let input = Json_serializers.update_cost_category_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSInsightsIndexService.UpdateCostCategoryDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cost_category_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

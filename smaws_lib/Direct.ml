@@ -37,6 +37,12 @@ let call context operation input =
       try Ok (config.resolveAuth ()) with Auth.AuthError message -> Error message)
     ~now:Unix.time operation input
 
+(** {!call} without the response metadata: what the generated [request] functions return. *)
+let request context operation input =
+  call context operation input
+  |> Result.map (fun (response : _ Response.t) -> response.response)
+  |> Result.map_error fst
+
 (** The default credential chain (environment, shared files, container endpoint, EC2 instance
     metadata), cached and renewed before expiry, in the shape of {!Config.t.resolveAuth}: it raises
     {!Auth.AuthError} when no source yields credentials. *)

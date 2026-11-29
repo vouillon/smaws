@@ -7,6 +7,15 @@ module DescribeStream : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_stream_input,
+      describe_stream_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stream_input ->
@@ -45,6 +54,18 @@ module GetRecords : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TrimmedDataAccessException of trimmed_data_access_exception ] ->
     string
+
+  val operation :
+    ( get_records_input,
+      get_records_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExpiredIteratorException of expired_iterator_exception
+      | `InternalServerError of internal_server_error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TrimmedDataAccessException of trimmed_data_access_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -89,6 +110,16 @@ module GetShardIterator : sig
     | `TrimmedDataAccessException of trimmed_data_access_exception ] ->
     string
 
+  val operation :
+    ( get_shard_iterator_input,
+      get_shard_iterator_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TrimmedDataAccessException of trimmed_data_access_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_shard_iterator_input ->
@@ -122,6 +153,15 @@ module ListStreams : sig
     | `InternalServerError of internal_server_error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_streams_input,
+      list_streams_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

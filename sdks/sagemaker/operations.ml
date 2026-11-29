@@ -18,17 +18,19 @@ module AddAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_association_request) =
-    let input = Json_serializers.add_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.AddAssociation"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_association_request) -> [])
+      ~input_serializer:(fun (request : add_association_request) ->
+        Json_serializers.add_association_request_to_yojson request)
+      ~shape_name:"SageMaker.AddAssociation" ~service
       ~output_deserializer:Json_deserializers.add_association_response_of_yojson ~error_deserializer
 
+  let request context (request : add_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_association_request) =
-    let input = Json_serializers.add_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.AddAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_association_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddTags = struct
@@ -39,17 +41,19 @@ module AddTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_tags_input) -> [])
+      ~input_serializer:(fun (request : add_tags_input) ->
+        Json_serializers.add_tags_input_to_yojson request)
+      ~shape_name:"SageMaker.AddTags" ~service
+      ~output_deserializer:Json_deserializers.add_tags_output_of_yojson ~error_deserializer
+
   let request context (request : add_tags_input) =
-    let input = Json_serializers.add_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.AddTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.add_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : add_tags_input) =
-    let input = Json_serializers.add_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.AddTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_tags_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateTrialComponent = struct
@@ -69,19 +73,20 @@ module AssociateTrialComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_trial_component_request) =
-    let input = Json_serializers.associate_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.AssociateTrialComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_trial_component_request) -> [])
+      ~input_serializer:(fun (request : associate_trial_component_request) ->
+        Json_serializers.associate_trial_component_request_to_yojson request)
+      ~shape_name:"SageMaker.AssociateTrialComponent" ~service
       ~output_deserializer:Json_deserializers.associate_trial_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_trial_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_trial_component_request) =
-    let input = Json_serializers.associate_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.AssociateTrialComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_trial_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachClusterNodeVolume = struct
@@ -98,19 +103,20 @@ module AttachClusterNodeVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_cluster_node_volume_request) =
-    let input = Json_serializers.attach_cluster_node_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.AttachClusterNodeVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_cluster_node_volume_request) -> [])
+      ~input_serializer:(fun (request : attach_cluster_node_volume_request) ->
+        Json_serializers.attach_cluster_node_volume_request_to_yojson request)
+      ~shape_name:"SageMaker.AttachClusterNodeVolume" ~service
       ~output_deserializer:Json_deserializers.attach_cluster_node_volume_response_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_cluster_node_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_cluster_node_volume_request) =
-    let input = Json_serializers.attach_cluster_node_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.AttachClusterNodeVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.attach_cluster_node_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchAddClusterNodes = struct
@@ -130,19 +136,20 @@ module BatchAddClusterNodes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_add_cluster_nodes_request) =
-    let input = Json_serializers.batch_add_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchAddClusterNodes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_add_cluster_nodes_request) -> [])
+      ~input_serializer:(fun (request : batch_add_cluster_nodes_request) ->
+        Json_serializers.batch_add_cluster_nodes_request_to_yojson request)
+      ~shape_name:"SageMaker.BatchAddClusterNodes" ~service
       ~output_deserializer:Json_deserializers.batch_add_cluster_nodes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_add_cluster_nodes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_add_cluster_nodes_request) =
-    let input = Json_serializers.batch_add_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchAddClusterNodes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_add_cluster_nodes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchDeleteClusterNodes = struct
@@ -159,19 +166,20 @@ module BatchDeleteClusterNodes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_delete_cluster_nodes_request) =
-    let input = Json_serializers.batch_delete_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchDeleteClusterNodes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_delete_cluster_nodes_request) -> [])
+      ~input_serializer:(fun (request : batch_delete_cluster_nodes_request) ->
+        Json_serializers.batch_delete_cluster_nodes_request_to_yojson request)
+      ~shape_name:"SageMaker.BatchDeleteClusterNodes" ~service
       ~output_deserializer:Json_deserializers.batch_delete_cluster_nodes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_delete_cluster_nodes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_delete_cluster_nodes_request) =
-    let input = Json_serializers.batch_delete_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchDeleteClusterNodes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_delete_cluster_nodes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchDescribeModelPackage = struct
@@ -182,19 +190,20 @@ module BatchDescribeModelPackage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_describe_model_package_input) =
-    let input = Json_serializers.batch_describe_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchDescribeModelPackage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_describe_model_package_input) -> [])
+      ~input_serializer:(fun (request : batch_describe_model_package_input) ->
+        Json_serializers.batch_describe_model_package_input_to_yojson request)
+      ~shape_name:"SageMaker.BatchDescribeModelPackage" ~service
       ~output_deserializer:Json_deserializers.batch_describe_model_package_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_describe_model_package_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_describe_model_package_input) =
-    let input = Json_serializers.batch_describe_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchDescribeModelPackage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_describe_model_package_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchRebootClusterNodes = struct
@@ -211,19 +220,20 @@ module BatchRebootClusterNodes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_reboot_cluster_nodes_request) =
-    let input = Json_serializers.batch_reboot_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchRebootClusterNodes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_reboot_cluster_nodes_request) -> [])
+      ~input_serializer:(fun (request : batch_reboot_cluster_nodes_request) ->
+        Json_serializers.batch_reboot_cluster_nodes_request_to_yojson request)
+      ~shape_name:"SageMaker.BatchRebootClusterNodes" ~service
       ~output_deserializer:Json_deserializers.batch_reboot_cluster_nodes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_reboot_cluster_nodes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_reboot_cluster_nodes_request) =
-    let input = Json_serializers.batch_reboot_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchRebootClusterNodes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_reboot_cluster_nodes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchReplaceClusterNodes = struct
@@ -240,19 +250,20 @@ module BatchReplaceClusterNodes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_replace_cluster_nodes_request) =
-    let input = Json_serializers.batch_replace_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchReplaceClusterNodes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_replace_cluster_nodes_request) -> [])
+      ~input_serializer:(fun (request : batch_replace_cluster_nodes_request) ->
+        Json_serializers.batch_replace_cluster_nodes_request_to_yojson request)
+      ~shape_name:"SageMaker.BatchReplaceClusterNodes" ~service
       ~output_deserializer:Json_deserializers.batch_replace_cluster_nodes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_replace_cluster_nodes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_replace_cluster_nodes_request) =
-    let input = Json_serializers.batch_replace_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.BatchReplaceClusterNodes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_replace_cluster_nodes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAction = struct
@@ -269,17 +280,19 @@ module CreateAction = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_action_request) =
-    let input = Json_serializers.create_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateAction"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_action_request) -> [])
+      ~input_serializer:(fun (request : create_action_request) ->
+        Json_serializers.create_action_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAction" ~service
       ~output_deserializer:Json_deserializers.create_action_response_of_yojson ~error_deserializer
 
+  let request context (request : create_action_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_action_request) =
-    let input = Json_serializers.create_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAction" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_action_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAIBenchmarkJob = struct
@@ -302,19 +315,20 @@ module CreateAIBenchmarkJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_ai_benchmark_job_request) =
-    let input = Json_serializers.create_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAIBenchmarkJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_ai_benchmark_job_request) -> [])
+      ~input_serializer:(fun (request : create_ai_benchmark_job_request) ->
+        Json_serializers.create_ai_benchmark_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAIBenchmarkJob" ~service
       ~output_deserializer:Json_deserializers.create_ai_benchmark_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_ai_benchmark_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_ai_benchmark_job_request) =
-    let input = Json_serializers.create_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAIBenchmarkJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_ai_benchmark_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAIRecommendationJob = struct
@@ -337,19 +351,20 @@ module CreateAIRecommendationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_ai_recommendation_job_request) =
-    let input = Json_serializers.create_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAIRecommendationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_ai_recommendation_job_request) -> [])
+      ~input_serializer:(fun (request : create_ai_recommendation_job_request) ->
+        Json_serializers.create_ai_recommendation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAIRecommendationJob" ~service
       ~output_deserializer:Json_deserializers.create_ai_recommendation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_ai_recommendation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_ai_recommendation_job_request) =
-    let input = Json_serializers.create_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAIRecommendationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_ai_recommendation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAIWorkloadConfig = struct
@@ -369,19 +384,20 @@ module CreateAIWorkloadConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_ai_workload_config_request) =
-    let input = Json_serializers.create_ai_workload_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAIWorkloadConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_ai_workload_config_request) -> [])
+      ~input_serializer:(fun (request : create_ai_workload_config_request) ->
+        Json_serializers.create_ai_workload_config_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAIWorkloadConfig" ~service
       ~output_deserializer:Json_deserializers.create_ai_workload_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_ai_workload_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_ai_workload_config_request) =
-    let input = Json_serializers.create_ai_workload_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAIWorkloadConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_ai_workload_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAlgorithm = struct
@@ -392,17 +408,19 @@ module CreateAlgorithm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_algorithm_input) =
-    let input = Json_serializers.create_algorithm_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateAlgorithm"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_algorithm_input) -> [])
+      ~input_serializer:(fun (request : create_algorithm_input) ->
+        Json_serializers.create_algorithm_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateAlgorithm" ~service
       ~output_deserializer:Json_deserializers.create_algorithm_output_of_yojson ~error_deserializer
 
+  let request context (request : create_algorithm_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_algorithm_input) =
-    let input = Json_serializers.create_algorithm_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAlgorithm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_algorithm_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApp = struct
@@ -422,17 +440,19 @@ module CreateApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_app_request) -> [])
+      ~input_serializer:(fun (request : create_app_request) ->
+        Json_serializers.create_app_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateApp" ~service
+      ~output_deserializer:Json_deserializers.create_app_response_of_yojson ~error_deserializer
+
   let request context (request : create_app_request) =
-    let input = Json_serializers.create_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateApp"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_app_request) =
-    let input = Json_serializers.create_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_app_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAppImageConfig = struct
@@ -449,19 +469,20 @@ module CreateAppImageConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_app_image_config_request) =
-    let input = Json_serializers.create_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAppImageConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_app_image_config_request) -> [])
+      ~input_serializer:(fun (request : create_app_image_config_request) ->
+        Json_serializers.create_app_image_config_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAppImageConfig" ~service
       ~output_deserializer:Json_deserializers.create_app_image_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_app_image_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_app_image_config_request) =
-    let input = Json_serializers.create_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAppImageConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_app_image_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateArtifact = struct
@@ -478,17 +499,19 @@ module CreateArtifact = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_artifact_request) =
-    let input = Json_serializers.create_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateArtifact"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_artifact_request) -> [])
+      ~input_serializer:(fun (request : create_artifact_request) ->
+        Json_serializers.create_artifact_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateArtifact" ~service
       ~output_deserializer:Json_deserializers.create_artifact_response_of_yojson ~error_deserializer
 
+  let request context (request : create_artifact_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_artifact_request) =
-    let input = Json_serializers.create_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateArtifact" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_artifact_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAutoMLJob = struct
@@ -508,19 +531,20 @@ module CreateAutoMLJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_auto_ml_job_request) =
-    let input = Json_serializers.create_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateAutoMLJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_auto_ml_job_request) -> [])
+      ~input_serializer:(fun (request : create_auto_ml_job_request) ->
+        Json_serializers.create_auto_ml_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAutoMLJob" ~service
       ~output_deserializer:Json_deserializers.create_auto_ml_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_auto_ml_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_auto_ml_job_request) =
-    let input = Json_serializers.create_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAutoMLJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_auto_ml_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAutoMLJobV2 = struct
@@ -540,19 +564,20 @@ module CreateAutoMLJobV2 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_auto_ml_job_v2_request) =
-    let input = Json_serializers.create_auto_ml_job_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAutoMLJobV2" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_auto_ml_job_v2_request) -> [])
+      ~input_serializer:(fun (request : create_auto_ml_job_v2_request) ->
+        Json_serializers.create_auto_ml_job_v2_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateAutoMLJobV2" ~service
       ~output_deserializer:Json_deserializers.create_auto_ml_job_v2_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_auto_ml_job_v2_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_auto_ml_job_v2_request) =
-    let input = Json_serializers.create_auto_ml_job_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateAutoMLJobV2" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_auto_ml_job_v2_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCluster = struct
@@ -572,17 +597,19 @@ module CreateCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cluster_request) =
-    let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cluster_request) -> [])
+      ~input_serializer:(fun (request : create_cluster_request) ->
+        Json_serializers.create_cluster_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateCluster" ~service
       ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
 
+  let request context (request : create_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cluster_request) =
-    let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateClusterSchedulerConfig = struct
@@ -602,19 +629,20 @@ module CreateClusterSchedulerConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cluster_scheduler_config_request) =
-    let input = Json_serializers.create_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateClusterSchedulerConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cluster_scheduler_config_request) -> [])
+      ~input_serializer:(fun (request : create_cluster_scheduler_config_request) ->
+        Json_serializers.create_cluster_scheduler_config_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateClusterSchedulerConfig" ~service
       ~output_deserializer:Json_deserializers.create_cluster_scheduler_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cluster_scheduler_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cluster_scheduler_config_request) =
-    let input = Json_serializers.create_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateClusterSchedulerConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cluster_scheduler_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCodeRepository = struct
@@ -625,19 +653,20 @@ module CreateCodeRepository = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_code_repository_input) =
-    let input = Json_serializers.create_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateCodeRepository" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_code_repository_input) -> [])
+      ~input_serializer:(fun (request : create_code_repository_input) ->
+        Json_serializers.create_code_repository_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateCodeRepository" ~service
       ~output_deserializer:Json_deserializers.create_code_repository_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_code_repository_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_code_repository_input) =
-    let input = Json_serializers.create_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateCodeRepository" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_code_repository_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCompilationJob = struct
@@ -657,19 +686,20 @@ module CreateCompilationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_compilation_job_request) =
-    let input = Json_serializers.create_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateCompilationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_compilation_job_request) -> [])
+      ~input_serializer:(fun (request : create_compilation_job_request) ->
+        Json_serializers.create_compilation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateCompilationJob" ~service
       ~output_deserializer:Json_deserializers.create_compilation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_compilation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_compilation_job_request) =
-    let input = Json_serializers.create_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateCompilationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_compilation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateComputeQuota = struct
@@ -689,19 +719,20 @@ module CreateComputeQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_compute_quota_request) =
-    let input = Json_serializers.create_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateComputeQuota" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_compute_quota_request) -> [])
+      ~input_serializer:(fun (request : create_compute_quota_request) ->
+        Json_serializers.create_compute_quota_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateComputeQuota" ~service
       ~output_deserializer:Json_deserializers.create_compute_quota_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_compute_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_compute_quota_request) =
-    let input = Json_serializers.create_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateComputeQuota" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_compute_quota_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateContext = struct
@@ -718,17 +749,19 @@ module CreateContext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_context_request) =
-    let input = Json_serializers.create_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateContext"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_context_request) -> [])
+      ~input_serializer:(fun (request : create_context_request) ->
+        Json_serializers.create_context_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateContext" ~service
       ~output_deserializer:Json_deserializers.create_context_response_of_yojson ~error_deserializer
 
+  let request context (request : create_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_context_request) =
-    let input = Json_serializers.create_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateContext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_context_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDataQualityJobDefinition = struct
@@ -748,19 +781,20 @@ module CreateDataQualityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_data_quality_job_definition_request) =
-    let input = Json_serializers.create_data_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateDataQualityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_data_quality_job_definition_request) -> [])
+      ~input_serializer:(fun (request : create_data_quality_job_definition_request) ->
+        Json_serializers.create_data_quality_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateDataQualityJobDefinition" ~service
       ~output_deserializer:Json_deserializers.create_data_quality_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_data_quality_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_data_quality_job_definition_request) =
-    let input = Json_serializers.create_data_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateDataQualityJobDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_data_quality_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDeviceFleet = struct
@@ -780,19 +814,20 @@ module CreateDeviceFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_device_fleet_request) =
-    let input = Json_serializers.create_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateDeviceFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_device_fleet_request) -> [])
+      ~input_serializer:(fun (request : create_device_fleet_request) ->
+        Json_serializers.create_device_fleet_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateDeviceFleet" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : create_device_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_device_fleet_request) =
-    let input = Json_serializers.create_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateDeviceFleet" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDomain = struct
@@ -812,17 +847,19 @@ module CreateDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_domain_request) =
-    let input = Json_serializers.create_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateDomain"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_domain_request) -> [])
+      ~input_serializer:(fun (request : create_domain_request) ->
+        Json_serializers.create_domain_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateDomain" ~service
       ~output_deserializer:Json_deserializers.create_domain_response_of_yojson ~error_deserializer
 
+  let request context (request : create_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_domain_request) =
-    let input = Json_serializers.create_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_domain_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEdgeDeploymentPlan = struct
@@ -839,19 +876,20 @@ module CreateEdgeDeploymentPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_edge_deployment_plan_request) =
-    let input = Json_serializers.create_edge_deployment_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEdgeDeploymentPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_edge_deployment_plan_request) -> [])
+      ~input_serializer:(fun (request : create_edge_deployment_plan_request) ->
+        Json_serializers.create_edge_deployment_plan_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateEdgeDeploymentPlan" ~service
       ~output_deserializer:Json_deserializers.create_edge_deployment_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_edge_deployment_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_edge_deployment_plan_request) =
-    let input = Json_serializers.create_edge_deployment_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEdgeDeploymentPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_edge_deployment_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEdgeDeploymentStage = struct
@@ -868,19 +906,20 @@ module CreateEdgeDeploymentStage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_edge_deployment_stage_request) =
-    let input = Json_serializers.create_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEdgeDeploymentStage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_edge_deployment_stage_request) -> [])
+      ~input_serializer:(fun (request : create_edge_deployment_stage_request) ->
+        Json_serializers.create_edge_deployment_stage_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateEdgeDeploymentStage" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : create_edge_deployment_stage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_edge_deployment_stage_request) =
-    let input = Json_serializers.create_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEdgeDeploymentStage" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEdgePackagingJob = struct
@@ -897,19 +936,20 @@ module CreateEdgePackagingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_edge_packaging_job_request) =
-    let input = Json_serializers.create_edge_packaging_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEdgePackagingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_edge_packaging_job_request) -> [])
+      ~input_serializer:(fun (request : create_edge_packaging_job_request) ->
+        Json_serializers.create_edge_packaging_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateEdgePackagingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : create_edge_packaging_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_edge_packaging_job_request) =
-    let input = Json_serializers.create_edge_packaging_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEdgePackagingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEndpoint = struct
@@ -926,17 +966,19 @@ module CreateEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_endpoint_input) =
-    let input = Json_serializers.create_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateEndpoint"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_endpoint_input) -> [])
+      ~input_serializer:(fun (request : create_endpoint_input) ->
+        Json_serializers.create_endpoint_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateEndpoint" ~service
       ~output_deserializer:Json_deserializers.create_endpoint_output_of_yojson ~error_deserializer
 
+  let request context (request : create_endpoint_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_endpoint_input) =
-    let input = Json_serializers.create_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_endpoint_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEndpointConfig = struct
@@ -953,19 +995,20 @@ module CreateEndpointConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_endpoint_config_input) =
-    let input = Json_serializers.create_endpoint_config_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEndpointConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_endpoint_config_input) -> [])
+      ~input_serializer:(fun (request : create_endpoint_config_input) ->
+        Json_serializers.create_endpoint_config_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateEndpointConfig" ~service
       ~output_deserializer:Json_deserializers.create_endpoint_config_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_endpoint_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_endpoint_config_input) =
-    let input = Json_serializers.create_endpoint_config_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateEndpointConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_endpoint_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateExperiment = struct
@@ -982,19 +1025,20 @@ module CreateExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_experiment_request) =
-    let input = Json_serializers.create_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateExperiment"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_experiment_request) -> [])
+      ~input_serializer:(fun (request : create_experiment_request) ->
+        Json_serializers.create_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateExperiment" ~service
       ~output_deserializer:Json_deserializers.create_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_experiment_request) =
-    let input = Json_serializers.create_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFeatureGroup = struct
@@ -1014,19 +1058,20 @@ module CreateFeatureGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_feature_group_request) =
-    let input = Json_serializers.create_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateFeatureGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_feature_group_request) -> [])
+      ~input_serializer:(fun (request : create_feature_group_request) ->
+        Json_serializers.create_feature_group_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateFeatureGroup" ~service
       ~output_deserializer:Json_deserializers.create_feature_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_feature_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_feature_group_request) =
-    let input = Json_serializers.create_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateFeatureGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_feature_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFlowDefinition = struct
@@ -1046,19 +1091,20 @@ module CreateFlowDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_flow_definition_request) =
-    let input = Json_serializers.create_flow_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateFlowDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_flow_definition_request) -> [])
+      ~input_serializer:(fun (request : create_flow_definition_request) ->
+        Json_serializers.create_flow_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateFlowDefinition" ~service
       ~output_deserializer:Json_deserializers.create_flow_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_flow_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_flow_definition_request) =
-    let input = Json_serializers.create_flow_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateFlowDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_flow_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHub = struct
@@ -1078,17 +1124,19 @@ module CreateHub = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hub_request) -> [])
+      ~input_serializer:(fun (request : create_hub_request) ->
+        Json_serializers.create_hub_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateHub" ~service
+      ~output_deserializer:Json_deserializers.create_hub_response_of_yojson ~error_deserializer
+
   let request context (request : create_hub_request) =
-    let input = Json_serializers.create_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateHub"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_hub_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_hub_request) =
-    let input = Json_serializers.create_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHub" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hub_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHubContentPresignedUrls = struct
@@ -1099,19 +1147,20 @@ module CreateHubContentPresignedUrls = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hub_content_presigned_urls_request) =
-    let input = Json_serializers.create_hub_content_presigned_urls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHubContentPresignedUrls" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hub_content_presigned_urls_request) -> [])
+      ~input_serializer:(fun (request : create_hub_content_presigned_urls_request) ->
+        Json_serializers.create_hub_content_presigned_urls_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateHubContentPresignedUrls" ~service
       ~output_deserializer:Json_deserializers.create_hub_content_presigned_urls_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_hub_content_presigned_urls_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hub_content_presigned_urls_request) =
-    let input = Json_serializers.create_hub_content_presigned_urls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHubContentPresignedUrls" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hub_content_presigned_urls_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHubContentReference = struct
@@ -1134,19 +1183,20 @@ module CreateHubContentReference = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hub_content_reference_request) =
-    let input = Json_serializers.create_hub_content_reference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHubContentReference" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hub_content_reference_request) -> [])
+      ~input_serializer:(fun (request : create_hub_content_reference_request) ->
+        Json_serializers.create_hub_content_reference_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateHubContentReference" ~service
       ~output_deserializer:Json_deserializers.create_hub_content_reference_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_hub_content_reference_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hub_content_reference_request) =
-    let input = Json_serializers.create_hub_content_reference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHubContentReference" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hub_content_reference_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHumanTaskUi = struct
@@ -1166,19 +1216,20 @@ module CreateHumanTaskUi = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_human_task_ui_request) =
-    let input = Json_serializers.create_human_task_ui_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHumanTaskUi" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_human_task_ui_request) -> [])
+      ~input_serializer:(fun (request : create_human_task_ui_request) ->
+        Json_serializers.create_human_task_ui_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateHumanTaskUi" ~service
       ~output_deserializer:Json_deserializers.create_human_task_ui_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_human_task_ui_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_human_task_ui_request) =
-    let input = Json_serializers.create_human_task_ui_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHumanTaskUi" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_human_task_ui_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHyperParameterTuningJob = struct
@@ -1198,19 +1249,20 @@ module CreateHyperParameterTuningJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.create_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHyperParameterTuningJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hyper_parameter_tuning_job_request) -> [])
+      ~input_serializer:(fun (request : create_hyper_parameter_tuning_job_request) ->
+        Json_serializers.create_hyper_parameter_tuning_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateHyperParameterTuningJob" ~service
       ~output_deserializer:Json_deserializers.create_hyper_parameter_tuning_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_hyper_parameter_tuning_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.create_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateHyperParameterTuningJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hyper_parameter_tuning_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateImage = struct
@@ -1230,17 +1282,19 @@ module CreateImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_image_request) =
-    let input = Json_serializers.create_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateImage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_image_request) -> [])
+      ~input_serializer:(fun (request : create_image_request) ->
+        Json_serializers.create_image_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateImage" ~service
       ~output_deserializer:Json_deserializers.create_image_response_of_yojson ~error_deserializer
 
+  let request context (request : create_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_image_request) =
-    let input = Json_serializers.create_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_image_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateImageVersion = struct
@@ -1263,19 +1317,20 @@ module CreateImageVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_image_version_request) =
-    let input = Json_serializers.create_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateImageVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_image_version_request) -> [])
+      ~input_serializer:(fun (request : create_image_version_request) ->
+        Json_serializers.create_image_version_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateImageVersion" ~service
       ~output_deserializer:Json_deserializers.create_image_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_image_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_image_version_request) =
-    let input = Json_serializers.create_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateImageVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_image_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInferenceComponent = struct
@@ -1292,19 +1347,20 @@ module CreateInferenceComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_inference_component_input) =
-    let input = Json_serializers.create_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateInferenceComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_inference_component_input) -> [])
+      ~input_serializer:(fun (request : create_inference_component_input) ->
+        Json_serializers.create_inference_component_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateInferenceComponent" ~service
       ~output_deserializer:Json_deserializers.create_inference_component_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_inference_component_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_inference_component_input) =
-    let input = Json_serializers.create_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateInferenceComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_inference_component_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInferenceExperiment = struct
@@ -1324,19 +1380,20 @@ module CreateInferenceExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_inference_experiment_request) =
-    let input = Json_serializers.create_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateInferenceExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_inference_experiment_request) -> [])
+      ~input_serializer:(fun (request : create_inference_experiment_request) ->
+        Json_serializers.create_inference_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateInferenceExperiment" ~service
       ~output_deserializer:Json_deserializers.create_inference_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_inference_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_inference_experiment_request) =
-    let input = Json_serializers.create_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateInferenceExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_inference_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInferenceRecommendationsJob = struct
@@ -1356,21 +1413,21 @@ module CreateInferenceRecommendationsJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_inference_recommendations_job_request) =
-    let input = Json_serializers.create_inference_recommendations_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateInferenceRecommendationsJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_inference_recommendations_job_request) -> [])
+      ~input_serializer:(fun (request : create_inference_recommendations_job_request) ->
+        Json_serializers.create_inference_recommendations_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateInferenceRecommendationsJob" ~service
       ~output_deserializer:
         Json_deserializers.create_inference_recommendations_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_inference_recommendations_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_inference_recommendations_job_request) =
-    let input = Json_serializers.create_inference_recommendations_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateInferenceRecommendationsJob" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_inference_recommendations_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateJob = struct
@@ -1393,17 +1450,19 @@ module CreateJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_job_request) -> [])
+      ~input_serializer:(fun (request : create_job_request) ->
+        Json_serializers.create_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateJob" ~service
+      ~output_deserializer:Json_deserializers.create_job_response_of_yojson ~error_deserializer
+
   let request context (request : create_job_request) =
-    let input = Json_serializers.create_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateJob"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_job_request) =
-    let input = Json_serializers.create_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLabelingJob = struct
@@ -1423,19 +1482,20 @@ module CreateLabelingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_labeling_job_request) =
-    let input = Json_serializers.create_labeling_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateLabelingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_labeling_job_request) -> [])
+      ~input_serializer:(fun (request : create_labeling_job_request) ->
+        Json_serializers.create_labeling_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateLabelingJob" ~service
       ~output_deserializer:Json_deserializers.create_labeling_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_labeling_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_labeling_job_request) =
-    let input = Json_serializers.create_labeling_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateLabelingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_labeling_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateMlflowApp = struct
@@ -1452,19 +1512,20 @@ module CreateMlflowApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_mlflow_app_request) =
-    let input = Json_serializers.create_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateMlflowApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_mlflow_app_request) -> [])
+      ~input_serializer:(fun (request : create_mlflow_app_request) ->
+        Json_serializers.create_mlflow_app_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateMlflowApp" ~service
       ~output_deserializer:Json_deserializers.create_mlflow_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_mlflow_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_mlflow_app_request) =
-    let input = Json_serializers.create_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateMlflowApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_mlflow_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateMlflowTrackingServer = struct
@@ -1481,19 +1542,20 @@ module CreateMlflowTrackingServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_mlflow_tracking_server_request) =
-    let input = Json_serializers.create_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateMlflowTrackingServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_mlflow_tracking_server_request) -> [])
+      ~input_serializer:(fun (request : create_mlflow_tracking_server_request) ->
+        Json_serializers.create_mlflow_tracking_server_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateMlflowTrackingServer" ~service
       ~output_deserializer:Json_deserializers.create_mlflow_tracking_server_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_mlflow_tracking_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_mlflow_tracking_server_request) =
-    let input = Json_serializers.create_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateMlflowTrackingServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_mlflow_tracking_server_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModel = struct
@@ -1510,17 +1572,19 @@ module CreateModel = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_input) -> [])
+      ~input_serializer:(fun (request : create_model_input) ->
+        Json_serializers.create_model_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateModel" ~service
+      ~output_deserializer:Json_deserializers.create_model_output_of_yojson ~error_deserializer
+
   let request context (request : create_model_input) =
-    let input = Json_serializers.create_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateModel"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_model_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_model_input) =
-    let input = Json_serializers.create_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModel" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelBiasJobDefinition = struct
@@ -1540,19 +1604,20 @@ module CreateModelBiasJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_bias_job_definition_request) =
-    let input = Json_serializers.create_model_bias_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelBiasJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_bias_job_definition_request) -> [])
+      ~input_serializer:(fun (request : create_model_bias_job_definition_request) ->
+        Json_serializers.create_model_bias_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelBiasJobDefinition" ~service
       ~output_deserializer:Json_deserializers.create_model_bias_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_bias_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_bias_job_definition_request) =
-    let input = Json_serializers.create_model_bias_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelBiasJobDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_bias_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelCard = struct
@@ -1572,19 +1637,20 @@ module CreateModelCard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_card_request) =
-    let input = Json_serializers.create_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateModelCard"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_card_request) -> [])
+      ~input_serializer:(fun (request : create_model_card_request) ->
+        Json_serializers.create_model_card_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelCard" ~service
       ~output_deserializer:Json_deserializers.create_model_card_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_card_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_card_request) =
-    let input = Json_serializers.create_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelCard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_card_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelCardExportJob = struct
@@ -1607,19 +1673,20 @@ module CreateModelCardExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_card_export_job_request) =
-    let input = Json_serializers.create_model_card_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelCardExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_card_export_job_request) -> [])
+      ~input_serializer:(fun (request : create_model_card_export_job_request) ->
+        Json_serializers.create_model_card_export_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelCardExportJob" ~service
       ~output_deserializer:Json_deserializers.create_model_card_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_card_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_card_export_job_request) =
-    let input = Json_serializers.create_model_card_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelCardExportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_card_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelExplainabilityJobDefinition = struct
@@ -1639,25 +1706,21 @@ module CreateModelExplainabilityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_explainability_job_definition_request) =
-    let input =
-      Json_serializers.create_model_explainability_job_definition_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelExplainabilityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_explainability_job_definition_request) -> [])
+      ~input_serializer:(fun (request : create_model_explainability_job_definition_request) ->
+        Json_serializers.create_model_explainability_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelExplainabilityJobDefinition" ~service
       ~output_deserializer:
         Json_deserializers.create_model_explainability_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_explainability_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_explainability_job_definition_request) =
-    let input =
-      Json_serializers.create_model_explainability_job_definition_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelExplainabilityJobDefinition" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_model_explainability_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelPackage = struct
@@ -1677,19 +1740,20 @@ module CreateModelPackage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_package_input) =
-    let input = Json_serializers.create_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelPackage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_package_input) -> [])
+      ~input_serializer:(fun (request : create_model_package_input) ->
+        Json_serializers.create_model_package_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelPackage" ~service
       ~output_deserializer:Json_deserializers.create_model_package_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_package_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_package_input) =
-    let input = Json_serializers.create_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelPackage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_package_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelPackageGroup = struct
@@ -1706,19 +1770,20 @@ module CreateModelPackageGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_package_group_input) =
-    let input = Json_serializers.create_model_package_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelPackageGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_package_group_input) -> [])
+      ~input_serializer:(fun (request : create_model_package_group_input) ->
+        Json_serializers.create_model_package_group_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelPackageGroup" ~service
       ~output_deserializer:Json_deserializers.create_model_package_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_package_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_package_group_input) =
-    let input = Json_serializers.create_model_package_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelPackageGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_package_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateModelQualityJobDefinition = struct
@@ -1738,19 +1803,20 @@ module CreateModelQualityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_model_quality_job_definition_request) =
-    let input = Json_serializers.create_model_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelQualityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_quality_job_definition_request) -> [])
+      ~input_serializer:(fun (request : create_model_quality_job_definition_request) ->
+        Json_serializers.create_model_quality_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateModelQualityJobDefinition" ~service
       ~output_deserializer:Json_deserializers.create_model_quality_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_model_quality_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_model_quality_job_definition_request) =
-    let input = Json_serializers.create_model_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateModelQualityJobDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_model_quality_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateMonitoringSchedule = struct
@@ -1770,19 +1836,20 @@ module CreateMonitoringSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_monitoring_schedule_request) =
-    let input = Json_serializers.create_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateMonitoringSchedule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_monitoring_schedule_request) -> [])
+      ~input_serializer:(fun (request : create_monitoring_schedule_request) ->
+        Json_serializers.create_monitoring_schedule_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateMonitoringSchedule" ~service
       ~output_deserializer:Json_deserializers.create_monitoring_schedule_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_monitoring_schedule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_monitoring_schedule_request) =
-    let input = Json_serializers.create_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateMonitoringSchedule" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_monitoring_schedule_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateNotebookInstance = struct
@@ -1799,19 +1866,20 @@ module CreateNotebookInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_notebook_instance_input) =
-    let input = Json_serializers.create_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateNotebookInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_notebook_instance_input) -> [])
+      ~input_serializer:(fun (request : create_notebook_instance_input) ->
+        Json_serializers.create_notebook_instance_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateNotebookInstance" ~service
       ~output_deserializer:Json_deserializers.create_notebook_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_notebook_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_notebook_instance_input) =
-    let input = Json_serializers.create_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateNotebookInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_notebook_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateNotebookInstanceLifecycleConfig = struct
@@ -1828,25 +1896,21 @@ module CreateNotebookInstanceLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.create_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateNotebookInstanceLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_notebook_instance_lifecycle_config_input) -> [])
+      ~input_serializer:(fun (request : create_notebook_instance_lifecycle_config_input) ->
+        Json_serializers.create_notebook_instance_lifecycle_config_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateNotebookInstanceLifecycleConfig" ~service
       ~output_deserializer:
         Json_deserializers.create_notebook_instance_lifecycle_config_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_notebook_instance_lifecycle_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.create_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateNotebookInstanceLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_notebook_instance_lifecycle_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateOptimizationJob = struct
@@ -1866,19 +1930,20 @@ module CreateOptimizationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_optimization_job_request) =
-    let input = Json_serializers.create_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateOptimizationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_optimization_job_request) -> [])
+      ~input_serializer:(fun (request : create_optimization_job_request) ->
+        Json_serializers.create_optimization_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateOptimizationJob" ~service
       ~output_deserializer:Json_deserializers.create_optimization_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_optimization_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_optimization_job_request) =
-    let input = Json_serializers.create_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateOptimizationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_optimization_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePartnerApp = struct
@@ -1898,19 +1963,20 @@ module CreatePartnerApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_partner_app_request) =
-    let input = Json_serializers.create_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreatePartnerApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_partner_app_request) -> [])
+      ~input_serializer:(fun (request : create_partner_app_request) ->
+        Json_serializers.create_partner_app_request_to_yojson request)
+      ~shape_name:"SageMaker.CreatePartnerApp" ~service
       ~output_deserializer:Json_deserializers.create_partner_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_partner_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_partner_app_request) =
-    let input = Json_serializers.create_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePartnerApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_partner_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePartnerAppPresignedUrl = struct
@@ -1927,19 +1993,20 @@ module CreatePartnerAppPresignedUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_partner_app_presigned_url_request) =
-    let input = Json_serializers.create_partner_app_presigned_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePartnerAppPresignedUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_partner_app_presigned_url_request) -> [])
+      ~input_serializer:(fun (request : create_partner_app_presigned_url_request) ->
+        Json_serializers.create_partner_app_presigned_url_request_to_yojson request)
+      ~shape_name:"SageMaker.CreatePartnerAppPresignedUrl" ~service
       ~output_deserializer:Json_deserializers.create_partner_app_presigned_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_partner_app_presigned_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_partner_app_presigned_url_request) =
-    let input = Json_serializers.create_partner_app_presigned_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePartnerAppPresignedUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_partner_app_presigned_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePipeline = struct
@@ -1962,17 +2029,19 @@ module CreatePipeline = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_pipeline_request) =
-    let input = Json_serializers.create_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreatePipeline"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_pipeline_request) -> [])
+      ~input_serializer:(fun (request : create_pipeline_request) ->
+        Json_serializers.create_pipeline_request_to_yojson request)
+      ~shape_name:"SageMaker.CreatePipeline" ~service
       ~output_deserializer:Json_deserializers.create_pipeline_response_of_yojson ~error_deserializer
 
+  let request context (request : create_pipeline_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_pipeline_request) =
-    let input = Json_serializers.create_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePipeline" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_pipeline_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePresignedDomainUrl = struct
@@ -1989,19 +2058,20 @@ module CreatePresignedDomainUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_presigned_domain_url_request) =
-    let input = Json_serializers.create_presigned_domain_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedDomainUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_presigned_domain_url_request) -> [])
+      ~input_serializer:(fun (request : create_presigned_domain_url_request) ->
+        Json_serializers.create_presigned_domain_url_request_to_yojson request)
+      ~shape_name:"SageMaker.CreatePresignedDomainUrl" ~service
       ~output_deserializer:Json_deserializers.create_presigned_domain_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_presigned_domain_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_presigned_domain_url_request) =
-    let input = Json_serializers.create_presigned_domain_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedDomainUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_presigned_domain_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePresignedMlflowAppUrl = struct
@@ -2018,19 +2088,20 @@ module CreatePresignedMlflowAppUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_presigned_mlflow_app_url_request) =
-    let input = Json_serializers.create_presigned_mlflow_app_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedMlflowAppUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_presigned_mlflow_app_url_request) -> [])
+      ~input_serializer:(fun (request : create_presigned_mlflow_app_url_request) ->
+        Json_serializers.create_presigned_mlflow_app_url_request_to_yojson request)
+      ~shape_name:"SageMaker.CreatePresignedMlflowAppUrl" ~service
       ~output_deserializer:Json_deserializers.create_presigned_mlflow_app_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_presigned_mlflow_app_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_presigned_mlflow_app_url_request) =
-    let input = Json_serializers.create_presigned_mlflow_app_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedMlflowAppUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_presigned_mlflow_app_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePresignedMlflowTrackingServerUrl = struct
@@ -2047,26 +2118,22 @@ module CreatePresignedMlflowTrackingServerUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_presigned_mlflow_tracking_server_url_request) =
-    let input =
-      Json_serializers.create_presigned_mlflow_tracking_server_url_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedMlflowTrackingServerUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_presigned_mlflow_tracking_server_url_request) -> [])
+      ~input_serializer:(fun (request : create_presigned_mlflow_tracking_server_url_request) ->
+        Json_serializers.create_presigned_mlflow_tracking_server_url_request_to_yojson request)
+      ~shape_name:"SageMaker.CreatePresignedMlflowTrackingServerUrl" ~service
       ~output_deserializer:
         Json_deserializers.create_presigned_mlflow_tracking_server_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_presigned_mlflow_tracking_server_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_presigned_mlflow_tracking_server_url_request)
       =
-    let input =
-      Json_serializers.create_presigned_mlflow_tracking_server_url_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedMlflowTrackingServerUrl" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_presigned_mlflow_tracking_server_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePresignedNotebookInstanceUrl = struct
@@ -2077,21 +2144,21 @@ module CreatePresignedNotebookInstanceUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_presigned_notebook_instance_url_input) =
-    let input = Json_serializers.create_presigned_notebook_instance_url_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedNotebookInstanceUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_presigned_notebook_instance_url_input) -> [])
+      ~input_serializer:(fun (request : create_presigned_notebook_instance_url_input) ->
+        Json_serializers.create_presigned_notebook_instance_url_input_to_yojson request)
+      ~shape_name:"SageMaker.CreatePresignedNotebookInstanceUrl" ~service
       ~output_deserializer:
         Json_deserializers.create_presigned_notebook_instance_url_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_presigned_notebook_instance_url_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_presigned_notebook_instance_url_input) =
-    let input = Json_serializers.create_presigned_notebook_instance_url_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreatePresignedNotebookInstanceUrl" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_presigned_notebook_instance_url_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProcessingJob = struct
@@ -2114,19 +2181,20 @@ module CreateProcessingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_processing_job_request) =
-    let input = Json_serializers.create_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateProcessingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_processing_job_request) -> [])
+      ~input_serializer:(fun (request : create_processing_job_request) ->
+        Json_serializers.create_processing_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateProcessingJob" ~service
       ~output_deserializer:Json_deserializers.create_processing_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_processing_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_processing_job_request) =
-    let input = Json_serializers.create_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateProcessingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_processing_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProject = struct
@@ -2143,17 +2211,19 @@ module CreateProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_project_input) =
-    let input = Json_serializers.create_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateProject"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_project_input) -> [])
+      ~input_serializer:(fun (request : create_project_input) ->
+        Json_serializers.create_project_input_to_yojson request)
+      ~shape_name:"SageMaker.CreateProject" ~service
       ~output_deserializer:Json_deserializers.create_project_output_of_yojson ~error_deserializer
 
+  let request context (request : create_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_project_input) =
-    let input = Json_serializers.create_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_project_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSpace = struct
@@ -2173,17 +2243,19 @@ module CreateSpace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_space_request) =
-    let input = Json_serializers.create_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateSpace"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_space_request) -> [])
+      ~input_serializer:(fun (request : create_space_request) ->
+        Json_serializers.create_space_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateSpace" ~service
       ~output_deserializer:Json_deserializers.create_space_response_of_yojson ~error_deserializer
 
+  let request context (request : create_space_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_space_request) =
-    let input = Json_serializers.create_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateSpace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_space_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateStudioLifecycleConfig = struct
@@ -2200,19 +2272,20 @@ module CreateStudioLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_studio_lifecycle_config_request) =
-    let input = Json_serializers.create_studio_lifecycle_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateStudioLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_studio_lifecycle_config_request) -> [])
+      ~input_serializer:(fun (request : create_studio_lifecycle_config_request) ->
+        Json_serializers.create_studio_lifecycle_config_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateStudioLifecycleConfig" ~service
       ~output_deserializer:Json_deserializers.create_studio_lifecycle_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_studio_lifecycle_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_studio_lifecycle_config_request) =
-    let input = Json_serializers.create_studio_lifecycle_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateStudioLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_studio_lifecycle_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrainingJob = struct
@@ -2235,19 +2308,20 @@ module CreateTrainingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_training_job_request) =
-    let input = Json_serializers.create_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrainingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_training_job_request) -> [])
+      ~input_serializer:(fun (request : create_training_job_request) ->
+        Json_serializers.create_training_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateTrainingJob" ~service
       ~output_deserializer:Json_deserializers.create_training_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_training_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_training_job_request) =
-    let input = Json_serializers.create_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrainingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_training_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrainingPlan = struct
@@ -2270,19 +2344,20 @@ module CreateTrainingPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_training_plan_request) =
-    let input = Json_serializers.create_training_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrainingPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_training_plan_request) -> [])
+      ~input_serializer:(fun (request : create_training_plan_request) ->
+        Json_serializers.create_training_plan_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateTrainingPlan" ~service
       ~output_deserializer:Json_deserializers.create_training_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_training_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_training_plan_request) =
-    let input = Json_serializers.create_training_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrainingPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_training_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTransformJob = struct
@@ -2305,19 +2380,20 @@ module CreateTransformJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_transform_job_request) =
-    let input = Json_serializers.create_transform_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTransformJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_transform_job_request) -> [])
+      ~input_serializer:(fun (request : create_transform_job_request) ->
+        Json_serializers.create_transform_job_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateTransformJob" ~service
       ~output_deserializer:Json_deserializers.create_transform_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_transform_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_transform_job_request) =
-    let input = Json_serializers.create_transform_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTransformJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_transform_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrial = struct
@@ -2337,17 +2413,19 @@ module CreateTrial = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_trial_request) =
-    let input = Json_serializers.create_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateTrial"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_trial_request) -> [])
+      ~input_serializer:(fun (request : create_trial_request) ->
+        Json_serializers.create_trial_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateTrial" ~service
       ~output_deserializer:Json_deserializers.create_trial_response_of_yojson ~error_deserializer
 
+  let request context (request : create_trial_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_trial_request) =
-    let input = Json_serializers.create_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrial" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_trial_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrialComponent = struct
@@ -2364,19 +2442,20 @@ module CreateTrialComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_trial_component_request) =
-    let input = Json_serializers.create_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrialComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_trial_component_request) -> [])
+      ~input_serializer:(fun (request : create_trial_component_request) ->
+        Json_serializers.create_trial_component_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateTrialComponent" ~service
       ~output_deserializer:Json_deserializers.create_trial_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_trial_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_trial_component_request) =
-    let input = Json_serializers.create_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateTrialComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_trial_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUserProfile = struct
@@ -2396,19 +2475,20 @@ module CreateUserProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_user_profile_request) =
-    let input = Json_serializers.create_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateUserProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_user_profile_request) -> [])
+      ~input_serializer:(fun (request : create_user_profile_request) ->
+        Json_serializers.create_user_profile_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateUserProfile" ~service
       ~output_deserializer:Json_deserializers.create_user_profile_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_user_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_user_profile_request) =
-    let input = Json_serializers.create_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateUserProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_user_profile_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWorkforce = struct
@@ -2419,19 +2499,20 @@ module CreateWorkforce = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_workforce_request) =
-    let input = Json_serializers.create_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateWorkforce"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_workforce_request) -> [])
+      ~input_serializer:(fun (request : create_workforce_request) ->
+        Json_serializers.create_workforce_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateWorkforce" ~service
       ~output_deserializer:Json_deserializers.create_workforce_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_workforce_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_workforce_request) =
-    let input = Json_serializers.create_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateWorkforce" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_workforce_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWorkteam = struct
@@ -2451,17 +2532,19 @@ module CreateWorkteam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_workteam_request) =
-    let input = Json_serializers.create_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.CreateWorkteam"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_workteam_request) -> [])
+      ~input_serializer:(fun (request : create_workteam_request) ->
+        Json_serializers.create_workteam_request_to_yojson request)
+      ~shape_name:"SageMaker.CreateWorkteam" ~service
       ~output_deserializer:Json_deserializers.create_workteam_response_of_yojson ~error_deserializer
 
+  let request context (request : create_workteam_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_workteam_request) =
-    let input = Json_serializers.create_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.CreateWorkteam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_workteam_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAction = struct
@@ -2478,17 +2561,19 @@ module DeleteAction = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_action_request) =
-    let input = Json_serializers.delete_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteAction"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_action_request) -> [])
+      ~input_serializer:(fun (request : delete_action_request) ->
+        Json_serializers.delete_action_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAction" ~service
       ~output_deserializer:Json_deserializers.delete_action_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_action_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_action_request) =
-    let input = Json_serializers.delete_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAction" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_action_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAIBenchmarkJob = struct
@@ -2505,19 +2590,20 @@ module DeleteAIBenchmarkJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_ai_benchmark_job_request) =
-    let input = Json_serializers.delete_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAIBenchmarkJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_ai_benchmark_job_request) -> [])
+      ~input_serializer:(fun (request : delete_ai_benchmark_job_request) ->
+        Json_serializers.delete_ai_benchmark_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAIBenchmarkJob" ~service
       ~output_deserializer:Json_deserializers.delete_ai_benchmark_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_ai_benchmark_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_ai_benchmark_job_request) =
-    let input = Json_serializers.delete_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAIBenchmarkJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_ai_benchmark_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAIRecommendationJob = struct
@@ -2534,19 +2620,20 @@ module DeleteAIRecommendationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_ai_recommendation_job_request) =
-    let input = Json_serializers.delete_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAIRecommendationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_ai_recommendation_job_request) -> [])
+      ~input_serializer:(fun (request : delete_ai_recommendation_job_request) ->
+        Json_serializers.delete_ai_recommendation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAIRecommendationJob" ~service
       ~output_deserializer:Json_deserializers.delete_ai_recommendation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_ai_recommendation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_ai_recommendation_job_request) =
-    let input = Json_serializers.delete_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAIRecommendationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_ai_recommendation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAIWorkloadConfig = struct
@@ -2566,19 +2653,20 @@ module DeleteAIWorkloadConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_ai_workload_config_request) =
-    let input = Json_serializers.delete_ai_workload_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAIWorkloadConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_ai_workload_config_request) -> [])
+      ~input_serializer:(fun (request : delete_ai_workload_config_request) ->
+        Json_serializers.delete_ai_workload_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAIWorkloadConfig" ~service
       ~output_deserializer:Json_deserializers.delete_ai_workload_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_ai_workload_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_ai_workload_config_request) =
-    let input = Json_serializers.delete_ai_workload_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAIWorkloadConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_ai_workload_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAlgorithm = struct
@@ -2595,19 +2683,20 @@ module DeleteAlgorithm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_algorithm_input) =
-    let input = Json_serializers.delete_algorithm_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteAlgorithm"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_algorithm_input) -> [])
+      ~input_serializer:(fun (request : delete_algorithm_input) ->
+        Json_serializers.delete_algorithm_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAlgorithm" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_algorithm_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_algorithm_input) =
-    let input = Json_serializers.delete_algorithm_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAlgorithm" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApp = struct
@@ -2627,19 +2716,20 @@ module DeleteApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_app_request) =
-    let input = Json_serializers.delete_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_app_request) -> [])
+      ~input_serializer:(fun (request : delete_app_request) ->
+        Json_serializers.delete_app_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteApp" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_app_request) =
-    let input = Json_serializers.delete_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteApp" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAppImageConfig = struct
@@ -2656,19 +2746,20 @@ module DeleteAppImageConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_app_image_config_request) =
-    let input = Json_serializers.delete_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAppImageConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_app_image_config_request) -> [])
+      ~input_serializer:(fun (request : delete_app_image_config_request) ->
+        Json_serializers.delete_app_image_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAppImageConfig" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_app_image_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_app_image_config_request) =
-    let input = Json_serializers.delete_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAppImageConfig" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteArtifact = struct
@@ -2685,17 +2776,19 @@ module DeleteArtifact = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_artifact_request) =
-    let input = Json_serializers.delete_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteArtifact"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_artifact_request) -> [])
+      ~input_serializer:(fun (request : delete_artifact_request) ->
+        Json_serializers.delete_artifact_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteArtifact" ~service
       ~output_deserializer:Json_deserializers.delete_artifact_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_artifact_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_artifact_request) =
-    let input = Json_serializers.delete_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteArtifact" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_artifact_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAssociation = struct
@@ -2712,19 +2805,20 @@ module DeleteAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_association_request) =
-    let input = Json_serializers.delete_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_association_request) -> [])
+      ~input_serializer:(fun (request : delete_association_request) ->
+        Json_serializers.delete_association_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteAssociation" ~service
       ~output_deserializer:Json_deserializers.delete_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_association_request) =
-    let input = Json_serializers.delete_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCluster = struct
@@ -2744,17 +2838,19 @@ module DeleteCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cluster_request) =
-    let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cluster_request) -> [])
+      ~input_serializer:(fun (request : delete_cluster_request) ->
+        Json_serializers.delete_cluster_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteCluster" ~service
       ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cluster_request) =
-    let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteClusterSchedulerConfig = struct
@@ -2771,19 +2867,20 @@ module DeleteClusterSchedulerConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cluster_scheduler_config_request) =
-    let input = Json_serializers.delete_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteClusterSchedulerConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cluster_scheduler_config_request) -> [])
+      ~input_serializer:(fun (request : delete_cluster_scheduler_config_request) ->
+        Json_serializers.delete_cluster_scheduler_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteClusterSchedulerConfig" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_cluster_scheduler_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cluster_scheduler_config_request) =
-    let input = Json_serializers.delete_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteClusterSchedulerConfig" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCodeRepository = struct
@@ -2794,19 +2891,20 @@ module DeleteCodeRepository = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_code_repository_input) =
-    let input = Json_serializers.delete_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteCodeRepository" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_code_repository_input) -> [])
+      ~input_serializer:(fun (request : delete_code_repository_input) ->
+        Json_serializers.delete_code_repository_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteCodeRepository" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_code_repository_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_code_repository_input) =
-    let input = Json_serializers.delete_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteCodeRepository" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCompilationJob = struct
@@ -2823,19 +2921,20 @@ module DeleteCompilationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_compilation_job_request) =
-    let input = Json_serializers.delete_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteCompilationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_compilation_job_request) -> [])
+      ~input_serializer:(fun (request : delete_compilation_job_request) ->
+        Json_serializers.delete_compilation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteCompilationJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_compilation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_compilation_job_request) =
-    let input = Json_serializers.delete_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteCompilationJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteComputeQuota = struct
@@ -2852,19 +2951,20 @@ module DeleteComputeQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_compute_quota_request) =
-    let input = Json_serializers.delete_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteComputeQuota" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_compute_quota_request) -> [])
+      ~input_serializer:(fun (request : delete_compute_quota_request) ->
+        Json_serializers.delete_compute_quota_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteComputeQuota" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_compute_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_compute_quota_request) =
-    let input = Json_serializers.delete_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteComputeQuota" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteContext = struct
@@ -2881,17 +2981,19 @@ module DeleteContext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_context_request) =
-    let input = Json_serializers.delete_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteContext"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_context_request) -> [])
+      ~input_serializer:(fun (request : delete_context_request) ->
+        Json_serializers.delete_context_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteContext" ~service
       ~output_deserializer:Json_deserializers.delete_context_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_context_request) =
-    let input = Json_serializers.delete_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteContext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_context_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDataQualityJobDefinition = struct
@@ -2908,19 +3010,20 @@ module DeleteDataQualityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_data_quality_job_definition_request) =
-    let input = Json_serializers.delete_data_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteDataQualityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_data_quality_job_definition_request) -> [])
+      ~input_serializer:(fun (request : delete_data_quality_job_definition_request) ->
+        Json_serializers.delete_data_quality_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteDataQualityJobDefinition" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_data_quality_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_data_quality_job_definition_request) =
-    let input = Json_serializers.delete_data_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteDataQualityJobDefinition" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDeviceFleet = struct
@@ -2937,19 +3040,20 @@ module DeleteDeviceFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_device_fleet_request) =
-    let input = Json_serializers.delete_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteDeviceFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_device_fleet_request) -> [])
+      ~input_serializer:(fun (request : delete_device_fleet_request) ->
+        Json_serializers.delete_device_fleet_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteDeviceFleet" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_device_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_device_fleet_request) =
-    let input = Json_serializers.delete_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteDeviceFleet" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDomain = struct
@@ -2969,19 +3073,20 @@ module DeleteDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_domain_request) =
-    let input = Json_serializers.delete_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteDomain"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_domain_request) -> [])
+      ~input_serializer:(fun (request : delete_domain_request) ->
+        Json_serializers.delete_domain_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteDomain" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_domain_request) =
-    let input = Json_serializers.delete_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteDomain" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEdgeDeploymentPlan = struct
@@ -2998,19 +3103,20 @@ module DeleteEdgeDeploymentPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_edge_deployment_plan_request) =
-    let input = Json_serializers.delete_edge_deployment_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEdgeDeploymentPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_edge_deployment_plan_request) -> [])
+      ~input_serializer:(fun (request : delete_edge_deployment_plan_request) ->
+        Json_serializers.delete_edge_deployment_plan_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteEdgeDeploymentPlan" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_edge_deployment_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_edge_deployment_plan_request) =
-    let input = Json_serializers.delete_edge_deployment_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEdgeDeploymentPlan" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEdgeDeploymentStage = struct
@@ -3027,19 +3133,20 @@ module DeleteEdgeDeploymentStage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_edge_deployment_stage_request) =
-    let input = Json_serializers.delete_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEdgeDeploymentStage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_edge_deployment_stage_request) -> [])
+      ~input_serializer:(fun (request : delete_edge_deployment_stage_request) ->
+        Json_serializers.delete_edge_deployment_stage_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteEdgeDeploymentStage" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_edge_deployment_stage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_edge_deployment_stage_request) =
-    let input = Json_serializers.delete_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEdgeDeploymentStage" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEndpoint = struct
@@ -3050,19 +3157,20 @@ module DeleteEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_endpoint_input) =
-    let input = Json_serializers.delete_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteEndpoint"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_endpoint_input) -> [])
+      ~input_serializer:(fun (request : delete_endpoint_input) ->
+        Json_serializers.delete_endpoint_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteEndpoint" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_endpoint_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_endpoint_input) =
-    let input = Json_serializers.delete_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEndpoint" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEndpointConfig = struct
@@ -3073,19 +3181,20 @@ module DeleteEndpointConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_endpoint_config_input) =
-    let input = Json_serializers.delete_endpoint_config_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEndpointConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_endpoint_config_input) -> [])
+      ~input_serializer:(fun (request : delete_endpoint_config_input) ->
+        Json_serializers.delete_endpoint_config_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteEndpointConfig" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_endpoint_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_endpoint_config_input) =
-    let input = Json_serializers.delete_endpoint_config_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteEndpointConfig" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteExperiment = struct
@@ -3102,19 +3211,20 @@ module DeleteExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_experiment_request) =
-    let input = Json_serializers.delete_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteExperiment"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_experiment_request) -> [])
+      ~input_serializer:(fun (request : delete_experiment_request) ->
+        Json_serializers.delete_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteExperiment" ~service
       ~output_deserializer:Json_deserializers.delete_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_experiment_request) =
-    let input = Json_serializers.delete_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFeatureGroup = struct
@@ -3131,19 +3241,20 @@ module DeleteFeatureGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_feature_group_request) =
-    let input = Json_serializers.delete_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteFeatureGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_feature_group_request) -> [])
+      ~input_serializer:(fun (request : delete_feature_group_request) ->
+        Json_serializers.delete_feature_group_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteFeatureGroup" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_feature_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_feature_group_request) =
-    let input = Json_serializers.delete_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteFeatureGroup" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFlowDefinition = struct
@@ -3163,19 +3274,20 @@ module DeleteFlowDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_flow_definition_request) =
-    let input = Json_serializers.delete_flow_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteFlowDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_flow_definition_request) -> [])
+      ~input_serializer:(fun (request : delete_flow_definition_request) ->
+        Json_serializers.delete_flow_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteFlowDefinition" ~service
       ~output_deserializer:Json_deserializers.delete_flow_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_flow_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_flow_definition_request) =
-    let input = Json_serializers.delete_flow_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteFlowDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_flow_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHub = struct
@@ -3195,19 +3307,20 @@ module DeleteHub = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hub_request) =
-    let input = Json_serializers.delete_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteHub"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hub_request) -> [])
+      ~input_serializer:(fun (request : delete_hub_request) ->
+        Json_serializers.delete_hub_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteHub" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_hub_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hub_request) =
-    let input = Json_serializers.delete_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHub" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHubContent = struct
@@ -3227,19 +3340,20 @@ module DeleteHubContent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hub_content_request) =
-    let input = Json_serializers.delete_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteHubContent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hub_content_request) -> [])
+      ~input_serializer:(fun (request : delete_hub_content_request) ->
+        Json_serializers.delete_hub_content_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteHubContent" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_hub_content_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hub_content_request) =
-    let input = Json_serializers.delete_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHubContent" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHubContentReference = struct
@@ -3256,19 +3370,20 @@ module DeleteHubContentReference = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hub_content_reference_request) =
-    let input = Json_serializers.delete_hub_content_reference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHubContentReference" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hub_content_reference_request) -> [])
+      ~input_serializer:(fun (request : delete_hub_content_reference_request) ->
+        Json_serializers.delete_hub_content_reference_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteHubContentReference" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_hub_content_reference_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hub_content_reference_request) =
-    let input = Json_serializers.delete_hub_content_reference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHubContentReference" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHumanTaskUi = struct
@@ -3285,19 +3400,20 @@ module DeleteHumanTaskUi = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_human_task_ui_request) =
-    let input = Json_serializers.delete_human_task_ui_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHumanTaskUi" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_human_task_ui_request) -> [])
+      ~input_serializer:(fun (request : delete_human_task_ui_request) ->
+        Json_serializers.delete_human_task_ui_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteHumanTaskUi" ~service
       ~output_deserializer:Json_deserializers.delete_human_task_ui_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_human_task_ui_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_human_task_ui_request) =
-    let input = Json_serializers.delete_human_task_ui_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHumanTaskUi" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_human_task_ui_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHyperParameterTuningJob = struct
@@ -3308,19 +3424,20 @@ module DeleteHyperParameterTuningJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.delete_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHyperParameterTuningJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hyper_parameter_tuning_job_request) -> [])
+      ~input_serializer:(fun (request : delete_hyper_parameter_tuning_job_request) ->
+        Json_serializers.delete_hyper_parameter_tuning_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteHyperParameterTuningJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_hyper_parameter_tuning_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.delete_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteHyperParameterTuningJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteImage = struct
@@ -3340,17 +3457,19 @@ module DeleteImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_image_request) =
-    let input = Json_serializers.delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteImage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_image_request) -> [])
+      ~input_serializer:(fun (request : delete_image_request) ->
+        Json_serializers.delete_image_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteImage" ~service
       ~output_deserializer:Json_deserializers.delete_image_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_image_request) =
-    let input = Json_serializers.delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_image_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteImageVersion = struct
@@ -3370,19 +3489,20 @@ module DeleteImageVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_image_version_request) =
-    let input = Json_serializers.delete_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteImageVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_image_version_request) -> [])
+      ~input_serializer:(fun (request : delete_image_version_request) ->
+        Json_serializers.delete_image_version_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteImageVersion" ~service
       ~output_deserializer:Json_deserializers.delete_image_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_image_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_image_version_request) =
-    let input = Json_serializers.delete_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteImageVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_image_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInferenceComponent = struct
@@ -3393,19 +3513,20 @@ module DeleteInferenceComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_inference_component_input) =
-    let input = Json_serializers.delete_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteInferenceComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_inference_component_input) -> [])
+      ~input_serializer:(fun (request : delete_inference_component_input) ->
+        Json_serializers.delete_inference_component_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteInferenceComponent" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_inference_component_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_inference_component_input) =
-    let input = Json_serializers.delete_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteInferenceComponent" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInferenceExperiment = struct
@@ -3425,19 +3546,20 @@ module DeleteInferenceExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_inference_experiment_request) =
-    let input = Json_serializers.delete_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteInferenceExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_inference_experiment_request) -> [])
+      ~input_serializer:(fun (request : delete_inference_experiment_request) ->
+        Json_serializers.delete_inference_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteInferenceExperiment" ~service
       ~output_deserializer:Json_deserializers.delete_inference_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_inference_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_inference_experiment_request) =
-    let input = Json_serializers.delete_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteInferenceExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_inference_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteJob = struct
@@ -3457,17 +3579,19 @@ module DeleteJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_job_request) -> [])
+      ~input_serializer:(fun (request : delete_job_request) ->
+        Json_serializers.delete_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteJob" ~service
+      ~output_deserializer:Json_deserializers.delete_job_response_of_yojson ~error_deserializer
+
   let request context (request : delete_job_request) =
-    let input = Json_serializers.delete_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteJob"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_job_request) =
-    let input = Json_serializers.delete_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteMlflowApp = struct
@@ -3484,19 +3608,20 @@ module DeleteMlflowApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_mlflow_app_request) =
-    let input = Json_serializers.delete_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteMlflowApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_mlflow_app_request) -> [])
+      ~input_serializer:(fun (request : delete_mlflow_app_request) ->
+        Json_serializers.delete_mlflow_app_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteMlflowApp" ~service
       ~output_deserializer:Json_deserializers.delete_mlflow_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_mlflow_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_mlflow_app_request) =
-    let input = Json_serializers.delete_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteMlflowApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_mlflow_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteMlflowTrackingServer = struct
@@ -3513,19 +3638,20 @@ module DeleteMlflowTrackingServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_mlflow_tracking_server_request) =
-    let input = Json_serializers.delete_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteMlflowTrackingServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_mlflow_tracking_server_request) -> [])
+      ~input_serializer:(fun (request : delete_mlflow_tracking_server_request) ->
+        Json_serializers.delete_mlflow_tracking_server_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteMlflowTrackingServer" ~service
       ~output_deserializer:Json_deserializers.delete_mlflow_tracking_server_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_mlflow_tracking_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_mlflow_tracking_server_request) =
-    let input = Json_serializers.delete_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteMlflowTrackingServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_mlflow_tracking_server_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModel = struct
@@ -3536,19 +3662,20 @@ module DeleteModel = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_input) =
-    let input = Json_serializers.delete_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteModel"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_input) -> [])
+      ~input_serializer:(fun (request : delete_model_input) ->
+        Json_serializers.delete_model_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModel" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_input) =
-    let input = Json_serializers.delete_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModel" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelBiasJobDefinition = struct
@@ -3565,19 +3692,20 @@ module DeleteModelBiasJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_bias_job_definition_request) =
-    let input = Json_serializers.delete_model_bias_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelBiasJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_bias_job_definition_request) -> [])
+      ~input_serializer:(fun (request : delete_model_bias_job_definition_request) ->
+        Json_serializers.delete_model_bias_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelBiasJobDefinition" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_bias_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_bias_job_definition_request) =
-    let input = Json_serializers.delete_model_bias_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelBiasJobDefinition" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelCard = struct
@@ -3597,19 +3725,20 @@ module DeleteModelCard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_card_request) =
-    let input = Json_serializers.delete_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteModelCard"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_card_request) -> [])
+      ~input_serializer:(fun (request : delete_model_card_request) ->
+        Json_serializers.delete_model_card_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelCard" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_card_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_card_request) =
-    let input = Json_serializers.delete_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelCard" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelExplainabilityJobDefinition = struct
@@ -3626,23 +3755,20 @@ module DeleteModelExplainabilityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_explainability_job_definition_request) =
-    let input =
-      Json_serializers.delete_model_explainability_job_definition_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelExplainabilityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_explainability_job_definition_request) -> [])
+      ~input_serializer:(fun (request : delete_model_explainability_job_definition_request) ->
+        Json_serializers.delete_model_explainability_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelExplainabilityJobDefinition" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_explainability_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_explainability_job_definition_request) =
-    let input =
-      Json_serializers.delete_model_explainability_job_definition_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelExplainabilityJobDefinition" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelPackage = struct
@@ -3659,19 +3785,20 @@ module DeleteModelPackage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_package_input) =
-    let input = Json_serializers.delete_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelPackage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_package_input) -> [])
+      ~input_serializer:(fun (request : delete_model_package_input) ->
+        Json_serializers.delete_model_package_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelPackage" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_package_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_package_input) =
-    let input = Json_serializers.delete_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelPackage" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelPackageGroup = struct
@@ -3688,19 +3815,20 @@ module DeleteModelPackageGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_package_group_input) =
-    let input = Json_serializers.delete_model_package_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelPackageGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_package_group_input) -> [])
+      ~input_serializer:(fun (request : delete_model_package_group_input) ->
+        Json_serializers.delete_model_package_group_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelPackageGroup" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_package_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_package_group_input) =
-    let input = Json_serializers.delete_model_package_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelPackageGroup" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelPackageGroupPolicy = struct
@@ -3711,19 +3839,20 @@ module DeleteModelPackageGroupPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_package_group_policy_input) =
-    let input = Json_serializers.delete_model_package_group_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelPackageGroupPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_package_group_policy_input) -> [])
+      ~input_serializer:(fun (request : delete_model_package_group_policy_input) ->
+        Json_serializers.delete_model_package_group_policy_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelPackageGroupPolicy" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_package_group_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_package_group_policy_input) =
-    let input = Json_serializers.delete_model_package_group_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelPackageGroupPolicy" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteModelQualityJobDefinition = struct
@@ -3740,19 +3869,20 @@ module DeleteModelQualityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_model_quality_job_definition_request) =
-    let input = Json_serializers.delete_model_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelQualityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_quality_job_definition_request) -> [])
+      ~input_serializer:(fun (request : delete_model_quality_job_definition_request) ->
+        Json_serializers.delete_model_quality_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteModelQualityJobDefinition" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_model_quality_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_model_quality_job_definition_request) =
-    let input = Json_serializers.delete_model_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteModelQualityJobDefinition" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteMonitoringSchedule = struct
@@ -3769,19 +3899,20 @@ module DeleteMonitoringSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_monitoring_schedule_request) =
-    let input = Json_serializers.delete_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteMonitoringSchedule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_monitoring_schedule_request) -> [])
+      ~input_serializer:(fun (request : delete_monitoring_schedule_request) ->
+        Json_serializers.delete_monitoring_schedule_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteMonitoringSchedule" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_monitoring_schedule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_monitoring_schedule_request) =
-    let input = Json_serializers.delete_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteMonitoringSchedule" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNotebookInstance = struct
@@ -3792,19 +3923,20 @@ module DeleteNotebookInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_notebook_instance_input) =
-    let input = Json_serializers.delete_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteNotebookInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_notebook_instance_input) -> [])
+      ~input_serializer:(fun (request : delete_notebook_instance_input) ->
+        Json_serializers.delete_notebook_instance_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteNotebookInstance" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_notebook_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_notebook_instance_input) =
-    let input = Json_serializers.delete_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteNotebookInstance" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNotebookInstanceLifecycleConfig = struct
@@ -3815,23 +3947,20 @@ module DeleteNotebookInstanceLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.delete_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteNotebookInstanceLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_notebook_instance_lifecycle_config_input) -> [])
+      ~input_serializer:(fun (request : delete_notebook_instance_lifecycle_config_input) ->
+        Json_serializers.delete_notebook_instance_lifecycle_config_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteNotebookInstanceLifecycleConfig" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_notebook_instance_lifecycle_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.delete_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteNotebookInstanceLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteOptimizationJob = struct
@@ -3848,19 +3977,20 @@ module DeleteOptimizationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_optimization_job_request) =
-    let input = Json_serializers.delete_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteOptimizationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_optimization_job_request) -> [])
+      ~input_serializer:(fun (request : delete_optimization_job_request) ->
+        Json_serializers.delete_optimization_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteOptimizationJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_optimization_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_optimization_job_request) =
-    let input = Json_serializers.delete_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteOptimizationJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePartnerApp = struct
@@ -3880,19 +4010,20 @@ module DeletePartnerApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_partner_app_request) =
-    let input = Json_serializers.delete_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeletePartnerApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_partner_app_request) -> [])
+      ~input_serializer:(fun (request : delete_partner_app_request) ->
+        Json_serializers.delete_partner_app_request_to_yojson request)
+      ~shape_name:"SageMaker.DeletePartnerApp" ~service
       ~output_deserializer:Json_deserializers.delete_partner_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_partner_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_partner_app_request) =
-    let input = Json_serializers.delete_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeletePartnerApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_partner_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePipeline = struct
@@ -3912,17 +4043,19 @@ module DeletePipeline = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_pipeline_request) =
-    let input = Json_serializers.delete_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeletePipeline"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_pipeline_request) -> [])
+      ~input_serializer:(fun (request : delete_pipeline_request) ->
+        Json_serializers.delete_pipeline_request_to_yojson request)
+      ~shape_name:"SageMaker.DeletePipeline" ~service
       ~output_deserializer:Json_deserializers.delete_pipeline_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_pipeline_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_pipeline_request) =
-    let input = Json_serializers.delete_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeletePipeline" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_pipeline_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProcessingJob = struct
@@ -3942,19 +4075,20 @@ module DeleteProcessingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_processing_job_request) =
-    let input = Json_serializers.delete_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteProcessingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_processing_job_request) -> [])
+      ~input_serializer:(fun (request : delete_processing_job_request) ->
+        Json_serializers.delete_processing_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteProcessingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_processing_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_processing_job_request) =
-    let input = Json_serializers.delete_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteProcessingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProject = struct
@@ -3971,19 +4105,20 @@ module DeleteProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_project_input) =
-    let input = Json_serializers.delete_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteProject"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_project_input) -> [])
+      ~input_serializer:(fun (request : delete_project_input) ->
+        Json_serializers.delete_project_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteProject" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_project_input) =
-    let input = Json_serializers.delete_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteProject" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSpace = struct
@@ -4003,19 +4138,20 @@ module DeleteSpace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_space_request) =
-    let input = Json_serializers.delete_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteSpace"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_space_request) -> [])
+      ~input_serializer:(fun (request : delete_space_request) ->
+        Json_serializers.delete_space_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteSpace" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_space_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_space_request) =
-    let input = Json_serializers.delete_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteSpace" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteStudioLifecycleConfig = struct
@@ -4035,19 +4171,20 @@ module DeleteStudioLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_studio_lifecycle_config_request) =
-    let input = Json_serializers.delete_studio_lifecycle_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteStudioLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_studio_lifecycle_config_request) -> [])
+      ~input_serializer:(fun (request : delete_studio_lifecycle_config_request) ->
+        Json_serializers.delete_studio_lifecycle_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteStudioLifecycleConfig" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_studio_lifecycle_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_studio_lifecycle_config_request) =
-    let input = Json_serializers.delete_studio_lifecycle_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteStudioLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTags = struct
@@ -4058,17 +4195,19 @@ module DeleteTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_tags_input) -> [])
+      ~input_serializer:(fun (request : delete_tags_input) ->
+        Json_serializers.delete_tags_input_to_yojson request)
+      ~shape_name:"SageMaker.DeleteTags" ~service
+      ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson ~error_deserializer
+
   let request context (request : delete_tags_input) =
-    let input = Json_serializers.delete_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_tags_input) =
-    let input = Json_serializers.delete_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTrainingJob = struct
@@ -4088,19 +4227,20 @@ module DeleteTrainingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_training_job_request) =
-    let input = Json_serializers.delete_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteTrainingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_training_job_request) -> [])
+      ~input_serializer:(fun (request : delete_training_job_request) ->
+        Json_serializers.delete_training_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteTrainingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_training_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_training_job_request) =
-    let input = Json_serializers.delete_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteTrainingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTrial = struct
@@ -4117,17 +4257,19 @@ module DeleteTrial = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_trial_request) =
-    let input = Json_serializers.delete_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteTrial"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_trial_request) -> [])
+      ~input_serializer:(fun (request : delete_trial_request) ->
+        Json_serializers.delete_trial_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteTrial" ~service
       ~output_deserializer:Json_deserializers.delete_trial_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_trial_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_trial_request) =
-    let input = Json_serializers.delete_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteTrial" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_trial_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTrialComponent = struct
@@ -4144,19 +4286,20 @@ module DeleteTrialComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_trial_component_request) =
-    let input = Json_serializers.delete_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteTrialComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_trial_component_request) -> [])
+      ~input_serializer:(fun (request : delete_trial_component_request) ->
+        Json_serializers.delete_trial_component_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteTrialComponent" ~service
       ~output_deserializer:Json_deserializers.delete_trial_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_trial_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_trial_component_request) =
-    let input = Json_serializers.delete_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteTrialComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_trial_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteUserProfile = struct
@@ -4176,19 +4319,20 @@ module DeleteUserProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_user_profile_request) =
-    let input = Json_serializers.delete_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteUserProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_user_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_user_profile_request) ->
+        Json_serializers.delete_user_profile_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteUserProfile" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_user_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_user_profile_request) =
-    let input = Json_serializers.delete_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteUserProfile" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWorkforce = struct
@@ -4199,19 +4343,20 @@ module DeleteWorkforce = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_workforce_request) =
-    let input = Json_serializers.delete_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteWorkforce"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_workforce_request) -> [])
+      ~input_serializer:(fun (request : delete_workforce_request) ->
+        Json_serializers.delete_workforce_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteWorkforce" ~service
       ~output_deserializer:Json_deserializers.delete_workforce_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_workforce_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_workforce_request) =
-    let input = Json_serializers.delete_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteWorkforce" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_workforce_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWorkteam = struct
@@ -4228,17 +4373,19 @@ module DeleteWorkteam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_workteam_request) =
-    let input = Json_serializers.delete_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DeleteWorkteam"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_workteam_request) -> [])
+      ~input_serializer:(fun (request : delete_workteam_request) ->
+        Json_serializers.delete_workteam_request_to_yojson request)
+      ~shape_name:"SageMaker.DeleteWorkteam" ~service
       ~output_deserializer:Json_deserializers.delete_workteam_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_workteam_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_workteam_request) =
-    let input = Json_serializers.delete_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeleteWorkteam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_workteam_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeregisterDevices = struct
@@ -4249,19 +4396,20 @@ module DeregisterDevices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deregister_devices_request) =
-    let input = Json_serializers.deregister_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeregisterDevices" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deregister_devices_request) -> [])
+      ~input_serializer:(fun (request : deregister_devices_request) ->
+        Json_serializers.deregister_devices_request_to_yojson request)
+      ~shape_name:"SageMaker.DeregisterDevices" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : deregister_devices_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deregister_devices_request) =
-    let input = Json_serializers.deregister_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DeregisterDevices" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAction = struct
@@ -4278,17 +4426,19 @@ module DescribeAction = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_action_request) =
-    let input = Json_serializers.describe_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeAction"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_action_request) -> [])
+      ~input_serializer:(fun (request : describe_action_request) ->
+        Json_serializers.describe_action_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAction" ~service
       ~output_deserializer:Json_deserializers.describe_action_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_action_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_action_request) =
-    let input = Json_serializers.describe_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAction" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_action_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAIBenchmarkJob = struct
@@ -4305,19 +4455,20 @@ module DescribeAIBenchmarkJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_ai_benchmark_job_request) =
-    let input = Json_serializers.describe_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAIBenchmarkJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_ai_benchmark_job_request) -> [])
+      ~input_serializer:(fun (request : describe_ai_benchmark_job_request) ->
+        Json_serializers.describe_ai_benchmark_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAIBenchmarkJob" ~service
       ~output_deserializer:Json_deserializers.describe_ai_benchmark_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_ai_benchmark_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_ai_benchmark_job_request) =
-    let input = Json_serializers.describe_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAIBenchmarkJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_ai_benchmark_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAIRecommendationJob = struct
@@ -4334,19 +4485,20 @@ module DescribeAIRecommendationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_ai_recommendation_job_request) =
-    let input = Json_serializers.describe_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAIRecommendationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_ai_recommendation_job_request) -> [])
+      ~input_serializer:(fun (request : describe_ai_recommendation_job_request) ->
+        Json_serializers.describe_ai_recommendation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAIRecommendationJob" ~service
       ~output_deserializer:Json_deserializers.describe_ai_recommendation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_ai_recommendation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_ai_recommendation_job_request) =
-    let input = Json_serializers.describe_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAIRecommendationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_ai_recommendation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAIWorkloadConfig = struct
@@ -4363,19 +4515,20 @@ module DescribeAIWorkloadConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_ai_workload_config_request) =
-    let input = Json_serializers.describe_ai_workload_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAIWorkloadConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_ai_workload_config_request) -> [])
+      ~input_serializer:(fun (request : describe_ai_workload_config_request) ->
+        Json_serializers.describe_ai_workload_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAIWorkloadConfig" ~service
       ~output_deserializer:Json_deserializers.describe_ai_workload_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_ai_workload_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_ai_workload_config_request) =
-    let input = Json_serializers.describe_ai_workload_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAIWorkloadConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_ai_workload_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAlgorithm = struct
@@ -4386,19 +4539,20 @@ module DescribeAlgorithm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_algorithm_input) =
-    let input = Json_serializers.describe_algorithm_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAlgorithm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_algorithm_input) -> [])
+      ~input_serializer:(fun (request : describe_algorithm_input) ->
+        Json_serializers.describe_algorithm_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAlgorithm" ~service
       ~output_deserializer:Json_deserializers.describe_algorithm_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_algorithm_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_algorithm_input) =
-    let input = Json_serializers.describe_algorithm_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAlgorithm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_algorithm_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApp = struct
@@ -4415,17 +4569,19 @@ module DescribeApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_app_request) =
-    let input = Json_serializers.describe_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_app_request) -> [])
+      ~input_serializer:(fun (request : describe_app_request) ->
+        Json_serializers.describe_app_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeApp" ~service
       ~output_deserializer:Json_deserializers.describe_app_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_app_request) =
-    let input = Json_serializers.describe_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_app_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAppImageConfig = struct
@@ -4442,19 +4598,20 @@ module DescribeAppImageConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_app_image_config_request) =
-    let input = Json_serializers.describe_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAppImageConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_app_image_config_request) -> [])
+      ~input_serializer:(fun (request : describe_app_image_config_request) ->
+        Json_serializers.describe_app_image_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAppImageConfig" ~service
       ~output_deserializer:Json_deserializers.describe_app_image_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_app_image_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_app_image_config_request) =
-    let input = Json_serializers.describe_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAppImageConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_app_image_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeArtifact = struct
@@ -4471,19 +4628,20 @@ module DescribeArtifact = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_artifact_request) =
-    let input = Json_serializers.describe_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeArtifact"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_artifact_request) -> [])
+      ~input_serializer:(fun (request : describe_artifact_request) ->
+        Json_serializers.describe_artifact_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeArtifact" ~service
       ~output_deserializer:Json_deserializers.describe_artifact_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_artifact_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_artifact_request) =
-    let input = Json_serializers.describe_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeArtifact" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_artifact_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAutoMLJob = struct
@@ -4500,19 +4658,20 @@ module DescribeAutoMLJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_auto_ml_job_request) =
-    let input = Json_serializers.describe_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAutoMLJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_auto_ml_job_request) -> [])
+      ~input_serializer:(fun (request : describe_auto_ml_job_request) ->
+        Json_serializers.describe_auto_ml_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAutoMLJob" ~service
       ~output_deserializer:Json_deserializers.describe_auto_ml_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_auto_ml_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_auto_ml_job_request) =
-    let input = Json_serializers.describe_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAutoMLJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_auto_ml_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAutoMLJobV2 = struct
@@ -4529,19 +4688,20 @@ module DescribeAutoMLJobV2 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_auto_ml_job_v2_request) =
-    let input = Json_serializers.describe_auto_ml_job_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAutoMLJobV2" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_auto_ml_job_v2_request) -> [])
+      ~input_serializer:(fun (request : describe_auto_ml_job_v2_request) ->
+        Json_serializers.describe_auto_ml_job_v2_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeAutoMLJobV2" ~service
       ~output_deserializer:Json_deserializers.describe_auto_ml_job_v2_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_auto_ml_job_v2_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_auto_ml_job_v2_request) =
-    let input = Json_serializers.describe_auto_ml_job_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeAutoMLJobV2" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_auto_ml_job_v2_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCluster = struct
@@ -4558,19 +4718,20 @@ module DescribeCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_cluster_request) =
-    let input = Json_serializers.describe_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_cluster_request) -> [])
+      ~input_serializer:(fun (request : describe_cluster_request) ->
+        Json_serializers.describe_cluster_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeCluster" ~service
       ~output_deserializer:Json_deserializers.describe_cluster_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cluster_request) =
-    let input = Json_serializers.describe_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_cluster_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeClusterEvent = struct
@@ -4587,19 +4748,20 @@ module DescribeClusterEvent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_cluster_event_request) =
-    let input = Json_serializers.describe_cluster_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeClusterEvent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_cluster_event_request) -> [])
+      ~input_serializer:(fun (request : describe_cluster_event_request) ->
+        Json_serializers.describe_cluster_event_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeClusterEvent" ~service
       ~output_deserializer:Json_deserializers.describe_cluster_event_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_cluster_event_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cluster_event_request) =
-    let input = Json_serializers.describe_cluster_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeClusterEvent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_cluster_event_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeClusterNode = struct
@@ -4616,19 +4778,20 @@ module DescribeClusterNode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_cluster_node_request) =
-    let input = Json_serializers.describe_cluster_node_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeClusterNode" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_cluster_node_request) -> [])
+      ~input_serializer:(fun (request : describe_cluster_node_request) ->
+        Json_serializers.describe_cluster_node_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeClusterNode" ~service
       ~output_deserializer:Json_deserializers.describe_cluster_node_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_cluster_node_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cluster_node_request) =
-    let input = Json_serializers.describe_cluster_node_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeClusterNode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_cluster_node_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeClusterSchedulerConfig = struct
@@ -4645,19 +4808,20 @@ module DescribeClusterSchedulerConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_cluster_scheduler_config_request) =
-    let input = Json_serializers.describe_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeClusterSchedulerConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_cluster_scheduler_config_request) -> [])
+      ~input_serializer:(fun (request : describe_cluster_scheduler_config_request) ->
+        Json_serializers.describe_cluster_scheduler_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeClusterSchedulerConfig" ~service
       ~output_deserializer:Json_deserializers.describe_cluster_scheduler_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_cluster_scheduler_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cluster_scheduler_config_request) =
-    let input = Json_serializers.describe_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeClusterSchedulerConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_cluster_scheduler_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCodeRepository = struct
@@ -4668,19 +4832,20 @@ module DescribeCodeRepository = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_code_repository_input) =
-    let input = Json_serializers.describe_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeCodeRepository" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_code_repository_input) -> [])
+      ~input_serializer:(fun (request : describe_code_repository_input) ->
+        Json_serializers.describe_code_repository_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeCodeRepository" ~service
       ~output_deserializer:Json_deserializers.describe_code_repository_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_code_repository_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_code_repository_input) =
-    let input = Json_serializers.describe_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeCodeRepository" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_code_repository_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCompilationJob = struct
@@ -4697,19 +4862,20 @@ module DescribeCompilationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_compilation_job_request) =
-    let input = Json_serializers.describe_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeCompilationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_compilation_job_request) -> [])
+      ~input_serializer:(fun (request : describe_compilation_job_request) ->
+        Json_serializers.describe_compilation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeCompilationJob" ~service
       ~output_deserializer:Json_deserializers.describe_compilation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_compilation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_compilation_job_request) =
-    let input = Json_serializers.describe_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeCompilationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_compilation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeComputeQuota = struct
@@ -4726,19 +4892,20 @@ module DescribeComputeQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_compute_quota_request) =
-    let input = Json_serializers.describe_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeComputeQuota" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_compute_quota_request) -> [])
+      ~input_serializer:(fun (request : describe_compute_quota_request) ->
+        Json_serializers.describe_compute_quota_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeComputeQuota" ~service
       ~output_deserializer:Json_deserializers.describe_compute_quota_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_compute_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_compute_quota_request) =
-    let input = Json_serializers.describe_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeComputeQuota" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_compute_quota_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeContext = struct
@@ -4755,19 +4922,20 @@ module DescribeContext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_context_request) =
-    let input = Json_serializers.describe_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeContext"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_context_request) -> [])
+      ~input_serializer:(fun (request : describe_context_request) ->
+        Json_serializers.describe_context_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeContext" ~service
       ~output_deserializer:Json_deserializers.describe_context_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_context_request) =
-    let input = Json_serializers.describe_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeContext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_context_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDataQualityJobDefinition = struct
@@ -4784,21 +4952,21 @@ module DescribeDataQualityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_data_quality_job_definition_request) =
-    let input = Json_serializers.describe_data_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeDataQualityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_data_quality_job_definition_request) -> [])
+      ~input_serializer:(fun (request : describe_data_quality_job_definition_request) ->
+        Json_serializers.describe_data_quality_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeDataQualityJobDefinition" ~service
       ~output_deserializer:
         Json_deserializers.describe_data_quality_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_data_quality_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_data_quality_job_definition_request) =
-    let input = Json_serializers.describe_data_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeDataQualityJobDefinition" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_data_quality_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDevice = struct
@@ -4815,17 +4983,19 @@ module DescribeDevice = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_device_request) =
-    let input = Json_serializers.describe_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeDevice"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_device_request) -> [])
+      ~input_serializer:(fun (request : describe_device_request) ->
+        Json_serializers.describe_device_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeDevice" ~service
       ~output_deserializer:Json_deserializers.describe_device_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_device_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_device_request) =
-    let input = Json_serializers.describe_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeDevice" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_device_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDeviceFleet = struct
@@ -4842,19 +5012,20 @@ module DescribeDeviceFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_device_fleet_request) =
-    let input = Json_serializers.describe_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeDeviceFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_device_fleet_request) -> [])
+      ~input_serializer:(fun (request : describe_device_fleet_request) ->
+        Json_serializers.describe_device_fleet_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeDeviceFleet" ~service
       ~output_deserializer:Json_deserializers.describe_device_fleet_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_device_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_device_fleet_request) =
-    let input = Json_serializers.describe_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeDeviceFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_device_fleet_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDomain = struct
@@ -4871,17 +5042,19 @@ module DescribeDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_domain_request) =
-    let input = Json_serializers.describe_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeDomain"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_domain_request) -> [])
+      ~input_serializer:(fun (request : describe_domain_request) ->
+        Json_serializers.describe_domain_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeDomain" ~service
       ~output_deserializer:Json_deserializers.describe_domain_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_domain_request) =
-    let input = Json_serializers.describe_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_domain_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEdgeDeploymentPlan = struct
@@ -4898,19 +5071,20 @@ module DescribeEdgeDeploymentPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_edge_deployment_plan_request) =
-    let input = Json_serializers.describe_edge_deployment_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEdgeDeploymentPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_edge_deployment_plan_request) -> [])
+      ~input_serializer:(fun (request : describe_edge_deployment_plan_request) ->
+        Json_serializers.describe_edge_deployment_plan_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeEdgeDeploymentPlan" ~service
       ~output_deserializer:Json_deserializers.describe_edge_deployment_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_edge_deployment_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_edge_deployment_plan_request) =
-    let input = Json_serializers.describe_edge_deployment_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEdgeDeploymentPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_edge_deployment_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEdgePackagingJob = struct
@@ -4927,19 +5101,20 @@ module DescribeEdgePackagingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_edge_packaging_job_request) =
-    let input = Json_serializers.describe_edge_packaging_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEdgePackagingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_edge_packaging_job_request) -> [])
+      ~input_serializer:(fun (request : describe_edge_packaging_job_request) ->
+        Json_serializers.describe_edge_packaging_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeEdgePackagingJob" ~service
       ~output_deserializer:Json_deserializers.describe_edge_packaging_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_edge_packaging_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_edge_packaging_job_request) =
-    let input = Json_serializers.describe_edge_packaging_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEdgePackagingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_edge_packaging_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEndpoint = struct
@@ -4950,17 +5125,19 @@ module DescribeEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_endpoint_input) =
-    let input = Json_serializers.describe_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeEndpoint"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_endpoint_input) -> [])
+      ~input_serializer:(fun (request : describe_endpoint_input) ->
+        Json_serializers.describe_endpoint_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeEndpoint" ~service
       ~output_deserializer:Json_deserializers.describe_endpoint_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_endpoint_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_endpoint_input) =
-    let input = Json_serializers.describe_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_endpoint_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEndpointConfig = struct
@@ -4971,19 +5148,20 @@ module DescribeEndpointConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_endpoint_config_input) =
-    let input = Json_serializers.describe_endpoint_config_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEndpointConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_endpoint_config_input) -> [])
+      ~input_serializer:(fun (request : describe_endpoint_config_input) ->
+        Json_serializers.describe_endpoint_config_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeEndpointConfig" ~service
       ~output_deserializer:Json_deserializers.describe_endpoint_config_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_endpoint_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_endpoint_config_input) =
-    let input = Json_serializers.describe_endpoint_config_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeEndpointConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_endpoint_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeExperiment = struct
@@ -5000,19 +5178,20 @@ module DescribeExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_experiment_request) =
-    let input = Json_serializers.describe_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_experiment_request) -> [])
+      ~input_serializer:(fun (request : describe_experiment_request) ->
+        Json_serializers.describe_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeExperiment" ~service
       ~output_deserializer:Json_deserializers.describe_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_experiment_request) =
-    let input = Json_serializers.describe_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFeatureGroup = struct
@@ -5029,19 +5208,20 @@ module DescribeFeatureGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_feature_group_request) =
-    let input = Json_serializers.describe_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeFeatureGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_feature_group_request) -> [])
+      ~input_serializer:(fun (request : describe_feature_group_request) ->
+        Json_serializers.describe_feature_group_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeFeatureGroup" ~service
       ~output_deserializer:Json_deserializers.describe_feature_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_feature_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_feature_group_request) =
-    let input = Json_serializers.describe_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeFeatureGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_feature_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFeatureMetadata = struct
@@ -5058,19 +5238,20 @@ module DescribeFeatureMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_feature_metadata_request) =
-    let input = Json_serializers.describe_feature_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeFeatureMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_feature_metadata_request) -> [])
+      ~input_serializer:(fun (request : describe_feature_metadata_request) ->
+        Json_serializers.describe_feature_metadata_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeFeatureMetadata" ~service
       ~output_deserializer:Json_deserializers.describe_feature_metadata_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_feature_metadata_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_feature_metadata_request) =
-    let input = Json_serializers.describe_feature_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeFeatureMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_feature_metadata_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFlowDefinition = struct
@@ -5087,19 +5268,20 @@ module DescribeFlowDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_flow_definition_request) =
-    let input = Json_serializers.describe_flow_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeFlowDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_flow_definition_request) -> [])
+      ~input_serializer:(fun (request : describe_flow_definition_request) ->
+        Json_serializers.describe_flow_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeFlowDefinition" ~service
       ~output_deserializer:Json_deserializers.describe_flow_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_flow_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_flow_definition_request) =
-    let input = Json_serializers.describe_flow_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeFlowDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_flow_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHub = struct
@@ -5116,17 +5298,19 @@ module DescribeHub = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_hub_request) =
-    let input = Json_serializers.describe_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeHub"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_hub_request) -> [])
+      ~input_serializer:(fun (request : describe_hub_request) ->
+        Json_serializers.describe_hub_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeHub" ~service
       ~output_deserializer:Json_deserializers.describe_hub_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_hub_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_hub_request) =
-    let input = Json_serializers.describe_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHub" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_hub_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHubContent = struct
@@ -5143,19 +5327,20 @@ module DescribeHubContent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_hub_content_request) =
-    let input = Json_serializers.describe_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHubContent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_hub_content_request) -> [])
+      ~input_serializer:(fun (request : describe_hub_content_request) ->
+        Json_serializers.describe_hub_content_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeHubContent" ~service
       ~output_deserializer:Json_deserializers.describe_hub_content_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_hub_content_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_hub_content_request) =
-    let input = Json_serializers.describe_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHubContent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_hub_content_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHumanTaskUi = struct
@@ -5172,19 +5357,20 @@ module DescribeHumanTaskUi = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_human_task_ui_request) =
-    let input = Json_serializers.describe_human_task_ui_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHumanTaskUi" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_human_task_ui_request) -> [])
+      ~input_serializer:(fun (request : describe_human_task_ui_request) ->
+        Json_serializers.describe_human_task_ui_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeHumanTaskUi" ~service
       ~output_deserializer:Json_deserializers.describe_human_task_ui_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_human_task_ui_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_human_task_ui_request) =
-    let input = Json_serializers.describe_human_task_ui_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHumanTaskUi" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_human_task_ui_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHyperParameterTuningJob = struct
@@ -5201,19 +5387,20 @@ module DescribeHyperParameterTuningJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.describe_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHyperParameterTuningJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_hyper_parameter_tuning_job_request) -> [])
+      ~input_serializer:(fun (request : describe_hyper_parameter_tuning_job_request) ->
+        Json_serializers.describe_hyper_parameter_tuning_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeHyperParameterTuningJob" ~service
       ~output_deserializer:Json_deserializers.describe_hyper_parameter_tuning_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_hyper_parameter_tuning_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.describe_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeHyperParameterTuningJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_hyper_parameter_tuning_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeImage = struct
@@ -5230,17 +5417,19 @@ module DescribeImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_image_request) =
-    let input = Json_serializers.describe_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeImage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_image_request) -> [])
+      ~input_serializer:(fun (request : describe_image_request) ->
+        Json_serializers.describe_image_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeImage" ~service
       ~output_deserializer:Json_deserializers.describe_image_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_image_request) =
-    let input = Json_serializers.describe_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_image_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeImageVersion = struct
@@ -5257,19 +5446,20 @@ module DescribeImageVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_image_version_request) =
-    let input = Json_serializers.describe_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeImageVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_image_version_request) -> [])
+      ~input_serializer:(fun (request : describe_image_version_request) ->
+        Json_serializers.describe_image_version_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeImageVersion" ~service
       ~output_deserializer:Json_deserializers.describe_image_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_image_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_image_version_request) =
-    let input = Json_serializers.describe_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeImageVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_image_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeInferenceComponent = struct
@@ -5280,19 +5470,20 @@ module DescribeInferenceComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_inference_component_input) =
-    let input = Json_serializers.describe_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeInferenceComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_inference_component_input) -> [])
+      ~input_serializer:(fun (request : describe_inference_component_input) ->
+        Json_serializers.describe_inference_component_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeInferenceComponent" ~service
       ~output_deserializer:Json_deserializers.describe_inference_component_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_inference_component_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_inference_component_input) =
-    let input = Json_serializers.describe_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeInferenceComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_inference_component_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeInferenceExperiment = struct
@@ -5309,19 +5500,20 @@ module DescribeInferenceExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_inference_experiment_request) =
-    let input = Json_serializers.describe_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeInferenceExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_inference_experiment_request) -> [])
+      ~input_serializer:(fun (request : describe_inference_experiment_request) ->
+        Json_serializers.describe_inference_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeInferenceExperiment" ~service
       ~output_deserializer:Json_deserializers.describe_inference_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_inference_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_inference_experiment_request) =
-    let input = Json_serializers.describe_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeInferenceExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_inference_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeInferenceRecommendationsJob = struct
@@ -5338,21 +5530,21 @@ module DescribeInferenceRecommendationsJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_inference_recommendations_job_request) =
-    let input = Json_serializers.describe_inference_recommendations_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeInferenceRecommendationsJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_inference_recommendations_job_request) -> [])
+      ~input_serializer:(fun (request : describe_inference_recommendations_job_request) ->
+        Json_serializers.describe_inference_recommendations_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeInferenceRecommendationsJob" ~service
       ~output_deserializer:
         Json_deserializers.describe_inference_recommendations_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_inference_recommendations_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_inference_recommendations_job_request) =
-    let input = Json_serializers.describe_inference_recommendations_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeInferenceRecommendationsJob" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_inference_recommendations_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeJob = struct
@@ -5369,17 +5561,19 @@ module DescribeJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_job_request) =
-    let input = Json_serializers.describe_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_job_request) -> [])
+      ~input_serializer:(fun (request : describe_job_request) ->
+        Json_serializers.describe_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeJob" ~service
       ~output_deserializer:Json_deserializers.describe_job_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_job_request) =
-    let input = Json_serializers.describe_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeJobSchemaVersion = struct
@@ -5396,19 +5590,20 @@ module DescribeJobSchemaVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_job_schema_version_request) =
-    let input = Json_serializers.describe_job_schema_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeJobSchemaVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_job_schema_version_request) -> [])
+      ~input_serializer:(fun (request : describe_job_schema_version_request) ->
+        Json_serializers.describe_job_schema_version_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeJobSchemaVersion" ~service
       ~output_deserializer:Json_deserializers.describe_job_schema_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_job_schema_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_job_schema_version_request) =
-    let input = Json_serializers.describe_job_schema_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeJobSchemaVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_job_schema_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLabelingJob = struct
@@ -5425,19 +5620,20 @@ module DescribeLabelingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_labeling_job_request) =
-    let input = Json_serializers.describe_labeling_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeLabelingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_labeling_job_request) -> [])
+      ~input_serializer:(fun (request : describe_labeling_job_request) ->
+        Json_serializers.describe_labeling_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeLabelingJob" ~service
       ~output_deserializer:Json_deserializers.describe_labeling_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_labeling_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_labeling_job_request) =
-    let input = Json_serializers.describe_labeling_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeLabelingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_labeling_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLineageGroup = struct
@@ -5454,19 +5650,20 @@ module DescribeLineageGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_lineage_group_request) =
-    let input = Json_serializers.describe_lineage_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeLineageGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_lineage_group_request) -> [])
+      ~input_serializer:(fun (request : describe_lineage_group_request) ->
+        Json_serializers.describe_lineage_group_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeLineageGroup" ~service
       ~output_deserializer:Json_deserializers.describe_lineage_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_lineage_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_lineage_group_request) =
-    let input = Json_serializers.describe_lineage_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeLineageGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_lineage_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeMlflowApp = struct
@@ -5483,19 +5680,20 @@ module DescribeMlflowApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_mlflow_app_request) =
-    let input = Json_serializers.describe_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeMlflowApp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_mlflow_app_request) -> [])
+      ~input_serializer:(fun (request : describe_mlflow_app_request) ->
+        Json_serializers.describe_mlflow_app_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeMlflowApp" ~service
       ~output_deserializer:Json_deserializers.describe_mlflow_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_mlflow_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_mlflow_app_request) =
-    let input = Json_serializers.describe_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeMlflowApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_mlflow_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeMlflowTrackingServer = struct
@@ -5512,19 +5710,20 @@ module DescribeMlflowTrackingServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_mlflow_tracking_server_request) =
-    let input = Json_serializers.describe_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeMlflowTrackingServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_mlflow_tracking_server_request) -> [])
+      ~input_serializer:(fun (request : describe_mlflow_tracking_server_request) ->
+        Json_serializers.describe_mlflow_tracking_server_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeMlflowTrackingServer" ~service
       ~output_deserializer:Json_deserializers.describe_mlflow_tracking_server_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_mlflow_tracking_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_mlflow_tracking_server_request) =
-    let input = Json_serializers.describe_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeMlflowTrackingServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_mlflow_tracking_server_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModel = struct
@@ -5535,17 +5734,19 @@ module DescribeModel = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_input) =
-    let input = Json_serializers.describe_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeModel"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_input) -> [])
+      ~input_serializer:(fun (request : describe_model_input) ->
+        Json_serializers.describe_model_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModel" ~service
       ~output_deserializer:Json_deserializers.describe_model_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_model_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_input) =
-    let input = Json_serializers.describe_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModel" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_model_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelBiasJobDefinition = struct
@@ -5562,19 +5763,20 @@ module DescribeModelBiasJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_bias_job_definition_request) =
-    let input = Json_serializers.describe_model_bias_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelBiasJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_bias_job_definition_request) -> [])
+      ~input_serializer:(fun (request : describe_model_bias_job_definition_request) ->
+        Json_serializers.describe_model_bias_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelBiasJobDefinition" ~service
       ~output_deserializer:Json_deserializers.describe_model_bias_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_bias_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_bias_job_definition_request) =
-    let input = Json_serializers.describe_model_bias_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelBiasJobDefinition" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_model_bias_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelCard = struct
@@ -5591,19 +5793,20 @@ module DescribeModelCard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_card_request) =
-    let input = Json_serializers.describe_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelCard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_card_request) -> [])
+      ~input_serializer:(fun (request : describe_model_card_request) ->
+        Json_serializers.describe_model_card_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelCard" ~service
       ~output_deserializer:Json_deserializers.describe_model_card_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_card_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_card_request) =
-    let input = Json_serializers.describe_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelCard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_model_card_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelCardExportJob = struct
@@ -5620,19 +5823,20 @@ module DescribeModelCardExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_card_export_job_request) =
-    let input = Json_serializers.describe_model_card_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelCardExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_card_export_job_request) -> [])
+      ~input_serializer:(fun (request : describe_model_card_export_job_request) ->
+        Json_serializers.describe_model_card_export_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelCardExportJob" ~service
       ~output_deserializer:Json_deserializers.describe_model_card_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_card_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_card_export_job_request) =
-    let input = Json_serializers.describe_model_card_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelCardExportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_model_card_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelExplainabilityJobDefinition = struct
@@ -5649,26 +5853,22 @@ module DescribeModelExplainabilityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_explainability_job_definition_request) =
-    let input =
-      Json_serializers.describe_model_explainability_job_definition_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelExplainabilityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_explainability_job_definition_request) -> [])
+      ~input_serializer:(fun (request : describe_model_explainability_job_definition_request) ->
+        Json_serializers.describe_model_explainability_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelExplainabilityJobDefinition" ~service
       ~output_deserializer:
         Json_deserializers.describe_model_explainability_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_explainability_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_explainability_job_definition_request)
       =
-    let input =
-      Json_serializers.describe_model_explainability_job_definition_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelExplainabilityJobDefinition" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_model_explainability_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelPackage = struct
@@ -5679,19 +5879,20 @@ module DescribeModelPackage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_package_input) =
-    let input = Json_serializers.describe_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelPackage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_package_input) -> [])
+      ~input_serializer:(fun (request : describe_model_package_input) ->
+        Json_serializers.describe_model_package_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelPackage" ~service
       ~output_deserializer:Json_deserializers.describe_model_package_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_package_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_package_input) =
-    let input = Json_serializers.describe_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelPackage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_model_package_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelPackageGroup = struct
@@ -5702,19 +5903,20 @@ module DescribeModelPackageGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_package_group_input) =
-    let input = Json_serializers.describe_model_package_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelPackageGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_package_group_input) -> [])
+      ~input_serializer:(fun (request : describe_model_package_group_input) ->
+        Json_serializers.describe_model_package_group_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelPackageGroup" ~service
       ~output_deserializer:Json_deserializers.describe_model_package_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_package_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_package_group_input) =
-    let input = Json_serializers.describe_model_package_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelPackageGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_model_package_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeModelQualityJobDefinition = struct
@@ -5731,21 +5933,21 @@ module DescribeModelQualityJobDefinition = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_model_quality_job_definition_request) =
-    let input = Json_serializers.describe_model_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelQualityJobDefinition" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_model_quality_job_definition_request) -> [])
+      ~input_serializer:(fun (request : describe_model_quality_job_definition_request) ->
+        Json_serializers.describe_model_quality_job_definition_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeModelQualityJobDefinition" ~service
       ~output_deserializer:
         Json_deserializers.describe_model_quality_job_definition_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_model_quality_job_definition_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_model_quality_job_definition_request) =
-    let input = Json_serializers.describe_model_quality_job_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeModelQualityJobDefinition" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_model_quality_job_definition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeMonitoringSchedule = struct
@@ -5762,19 +5964,20 @@ module DescribeMonitoringSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_monitoring_schedule_request) =
-    let input = Json_serializers.describe_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeMonitoringSchedule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_monitoring_schedule_request) -> [])
+      ~input_serializer:(fun (request : describe_monitoring_schedule_request) ->
+        Json_serializers.describe_monitoring_schedule_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeMonitoringSchedule" ~service
       ~output_deserializer:Json_deserializers.describe_monitoring_schedule_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_monitoring_schedule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_monitoring_schedule_request) =
-    let input = Json_serializers.describe_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeMonitoringSchedule" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_monitoring_schedule_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeNotebookInstance = struct
@@ -5785,19 +5988,20 @@ module DescribeNotebookInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_notebook_instance_input) =
-    let input = Json_serializers.describe_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeNotebookInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_notebook_instance_input) -> [])
+      ~input_serializer:(fun (request : describe_notebook_instance_input) ->
+        Json_serializers.describe_notebook_instance_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeNotebookInstance" ~service
       ~output_deserializer:Json_deserializers.describe_notebook_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_notebook_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_notebook_instance_input) =
-    let input = Json_serializers.describe_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeNotebookInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_notebook_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeNotebookInstanceLifecycleConfig = struct
@@ -5808,25 +6012,21 @@ module DescribeNotebookInstanceLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.describe_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeNotebookInstanceLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_notebook_instance_lifecycle_config_input) -> [])
+      ~input_serializer:(fun (request : describe_notebook_instance_lifecycle_config_input) ->
+        Json_serializers.describe_notebook_instance_lifecycle_config_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeNotebookInstanceLifecycleConfig" ~service
       ~output_deserializer:
         Json_deserializers.describe_notebook_instance_lifecycle_config_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_notebook_instance_lifecycle_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.describe_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeNotebookInstanceLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_notebook_instance_lifecycle_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeOptimizationJob = struct
@@ -5843,19 +6043,20 @@ module DescribeOptimizationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_optimization_job_request) =
-    let input = Json_serializers.describe_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeOptimizationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_optimization_job_request) -> [])
+      ~input_serializer:(fun (request : describe_optimization_job_request) ->
+        Json_serializers.describe_optimization_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeOptimizationJob" ~service
       ~output_deserializer:Json_deserializers.describe_optimization_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_optimization_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_optimization_job_request) =
-    let input = Json_serializers.describe_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeOptimizationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_optimization_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePartnerApp = struct
@@ -5872,19 +6073,20 @@ module DescribePartnerApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_partner_app_request) =
-    let input = Json_serializers.describe_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePartnerApp" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_partner_app_request) -> [])
+      ~input_serializer:(fun (request : describe_partner_app_request) ->
+        Json_serializers.describe_partner_app_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribePartnerApp" ~service
       ~output_deserializer:Json_deserializers.describe_partner_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_partner_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_partner_app_request) =
-    let input = Json_serializers.describe_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePartnerApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_partner_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePipeline = struct
@@ -5901,19 +6103,20 @@ module DescribePipeline = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_pipeline_request) =
-    let input = Json_serializers.describe_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribePipeline"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_pipeline_request) -> [])
+      ~input_serializer:(fun (request : describe_pipeline_request) ->
+        Json_serializers.describe_pipeline_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribePipeline" ~service
       ~output_deserializer:Json_deserializers.describe_pipeline_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_pipeline_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_pipeline_request) =
-    let input = Json_serializers.describe_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePipeline" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_pipeline_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePipelineDefinitionForExecution = struct
@@ -5930,25 +6133,21 @@ module DescribePipelineDefinitionForExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_pipeline_definition_for_execution_request) =
-    let input =
-      Json_serializers.describe_pipeline_definition_for_execution_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePipelineDefinitionForExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_pipeline_definition_for_execution_request) -> [])
+      ~input_serializer:(fun (request : describe_pipeline_definition_for_execution_request) ->
+        Json_serializers.describe_pipeline_definition_for_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribePipelineDefinitionForExecution" ~service
       ~output_deserializer:
         Json_deserializers.describe_pipeline_definition_for_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_pipeline_definition_for_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_pipeline_definition_for_execution_request) =
-    let input =
-      Json_serializers.describe_pipeline_definition_for_execution_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePipelineDefinitionForExecution" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_pipeline_definition_for_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePipelineExecution = struct
@@ -5965,19 +6164,20 @@ module DescribePipelineExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_pipeline_execution_request) =
-    let input = Json_serializers.describe_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePipelineExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_pipeline_execution_request) -> [])
+      ~input_serializer:(fun (request : describe_pipeline_execution_request) ->
+        Json_serializers.describe_pipeline_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribePipelineExecution" ~service
       ~output_deserializer:Json_deserializers.describe_pipeline_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_pipeline_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_pipeline_execution_request) =
-    let input = Json_serializers.describe_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribePipelineExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_pipeline_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProcessingJob = struct
@@ -5994,19 +6194,20 @@ module DescribeProcessingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_processing_job_request) =
-    let input = Json_serializers.describe_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeProcessingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_processing_job_request) -> [])
+      ~input_serializer:(fun (request : describe_processing_job_request) ->
+        Json_serializers.describe_processing_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeProcessingJob" ~service
       ~output_deserializer:Json_deserializers.describe_processing_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_processing_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_processing_job_request) =
-    let input = Json_serializers.describe_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeProcessingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_processing_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProject = struct
@@ -6017,17 +6218,19 @@ module DescribeProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_project_input) =
-    let input = Json_serializers.describe_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeProject"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_project_input) -> [])
+      ~input_serializer:(fun (request : describe_project_input) ->
+        Json_serializers.describe_project_input_to_yojson request)
+      ~shape_name:"SageMaker.DescribeProject" ~service
       ~output_deserializer:Json_deserializers.describe_project_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_project_input) =
-    let input = Json_serializers.describe_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_project_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeReservedCapacity = struct
@@ -6044,19 +6247,20 @@ module DescribeReservedCapacity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_reserved_capacity_request) =
-    let input = Json_serializers.describe_reserved_capacity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeReservedCapacity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_reserved_capacity_request) -> [])
+      ~input_serializer:(fun (request : describe_reserved_capacity_request) ->
+        Json_serializers.describe_reserved_capacity_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeReservedCapacity" ~service
       ~output_deserializer:Json_deserializers.describe_reserved_capacity_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_reserved_capacity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_reserved_capacity_request) =
-    let input = Json_serializers.describe_reserved_capacity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeReservedCapacity" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_reserved_capacity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSpace = struct
@@ -6073,17 +6277,19 @@ module DescribeSpace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_space_request) =
-    let input = Json_serializers.describe_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeSpace"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_space_request) -> [])
+      ~input_serializer:(fun (request : describe_space_request) ->
+        Json_serializers.describe_space_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeSpace" ~service
       ~output_deserializer:Json_deserializers.describe_space_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_space_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_space_request) =
-    let input = Json_serializers.describe_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeSpace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_space_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStudioLifecycleConfig = struct
@@ -6100,19 +6306,20 @@ module DescribeStudioLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_studio_lifecycle_config_request) =
-    let input = Json_serializers.describe_studio_lifecycle_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeStudioLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_studio_lifecycle_config_request) -> [])
+      ~input_serializer:(fun (request : describe_studio_lifecycle_config_request) ->
+        Json_serializers.describe_studio_lifecycle_config_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeStudioLifecycleConfig" ~service
       ~output_deserializer:Json_deserializers.describe_studio_lifecycle_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_studio_lifecycle_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_studio_lifecycle_config_request) =
-    let input = Json_serializers.describe_studio_lifecycle_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeStudioLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_studio_lifecycle_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSubscribedWorkteam = struct
@@ -6123,19 +6330,20 @@ module DescribeSubscribedWorkteam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_subscribed_workteam_request) =
-    let input = Json_serializers.describe_subscribed_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeSubscribedWorkteam" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_subscribed_workteam_request) -> [])
+      ~input_serializer:(fun (request : describe_subscribed_workteam_request) ->
+        Json_serializers.describe_subscribed_workteam_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeSubscribedWorkteam" ~service
       ~output_deserializer:Json_deserializers.describe_subscribed_workteam_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_subscribed_workteam_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_subscribed_workteam_request) =
-    let input = Json_serializers.describe_subscribed_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeSubscribedWorkteam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_subscribed_workteam_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrainingJob = struct
@@ -6152,19 +6360,20 @@ module DescribeTrainingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_training_job_request) =
-    let input = Json_serializers.describe_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrainingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_training_job_request) -> [])
+      ~input_serializer:(fun (request : describe_training_job_request) ->
+        Json_serializers.describe_training_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeTrainingJob" ~service
       ~output_deserializer:Json_deserializers.describe_training_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_training_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_training_job_request) =
-    let input = Json_serializers.describe_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrainingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_training_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrainingPlan = struct
@@ -6181,19 +6390,20 @@ module DescribeTrainingPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_training_plan_request) =
-    let input = Json_serializers.describe_training_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrainingPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_training_plan_request) -> [])
+      ~input_serializer:(fun (request : describe_training_plan_request) ->
+        Json_serializers.describe_training_plan_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeTrainingPlan" ~service
       ~output_deserializer:Json_deserializers.describe_training_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_training_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_training_plan_request) =
-    let input = Json_serializers.describe_training_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrainingPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_training_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrainingPlanExtensionHistory = struct
@@ -6210,25 +6420,21 @@ module DescribeTrainingPlanExtensionHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_training_plan_extension_history_request) =
-    let input =
-      Json_serializers.describe_training_plan_extension_history_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrainingPlanExtensionHistory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_training_plan_extension_history_request) -> [])
+      ~input_serializer:(fun (request : describe_training_plan_extension_history_request) ->
+        Json_serializers.describe_training_plan_extension_history_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeTrainingPlanExtensionHistory" ~service
       ~output_deserializer:
         Json_deserializers.describe_training_plan_extension_history_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_training_plan_extension_history_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_training_plan_extension_history_request) =
-    let input =
-      Json_serializers.describe_training_plan_extension_history_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrainingPlanExtensionHistory" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_training_plan_extension_history_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTransformJob = struct
@@ -6245,19 +6451,20 @@ module DescribeTransformJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_transform_job_request) =
-    let input = Json_serializers.describe_transform_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTransformJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_transform_job_request) -> [])
+      ~input_serializer:(fun (request : describe_transform_job_request) ->
+        Json_serializers.describe_transform_job_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeTransformJob" ~service
       ~output_deserializer:Json_deserializers.describe_transform_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_transform_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_transform_job_request) =
-    let input = Json_serializers.describe_transform_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTransformJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_transform_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrial = struct
@@ -6274,17 +6481,19 @@ module DescribeTrial = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_trial_request) =
-    let input = Json_serializers.describe_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeTrial"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_trial_request) -> [])
+      ~input_serializer:(fun (request : describe_trial_request) ->
+        Json_serializers.describe_trial_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeTrial" ~service
       ~output_deserializer:Json_deserializers.describe_trial_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_trial_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_trial_request) =
-    let input = Json_serializers.describe_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrial" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_trial_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrialComponent = struct
@@ -6301,19 +6510,20 @@ module DescribeTrialComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_trial_component_request) =
-    let input = Json_serializers.describe_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrialComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_trial_component_request) -> [])
+      ~input_serializer:(fun (request : describe_trial_component_request) ->
+        Json_serializers.describe_trial_component_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeTrialComponent" ~service
       ~output_deserializer:Json_deserializers.describe_trial_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_trial_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_trial_component_request) =
-    let input = Json_serializers.describe_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeTrialComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_trial_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUserProfile = struct
@@ -6333,19 +6543,20 @@ module DescribeUserProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_user_profile_request) =
-    let input = Json_serializers.describe_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeUserProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_user_profile_request) -> [])
+      ~input_serializer:(fun (request : describe_user_profile_request) ->
+        Json_serializers.describe_user_profile_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeUserProfile" ~service
       ~output_deserializer:Json_deserializers.describe_user_profile_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_user_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_user_profile_request) =
-    let input = Json_serializers.describe_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeUserProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_user_profile_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWorkforce = struct
@@ -6356,19 +6567,20 @@ module DescribeWorkforce = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_workforce_request) =
-    let input = Json_serializers.describe_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeWorkforce" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_workforce_request) -> [])
+      ~input_serializer:(fun (request : describe_workforce_request) ->
+        Json_serializers.describe_workforce_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeWorkforce" ~service
       ~output_deserializer:Json_deserializers.describe_workforce_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_workforce_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_workforce_request) =
-    let input = Json_serializers.describe_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeWorkforce" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_workforce_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWorkteam = struct
@@ -6379,19 +6591,20 @@ module DescribeWorkteam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_workteam_request) =
-    let input = Json_serializers.describe_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.DescribeWorkteam"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_workteam_request) -> [])
+      ~input_serializer:(fun (request : describe_workteam_request) ->
+        Json_serializers.describe_workteam_request_to_yojson request)
+      ~shape_name:"SageMaker.DescribeWorkteam" ~service
       ~output_deserializer:Json_deserializers.describe_workteam_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_workteam_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_workteam_request) =
-    let input = Json_serializers.describe_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DescribeWorkteam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_workteam_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachClusterNodeVolume = struct
@@ -6408,19 +6621,20 @@ module DetachClusterNodeVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_cluster_node_volume_request) =
-    let input = Json_serializers.detach_cluster_node_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DetachClusterNodeVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_cluster_node_volume_request) -> [])
+      ~input_serializer:(fun (request : detach_cluster_node_volume_request) ->
+        Json_serializers.detach_cluster_node_volume_request_to_yojson request)
+      ~shape_name:"SageMaker.DetachClusterNodeVolume" ~service
       ~output_deserializer:Json_deserializers.detach_cluster_node_volume_response_of_yojson
       ~error_deserializer
 
+  let request context (request : detach_cluster_node_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_cluster_node_volume_request) =
-    let input = Json_serializers.detach_cluster_node_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DetachClusterNodeVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.detach_cluster_node_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableSagemakerServicecatalogPortfolio = struct
@@ -6431,25 +6645,21 @@ module DisableSagemakerServicecatalogPortfolio = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_sagemaker_servicecatalog_portfolio_input) =
-    let input =
-      Json_serializers.disable_sagemaker_servicecatalog_portfolio_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DisableSagemakerServicecatalogPortfolio" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_sagemaker_servicecatalog_portfolio_input) -> [])
+      ~input_serializer:(fun (request : disable_sagemaker_servicecatalog_portfolio_input) ->
+        Json_serializers.disable_sagemaker_servicecatalog_portfolio_input_to_yojson request)
+      ~shape_name:"SageMaker.DisableSagemakerServicecatalogPortfolio" ~service
       ~output_deserializer:
         Json_deserializers.disable_sagemaker_servicecatalog_portfolio_output_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_sagemaker_servicecatalog_portfolio_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_sagemaker_servicecatalog_portfolio_input) =
-    let input =
-      Json_serializers.disable_sagemaker_servicecatalog_portfolio_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DisableSagemakerServicecatalogPortfolio" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.disable_sagemaker_servicecatalog_portfolio_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateTrialComponent = struct
@@ -6466,19 +6676,20 @@ module DisassociateTrialComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_trial_component_request) =
-    let input = Json_serializers.disassociate_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.DisassociateTrialComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_trial_component_request) -> [])
+      ~input_serializer:(fun (request : disassociate_trial_component_request) ->
+        Json_serializers.disassociate_trial_component_request_to_yojson request)
+      ~shape_name:"SageMaker.DisassociateTrialComponent" ~service
       ~output_deserializer:Json_deserializers.disassociate_trial_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_trial_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_trial_component_request) =
-    let input = Json_serializers.disassociate_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.DisassociateTrialComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_trial_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableSagemakerServicecatalogPortfolio = struct
@@ -6489,25 +6700,21 @@ module EnableSagemakerServicecatalogPortfolio = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_sagemaker_servicecatalog_portfolio_input) =
-    let input =
-      Json_serializers.enable_sagemaker_servicecatalog_portfolio_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.EnableSagemakerServicecatalogPortfolio" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_sagemaker_servicecatalog_portfolio_input) -> [])
+      ~input_serializer:(fun (request : enable_sagemaker_servicecatalog_portfolio_input) ->
+        Json_serializers.enable_sagemaker_servicecatalog_portfolio_input_to_yojson request)
+      ~shape_name:"SageMaker.EnableSagemakerServicecatalogPortfolio" ~service
       ~output_deserializer:
         Json_deserializers.enable_sagemaker_servicecatalog_portfolio_output_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_sagemaker_servicecatalog_portfolio_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_sagemaker_servicecatalog_portfolio_input) =
-    let input =
-      Json_serializers.enable_sagemaker_servicecatalog_portfolio_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.EnableSagemakerServicecatalogPortfolio" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.enable_sagemaker_servicecatalog_portfolio_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExtendTrainingPlan = struct
@@ -6524,19 +6731,20 @@ module ExtendTrainingPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : extend_training_plan_request) =
-    let input = Json_serializers.extend_training_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ExtendTrainingPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : extend_training_plan_request) -> [])
+      ~input_serializer:(fun (request : extend_training_plan_request) ->
+        Json_serializers.extend_training_plan_request_to_yojson request)
+      ~shape_name:"SageMaker.ExtendTrainingPlan" ~service
       ~output_deserializer:Json_deserializers.extend_training_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : extend_training_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : extend_training_plan_request) =
-    let input = Json_serializers.extend_training_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ExtendTrainingPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.extend_training_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDeviceFleetReport = struct
@@ -6547,19 +6755,20 @@ module GetDeviceFleetReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_device_fleet_report_request) =
-    let input = Json_serializers.get_device_fleet_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetDeviceFleetReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_device_fleet_report_request) -> [])
+      ~input_serializer:(fun (request : get_device_fleet_report_request) ->
+        Json_serializers.get_device_fleet_report_request_to_yojson request)
+      ~shape_name:"SageMaker.GetDeviceFleetReport" ~service
       ~output_deserializer:Json_deserializers.get_device_fleet_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_device_fleet_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_device_fleet_report_request) =
-    let input = Json_serializers.get_device_fleet_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetDeviceFleetReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_device_fleet_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetLineageGroupPolicy = struct
@@ -6576,19 +6785,20 @@ module GetLineageGroupPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_lineage_group_policy_request) =
-    let input = Json_serializers.get_lineage_group_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetLineageGroupPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_lineage_group_policy_request) -> [])
+      ~input_serializer:(fun (request : get_lineage_group_policy_request) ->
+        Json_serializers.get_lineage_group_policy_request_to_yojson request)
+      ~shape_name:"SageMaker.GetLineageGroupPolicy" ~service
       ~output_deserializer:Json_deserializers.get_lineage_group_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_lineage_group_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_lineage_group_policy_request) =
-    let input = Json_serializers.get_lineage_group_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetLineageGroupPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_lineage_group_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetModelPackageGroupPolicy = struct
@@ -6599,19 +6809,20 @@ module GetModelPackageGroupPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_model_package_group_policy_input) =
-    let input = Json_serializers.get_model_package_group_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetModelPackageGroupPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_model_package_group_policy_input) -> [])
+      ~input_serializer:(fun (request : get_model_package_group_policy_input) ->
+        Json_serializers.get_model_package_group_policy_input_to_yojson request)
+      ~shape_name:"SageMaker.GetModelPackageGroupPolicy" ~service
       ~output_deserializer:Json_deserializers.get_model_package_group_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_model_package_group_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_model_package_group_policy_input) =
-    let input = Json_serializers.get_model_package_group_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetModelPackageGroupPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_model_package_group_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSagemakerServicecatalogPortfolioStatus = struct
@@ -6622,26 +6833,22 @@ module GetSagemakerServicecatalogPortfolioStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_sagemaker_servicecatalog_portfolio_status_input) =
-    let input =
-      Json_serializers.get_sagemaker_servicecatalog_portfolio_status_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetSagemakerServicecatalogPortfolioStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_sagemaker_servicecatalog_portfolio_status_input) -> [])
+      ~input_serializer:(fun (request : get_sagemaker_servicecatalog_portfolio_status_input) ->
+        Json_serializers.get_sagemaker_servicecatalog_portfolio_status_input_to_yojson request)
+      ~shape_name:"SageMaker.GetSagemakerServicecatalogPortfolioStatus" ~service
       ~output_deserializer:
         Json_deserializers.get_sagemaker_servicecatalog_portfolio_status_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_sagemaker_servicecatalog_portfolio_status_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_sagemaker_servicecatalog_portfolio_status_input)
       =
-    let input =
-      Json_serializers.get_sagemaker_servicecatalog_portfolio_status_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetSagemakerServicecatalogPortfolioStatus" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_sagemaker_servicecatalog_portfolio_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetScalingConfigurationRecommendation = struct
@@ -6658,25 +6865,21 @@ module GetScalingConfigurationRecommendation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_scaling_configuration_recommendation_request) =
-    let input =
-      Json_serializers.get_scaling_configuration_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetScalingConfigurationRecommendation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_scaling_configuration_recommendation_request) -> [])
+      ~input_serializer:(fun (request : get_scaling_configuration_recommendation_request) ->
+        Json_serializers.get_scaling_configuration_recommendation_request_to_yojson request)
+      ~shape_name:"SageMaker.GetScalingConfigurationRecommendation" ~service
       ~output_deserializer:
         Json_deserializers.get_scaling_configuration_recommendation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_scaling_configuration_recommendation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_scaling_configuration_recommendation_request) =
-    let input =
-      Json_serializers.get_scaling_configuration_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetScalingConfigurationRecommendation" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_scaling_configuration_recommendation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSearchSuggestions = struct
@@ -6687,19 +6890,20 @@ module GetSearchSuggestions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_search_suggestions_request) =
-    let input = Json_serializers.get_search_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetSearchSuggestions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_search_suggestions_request) -> [])
+      ~input_serializer:(fun (request : get_search_suggestions_request) ->
+        Json_serializers.get_search_suggestions_request_to_yojson request)
+      ~shape_name:"SageMaker.GetSearchSuggestions" ~service
       ~output_deserializer:Json_deserializers.get_search_suggestions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_search_suggestions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_search_suggestions_request) =
-    let input = Json_serializers.get_search_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.GetSearchSuggestions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_search_suggestions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportHubContent = struct
@@ -6722,19 +6926,20 @@ module ImportHubContent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_hub_content_request) =
-    let input = Json_serializers.import_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ImportHubContent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_hub_content_request) -> [])
+      ~input_serializer:(fun (request : import_hub_content_request) ->
+        Json_serializers.import_hub_content_request_to_yojson request)
+      ~shape_name:"SageMaker.ImportHubContent" ~service
       ~output_deserializer:Json_deserializers.import_hub_content_response_of_yojson
       ~error_deserializer
 
+  let request context (request : import_hub_content_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_hub_content_request) =
-    let input = Json_serializers.import_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ImportHubContent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_hub_content_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListActions = struct
@@ -6751,17 +6956,19 @@ module ListActions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_actions_request) =
-    let input = Json_serializers.list_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListActions"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_actions_request) -> [])
+      ~input_serializer:(fun (request : list_actions_request) ->
+        Json_serializers.list_actions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListActions" ~service
       ~output_deserializer:Json_deserializers.list_actions_response_of_yojson ~error_deserializer
 
+  let request context (request : list_actions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_actions_request) =
-    let input = Json_serializers.list_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListActions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_actions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAIBenchmarkJobs = struct
@@ -6772,19 +6979,20 @@ module ListAIBenchmarkJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ai_benchmark_jobs_request) =
-    let input = Json_serializers.list_ai_benchmark_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAIBenchmarkJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ai_benchmark_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_ai_benchmark_jobs_request) ->
+        Json_serializers.list_ai_benchmark_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAIBenchmarkJobs" ~service
       ~output_deserializer:Json_deserializers.list_ai_benchmark_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_ai_benchmark_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ai_benchmark_jobs_request) =
-    let input = Json_serializers.list_ai_benchmark_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAIBenchmarkJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_ai_benchmark_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAIRecommendationJobs = struct
@@ -6795,19 +7003,20 @@ module ListAIRecommendationJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ai_recommendation_jobs_request) =
-    let input = Json_serializers.list_ai_recommendation_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAIRecommendationJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ai_recommendation_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_ai_recommendation_jobs_request) ->
+        Json_serializers.list_ai_recommendation_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAIRecommendationJobs" ~service
       ~output_deserializer:Json_deserializers.list_ai_recommendation_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_ai_recommendation_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ai_recommendation_jobs_request) =
-    let input = Json_serializers.list_ai_recommendation_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAIRecommendationJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_ai_recommendation_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAIWorkloadConfigs = struct
@@ -6818,19 +7027,20 @@ module ListAIWorkloadConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ai_workload_configs_request) =
-    let input = Json_serializers.list_ai_workload_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAIWorkloadConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ai_workload_configs_request) -> [])
+      ~input_serializer:(fun (request : list_ai_workload_configs_request) ->
+        Json_serializers.list_ai_workload_configs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAIWorkloadConfigs" ~service
       ~output_deserializer:Json_deserializers.list_ai_workload_configs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_ai_workload_configs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ai_workload_configs_request) =
-    let input = Json_serializers.list_ai_workload_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAIWorkloadConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_ai_workload_configs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAlgorithms = struct
@@ -6841,17 +7051,19 @@ module ListAlgorithms = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_algorithms_input) =
-    let input = Json_serializers.list_algorithms_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListAlgorithms"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_algorithms_input) -> [])
+      ~input_serializer:(fun (request : list_algorithms_input) ->
+        Json_serializers.list_algorithms_input_to_yojson request)
+      ~shape_name:"SageMaker.ListAlgorithms" ~service
       ~output_deserializer:Json_deserializers.list_algorithms_output_of_yojson ~error_deserializer
 
+  let request context (request : list_algorithms_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_algorithms_input) =
-    let input = Json_serializers.list_algorithms_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAlgorithms" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_algorithms_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAliases = struct
@@ -6868,17 +7080,19 @@ module ListAliases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_aliases_request) =
-    let input = Json_serializers.list_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListAliases"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_aliases_request) -> [])
+      ~input_serializer:(fun (request : list_aliases_request) ->
+        Json_serializers.list_aliases_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAliases" ~service
       ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson ~error_deserializer
 
+  let request context (request : list_aliases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_aliases_request) =
-    let input = Json_serializers.list_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAliases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAppImageConfigs = struct
@@ -6889,19 +7103,20 @@ module ListAppImageConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_app_image_configs_request) =
-    let input = Json_serializers.list_app_image_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAppImageConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_app_image_configs_request) -> [])
+      ~input_serializer:(fun (request : list_app_image_configs_request) ->
+        Json_serializers.list_app_image_configs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAppImageConfigs" ~service
       ~output_deserializer:Json_deserializers.list_app_image_configs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_app_image_configs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_app_image_configs_request) =
-    let input = Json_serializers.list_app_image_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAppImageConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_app_image_configs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApps = struct
@@ -6912,17 +7127,19 @@ module ListApps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_apps_request) -> [])
+      ~input_serializer:(fun (request : list_apps_request) ->
+        Json_serializers.list_apps_request_to_yojson request)
+      ~shape_name:"SageMaker.ListApps" ~service
+      ~output_deserializer:Json_deserializers.list_apps_response_of_yojson ~error_deserializer
+
   let request context (request : list_apps_request) =
-    let input = Json_serializers.list_apps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListApps"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_apps_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_apps_request) =
-    let input = Json_serializers.list_apps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListApps" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_apps_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListArtifacts = struct
@@ -6939,17 +7156,19 @@ module ListArtifacts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_artifacts_request) =
-    let input = Json_serializers.list_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListArtifacts"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_artifacts_request) -> [])
+      ~input_serializer:(fun (request : list_artifacts_request) ->
+        Json_serializers.list_artifacts_request_to_yojson request)
+      ~shape_name:"SageMaker.ListArtifacts" ~service
       ~output_deserializer:Json_deserializers.list_artifacts_response_of_yojson ~error_deserializer
 
+  let request context (request : list_artifacts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_artifacts_request) =
-    let input = Json_serializers.list_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListArtifacts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_artifacts_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAssociations = struct
@@ -6966,19 +7185,20 @@ module ListAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_associations_request) =
-    let input = Json_serializers.list_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListAssociations"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_associations_request) -> [])
+      ~input_serializer:(fun (request : list_associations_request) ->
+        Json_serializers.list_associations_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAssociations" ~service
       ~output_deserializer:Json_deserializers.list_associations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_associations_request) =
-    let input = Json_serializers.list_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAssociations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_associations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutoMLJobs = struct
@@ -6989,19 +7209,20 @@ module ListAutoMLJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_auto_ml_jobs_request) =
-    let input = Json_serializers.list_auto_ml_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListAutoMLJobs"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_auto_ml_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_auto_ml_jobs_request) ->
+        Json_serializers.list_auto_ml_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListAutoMLJobs" ~service
       ~output_deserializer:Json_deserializers.list_auto_ml_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_auto_ml_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_auto_ml_jobs_request) =
-    let input = Json_serializers.list_auto_ml_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListAutoMLJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_auto_ml_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCandidatesForAutoMLJob = struct
@@ -7018,19 +7239,20 @@ module ListCandidatesForAutoMLJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_candidates_for_auto_ml_job_request) =
-    let input = Json_serializers.list_candidates_for_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListCandidatesForAutoMLJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_candidates_for_auto_ml_job_request) -> [])
+      ~input_serializer:(fun (request : list_candidates_for_auto_ml_job_request) ->
+        Json_serializers.list_candidates_for_auto_ml_job_request_to_yojson request)
+      ~shape_name:"SageMaker.ListCandidatesForAutoMLJob" ~service
       ~output_deserializer:Json_deserializers.list_candidates_for_auto_ml_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_candidates_for_auto_ml_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_candidates_for_auto_ml_job_request) =
-    let input = Json_serializers.list_candidates_for_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListCandidatesForAutoMLJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_candidates_for_auto_ml_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListClusterEvents = struct
@@ -7047,19 +7269,20 @@ module ListClusterEvents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cluster_events_request) =
-    let input = Json_serializers.list_cluster_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListClusterEvents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cluster_events_request) -> [])
+      ~input_serializer:(fun (request : list_cluster_events_request) ->
+        Json_serializers.list_cluster_events_request_to_yojson request)
+      ~shape_name:"SageMaker.ListClusterEvents" ~service
       ~output_deserializer:Json_deserializers.list_cluster_events_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cluster_events_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cluster_events_request) =
-    let input = Json_serializers.list_cluster_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListClusterEvents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cluster_events_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListClusterNodes = struct
@@ -7076,19 +7299,20 @@ module ListClusterNodes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cluster_nodes_request) =
-    let input = Json_serializers.list_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListClusterNodes"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cluster_nodes_request) -> [])
+      ~input_serializer:(fun (request : list_cluster_nodes_request) ->
+        Json_serializers.list_cluster_nodes_request_to_yojson request)
+      ~shape_name:"SageMaker.ListClusterNodes" ~service
       ~output_deserializer:Json_deserializers.list_cluster_nodes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cluster_nodes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cluster_nodes_request) =
-    let input = Json_serializers.list_cluster_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListClusterNodes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cluster_nodes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListClusters = struct
@@ -7099,17 +7323,19 @@ module ListClusters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_clusters_request) =
-    let input = Json_serializers.list_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListClusters"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_clusters_request) -> [])
+      ~input_serializer:(fun (request : list_clusters_request) ->
+        Json_serializers.list_clusters_request_to_yojson request)
+      ~shape_name:"SageMaker.ListClusters" ~service
       ~output_deserializer:Json_deserializers.list_clusters_response_of_yojson ~error_deserializer
 
+  let request context (request : list_clusters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_clusters_request) =
-    let input = Json_serializers.list_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListClusters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_clusters_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListClusterSchedulerConfigs = struct
@@ -7120,19 +7346,20 @@ module ListClusterSchedulerConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cluster_scheduler_configs_request) =
-    let input = Json_serializers.list_cluster_scheduler_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListClusterSchedulerConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cluster_scheduler_configs_request) -> [])
+      ~input_serializer:(fun (request : list_cluster_scheduler_configs_request) ->
+        Json_serializers.list_cluster_scheduler_configs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListClusterSchedulerConfigs" ~service
       ~output_deserializer:Json_deserializers.list_cluster_scheduler_configs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cluster_scheduler_configs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cluster_scheduler_configs_request) =
-    let input = Json_serializers.list_cluster_scheduler_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListClusterSchedulerConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cluster_scheduler_configs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCodeRepositories = struct
@@ -7143,19 +7370,20 @@ module ListCodeRepositories = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_code_repositories_input) =
-    let input = Json_serializers.list_code_repositories_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListCodeRepositories" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_code_repositories_input) -> [])
+      ~input_serializer:(fun (request : list_code_repositories_input) ->
+        Json_serializers.list_code_repositories_input_to_yojson request)
+      ~shape_name:"SageMaker.ListCodeRepositories" ~service
       ~output_deserializer:Json_deserializers.list_code_repositories_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_code_repositories_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_code_repositories_input) =
-    let input = Json_serializers.list_code_repositories_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListCodeRepositories" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_code_repositories_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCompilationJobs = struct
@@ -7166,19 +7394,20 @@ module ListCompilationJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_compilation_jobs_request) =
-    let input = Json_serializers.list_compilation_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListCompilationJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_compilation_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_compilation_jobs_request) ->
+        Json_serializers.list_compilation_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListCompilationJobs" ~service
       ~output_deserializer:Json_deserializers.list_compilation_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_compilation_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_compilation_jobs_request) =
-    let input = Json_serializers.list_compilation_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListCompilationJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_compilation_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListComputeQuotas = struct
@@ -7189,19 +7418,20 @@ module ListComputeQuotas = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_compute_quotas_request) =
-    let input = Json_serializers.list_compute_quotas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListComputeQuotas" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_compute_quotas_request) -> [])
+      ~input_serializer:(fun (request : list_compute_quotas_request) ->
+        Json_serializers.list_compute_quotas_request_to_yojson request)
+      ~shape_name:"SageMaker.ListComputeQuotas" ~service
       ~output_deserializer:Json_deserializers.list_compute_quotas_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_compute_quotas_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_compute_quotas_request) =
-    let input = Json_serializers.list_compute_quotas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListComputeQuotas" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_compute_quotas_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListContexts = struct
@@ -7218,17 +7448,19 @@ module ListContexts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_contexts_request) =
-    let input = Json_serializers.list_contexts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListContexts"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_contexts_request) -> [])
+      ~input_serializer:(fun (request : list_contexts_request) ->
+        Json_serializers.list_contexts_request_to_yojson request)
+      ~shape_name:"SageMaker.ListContexts" ~service
       ~output_deserializer:Json_deserializers.list_contexts_response_of_yojson ~error_deserializer
 
+  let request context (request : list_contexts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_contexts_request) =
-    let input = Json_serializers.list_contexts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListContexts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_contexts_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDataQualityJobDefinitions = struct
@@ -7239,19 +7471,20 @@ module ListDataQualityJobDefinitions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_data_quality_job_definitions_request) =
-    let input = Json_serializers.list_data_quality_job_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListDataQualityJobDefinitions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_data_quality_job_definitions_request) -> [])
+      ~input_serializer:(fun (request : list_data_quality_job_definitions_request) ->
+        Json_serializers.list_data_quality_job_definitions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListDataQualityJobDefinitions" ~service
       ~output_deserializer:Json_deserializers.list_data_quality_job_definitions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_data_quality_job_definitions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_data_quality_job_definitions_request) =
-    let input = Json_serializers.list_data_quality_job_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListDataQualityJobDefinitions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_data_quality_job_definitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDeviceFleets = struct
@@ -7262,19 +7495,20 @@ module ListDeviceFleets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_device_fleets_request) =
-    let input = Json_serializers.list_device_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListDeviceFleets"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_device_fleets_request) -> [])
+      ~input_serializer:(fun (request : list_device_fleets_request) ->
+        Json_serializers.list_device_fleets_request_to_yojson request)
+      ~shape_name:"SageMaker.ListDeviceFleets" ~service
       ~output_deserializer:Json_deserializers.list_device_fleets_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_device_fleets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_device_fleets_request) =
-    let input = Json_serializers.list_device_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListDeviceFleets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_device_fleets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDevices = struct
@@ -7285,17 +7519,19 @@ module ListDevices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_devices_request) =
-    let input = Json_serializers.list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListDevices"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_devices_request) -> [])
+      ~input_serializer:(fun (request : list_devices_request) ->
+        Json_serializers.list_devices_request_to_yojson request)
+      ~shape_name:"SageMaker.ListDevices" ~service
       ~output_deserializer:Json_deserializers.list_devices_response_of_yojson ~error_deserializer
 
+  let request context (request : list_devices_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_devices_request) =
-    let input = Json_serializers.list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListDevices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_devices_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDomains = struct
@@ -7306,17 +7542,19 @@ module ListDomains = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_domains_request) =
-    let input = Json_serializers.list_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListDomains"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_domains_request) -> [])
+      ~input_serializer:(fun (request : list_domains_request) ->
+        Json_serializers.list_domains_request_to_yojson request)
+      ~shape_name:"SageMaker.ListDomains" ~service
       ~output_deserializer:Json_deserializers.list_domains_response_of_yojson ~error_deserializer
 
+  let request context (request : list_domains_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_domains_request) =
-    let input = Json_serializers.list_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListDomains" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_domains_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEdgeDeploymentPlans = struct
@@ -7327,19 +7565,20 @@ module ListEdgeDeploymentPlans = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_edge_deployment_plans_request) =
-    let input = Json_serializers.list_edge_deployment_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEdgeDeploymentPlans" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_edge_deployment_plans_request) -> [])
+      ~input_serializer:(fun (request : list_edge_deployment_plans_request) ->
+        Json_serializers.list_edge_deployment_plans_request_to_yojson request)
+      ~shape_name:"SageMaker.ListEdgeDeploymentPlans" ~service
       ~output_deserializer:Json_deserializers.list_edge_deployment_plans_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_edge_deployment_plans_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_edge_deployment_plans_request) =
-    let input = Json_serializers.list_edge_deployment_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEdgeDeploymentPlans" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_edge_deployment_plans_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEdgePackagingJobs = struct
@@ -7350,19 +7589,20 @@ module ListEdgePackagingJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_edge_packaging_jobs_request) =
-    let input = Json_serializers.list_edge_packaging_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEdgePackagingJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_edge_packaging_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_edge_packaging_jobs_request) ->
+        Json_serializers.list_edge_packaging_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListEdgePackagingJobs" ~service
       ~output_deserializer:Json_deserializers.list_edge_packaging_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_edge_packaging_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_edge_packaging_jobs_request) =
-    let input = Json_serializers.list_edge_packaging_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEdgePackagingJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_edge_packaging_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEndpointConfigs = struct
@@ -7373,19 +7613,20 @@ module ListEndpointConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_endpoint_configs_input) =
-    let input = Json_serializers.list_endpoint_configs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEndpointConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_endpoint_configs_input) -> [])
+      ~input_serializer:(fun (request : list_endpoint_configs_input) ->
+        Json_serializers.list_endpoint_configs_input_to_yojson request)
+      ~shape_name:"SageMaker.ListEndpointConfigs" ~service
       ~output_deserializer:Json_deserializers.list_endpoint_configs_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_endpoint_configs_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_endpoint_configs_input) =
-    let input = Json_serializers.list_endpoint_configs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEndpointConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_endpoint_configs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEndpoints = struct
@@ -7396,17 +7637,19 @@ module ListEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_endpoints_input) =
-    let input = Json_serializers.list_endpoints_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListEndpoints"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_endpoints_input) -> [])
+      ~input_serializer:(fun (request : list_endpoints_input) ->
+        Json_serializers.list_endpoints_input_to_yojson request)
+      ~shape_name:"SageMaker.ListEndpoints" ~service
       ~output_deserializer:Json_deserializers.list_endpoints_output_of_yojson ~error_deserializer
 
+  let request context (request : list_endpoints_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_endpoints_input) =
-    let input = Json_serializers.list_endpoints_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_endpoints_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListExperiments = struct
@@ -7417,19 +7660,20 @@ module ListExperiments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_experiments_request) =
-    let input = Json_serializers.list_experiments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListExperiments"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_experiments_request) -> [])
+      ~input_serializer:(fun (request : list_experiments_request) ->
+        Json_serializers.list_experiments_request_to_yojson request)
+      ~shape_name:"SageMaker.ListExperiments" ~service
       ~output_deserializer:Json_deserializers.list_experiments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_experiments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_experiments_request) =
-    let input = Json_serializers.list_experiments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListExperiments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_experiments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFeatureGroups = struct
@@ -7440,19 +7684,20 @@ module ListFeatureGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_feature_groups_request) =
-    let input = Json_serializers.list_feature_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListFeatureGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_feature_groups_request) -> [])
+      ~input_serializer:(fun (request : list_feature_groups_request) ->
+        Json_serializers.list_feature_groups_request_to_yojson request)
+      ~shape_name:"SageMaker.ListFeatureGroups" ~service
       ~output_deserializer:Json_deserializers.list_feature_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_feature_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_feature_groups_request) =
-    let input = Json_serializers.list_feature_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListFeatureGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_feature_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFlowDefinitions = struct
@@ -7463,19 +7708,20 @@ module ListFlowDefinitions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_flow_definitions_request) =
-    let input = Json_serializers.list_flow_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListFlowDefinitions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_flow_definitions_request) -> [])
+      ~input_serializer:(fun (request : list_flow_definitions_request) ->
+        Json_serializers.list_flow_definitions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListFlowDefinitions" ~service
       ~output_deserializer:Json_deserializers.list_flow_definitions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_flow_definitions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_flow_definitions_request) =
-    let input = Json_serializers.list_flow_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListFlowDefinitions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_flow_definitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHubContents = struct
@@ -7492,19 +7738,20 @@ module ListHubContents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hub_contents_request) =
-    let input = Json_serializers.list_hub_contents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListHubContents"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hub_contents_request) -> [])
+      ~input_serializer:(fun (request : list_hub_contents_request) ->
+        Json_serializers.list_hub_contents_request_to_yojson request)
+      ~shape_name:"SageMaker.ListHubContents" ~service
       ~output_deserializer:Json_deserializers.list_hub_contents_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_hub_contents_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hub_contents_request) =
-    let input = Json_serializers.list_hub_contents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHubContents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hub_contents_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHubContentVersions = struct
@@ -7521,19 +7768,20 @@ module ListHubContentVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hub_content_versions_request) =
-    let input = Json_serializers.list_hub_content_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHubContentVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hub_content_versions_request) -> [])
+      ~input_serializer:(fun (request : list_hub_content_versions_request) ->
+        Json_serializers.list_hub_content_versions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListHubContentVersions" ~service
       ~output_deserializer:Json_deserializers.list_hub_content_versions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_hub_content_versions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hub_content_versions_request) =
-    let input = Json_serializers.list_hub_content_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHubContentVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hub_content_versions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHubs = struct
@@ -7544,17 +7792,19 @@ module ListHubs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hubs_request) -> [])
+      ~input_serializer:(fun (request : list_hubs_request) ->
+        Json_serializers.list_hubs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListHubs" ~service
+      ~output_deserializer:Json_deserializers.list_hubs_response_of_yojson ~error_deserializer
+
   let request context (request : list_hubs_request) =
-    let input = Json_serializers.list_hubs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListHubs"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_hubs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_hubs_request) =
-    let input = Json_serializers.list_hubs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHubs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hubs_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHumanTaskUis = struct
@@ -7565,19 +7815,20 @@ module ListHumanTaskUis = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_human_task_uis_request) =
-    let input = Json_serializers.list_human_task_uis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListHumanTaskUis"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_human_task_uis_request) -> [])
+      ~input_serializer:(fun (request : list_human_task_uis_request) ->
+        Json_serializers.list_human_task_uis_request_to_yojson request)
+      ~shape_name:"SageMaker.ListHumanTaskUis" ~service
       ~output_deserializer:Json_deserializers.list_human_task_uis_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_human_task_uis_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_human_task_uis_request) =
-    let input = Json_serializers.list_human_task_uis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHumanTaskUis" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_human_task_uis_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHyperParameterTuningJobs = struct
@@ -7588,19 +7839,20 @@ module ListHyperParameterTuningJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hyper_parameter_tuning_jobs_request) =
-    let input = Json_serializers.list_hyper_parameter_tuning_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHyperParameterTuningJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hyper_parameter_tuning_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_hyper_parameter_tuning_jobs_request) ->
+        Json_serializers.list_hyper_parameter_tuning_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListHyperParameterTuningJobs" ~service
       ~output_deserializer:Json_deserializers.list_hyper_parameter_tuning_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_hyper_parameter_tuning_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hyper_parameter_tuning_jobs_request) =
-    let input = Json_serializers.list_hyper_parameter_tuning_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListHyperParameterTuningJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hyper_parameter_tuning_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListImages = struct
@@ -7611,17 +7863,19 @@ module ListImages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_images_request) =
-    let input = Json_serializers.list_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListImages"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_images_request) -> [])
+      ~input_serializer:(fun (request : list_images_request) ->
+        Json_serializers.list_images_request_to_yojson request)
+      ~shape_name:"SageMaker.ListImages" ~service
       ~output_deserializer:Json_deserializers.list_images_response_of_yojson ~error_deserializer
 
+  let request context (request : list_images_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_images_request) =
-    let input = Json_serializers.list_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListImages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_images_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListImageVersions = struct
@@ -7638,19 +7892,20 @@ module ListImageVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_image_versions_request) =
-    let input = Json_serializers.list_image_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListImageVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_image_versions_request) -> [])
+      ~input_serializer:(fun (request : list_image_versions_request) ->
+        Json_serializers.list_image_versions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListImageVersions" ~service
       ~output_deserializer:Json_deserializers.list_image_versions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_image_versions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_image_versions_request) =
-    let input = Json_serializers.list_image_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListImageVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_image_versions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInferenceComponents = struct
@@ -7661,19 +7916,20 @@ module ListInferenceComponents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_inference_components_input) =
-    let input = Json_serializers.list_inference_components_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceComponents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_inference_components_input) -> [])
+      ~input_serializer:(fun (request : list_inference_components_input) ->
+        Json_serializers.list_inference_components_input_to_yojson request)
+      ~shape_name:"SageMaker.ListInferenceComponents" ~service
       ~output_deserializer:Json_deserializers.list_inference_components_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_inference_components_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_inference_components_input) =
-    let input = Json_serializers.list_inference_components_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceComponents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_inference_components_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInferenceExperiments = struct
@@ -7684,19 +7940,20 @@ module ListInferenceExperiments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_inference_experiments_request) =
-    let input = Json_serializers.list_inference_experiments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceExperiments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_inference_experiments_request) -> [])
+      ~input_serializer:(fun (request : list_inference_experiments_request) ->
+        Json_serializers.list_inference_experiments_request_to_yojson request)
+      ~shape_name:"SageMaker.ListInferenceExperiments" ~service
       ~output_deserializer:Json_deserializers.list_inference_experiments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_inference_experiments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_inference_experiments_request) =
-    let input = Json_serializers.list_inference_experiments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceExperiments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_inference_experiments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInferenceRecommendationsJobs = struct
@@ -7707,19 +7964,20 @@ module ListInferenceRecommendationsJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_inference_recommendations_jobs_request) =
-    let input = Json_serializers.list_inference_recommendations_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceRecommendationsJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_inference_recommendations_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_inference_recommendations_jobs_request) ->
+        Json_serializers.list_inference_recommendations_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListInferenceRecommendationsJobs" ~service
       ~output_deserializer:Json_deserializers.list_inference_recommendations_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_inference_recommendations_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_inference_recommendations_jobs_request) =
-    let input = Json_serializers.list_inference_recommendations_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceRecommendationsJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_inference_recommendations_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInferenceRecommendationsJobSteps = struct
@@ -7736,25 +7994,21 @@ module ListInferenceRecommendationsJobSteps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_inference_recommendations_job_steps_request) =
-    let input =
-      Json_serializers.list_inference_recommendations_job_steps_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceRecommendationsJobSteps" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_inference_recommendations_job_steps_request) -> [])
+      ~input_serializer:(fun (request : list_inference_recommendations_job_steps_request) ->
+        Json_serializers.list_inference_recommendations_job_steps_request_to_yojson request)
+      ~shape_name:"SageMaker.ListInferenceRecommendationsJobSteps" ~service
       ~output_deserializer:
         Json_deserializers.list_inference_recommendations_job_steps_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_inference_recommendations_job_steps_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_inference_recommendations_job_steps_request) =
-    let input =
-      Json_serializers.list_inference_recommendations_job_steps_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListInferenceRecommendationsJobSteps" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_inference_recommendations_job_steps_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListJobs = struct
@@ -7765,17 +8019,19 @@ module ListJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_jobs_request) ->
+        Json_serializers.list_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListJobs" ~service
+      ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson ~error_deserializer
+
   let request context (request : list_jobs_request) =
-    let input = Json_serializers.list_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListJobs"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_jobs_request) =
-    let input = Json_serializers.list_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListJobSchemaVersions = struct
@@ -7792,19 +8048,20 @@ module ListJobSchemaVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_job_schema_versions_request) =
-    let input = Json_serializers.list_job_schema_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListJobSchemaVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_job_schema_versions_request) -> [])
+      ~input_serializer:(fun (request : list_job_schema_versions_request) ->
+        Json_serializers.list_job_schema_versions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListJobSchemaVersions" ~service
       ~output_deserializer:Json_deserializers.list_job_schema_versions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_job_schema_versions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_job_schema_versions_request) =
-    let input = Json_serializers.list_job_schema_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListJobSchemaVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_job_schema_versions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLabelingJobs = struct
@@ -7815,19 +8072,20 @@ module ListLabelingJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_labeling_jobs_request) =
-    let input = Json_serializers.list_labeling_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListLabelingJobs"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_labeling_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_labeling_jobs_request) ->
+        Json_serializers.list_labeling_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListLabelingJobs" ~service
       ~output_deserializer:Json_deserializers.list_labeling_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_labeling_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_labeling_jobs_request) =
-    let input = Json_serializers.list_labeling_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListLabelingJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_labeling_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLabelingJobsForWorkteam = struct
@@ -7844,19 +8102,20 @@ module ListLabelingJobsForWorkteam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_labeling_jobs_for_workteam_request) =
-    let input = Json_serializers.list_labeling_jobs_for_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListLabelingJobsForWorkteam" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_labeling_jobs_for_workteam_request) -> [])
+      ~input_serializer:(fun (request : list_labeling_jobs_for_workteam_request) ->
+        Json_serializers.list_labeling_jobs_for_workteam_request_to_yojson request)
+      ~shape_name:"SageMaker.ListLabelingJobsForWorkteam" ~service
       ~output_deserializer:Json_deserializers.list_labeling_jobs_for_workteam_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_labeling_jobs_for_workteam_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_labeling_jobs_for_workteam_request) =
-    let input = Json_serializers.list_labeling_jobs_for_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListLabelingJobsForWorkteam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_labeling_jobs_for_workteam_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLineageGroups = struct
@@ -7867,19 +8126,20 @@ module ListLineageGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_lineage_groups_request) =
-    let input = Json_serializers.list_lineage_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListLineageGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_lineage_groups_request) -> [])
+      ~input_serializer:(fun (request : list_lineage_groups_request) ->
+        Json_serializers.list_lineage_groups_request_to_yojson request)
+      ~shape_name:"SageMaker.ListLineageGroups" ~service
       ~output_deserializer:Json_deserializers.list_lineage_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_lineage_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_lineage_groups_request) =
-    let input = Json_serializers.list_lineage_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListLineageGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_lineage_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMlflowApps = struct
@@ -7890,19 +8150,20 @@ module ListMlflowApps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_mlflow_apps_request) =
-    let input = Json_serializers.list_mlflow_apps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListMlflowApps"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_mlflow_apps_request) -> [])
+      ~input_serializer:(fun (request : list_mlflow_apps_request) ->
+        Json_serializers.list_mlflow_apps_request_to_yojson request)
+      ~shape_name:"SageMaker.ListMlflowApps" ~service
       ~output_deserializer:Json_deserializers.list_mlflow_apps_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_mlflow_apps_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_mlflow_apps_request) =
-    let input = Json_serializers.list_mlflow_apps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMlflowApps" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_mlflow_apps_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMlflowTrackingServers = struct
@@ -7913,19 +8174,20 @@ module ListMlflowTrackingServers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_mlflow_tracking_servers_request) =
-    let input = Json_serializers.list_mlflow_tracking_servers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMlflowTrackingServers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_mlflow_tracking_servers_request) -> [])
+      ~input_serializer:(fun (request : list_mlflow_tracking_servers_request) ->
+        Json_serializers.list_mlflow_tracking_servers_request_to_yojson request)
+      ~shape_name:"SageMaker.ListMlflowTrackingServers" ~service
       ~output_deserializer:Json_deserializers.list_mlflow_tracking_servers_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_mlflow_tracking_servers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_mlflow_tracking_servers_request) =
-    let input = Json_serializers.list_mlflow_tracking_servers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMlflowTrackingServers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_mlflow_tracking_servers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelBiasJobDefinitions = struct
@@ -7936,19 +8198,20 @@ module ListModelBiasJobDefinitions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_bias_job_definitions_request) =
-    let input = Json_serializers.list_model_bias_job_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelBiasJobDefinitions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_bias_job_definitions_request) -> [])
+      ~input_serializer:(fun (request : list_model_bias_job_definitions_request) ->
+        Json_serializers.list_model_bias_job_definitions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelBiasJobDefinitions" ~service
       ~output_deserializer:Json_deserializers.list_model_bias_job_definitions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_bias_job_definitions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_bias_job_definitions_request) =
-    let input = Json_serializers.list_model_bias_job_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelBiasJobDefinitions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_bias_job_definitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelCardExportJobs = struct
@@ -7959,19 +8222,20 @@ module ListModelCardExportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_card_export_jobs_request) =
-    let input = Json_serializers.list_model_card_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelCardExportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_card_export_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_model_card_export_jobs_request) ->
+        Json_serializers.list_model_card_export_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelCardExportJobs" ~service
       ~output_deserializer:Json_deserializers.list_model_card_export_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_card_export_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_card_export_jobs_request) =
-    let input = Json_serializers.list_model_card_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelCardExportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_card_export_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelCards = struct
@@ -7982,19 +8246,20 @@ module ListModelCards = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_cards_request) =
-    let input = Json_serializers.list_model_cards_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListModelCards"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_cards_request) -> [])
+      ~input_serializer:(fun (request : list_model_cards_request) ->
+        Json_serializers.list_model_cards_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelCards" ~service
       ~output_deserializer:Json_deserializers.list_model_cards_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_cards_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_cards_request) =
-    let input = Json_serializers.list_model_cards_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelCards" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_cards_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelCardVersions = struct
@@ -8011,19 +8276,20 @@ module ListModelCardVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_card_versions_request) =
-    let input = Json_serializers.list_model_card_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelCardVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_card_versions_request) -> [])
+      ~input_serializer:(fun (request : list_model_card_versions_request) ->
+        Json_serializers.list_model_card_versions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelCardVersions" ~service
       ~output_deserializer:Json_deserializers.list_model_card_versions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_card_versions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_card_versions_request) =
-    let input = Json_serializers.list_model_card_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelCardVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_card_versions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelExplainabilityJobDefinitions = struct
@@ -8034,25 +8300,21 @@ module ListModelExplainabilityJobDefinitions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_explainability_job_definitions_request) =
-    let input =
-      Json_serializers.list_model_explainability_job_definitions_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelExplainabilityJobDefinitions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_explainability_job_definitions_request) -> [])
+      ~input_serializer:(fun (request : list_model_explainability_job_definitions_request) ->
+        Json_serializers.list_model_explainability_job_definitions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelExplainabilityJobDefinitions" ~service
       ~output_deserializer:
         Json_deserializers.list_model_explainability_job_definitions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_explainability_job_definitions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_explainability_job_definitions_request) =
-    let input =
-      Json_serializers.list_model_explainability_job_definitions_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelExplainabilityJobDefinitions" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_model_explainability_job_definitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelMetadata = struct
@@ -8063,19 +8325,20 @@ module ListModelMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_metadata_request) =
-    let input = Json_serializers.list_model_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_metadata_request) -> [])
+      ~input_serializer:(fun (request : list_model_metadata_request) ->
+        Json_serializers.list_model_metadata_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelMetadata" ~service
       ~output_deserializer:Json_deserializers.list_model_metadata_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_metadata_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_metadata_request) =
-    let input = Json_serializers.list_model_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_metadata_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelPackageGroups = struct
@@ -8086,19 +8349,20 @@ module ListModelPackageGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_package_groups_input) =
-    let input = Json_serializers.list_model_package_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelPackageGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_package_groups_input) -> [])
+      ~input_serializer:(fun (request : list_model_package_groups_input) ->
+        Json_serializers.list_model_package_groups_input_to_yojson request)
+      ~shape_name:"SageMaker.ListModelPackageGroups" ~service
       ~output_deserializer:Json_deserializers.list_model_package_groups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_package_groups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_package_groups_input) =
-    let input = Json_serializers.list_model_package_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelPackageGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_package_groups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelPackages = struct
@@ -8109,19 +8373,20 @@ module ListModelPackages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_packages_input) =
-    let input = Json_serializers.list_model_packages_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelPackages" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_packages_input) -> [])
+      ~input_serializer:(fun (request : list_model_packages_input) ->
+        Json_serializers.list_model_packages_input_to_yojson request)
+      ~shape_name:"SageMaker.ListModelPackages" ~service
       ~output_deserializer:Json_deserializers.list_model_packages_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_packages_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_packages_input) =
-    let input = Json_serializers.list_model_packages_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelPackages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_packages_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModelQualityJobDefinitions = struct
@@ -8132,19 +8397,20 @@ module ListModelQualityJobDefinitions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_model_quality_job_definitions_request) =
-    let input = Json_serializers.list_model_quality_job_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelQualityJobDefinitions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_quality_job_definitions_request) -> [])
+      ~input_serializer:(fun (request : list_model_quality_job_definitions_request) ->
+        Json_serializers.list_model_quality_job_definitions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListModelQualityJobDefinitions" ~service
       ~output_deserializer:Json_deserializers.list_model_quality_job_definitions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_model_quality_job_definitions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_model_quality_job_definitions_request) =
-    let input = Json_serializers.list_model_quality_job_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModelQualityJobDefinitions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_model_quality_job_definitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListModels = struct
@@ -8155,17 +8421,19 @@ module ListModels = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_models_input) -> [])
+      ~input_serializer:(fun (request : list_models_input) ->
+        Json_serializers.list_models_input_to_yojson request)
+      ~shape_name:"SageMaker.ListModels" ~service
+      ~output_deserializer:Json_deserializers.list_models_output_of_yojson ~error_deserializer
+
   let request context (request : list_models_input) =
-    let input = Json_serializers.list_models_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListModels"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_models_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_models_input) =
-    let input = Json_serializers.list_models_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListModels" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_models_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMonitoringAlertHistory = struct
@@ -8182,19 +8450,20 @@ module ListMonitoringAlertHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_monitoring_alert_history_request) =
-    let input = Json_serializers.list_monitoring_alert_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringAlertHistory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_monitoring_alert_history_request) -> [])
+      ~input_serializer:(fun (request : list_monitoring_alert_history_request) ->
+        Json_serializers.list_monitoring_alert_history_request_to_yojson request)
+      ~shape_name:"SageMaker.ListMonitoringAlertHistory" ~service
       ~output_deserializer:Json_deserializers.list_monitoring_alert_history_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_monitoring_alert_history_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_monitoring_alert_history_request) =
-    let input = Json_serializers.list_monitoring_alert_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringAlertHistory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_monitoring_alert_history_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMonitoringAlerts = struct
@@ -8211,19 +8480,20 @@ module ListMonitoringAlerts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_monitoring_alerts_request) =
-    let input = Json_serializers.list_monitoring_alerts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringAlerts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_monitoring_alerts_request) -> [])
+      ~input_serializer:(fun (request : list_monitoring_alerts_request) ->
+        Json_serializers.list_monitoring_alerts_request_to_yojson request)
+      ~shape_name:"SageMaker.ListMonitoringAlerts" ~service
       ~output_deserializer:Json_deserializers.list_monitoring_alerts_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_monitoring_alerts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_monitoring_alerts_request) =
-    let input = Json_serializers.list_monitoring_alerts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringAlerts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_monitoring_alerts_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMonitoringExecutions = struct
@@ -8234,19 +8504,20 @@ module ListMonitoringExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_monitoring_executions_request) =
-    let input = Json_serializers.list_monitoring_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_monitoring_executions_request) -> [])
+      ~input_serializer:(fun (request : list_monitoring_executions_request) ->
+        Json_serializers.list_monitoring_executions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListMonitoringExecutions" ~service
       ~output_deserializer:Json_deserializers.list_monitoring_executions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_monitoring_executions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_monitoring_executions_request) =
-    let input = Json_serializers.list_monitoring_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_monitoring_executions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMonitoringSchedules = struct
@@ -8257,19 +8528,20 @@ module ListMonitoringSchedules = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_monitoring_schedules_request) =
-    let input = Json_serializers.list_monitoring_schedules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringSchedules" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_monitoring_schedules_request) -> [])
+      ~input_serializer:(fun (request : list_monitoring_schedules_request) ->
+        Json_serializers.list_monitoring_schedules_request_to_yojson request)
+      ~shape_name:"SageMaker.ListMonitoringSchedules" ~service
       ~output_deserializer:Json_deserializers.list_monitoring_schedules_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_monitoring_schedules_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_monitoring_schedules_request) =
-    let input = Json_serializers.list_monitoring_schedules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListMonitoringSchedules" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_monitoring_schedules_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNotebookInstanceLifecycleConfigs = struct
@@ -8280,21 +8552,21 @@ module ListNotebookInstanceLifecycleConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_notebook_instance_lifecycle_configs_input) =
-    let input = Json_serializers.list_notebook_instance_lifecycle_configs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListNotebookInstanceLifecycleConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_notebook_instance_lifecycle_configs_input) -> [])
+      ~input_serializer:(fun (request : list_notebook_instance_lifecycle_configs_input) ->
+        Json_serializers.list_notebook_instance_lifecycle_configs_input_to_yojson request)
+      ~shape_name:"SageMaker.ListNotebookInstanceLifecycleConfigs" ~service
       ~output_deserializer:
         Json_deserializers.list_notebook_instance_lifecycle_configs_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_notebook_instance_lifecycle_configs_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_notebook_instance_lifecycle_configs_input) =
-    let input = Json_serializers.list_notebook_instance_lifecycle_configs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListNotebookInstanceLifecycleConfigs" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_notebook_instance_lifecycle_configs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNotebookInstances = struct
@@ -8305,19 +8577,20 @@ module ListNotebookInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_notebook_instances_input) =
-    let input = Json_serializers.list_notebook_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListNotebookInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_notebook_instances_input) -> [])
+      ~input_serializer:(fun (request : list_notebook_instances_input) ->
+        Json_serializers.list_notebook_instances_input_to_yojson request)
+      ~shape_name:"SageMaker.ListNotebookInstances" ~service
       ~output_deserializer:Json_deserializers.list_notebook_instances_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_notebook_instances_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_notebook_instances_input) =
-    let input = Json_serializers.list_notebook_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListNotebookInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_notebook_instances_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOptimizationJobs = struct
@@ -8328,19 +8601,20 @@ module ListOptimizationJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_optimization_jobs_request) =
-    let input = Json_serializers.list_optimization_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListOptimizationJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_optimization_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_optimization_jobs_request) ->
+        Json_serializers.list_optimization_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListOptimizationJobs" ~service
       ~output_deserializer:Json_deserializers.list_optimization_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_optimization_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_optimization_jobs_request) =
-    let input = Json_serializers.list_optimization_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListOptimizationJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_optimization_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPartnerApps = struct
@@ -8351,19 +8625,20 @@ module ListPartnerApps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_partner_apps_request) =
-    let input = Json_serializers.list_partner_apps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListPartnerApps"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_partner_apps_request) -> [])
+      ~input_serializer:(fun (request : list_partner_apps_request) ->
+        Json_serializers.list_partner_apps_request_to_yojson request)
+      ~shape_name:"SageMaker.ListPartnerApps" ~service
       ~output_deserializer:Json_deserializers.list_partner_apps_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_partner_apps_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_partner_apps_request) =
-    let input = Json_serializers.list_partner_apps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPartnerApps" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_partner_apps_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPipelineExecutions = struct
@@ -8380,19 +8655,20 @@ module ListPipelineExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_pipeline_executions_request) =
-    let input = Json_serializers.list_pipeline_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_pipeline_executions_request) -> [])
+      ~input_serializer:(fun (request : list_pipeline_executions_request) ->
+        Json_serializers.list_pipeline_executions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListPipelineExecutions" ~service
       ~output_deserializer:Json_deserializers.list_pipeline_executions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_pipeline_executions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_pipeline_executions_request) =
-    let input = Json_serializers.list_pipeline_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_pipeline_executions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPipelineExecutionSteps = struct
@@ -8409,19 +8685,20 @@ module ListPipelineExecutionSteps = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_pipeline_execution_steps_request) =
-    let input = Json_serializers.list_pipeline_execution_steps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineExecutionSteps" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_pipeline_execution_steps_request) -> [])
+      ~input_serializer:(fun (request : list_pipeline_execution_steps_request) ->
+        Json_serializers.list_pipeline_execution_steps_request_to_yojson request)
+      ~shape_name:"SageMaker.ListPipelineExecutionSteps" ~service
       ~output_deserializer:Json_deserializers.list_pipeline_execution_steps_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_pipeline_execution_steps_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_pipeline_execution_steps_request) =
-    let input = Json_serializers.list_pipeline_execution_steps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineExecutionSteps" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_pipeline_execution_steps_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPipelineParametersForExecution = struct
@@ -8438,21 +8715,21 @@ module ListPipelineParametersForExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_pipeline_parameters_for_execution_request) =
-    let input = Json_serializers.list_pipeline_parameters_for_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineParametersForExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_pipeline_parameters_for_execution_request) -> [])
+      ~input_serializer:(fun (request : list_pipeline_parameters_for_execution_request) ->
+        Json_serializers.list_pipeline_parameters_for_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.ListPipelineParametersForExecution" ~service
       ~output_deserializer:
         Json_deserializers.list_pipeline_parameters_for_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_pipeline_parameters_for_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_pipeline_parameters_for_execution_request) =
-    let input = Json_serializers.list_pipeline_parameters_for_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineParametersForExecution" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_pipeline_parameters_for_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPipelines = struct
@@ -8463,17 +8740,19 @@ module ListPipelines = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_pipelines_request) =
-    let input = Json_serializers.list_pipelines_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListPipelines"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_pipelines_request) -> [])
+      ~input_serializer:(fun (request : list_pipelines_request) ->
+        Json_serializers.list_pipelines_request_to_yojson request)
+      ~shape_name:"SageMaker.ListPipelines" ~service
       ~output_deserializer:Json_deserializers.list_pipelines_response_of_yojson ~error_deserializer
 
+  let request context (request : list_pipelines_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_pipelines_request) =
-    let input = Json_serializers.list_pipelines_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelines" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_pipelines_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPipelineVersions = struct
@@ -8490,19 +8769,20 @@ module ListPipelineVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_pipeline_versions_request) =
-    let input = Json_serializers.list_pipeline_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_pipeline_versions_request) -> [])
+      ~input_serializer:(fun (request : list_pipeline_versions_request) ->
+        Json_serializers.list_pipeline_versions_request_to_yojson request)
+      ~shape_name:"SageMaker.ListPipelineVersions" ~service
       ~output_deserializer:Json_deserializers.list_pipeline_versions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_pipeline_versions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_pipeline_versions_request) =
-    let input = Json_serializers.list_pipeline_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListPipelineVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_pipeline_versions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProcessingJobs = struct
@@ -8513,19 +8793,20 @@ module ListProcessingJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_processing_jobs_request) =
-    let input = Json_serializers.list_processing_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListProcessingJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_processing_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_processing_jobs_request) ->
+        Json_serializers.list_processing_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListProcessingJobs" ~service
       ~output_deserializer:Json_deserializers.list_processing_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_processing_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_processing_jobs_request) =
-    let input = Json_serializers.list_processing_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListProcessingJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_processing_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProjects = struct
@@ -8536,17 +8817,19 @@ module ListProjects = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_projects_input) =
-    let input = Json_serializers.list_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListProjects"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_projects_input) -> [])
+      ~input_serializer:(fun (request : list_projects_input) ->
+        Json_serializers.list_projects_input_to_yojson request)
+      ~shape_name:"SageMaker.ListProjects" ~service
       ~output_deserializer:Json_deserializers.list_projects_output_of_yojson ~error_deserializer
 
+  let request context (request : list_projects_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_projects_input) =
-    let input = Json_serializers.list_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListProjects" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_projects_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResourceCatalogs = struct
@@ -8557,19 +8840,20 @@ module ListResourceCatalogs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resource_catalogs_request) =
-    let input = Json_serializers.list_resource_catalogs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListResourceCatalogs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_catalogs_request) -> [])
+      ~input_serializer:(fun (request : list_resource_catalogs_request) ->
+        Json_serializers.list_resource_catalogs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListResourceCatalogs" ~service
       ~output_deserializer:Json_deserializers.list_resource_catalogs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_resource_catalogs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resource_catalogs_request) =
-    let input = Json_serializers.list_resource_catalogs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListResourceCatalogs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resource_catalogs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSpaces = struct
@@ -8580,17 +8864,19 @@ module ListSpaces = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_spaces_request) =
-    let input = Json_serializers.list_spaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListSpaces"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_spaces_request) -> [])
+      ~input_serializer:(fun (request : list_spaces_request) ->
+        Json_serializers.list_spaces_request_to_yojson request)
+      ~shape_name:"SageMaker.ListSpaces" ~service
       ~output_deserializer:Json_deserializers.list_spaces_response_of_yojson ~error_deserializer
 
+  let request context (request : list_spaces_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_spaces_request) =
-    let input = Json_serializers.list_spaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListSpaces" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_spaces_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListStageDevices = struct
@@ -8601,19 +8887,20 @@ module ListStageDevices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_stage_devices_request) =
-    let input = Json_serializers.list_stage_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListStageDevices"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_stage_devices_request) -> [])
+      ~input_serializer:(fun (request : list_stage_devices_request) ->
+        Json_serializers.list_stage_devices_request_to_yojson request)
+      ~shape_name:"SageMaker.ListStageDevices" ~service
       ~output_deserializer:Json_deserializers.list_stage_devices_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_stage_devices_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_stage_devices_request) =
-    let input = Json_serializers.list_stage_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListStageDevices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_stage_devices_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListStudioLifecycleConfigs = struct
@@ -8630,19 +8917,20 @@ module ListStudioLifecycleConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_studio_lifecycle_configs_request) =
-    let input = Json_serializers.list_studio_lifecycle_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListStudioLifecycleConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_studio_lifecycle_configs_request) -> [])
+      ~input_serializer:(fun (request : list_studio_lifecycle_configs_request) ->
+        Json_serializers.list_studio_lifecycle_configs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListStudioLifecycleConfigs" ~service
       ~output_deserializer:Json_deserializers.list_studio_lifecycle_configs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_studio_lifecycle_configs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_studio_lifecycle_configs_request) =
-    let input = Json_serializers.list_studio_lifecycle_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListStudioLifecycleConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_studio_lifecycle_configs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSubscribedWorkteams = struct
@@ -8653,19 +8941,20 @@ module ListSubscribedWorkteams = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_subscribed_workteams_request) =
-    let input = Json_serializers.list_subscribed_workteams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListSubscribedWorkteams" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_subscribed_workteams_request) -> [])
+      ~input_serializer:(fun (request : list_subscribed_workteams_request) ->
+        Json_serializers.list_subscribed_workteams_request_to_yojson request)
+      ~shape_name:"SageMaker.ListSubscribedWorkteams" ~service
       ~output_deserializer:Json_deserializers.list_subscribed_workteams_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_subscribed_workteams_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_subscribed_workteams_request) =
-    let input = Json_serializers.list_subscribed_workteams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListSubscribedWorkteams" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_subscribed_workteams_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTags = struct
@@ -8676,17 +8965,19 @@ module ListTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_input) -> [])
+      ~input_serializer:(fun (request : list_tags_input) ->
+        Json_serializers.list_tags_input_to_yojson request)
+      ~shape_name:"SageMaker.ListTags" ~service
+      ~output_deserializer:Json_deserializers.list_tags_output_of_yojson ~error_deserializer
+
   let request context (request : list_tags_input) =
-    let input = Json_serializers.list_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tags_input) =
-    let input = Json_serializers.list_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrainingJobs = struct
@@ -8697,19 +8988,20 @@ module ListTrainingJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_training_jobs_request) =
-    let input = Json_serializers.list_training_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListTrainingJobs"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_training_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_training_jobs_request) ->
+        Json_serializers.list_training_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListTrainingJobs" ~service
       ~output_deserializer:Json_deserializers.list_training_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_training_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_training_jobs_request) =
-    let input = Json_serializers.list_training_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrainingJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_training_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrainingJobsForHyperParameterTuningJob = struct
@@ -8726,26 +9018,23 @@ module ListTrainingJobsForHyperParameterTuningJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_training_jobs_for_hyper_parameter_tuning_job_request) =
-    let input =
-      Json_serializers.list_training_jobs_for_hyper_parameter_tuning_job_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrainingJobsForHyperParameterTuningJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_training_jobs_for_hyper_parameter_tuning_job_request) -> [])
+      ~input_serializer:(fun
+          (request : list_training_jobs_for_hyper_parameter_tuning_job_request) ->
+        Json_serializers.list_training_jobs_for_hyper_parameter_tuning_job_request_to_yojson request)
+      ~shape_name:"SageMaker.ListTrainingJobsForHyperParameterTuningJob" ~service
       ~output_deserializer:
         Json_deserializers.list_training_jobs_for_hyper_parameter_tuning_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_training_jobs_for_hyper_parameter_tuning_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_training_jobs_for_hyper_parameter_tuning_job_request) =
-    let input =
-      Json_serializers.list_training_jobs_for_hyper_parameter_tuning_job_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrainingJobsForHyperParameterTuningJob" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_training_jobs_for_hyper_parameter_tuning_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrainingPlans = struct
@@ -8756,19 +9045,20 @@ module ListTrainingPlans = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_training_plans_request) =
-    let input = Json_serializers.list_training_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrainingPlans" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_training_plans_request) -> [])
+      ~input_serializer:(fun (request : list_training_plans_request) ->
+        Json_serializers.list_training_plans_request_to_yojson request)
+      ~shape_name:"SageMaker.ListTrainingPlans" ~service
       ~output_deserializer:Json_deserializers.list_training_plans_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_training_plans_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_training_plans_request) =
-    let input = Json_serializers.list_training_plans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrainingPlans" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_training_plans_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTransformJobs = struct
@@ -8779,19 +9069,20 @@ module ListTransformJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_transform_jobs_request) =
-    let input = Json_serializers.list_transform_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTransformJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_transform_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_transform_jobs_request) ->
+        Json_serializers.list_transform_jobs_request_to_yojson request)
+      ~shape_name:"SageMaker.ListTransformJobs" ~service
       ~output_deserializer:Json_deserializers.list_transform_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_transform_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_transform_jobs_request) =
-    let input = Json_serializers.list_transform_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTransformJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_transform_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrialComponents = struct
@@ -8808,19 +9099,20 @@ module ListTrialComponents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_trial_components_request) =
-    let input = Json_serializers.list_trial_components_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrialComponents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_trial_components_request) -> [])
+      ~input_serializer:(fun (request : list_trial_components_request) ->
+        Json_serializers.list_trial_components_request_to_yojson request)
+      ~shape_name:"SageMaker.ListTrialComponents" ~service
       ~output_deserializer:Json_deserializers.list_trial_components_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_trial_components_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_trial_components_request) =
-    let input = Json_serializers.list_trial_components_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrialComponents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_trial_components_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrials = struct
@@ -8837,17 +9129,19 @@ module ListTrials = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_trials_request) =
-    let input = Json_serializers.list_trials_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListTrials"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_trials_request) -> [])
+      ~input_serializer:(fun (request : list_trials_request) ->
+        Json_serializers.list_trials_request_to_yojson request)
+      ~shape_name:"SageMaker.ListTrials" ~service
       ~output_deserializer:Json_deserializers.list_trials_response_of_yojson ~error_deserializer
 
+  let request context (request : list_trials_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_trials_request) =
-    let input = Json_serializers.list_trials_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListTrials" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_trials_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListUltraServersByReservedCapacity = struct
@@ -8864,25 +9158,21 @@ module ListUltraServersByReservedCapacity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ultra_servers_by_reserved_capacity_request) =
-    let input =
-      Json_serializers.list_ultra_servers_by_reserved_capacity_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListUltraServersByReservedCapacity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ultra_servers_by_reserved_capacity_request) -> [])
+      ~input_serializer:(fun (request : list_ultra_servers_by_reserved_capacity_request) ->
+        Json_serializers.list_ultra_servers_by_reserved_capacity_request_to_yojson request)
+      ~shape_name:"SageMaker.ListUltraServersByReservedCapacity" ~service
       ~output_deserializer:
         Json_deserializers.list_ultra_servers_by_reserved_capacity_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_ultra_servers_by_reserved_capacity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ultra_servers_by_reserved_capacity_request) =
-    let input =
-      Json_serializers.list_ultra_servers_by_reserved_capacity_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListUltraServersByReservedCapacity" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_ultra_servers_by_reserved_capacity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListUserProfiles = struct
@@ -8893,19 +9183,20 @@ module ListUserProfiles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_user_profiles_request) =
-    let input = Json_serializers.list_user_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListUserProfiles"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_user_profiles_request) -> [])
+      ~input_serializer:(fun (request : list_user_profiles_request) ->
+        Json_serializers.list_user_profiles_request_to_yojson request)
+      ~shape_name:"SageMaker.ListUserProfiles" ~service
       ~output_deserializer:Json_deserializers.list_user_profiles_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_user_profiles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_user_profiles_request) =
-    let input = Json_serializers.list_user_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListUserProfiles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_user_profiles_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkforces = struct
@@ -8916,17 +9207,19 @@ module ListWorkforces = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_workforces_request) =
-    let input = Json_serializers.list_workforces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListWorkforces"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workforces_request) -> [])
+      ~input_serializer:(fun (request : list_workforces_request) ->
+        Json_serializers.list_workforces_request_to_yojson request)
+      ~shape_name:"SageMaker.ListWorkforces" ~service
       ~output_deserializer:Json_deserializers.list_workforces_response_of_yojson ~error_deserializer
 
+  let request context (request : list_workforces_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_workforces_request) =
-    let input = Json_serializers.list_workforces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListWorkforces" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_workforces_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkteams = struct
@@ -8937,17 +9230,19 @@ module ListWorkteams = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_workteams_request) =
-    let input = Json_serializers.list_workteams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.ListWorkteams"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workteams_request) -> [])
+      ~input_serializer:(fun (request : list_workteams_request) ->
+        Json_serializers.list_workteams_request_to_yojson request)
+      ~shape_name:"SageMaker.ListWorkteams" ~service
       ~output_deserializer:Json_deserializers.list_workteams_response_of_yojson ~error_deserializer
 
+  let request context (request : list_workteams_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_workteams_request) =
-    let input = Json_serializers.list_workteams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.ListWorkteams" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_workteams_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutModelPackageGroupPolicy = struct
@@ -8964,19 +9259,20 @@ module PutModelPackageGroupPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_model_package_group_policy_input) =
-    let input = Json_serializers.put_model_package_group_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.PutModelPackageGroupPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_model_package_group_policy_input) -> [])
+      ~input_serializer:(fun (request : put_model_package_group_policy_input) ->
+        Json_serializers.put_model_package_group_policy_input_to_yojson request)
+      ~shape_name:"SageMaker.PutModelPackageGroupPolicy" ~service
       ~output_deserializer:Json_deserializers.put_model_package_group_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_model_package_group_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_model_package_group_policy_input) =
-    let input = Json_serializers.put_model_package_group_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.PutModelPackageGroupPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_model_package_group_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module QueryLineage = struct
@@ -8993,17 +9289,19 @@ module QueryLineage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : query_lineage_request) =
-    let input = Json_serializers.query_lineage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.QueryLineage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : query_lineage_request) -> [])
+      ~input_serializer:(fun (request : query_lineage_request) ->
+        Json_serializers.query_lineage_request_to_yojson request)
+      ~shape_name:"SageMaker.QueryLineage" ~service
       ~output_deserializer:Json_deserializers.query_lineage_response_of_yojson ~error_deserializer
 
+  let request context (request : query_lineage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : query_lineage_request) =
-    let input = Json_serializers.query_lineage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.QueryLineage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.query_lineage_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterDevices = struct
@@ -9020,19 +9318,20 @@ module RegisterDevices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_devices_request) =
-    let input = Json_serializers.register_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.RegisterDevices"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_devices_request) -> [])
+      ~input_serializer:(fun (request : register_devices_request) ->
+        Json_serializers.register_devices_request_to_yojson request)
+      ~shape_name:"SageMaker.RegisterDevices" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : register_devices_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_devices_request) =
-    let input = Json_serializers.register_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.RegisterDevices" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RenderUiTemplate = struct
@@ -9049,19 +9348,20 @@ module RenderUiTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : render_ui_template_request) =
-    let input = Json_serializers.render_ui_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.RenderUiTemplate"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : render_ui_template_request) -> [])
+      ~input_serializer:(fun (request : render_ui_template_request) ->
+        Json_serializers.render_ui_template_request_to_yojson request)
+      ~shape_name:"SageMaker.RenderUiTemplate" ~service
       ~output_deserializer:Json_deserializers.render_ui_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : render_ui_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : render_ui_template_request) =
-    let input = Json_serializers.render_ui_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.RenderUiTemplate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.render_ui_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RetryPipelineExecution = struct
@@ -9084,19 +9384,20 @@ module RetryPipelineExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : retry_pipeline_execution_request) =
-    let input = Json_serializers.retry_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.RetryPipelineExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : retry_pipeline_execution_request) -> [])
+      ~input_serializer:(fun (request : retry_pipeline_execution_request) ->
+        Json_serializers.retry_pipeline_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.RetryPipelineExecution" ~service
       ~output_deserializer:Json_deserializers.retry_pipeline_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : retry_pipeline_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : retry_pipeline_execution_request) =
-    let input = Json_serializers.retry_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.RetryPipelineExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.retry_pipeline_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Search = struct
@@ -9107,17 +9408,19 @@ module Search = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : search_request) -> [])
+      ~input_serializer:(fun (request : search_request) ->
+        Json_serializers.search_request_to_yojson request)
+      ~shape_name:"SageMaker.Search" ~service
+      ~output_deserializer:Json_deserializers.search_response_of_yojson ~error_deserializer
+
   let request context (request : search_request) =
-    let input = Json_serializers.search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.Search" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.search_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : search_request) =
-    let input = Json_serializers.search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.Search" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.search_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SearchTrainingPlanOfferings = struct
@@ -9134,19 +9437,20 @@ module SearchTrainingPlanOfferings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : search_training_plan_offerings_request) =
-    let input = Json_serializers.search_training_plan_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.SearchTrainingPlanOfferings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : search_training_plan_offerings_request) -> [])
+      ~input_serializer:(fun (request : search_training_plan_offerings_request) ->
+        Json_serializers.search_training_plan_offerings_request_to_yojson request)
+      ~shape_name:"SageMaker.SearchTrainingPlanOfferings" ~service
       ~output_deserializer:Json_deserializers.search_training_plan_offerings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : search_training_plan_offerings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : search_training_plan_offerings_request) =
-    let input = Json_serializers.search_training_plan_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.SearchTrainingPlanOfferings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.search_training_plan_offerings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendPipelineExecutionStepFailure = struct
@@ -9169,21 +9473,21 @@ module SendPipelineExecutionStepFailure = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_pipeline_execution_step_failure_request) =
-    let input = Json_serializers.send_pipeline_execution_step_failure_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.SendPipelineExecutionStepFailure" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_pipeline_execution_step_failure_request) -> [])
+      ~input_serializer:(fun (request : send_pipeline_execution_step_failure_request) ->
+        Json_serializers.send_pipeline_execution_step_failure_request_to_yojson request)
+      ~shape_name:"SageMaker.SendPipelineExecutionStepFailure" ~service
       ~output_deserializer:
         Json_deserializers.send_pipeline_execution_step_failure_response_of_yojson
       ~error_deserializer
 
+  let request context (request : send_pipeline_execution_step_failure_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_pipeline_execution_step_failure_request) =
-    let input = Json_serializers.send_pipeline_execution_step_failure_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.SendPipelineExecutionStepFailure" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.send_pipeline_execution_step_failure_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendPipelineExecutionStepSuccess = struct
@@ -9206,21 +9510,21 @@ module SendPipelineExecutionStepSuccess = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_pipeline_execution_step_success_request) =
-    let input = Json_serializers.send_pipeline_execution_step_success_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.SendPipelineExecutionStepSuccess" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_pipeline_execution_step_success_request) -> [])
+      ~input_serializer:(fun (request : send_pipeline_execution_step_success_request) ->
+        Json_serializers.send_pipeline_execution_step_success_request_to_yojson request)
+      ~shape_name:"SageMaker.SendPipelineExecutionStepSuccess" ~service
       ~output_deserializer:
         Json_deserializers.send_pipeline_execution_step_success_response_of_yojson
       ~error_deserializer
 
+  let request context (request : send_pipeline_execution_step_success_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_pipeline_execution_step_success_request) =
-    let input = Json_serializers.send_pipeline_execution_step_success_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.SendPipelineExecutionStepSuccess" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.send_pipeline_execution_step_success_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartClusterHealthCheck = struct
@@ -9237,19 +9541,20 @@ module StartClusterHealthCheck = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_cluster_health_check_request) =
-    let input = Json_serializers.start_cluster_health_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartClusterHealthCheck" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_cluster_health_check_request) -> [])
+      ~input_serializer:(fun (request : start_cluster_health_check_request) ->
+        Json_serializers.start_cluster_health_check_request_to_yojson request)
+      ~shape_name:"SageMaker.StartClusterHealthCheck" ~service
       ~output_deserializer:Json_deserializers.start_cluster_health_check_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_cluster_health_check_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_cluster_health_check_request) =
-    let input = Json_serializers.start_cluster_health_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartClusterHealthCheck" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_cluster_health_check_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartEdgeDeploymentStage = struct
@@ -9260,19 +9565,20 @@ module StartEdgeDeploymentStage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_edge_deployment_stage_request) =
-    let input = Json_serializers.start_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartEdgeDeploymentStage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_edge_deployment_stage_request) -> [])
+      ~input_serializer:(fun (request : start_edge_deployment_stage_request) ->
+        Json_serializers.start_edge_deployment_stage_request_to_yojson request)
+      ~shape_name:"SageMaker.StartEdgeDeploymentStage" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : start_edge_deployment_stage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_edge_deployment_stage_request) =
-    let input = Json_serializers.start_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartEdgeDeploymentStage" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartInferenceExperiment = struct
@@ -9292,19 +9598,20 @@ module StartInferenceExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_inference_experiment_request) =
-    let input = Json_serializers.start_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartInferenceExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_inference_experiment_request) -> [])
+      ~input_serializer:(fun (request : start_inference_experiment_request) ->
+        Json_serializers.start_inference_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.StartInferenceExperiment" ~service
       ~output_deserializer:Json_deserializers.start_inference_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_inference_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_inference_experiment_request) =
-    let input = Json_serializers.start_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartInferenceExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_inference_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartMlflowTrackingServer = struct
@@ -9324,19 +9631,20 @@ module StartMlflowTrackingServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_mlflow_tracking_server_request) =
-    let input = Json_serializers.start_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartMlflowTrackingServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_mlflow_tracking_server_request) -> [])
+      ~input_serializer:(fun (request : start_mlflow_tracking_server_request) ->
+        Json_serializers.start_mlflow_tracking_server_request_to_yojson request)
+      ~shape_name:"SageMaker.StartMlflowTrackingServer" ~service
       ~output_deserializer:Json_deserializers.start_mlflow_tracking_server_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_mlflow_tracking_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_mlflow_tracking_server_request) =
-    let input = Json_serializers.start_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartMlflowTrackingServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_mlflow_tracking_server_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartMonitoringSchedule = struct
@@ -9353,19 +9661,20 @@ module StartMonitoringSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_monitoring_schedule_request) =
-    let input = Json_serializers.start_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartMonitoringSchedule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_monitoring_schedule_request) -> [])
+      ~input_serializer:(fun (request : start_monitoring_schedule_request) ->
+        Json_serializers.start_monitoring_schedule_request_to_yojson request)
+      ~shape_name:"SageMaker.StartMonitoringSchedule" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : start_monitoring_schedule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_monitoring_schedule_request) =
-    let input = Json_serializers.start_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartMonitoringSchedule" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartNotebookInstance = struct
@@ -9382,19 +9691,20 @@ module StartNotebookInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_notebook_instance_input) =
-    let input = Json_serializers.start_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartNotebookInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_notebook_instance_input) -> [])
+      ~input_serializer:(fun (request : start_notebook_instance_input) ->
+        Json_serializers.start_notebook_instance_input_to_yojson request)
+      ~shape_name:"SageMaker.StartNotebookInstance" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : start_notebook_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_notebook_instance_input) =
-    let input = Json_serializers.start_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartNotebookInstance" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartPipelineExecution = struct
@@ -9417,19 +9727,20 @@ module StartPipelineExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_pipeline_execution_request) =
-    let input = Json_serializers.start_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartPipelineExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_pipeline_execution_request) -> [])
+      ~input_serializer:(fun (request : start_pipeline_execution_request) ->
+        Json_serializers.start_pipeline_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.StartPipelineExecution" ~service
       ~output_deserializer:Json_deserializers.start_pipeline_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_pipeline_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_pipeline_execution_request) =
-    let input = Json_serializers.start_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartPipelineExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_pipeline_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSession = struct
@@ -9449,17 +9760,19 @@ module StartSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_session_request) =
-    let input = Json_serializers.start_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.StartSession"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_session_request) -> [])
+      ~input_serializer:(fun (request : start_session_request) ->
+        Json_serializers.start_session_request_to_yojson request)
+      ~shape_name:"SageMaker.StartSession" ~service
       ~output_deserializer:Json_deserializers.start_session_response_of_yojson ~error_deserializer
 
+  let request context (request : start_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_session_request) =
-    let input = Json_serializers.start_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StartSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_session_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAIBenchmarkJob = struct
@@ -9476,19 +9789,20 @@ module StopAIBenchmarkJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_ai_benchmark_job_request) =
-    let input = Json_serializers.stop_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopAIBenchmarkJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_ai_benchmark_job_request) -> [])
+      ~input_serializer:(fun (request : stop_ai_benchmark_job_request) ->
+        Json_serializers.stop_ai_benchmark_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopAIBenchmarkJob" ~service
       ~output_deserializer:Json_deserializers.stop_ai_benchmark_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_ai_benchmark_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_ai_benchmark_job_request) =
-    let input = Json_serializers.stop_ai_benchmark_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopAIBenchmarkJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_ai_benchmark_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAIRecommendationJob = struct
@@ -9505,19 +9819,20 @@ module StopAIRecommendationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_ai_recommendation_job_request) =
-    let input = Json_serializers.stop_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopAIRecommendationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_ai_recommendation_job_request) -> [])
+      ~input_serializer:(fun (request : stop_ai_recommendation_job_request) ->
+        Json_serializers.stop_ai_recommendation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopAIRecommendationJob" ~service
       ~output_deserializer:Json_deserializers.stop_ai_recommendation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_ai_recommendation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_ai_recommendation_job_request) =
-    let input = Json_serializers.stop_ai_recommendation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopAIRecommendationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_ai_recommendation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAutoMLJob = struct
@@ -9534,19 +9849,20 @@ module StopAutoMLJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_auto_ml_job_request) =
-    let input = Json_serializers.stop_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.StopAutoMLJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_auto_ml_job_request) -> [])
+      ~input_serializer:(fun (request : stop_auto_ml_job_request) ->
+        Json_serializers.stop_auto_ml_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopAutoMLJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_auto_ml_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_auto_ml_job_request) =
-    let input = Json_serializers.stop_auto_ml_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopAutoMLJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopCompilationJob = struct
@@ -9563,19 +9879,20 @@ module StopCompilationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_compilation_job_request) =
-    let input = Json_serializers.stop_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopCompilationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_compilation_job_request) -> [])
+      ~input_serializer:(fun (request : stop_compilation_job_request) ->
+        Json_serializers.stop_compilation_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopCompilationJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_compilation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_compilation_job_request) =
-    let input = Json_serializers.stop_compilation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopCompilationJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopEdgeDeploymentStage = struct
@@ -9586,19 +9903,20 @@ module StopEdgeDeploymentStage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_edge_deployment_stage_request) =
-    let input = Json_serializers.stop_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopEdgeDeploymentStage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_edge_deployment_stage_request) -> [])
+      ~input_serializer:(fun (request : stop_edge_deployment_stage_request) ->
+        Json_serializers.stop_edge_deployment_stage_request_to_yojson request)
+      ~shape_name:"SageMaker.StopEdgeDeploymentStage" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_edge_deployment_stage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_edge_deployment_stage_request) =
-    let input = Json_serializers.stop_edge_deployment_stage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopEdgeDeploymentStage" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopEdgePackagingJob = struct
@@ -9609,19 +9927,20 @@ module StopEdgePackagingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_edge_packaging_job_request) =
-    let input = Json_serializers.stop_edge_packaging_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopEdgePackagingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_edge_packaging_job_request) -> [])
+      ~input_serializer:(fun (request : stop_edge_packaging_job_request) ->
+        Json_serializers.stop_edge_packaging_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopEdgePackagingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_edge_packaging_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_edge_packaging_job_request) =
-    let input = Json_serializers.stop_edge_packaging_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopEdgePackagingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopHyperParameterTuningJob = struct
@@ -9638,19 +9957,20 @@ module StopHyperParameterTuningJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.stop_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopHyperParameterTuningJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_hyper_parameter_tuning_job_request) -> [])
+      ~input_serializer:(fun (request : stop_hyper_parameter_tuning_job_request) ->
+        Json_serializers.stop_hyper_parameter_tuning_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopHyperParameterTuningJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_hyper_parameter_tuning_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_hyper_parameter_tuning_job_request) =
-    let input = Json_serializers.stop_hyper_parameter_tuning_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopHyperParameterTuningJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopInferenceExperiment = struct
@@ -9670,19 +9990,20 @@ module StopInferenceExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_inference_experiment_request) =
-    let input = Json_serializers.stop_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopInferenceExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_inference_experiment_request) -> [])
+      ~input_serializer:(fun (request : stop_inference_experiment_request) ->
+        Json_serializers.stop_inference_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.StopInferenceExperiment" ~service
       ~output_deserializer:Json_deserializers.stop_inference_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_inference_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_inference_experiment_request) =
-    let input = Json_serializers.stop_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopInferenceExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_inference_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopInferenceRecommendationsJob = struct
@@ -9699,19 +10020,20 @@ module StopInferenceRecommendationsJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_inference_recommendations_job_request) =
-    let input = Json_serializers.stop_inference_recommendations_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopInferenceRecommendationsJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_inference_recommendations_job_request) -> [])
+      ~input_serializer:(fun (request : stop_inference_recommendations_job_request) ->
+        Json_serializers.stop_inference_recommendations_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopInferenceRecommendationsJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_inference_recommendations_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_inference_recommendations_job_request) =
-    let input = Json_serializers.stop_inference_recommendations_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopInferenceRecommendationsJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopJob = struct
@@ -9728,17 +10050,19 @@ module StopJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_job_request) -> [])
+      ~input_serializer:(fun (request : stop_job_request) ->
+        Json_serializers.stop_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopJob" ~service
+      ~output_deserializer:Json_deserializers.stop_job_response_of_yojson ~error_deserializer
+
   let request context (request : stop_job_request) =
-    let input = Json_serializers.stop_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.StopJob" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : stop_job_request) =
-    let input = Json_serializers.stop_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopLabelingJob = struct
@@ -9755,19 +10079,20 @@ module StopLabelingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_labeling_job_request) =
-    let input = Json_serializers.stop_labeling_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.StopLabelingJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_labeling_job_request) -> [])
+      ~input_serializer:(fun (request : stop_labeling_job_request) ->
+        Json_serializers.stop_labeling_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopLabelingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_labeling_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_labeling_job_request) =
-    let input = Json_serializers.stop_labeling_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopLabelingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopMlflowTrackingServer = struct
@@ -9787,19 +10112,20 @@ module StopMlflowTrackingServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_mlflow_tracking_server_request) =
-    let input = Json_serializers.stop_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopMlflowTrackingServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_mlflow_tracking_server_request) -> [])
+      ~input_serializer:(fun (request : stop_mlflow_tracking_server_request) ->
+        Json_serializers.stop_mlflow_tracking_server_request_to_yojson request)
+      ~shape_name:"SageMaker.StopMlflowTrackingServer" ~service
       ~output_deserializer:Json_deserializers.stop_mlflow_tracking_server_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_mlflow_tracking_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_mlflow_tracking_server_request) =
-    let input = Json_serializers.stop_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopMlflowTrackingServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_mlflow_tracking_server_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopMonitoringSchedule = struct
@@ -9816,19 +10142,20 @@ module StopMonitoringSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_monitoring_schedule_request) =
-    let input = Json_serializers.stop_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopMonitoringSchedule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_monitoring_schedule_request) -> [])
+      ~input_serializer:(fun (request : stop_monitoring_schedule_request) ->
+        Json_serializers.stop_monitoring_schedule_request_to_yojson request)
+      ~shape_name:"SageMaker.StopMonitoringSchedule" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_monitoring_schedule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_monitoring_schedule_request) =
-    let input = Json_serializers.stop_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopMonitoringSchedule" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopNotebookInstance = struct
@@ -9839,19 +10166,20 @@ module StopNotebookInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_notebook_instance_input) =
-    let input = Json_serializers.stop_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopNotebookInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_notebook_instance_input) -> [])
+      ~input_serializer:(fun (request : stop_notebook_instance_input) ->
+        Json_serializers.stop_notebook_instance_input_to_yojson request)
+      ~shape_name:"SageMaker.StopNotebookInstance" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_notebook_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_notebook_instance_input) =
-    let input = Json_serializers.stop_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopNotebookInstance" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopOptimizationJob = struct
@@ -9868,19 +10196,20 @@ module StopOptimizationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_optimization_job_request) =
-    let input = Json_serializers.stop_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopOptimizationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_optimization_job_request) -> [])
+      ~input_serializer:(fun (request : stop_optimization_job_request) ->
+        Json_serializers.stop_optimization_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopOptimizationJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_optimization_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_optimization_job_request) =
-    let input = Json_serializers.stop_optimization_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopOptimizationJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopPipelineExecution = struct
@@ -9900,19 +10229,20 @@ module StopPipelineExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_pipeline_execution_request) =
-    let input = Json_serializers.stop_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopPipelineExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_pipeline_execution_request) -> [])
+      ~input_serializer:(fun (request : stop_pipeline_execution_request) ->
+        Json_serializers.stop_pipeline_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.StopPipelineExecution" ~service
       ~output_deserializer:Json_deserializers.stop_pipeline_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_pipeline_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_pipeline_execution_request) =
-    let input = Json_serializers.stop_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopPipelineExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_pipeline_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopProcessingJob = struct
@@ -9929,19 +10259,20 @@ module StopProcessingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_processing_job_request) =
-    let input = Json_serializers.stop_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopProcessingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_processing_job_request) -> [])
+      ~input_serializer:(fun (request : stop_processing_job_request) ->
+        Json_serializers.stop_processing_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopProcessingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_processing_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_processing_job_request) =
-    let input = Json_serializers.stop_processing_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopProcessingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopTrainingJob = struct
@@ -9958,19 +10289,20 @@ module StopTrainingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_training_job_request) =
-    let input = Json_serializers.stop_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.StopTrainingJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_training_job_request) -> [])
+      ~input_serializer:(fun (request : stop_training_job_request) ->
+        Json_serializers.stop_training_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopTrainingJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_training_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_training_job_request) =
-    let input = Json_serializers.stop_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopTrainingJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopTransformJob = struct
@@ -9987,19 +10319,20 @@ module StopTransformJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_transform_job_request) =
-    let input = Json_serializers.stop_transform_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.StopTransformJob"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_transform_job_request) -> [])
+      ~input_serializer:(fun (request : stop_transform_job_request) ->
+        Json_serializers.stop_transform_job_request_to_yojson request)
+      ~shape_name:"SageMaker.StopTransformJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_transform_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_transform_job_request) =
-    let input = Json_serializers.stop_transform_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.StopTransformJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAction = struct
@@ -10019,17 +10352,19 @@ module UpdateAction = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_action_request) =
-    let input = Json_serializers.update_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateAction"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_action_request) -> [])
+      ~input_serializer:(fun (request : update_action_request) ->
+        Json_serializers.update_action_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateAction" ~service
       ~output_deserializer:Json_deserializers.update_action_response_of_yojson ~error_deserializer
 
+  let request context (request : update_action_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_action_request) =
-    let input = Json_serializers.update_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateAction" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_action_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAppImageConfig = struct
@@ -10046,19 +10381,20 @@ module UpdateAppImageConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_app_image_config_request) =
-    let input = Json_serializers.update_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateAppImageConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_app_image_config_request) -> [])
+      ~input_serializer:(fun (request : update_app_image_config_request) ->
+        Json_serializers.update_app_image_config_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateAppImageConfig" ~service
       ~output_deserializer:Json_deserializers.update_app_image_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_app_image_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_app_image_config_request) =
-    let input = Json_serializers.update_app_image_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateAppImageConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_app_image_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateArtifact = struct
@@ -10078,17 +10414,19 @@ module UpdateArtifact = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_artifact_request) =
-    let input = Json_serializers.update_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateArtifact"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_artifact_request) -> [])
+      ~input_serializer:(fun (request : update_artifact_request) ->
+        Json_serializers.update_artifact_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateArtifact" ~service
       ~output_deserializer:Json_deserializers.update_artifact_response_of_yojson ~error_deserializer
 
+  let request context (request : update_artifact_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_artifact_request) =
-    let input = Json_serializers.update_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateArtifact" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_artifact_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCluster = struct
@@ -10111,17 +10449,19 @@ module UpdateCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cluster_request) =
-    let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cluster_request) -> [])
+      ~input_serializer:(fun (request : update_cluster_request) ->
+        Json_serializers.update_cluster_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateCluster" ~service
       ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
 
+  let request context (request : update_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cluster_request) =
-    let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateClusterSchedulerConfig = struct
@@ -10144,19 +10484,20 @@ module UpdateClusterSchedulerConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cluster_scheduler_config_request) =
-    let input = Json_serializers.update_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateClusterSchedulerConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cluster_scheduler_config_request) -> [])
+      ~input_serializer:(fun (request : update_cluster_scheduler_config_request) ->
+        Json_serializers.update_cluster_scheduler_config_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateClusterSchedulerConfig" ~service
       ~output_deserializer:Json_deserializers.update_cluster_scheduler_config_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_cluster_scheduler_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cluster_scheduler_config_request) =
-    let input = Json_serializers.update_cluster_scheduler_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateClusterSchedulerConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cluster_scheduler_config_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateClusterSoftware = struct
@@ -10176,19 +10517,20 @@ module UpdateClusterSoftware = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cluster_software_request) =
-    let input = Json_serializers.update_cluster_software_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateClusterSoftware" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cluster_software_request) -> [])
+      ~input_serializer:(fun (request : update_cluster_software_request) ->
+        Json_serializers.update_cluster_software_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateClusterSoftware" ~service
       ~output_deserializer:Json_deserializers.update_cluster_software_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_cluster_software_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cluster_software_request) =
-    let input = Json_serializers.update_cluster_software_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateClusterSoftware" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cluster_software_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCodeRepository = struct
@@ -10205,19 +10547,20 @@ module UpdateCodeRepository = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_code_repository_input) =
-    let input = Json_serializers.update_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateCodeRepository" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_code_repository_input) -> [])
+      ~input_serializer:(fun (request : update_code_repository_input) ->
+        Json_serializers.update_code_repository_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateCodeRepository" ~service
       ~output_deserializer:Json_deserializers.update_code_repository_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_code_repository_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_code_repository_input) =
-    let input = Json_serializers.update_code_repository_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateCodeRepository" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_code_repository_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateComputeQuota = struct
@@ -10240,19 +10583,20 @@ module UpdateComputeQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_compute_quota_request) =
-    let input = Json_serializers.update_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateComputeQuota" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_compute_quota_request) -> [])
+      ~input_serializer:(fun (request : update_compute_quota_request) ->
+        Json_serializers.update_compute_quota_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateComputeQuota" ~service
       ~output_deserializer:Json_deserializers.update_compute_quota_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_compute_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_compute_quota_request) =
-    let input = Json_serializers.update_compute_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateComputeQuota" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_compute_quota_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateContext = struct
@@ -10272,17 +10616,19 @@ module UpdateContext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_context_request) =
-    let input = Json_serializers.update_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateContext"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_context_request) -> [])
+      ~input_serializer:(fun (request : update_context_request) ->
+        Json_serializers.update_context_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateContext" ~service
       ~output_deserializer:Json_deserializers.update_context_response_of_yojson ~error_deserializer
 
+  let request context (request : update_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_context_request) =
-    let input = Json_serializers.update_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateContext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_context_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDeviceFleet = struct
@@ -10299,19 +10645,20 @@ module UpdateDeviceFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_device_fleet_request) =
-    let input = Json_serializers.update_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateDeviceFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_device_fleet_request) -> [])
+      ~input_serializer:(fun (request : update_device_fleet_request) ->
+        Json_serializers.update_device_fleet_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateDeviceFleet" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_device_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_device_fleet_request) =
-    let input = Json_serializers.update_device_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateDeviceFleet" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDevices = struct
@@ -10322,19 +10669,20 @@ module UpdateDevices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_devices_request) =
-    let input = Json_serializers.update_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateDevices"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_devices_request) -> [])
+      ~input_serializer:(fun (request : update_devices_request) ->
+        Json_serializers.update_devices_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateDevices" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_devices_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_devices_request) =
-    let input = Json_serializers.update_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateDevices" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDomain = struct
@@ -10357,17 +10705,19 @@ module UpdateDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_domain_request) =
-    let input = Json_serializers.update_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateDomain"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_domain_request) -> [])
+      ~input_serializer:(fun (request : update_domain_request) ->
+        Json_serializers.update_domain_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateDomain" ~service
       ~output_deserializer:Json_deserializers.update_domain_response_of_yojson ~error_deserializer
 
+  let request context (request : update_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_domain_request) =
-    let input = Json_serializers.update_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_domain_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEndpoint = struct
@@ -10384,17 +10734,19 @@ module UpdateEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_endpoint_input) =
-    let input = Json_serializers.update_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateEndpoint"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_endpoint_input) -> [])
+      ~input_serializer:(fun (request : update_endpoint_input) ->
+        Json_serializers.update_endpoint_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateEndpoint" ~service
       ~output_deserializer:Json_deserializers.update_endpoint_output_of_yojson ~error_deserializer
 
+  let request context (request : update_endpoint_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_endpoint_input) =
-    let input = Json_serializers.update_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_endpoint_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEndpointWeightsAndCapacities = struct
@@ -10411,21 +10763,21 @@ module UpdateEndpointWeightsAndCapacities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_endpoint_weights_and_capacities_input) =
-    let input = Json_serializers.update_endpoint_weights_and_capacities_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateEndpointWeightsAndCapacities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_endpoint_weights_and_capacities_input) -> [])
+      ~input_serializer:(fun (request : update_endpoint_weights_and_capacities_input) ->
+        Json_serializers.update_endpoint_weights_and_capacities_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateEndpointWeightsAndCapacities" ~service
       ~output_deserializer:
         Json_deserializers.update_endpoint_weights_and_capacities_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_endpoint_weights_and_capacities_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_endpoint_weights_and_capacities_input) =
-    let input = Json_serializers.update_endpoint_weights_and_capacities_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateEndpointWeightsAndCapacities" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_endpoint_weights_and_capacities_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateExperiment = struct
@@ -10445,19 +10797,20 @@ module UpdateExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_experiment_request) =
-    let input = Json_serializers.update_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateExperiment"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_experiment_request) -> [])
+      ~input_serializer:(fun (request : update_experiment_request) ->
+        Json_serializers.update_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateExperiment" ~service
       ~output_deserializer:Json_deserializers.update_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_experiment_request) =
-    let input = Json_serializers.update_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFeatureGroup = struct
@@ -10477,19 +10830,20 @@ module UpdateFeatureGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_feature_group_request) =
-    let input = Json_serializers.update_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateFeatureGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_feature_group_request) -> [])
+      ~input_serializer:(fun (request : update_feature_group_request) ->
+        Json_serializers.update_feature_group_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateFeatureGroup" ~service
       ~output_deserializer:Json_deserializers.update_feature_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_feature_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_feature_group_request) =
-    let input = Json_serializers.update_feature_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateFeatureGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_feature_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFeatureMetadata = struct
@@ -10506,19 +10860,20 @@ module UpdateFeatureMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_feature_metadata_request) =
-    let input = Json_serializers.update_feature_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateFeatureMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_feature_metadata_request) -> [])
+      ~input_serializer:(fun (request : update_feature_metadata_request) ->
+        Json_serializers.update_feature_metadata_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateFeatureMetadata" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_feature_metadata_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_feature_metadata_request) =
-    let input = Json_serializers.update_feature_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateFeatureMetadata" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHub = struct
@@ -10535,17 +10890,19 @@ module UpdateHub = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hub_request) -> [])
+      ~input_serializer:(fun (request : update_hub_request) ->
+        Json_serializers.update_hub_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateHub" ~service
+      ~output_deserializer:Json_deserializers.update_hub_response_of_yojson ~error_deserializer
+
   let request context (request : update_hub_request) =
-    let input = Json_serializers.update_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateHub"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.update_hub_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : update_hub_request) =
-    let input = Json_serializers.update_hub_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateHub" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hub_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHubContent = struct
@@ -10565,19 +10922,20 @@ module UpdateHubContent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_hub_content_request) =
-    let input = Json_serializers.update_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateHubContent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hub_content_request) -> [])
+      ~input_serializer:(fun (request : update_hub_content_request) ->
+        Json_serializers.update_hub_content_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateHubContent" ~service
       ~output_deserializer:Json_deserializers.update_hub_content_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_hub_content_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_hub_content_request) =
-    let input = Json_serializers.update_hub_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateHubContent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hub_content_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHubContentReference = struct
@@ -10597,19 +10955,20 @@ module UpdateHubContentReference = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_hub_content_reference_request) =
-    let input = Json_serializers.update_hub_content_reference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateHubContentReference" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hub_content_reference_request) -> [])
+      ~input_serializer:(fun (request : update_hub_content_reference_request) ->
+        Json_serializers.update_hub_content_reference_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateHubContentReference" ~service
       ~output_deserializer:Json_deserializers.update_hub_content_reference_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_hub_content_reference_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_hub_content_reference_request) =
-    let input = Json_serializers.update_hub_content_reference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateHubContentReference" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hub_content_reference_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateImage = struct
@@ -10629,17 +10988,19 @@ module UpdateImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_image_request) =
-    let input = Json_serializers.update_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateImage"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_image_request) -> [])
+      ~input_serializer:(fun (request : update_image_request) ->
+        Json_serializers.update_image_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateImage" ~service
       ~output_deserializer:Json_deserializers.update_image_response_of_yojson ~error_deserializer
 
+  let request context (request : update_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_image_request) =
-    let input = Json_serializers.update_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_image_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateImageVersion = struct
@@ -10659,19 +11020,20 @@ module UpdateImageVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_image_version_request) =
-    let input = Json_serializers.update_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateImageVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_image_version_request) -> [])
+      ~input_serializer:(fun (request : update_image_version_request) ->
+        Json_serializers.update_image_version_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateImageVersion" ~service
       ~output_deserializer:Json_deserializers.update_image_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_image_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_image_version_request) =
-    let input = Json_serializers.update_image_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateImageVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_image_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInferenceComponent = struct
@@ -10688,19 +11050,20 @@ module UpdateInferenceComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_inference_component_input) =
-    let input = Json_serializers.update_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateInferenceComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_inference_component_input) -> [])
+      ~input_serializer:(fun (request : update_inference_component_input) ->
+        Json_serializers.update_inference_component_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateInferenceComponent" ~service
       ~output_deserializer:Json_deserializers.update_inference_component_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_inference_component_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_inference_component_input) =
-    let input = Json_serializers.update_inference_component_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateInferenceComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_inference_component_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInferenceComponentRuntimeConfig = struct
@@ -10717,25 +11080,21 @@ module UpdateInferenceComponentRuntimeConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_inference_component_runtime_config_input) =
-    let input =
-      Json_serializers.update_inference_component_runtime_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateInferenceComponentRuntimeConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_inference_component_runtime_config_input) -> [])
+      ~input_serializer:(fun (request : update_inference_component_runtime_config_input) ->
+        Json_serializers.update_inference_component_runtime_config_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateInferenceComponentRuntimeConfig" ~service
       ~output_deserializer:
         Json_deserializers.update_inference_component_runtime_config_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_inference_component_runtime_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_inference_component_runtime_config_input) =
-    let input =
-      Json_serializers.update_inference_component_runtime_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateInferenceComponentRuntimeConfig" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_inference_component_runtime_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInferenceExperiment = struct
@@ -10755,19 +11114,20 @@ module UpdateInferenceExperiment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_inference_experiment_request) =
-    let input = Json_serializers.update_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateInferenceExperiment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_inference_experiment_request) -> [])
+      ~input_serializer:(fun (request : update_inference_experiment_request) ->
+        Json_serializers.update_inference_experiment_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateInferenceExperiment" ~service
       ~output_deserializer:Json_deserializers.update_inference_experiment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_inference_experiment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_inference_experiment_request) =
-    let input = Json_serializers.update_inference_experiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateInferenceExperiment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_inference_experiment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateMlflowApp = struct
@@ -10787,19 +11147,20 @@ module UpdateMlflowApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_mlflow_app_request) =
-    let input = Json_serializers.update_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateMlflowApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_mlflow_app_request) -> [])
+      ~input_serializer:(fun (request : update_mlflow_app_request) ->
+        Json_serializers.update_mlflow_app_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateMlflowApp" ~service
       ~output_deserializer:Json_deserializers.update_mlflow_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_mlflow_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_mlflow_app_request) =
-    let input = Json_serializers.update_mlflow_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMlflowApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_mlflow_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateMlflowTrackingServer = struct
@@ -10822,19 +11183,20 @@ module UpdateMlflowTrackingServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_mlflow_tracking_server_request) =
-    let input = Json_serializers.update_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMlflowTrackingServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_mlflow_tracking_server_request) -> [])
+      ~input_serializer:(fun (request : update_mlflow_tracking_server_request) ->
+        Json_serializers.update_mlflow_tracking_server_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateMlflowTrackingServer" ~service
       ~output_deserializer:Json_deserializers.update_mlflow_tracking_server_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_mlflow_tracking_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_mlflow_tracking_server_request) =
-    let input = Json_serializers.update_mlflow_tracking_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMlflowTrackingServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_mlflow_tracking_server_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateModelCard = struct
@@ -10857,19 +11219,20 @@ module UpdateModelCard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_model_card_request) =
-    let input = Json_serializers.update_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateModelCard"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_model_card_request) -> [])
+      ~input_serializer:(fun (request : update_model_card_request) ->
+        Json_serializers.update_model_card_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateModelCard" ~service
       ~output_deserializer:Json_deserializers.update_model_card_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_model_card_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_model_card_request) =
-    let input = Json_serializers.update_model_card_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateModelCard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_model_card_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateModelPackage = struct
@@ -10886,19 +11249,20 @@ module UpdateModelPackage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_model_package_input) =
-    let input = Json_serializers.update_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateModelPackage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_model_package_input) -> [])
+      ~input_serializer:(fun (request : update_model_package_input) ->
+        Json_serializers.update_model_package_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateModelPackage" ~service
       ~output_deserializer:Json_deserializers.update_model_package_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_model_package_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_model_package_input) =
-    let input = Json_serializers.update_model_package_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateModelPackage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_model_package_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateMonitoringAlert = struct
@@ -10918,19 +11282,20 @@ module UpdateMonitoringAlert = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_monitoring_alert_request) =
-    let input = Json_serializers.update_monitoring_alert_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMonitoringAlert" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_monitoring_alert_request) -> [])
+      ~input_serializer:(fun (request : update_monitoring_alert_request) ->
+        Json_serializers.update_monitoring_alert_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateMonitoringAlert" ~service
       ~output_deserializer:Json_deserializers.update_monitoring_alert_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_monitoring_alert_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_monitoring_alert_request) =
-    let input = Json_serializers.update_monitoring_alert_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMonitoringAlert" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_monitoring_alert_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateMonitoringSchedule = struct
@@ -10950,19 +11315,20 @@ module UpdateMonitoringSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_monitoring_schedule_request) =
-    let input = Json_serializers.update_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMonitoringSchedule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_monitoring_schedule_request) -> [])
+      ~input_serializer:(fun (request : update_monitoring_schedule_request) ->
+        Json_serializers.update_monitoring_schedule_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateMonitoringSchedule" ~service
       ~output_deserializer:Json_deserializers.update_monitoring_schedule_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_monitoring_schedule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_monitoring_schedule_request) =
-    let input = Json_serializers.update_monitoring_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateMonitoringSchedule" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_monitoring_schedule_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNotebookInstance = struct
@@ -10979,19 +11345,20 @@ module UpdateNotebookInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_notebook_instance_input) =
-    let input = Json_serializers.update_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateNotebookInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_notebook_instance_input) -> [])
+      ~input_serializer:(fun (request : update_notebook_instance_input) ->
+        Json_serializers.update_notebook_instance_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateNotebookInstance" ~service
       ~output_deserializer:Json_deserializers.update_notebook_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_notebook_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_notebook_instance_input) =
-    let input = Json_serializers.update_notebook_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateNotebookInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_notebook_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNotebookInstanceLifecycleConfig = struct
@@ -11008,25 +11375,21 @@ module UpdateNotebookInstanceLifecycleConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.update_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateNotebookInstanceLifecycleConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_notebook_instance_lifecycle_config_input) -> [])
+      ~input_serializer:(fun (request : update_notebook_instance_lifecycle_config_input) ->
+        Json_serializers.update_notebook_instance_lifecycle_config_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateNotebookInstanceLifecycleConfig" ~service
       ~output_deserializer:
         Json_deserializers.update_notebook_instance_lifecycle_config_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_notebook_instance_lifecycle_config_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_notebook_instance_lifecycle_config_input) =
-    let input =
-      Json_serializers.update_notebook_instance_lifecycle_config_input_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateNotebookInstanceLifecycleConfig" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_notebook_instance_lifecycle_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePartnerApp = struct
@@ -11046,19 +11409,20 @@ module UpdatePartnerApp = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_partner_app_request) =
-    let input = Json_serializers.update_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdatePartnerApp"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_partner_app_request) -> [])
+      ~input_serializer:(fun (request : update_partner_app_request) ->
+        Json_serializers.update_partner_app_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdatePartnerApp" ~service
       ~output_deserializer:Json_deserializers.update_partner_app_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_partner_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_partner_app_request) =
-    let input = Json_serializers.update_partner_app_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdatePartnerApp" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_partner_app_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePipeline = struct
@@ -11078,17 +11442,19 @@ module UpdatePipeline = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_pipeline_request) =
-    let input = Json_serializers.update_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdatePipeline"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_pipeline_request) -> [])
+      ~input_serializer:(fun (request : update_pipeline_request) ->
+        Json_serializers.update_pipeline_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdatePipeline" ~service
       ~output_deserializer:Json_deserializers.update_pipeline_response_of_yojson ~error_deserializer
 
+  let request context (request : update_pipeline_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_pipeline_request) =
-    let input = Json_serializers.update_pipeline_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdatePipeline" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_pipeline_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePipelineExecution = struct
@@ -11108,19 +11474,20 @@ module UpdatePipelineExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_pipeline_execution_request) =
-    let input = Json_serializers.update_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdatePipelineExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_pipeline_execution_request) -> [])
+      ~input_serializer:(fun (request : update_pipeline_execution_request) ->
+        Json_serializers.update_pipeline_execution_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdatePipelineExecution" ~service
       ~output_deserializer:Json_deserializers.update_pipeline_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_pipeline_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_pipeline_execution_request) =
-    let input = Json_serializers.update_pipeline_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdatePipelineExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_pipeline_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePipelineVersion = struct
@@ -11140,19 +11507,20 @@ module UpdatePipelineVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_pipeline_version_request) =
-    let input = Json_serializers.update_pipeline_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdatePipelineVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_pipeline_version_request) -> [])
+      ~input_serializer:(fun (request : update_pipeline_version_request) ->
+        Json_serializers.update_pipeline_version_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdatePipelineVersion" ~service
       ~output_deserializer:Json_deserializers.update_pipeline_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_pipeline_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_pipeline_version_request) =
-    let input = Json_serializers.update_pipeline_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdatePipelineVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_pipeline_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProject = struct
@@ -11169,17 +11537,19 @@ module UpdateProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_project_input) =
-    let input = Json_serializers.update_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateProject"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_project_input) -> [])
+      ~input_serializer:(fun (request : update_project_input) ->
+        Json_serializers.update_project_input_to_yojson request)
+      ~shape_name:"SageMaker.UpdateProject" ~service
       ~output_deserializer:Json_deserializers.update_project_output_of_yojson ~error_deserializer
 
+  let request context (request : update_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_project_input) =
-    let input = Json_serializers.update_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_project_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSpace = struct
@@ -11202,17 +11572,19 @@ module UpdateSpace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_space_request) =
-    let input = Json_serializers.update_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateSpace"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_space_request) -> [])
+      ~input_serializer:(fun (request : update_space_request) ->
+        Json_serializers.update_space_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateSpace" ~service
       ~output_deserializer:Json_deserializers.update_space_response_of_yojson ~error_deserializer
 
+  let request context (request : update_space_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_space_request) =
-    let input = Json_serializers.update_space_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateSpace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_space_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTrainingJob = struct
@@ -11232,19 +11604,20 @@ module UpdateTrainingJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_training_job_request) =
-    let input = Json_serializers.update_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateTrainingJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_training_job_request) -> [])
+      ~input_serializer:(fun (request : update_training_job_request) ->
+        Json_serializers.update_training_job_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateTrainingJob" ~service
       ~output_deserializer:Json_deserializers.update_training_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_training_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_training_job_request) =
-    let input = Json_serializers.update_training_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateTrainingJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_training_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTrial = struct
@@ -11264,17 +11637,19 @@ module UpdateTrial = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_trial_request) =
-    let input = Json_serializers.update_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateTrial"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_trial_request) -> [])
+      ~input_serializer:(fun (request : update_trial_request) ->
+        Json_serializers.update_trial_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateTrial" ~service
       ~output_deserializer:Json_deserializers.update_trial_response_of_yojson ~error_deserializer
 
+  let request context (request : update_trial_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_trial_request) =
-    let input = Json_serializers.update_trial_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateTrial" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_trial_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTrialComponent = struct
@@ -11294,19 +11669,20 @@ module UpdateTrialComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_trial_component_request) =
-    let input = Json_serializers.update_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateTrialComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_trial_component_request) -> [])
+      ~input_serializer:(fun (request : update_trial_component_request) ->
+        Json_serializers.update_trial_component_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateTrialComponent" ~service
       ~output_deserializer:Json_deserializers.update_trial_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_trial_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_trial_component_request) =
-    let input = Json_serializers.update_trial_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateTrialComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_trial_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateUserProfile = struct
@@ -11329,19 +11705,20 @@ module UpdateUserProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_user_profile_request) =
-    let input = Json_serializers.update_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateUserProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_user_profile_request) -> [])
+      ~input_serializer:(fun (request : update_user_profile_request) ->
+        Json_serializers.update_user_profile_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateUserProfile" ~service
       ~output_deserializer:Json_deserializers.update_user_profile_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_user_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_user_profile_request) =
-    let input = Json_serializers.update_user_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateUserProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_user_profile_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateWorkforce = struct
@@ -11358,19 +11735,20 @@ module UpdateWorkforce = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_workforce_request) =
-    let input = Json_serializers.update_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateWorkforce"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_workforce_request) -> [])
+      ~input_serializer:(fun (request : update_workforce_request) ->
+        Json_serializers.update_workforce_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateWorkforce" ~service
       ~output_deserializer:Json_deserializers.update_workforce_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_workforce_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_workforce_request) =
-    let input = Json_serializers.update_workforce_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateWorkforce" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_workforce_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateWorkteam = struct
@@ -11387,15 +11765,17 @@ module UpdateWorkteam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_workteam_request) =
-    let input = Json_serializers.update_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SageMaker.UpdateWorkteam"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_workteam_request) -> [])
+      ~input_serializer:(fun (request : update_workteam_request) ->
+        Json_serializers.update_workteam_request_to_yojson request)
+      ~shape_name:"SageMaker.UpdateWorkteam" ~service
       ~output_deserializer:Json_deserializers.update_workteam_response_of_yojson ~error_deserializer
 
+  let request context (request : update_workteam_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_workteam_request) =
-    let input = Json_serializers.update_workteam_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SageMaker.UpdateWorkteam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_workteam_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

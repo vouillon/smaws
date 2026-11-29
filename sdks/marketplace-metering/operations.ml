@@ -55,17 +55,19 @@ module BatchMeterUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_meter_usage_request) =
-    let input = Json_serializers.batch_meter_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.BatchMeterUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_meter_usage_request) -> [])
+      ~input_serializer:(fun (request : batch_meter_usage_request) ->
+        Json_serializers.batch_meter_usage_request_to_yojson request)
+      ~shape_name:"AWSMPMeteringService.BatchMeterUsage" ~service
       ~output_deserializer:Json_deserializers.batch_meter_usage_result_of_yojson ~error_deserializer
 
+  let request context (request : batch_meter_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_meter_usage_request) =
-    let input = Json_serializers.batch_meter_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.BatchMeterUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_meter_usage_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module MeterUsage = struct
@@ -129,17 +131,19 @@ module MeterUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : meter_usage_request) =
-    let input = Json_serializers.meter_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.MeterUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : meter_usage_request) -> [])
+      ~input_serializer:(fun (request : meter_usage_request) ->
+        Json_serializers.meter_usage_request_to_yojson request)
+      ~shape_name:"AWSMPMeteringService.MeterUsage" ~service
       ~output_deserializer:Json_deserializers.meter_usage_result_of_yojson ~error_deserializer
 
+  let request context (request : meter_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : meter_usage_request) =
-    let input = Json_serializers.meter_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.MeterUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.meter_usage_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterUsage = struct
@@ -187,17 +191,19 @@ module RegisterUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_usage_request) =
-    let input = Json_serializers.register_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.RegisterUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_usage_request) -> [])
+      ~input_serializer:(fun (request : register_usage_request) ->
+        Json_serializers.register_usage_request_to_yojson request)
+      ~shape_name:"AWSMPMeteringService.RegisterUsage" ~service
       ~output_deserializer:Json_deserializers.register_usage_result_of_yojson ~error_deserializer
 
+  let request context (request : register_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_usage_request) =
-    let input = Json_serializers.register_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.RegisterUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_usage_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResolveCustomer = struct
@@ -228,15 +234,17 @@ module ResolveCustomer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : resolve_customer_request) =
-    let input = Json_serializers.resolve_customer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.ResolveCustomer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : resolve_customer_request) -> [])
+      ~input_serializer:(fun (request : resolve_customer_request) ->
+        Json_serializers.resolve_customer_request_to_yojson request)
+      ~shape_name:"AWSMPMeteringService.ResolveCustomer" ~service
       ~output_deserializer:Json_deserializers.resolve_customer_result_of_yojson ~error_deserializer
 
+  let request context (request : resolve_customer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : resolve_customer_request) =
-    let input = Json_serializers.resolve_customer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPMeteringService.ResolveCustomer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.resolve_customer_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

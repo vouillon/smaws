@@ -567,6 +567,15 @@ module AcceptQualificationRequest : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( accept_qualification_request_request,
+      accept_qualification_request_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_qualification_request_request ->
@@ -599,6 +608,15 @@ module ApproveAssignment : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( approve_assignment_request,
+      approve_assignment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -641,6 +659,15 @@ module AssociateQualificationWithWorker : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( associate_qualification_with_worker_request,
+      associate_qualification_with_worker_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_qualification_with_worker_request ->
@@ -680,6 +707,15 @@ module CreateAdditionalAssignmentsForHIT : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( create_additional_assignments_for_hit_request,
+      create_additional_assignments_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_additional_assignments_for_hit_request ->
@@ -717,6 +753,15 @@ module CreateHIT : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( create_hit_request,
+      create_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -761,6 +806,15 @@ module CreateHITType : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( create_hit_type_request,
+      create_hit_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_hit_type_request ->
@@ -792,6 +846,15 @@ module CreateHITWithHITType : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( create_hit_with_hit_type_request,
+      create_hit_with_hit_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -831,6 +894,15 @@ module CreateQualificationType : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( create_qualification_type_request,
+      create_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_qualification_type_request ->
@@ -862,6 +934,15 @@ module CreateWorkerBlock : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( create_worker_block_request,
+      create_worker_block_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_worker_block_request ->
@@ -892,6 +973,15 @@ module DeleteHIT : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( delete_hit_request,
+      delete_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -933,6 +1023,15 @@ module DeleteQualificationType : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( delete_qualification_type_request,
+      delete_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_qualification_type_request ->
@@ -971,6 +1070,15 @@ module DeleteWorkerBlock : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( delete_worker_block_request,
+      delete_worker_block_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_worker_block_request ->
@@ -1004,6 +1112,15 @@ module DisassociateQualificationFromWorker : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( disassociate_qualification_from_worker_request,
+      disassociate_qualification_from_worker_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_qualification_from_worker_request ->
@@ -1035,6 +1152,15 @@ module GetAccountBalance : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( get_account_balance_request,
+      get_account_balance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1069,6 +1195,15 @@ module GetAssignment : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( get_assignment_request,
+      get_assignment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_assignment_request ->
@@ -1097,6 +1232,15 @@ module GetFileUploadURL : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( get_file_upload_url_request,
+      get_file_upload_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1135,6 +1279,15 @@ module GetHIT : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( get_hit_request,
+      get_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_hit_request ->
@@ -1162,6 +1315,15 @@ module GetQualificationScore : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( get_qualification_score_request,
+      get_qualification_score_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1197,6 +1359,15 @@ module GetQualificationType : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( get_qualification_type_request,
+      get_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_qualification_type_request ->
@@ -1226,6 +1397,15 @@ module ListAssignmentsForHIT : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( list_assignments_for_hit_request,
+      list_assignments_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1268,6 +1448,15 @@ module ListBonusPayments : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( list_bonus_payments_request,
+      list_bonus_payments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bonus_payments_request ->
@@ -1297,6 +1486,15 @@ module ListHITs : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( list_hi_ts_request,
+      list_hi_ts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1328,6 +1526,15 @@ module ListHITsForQualificationType : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( list_hi_ts_for_qualification_type_request,
+      list_hi_ts_for_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1361,6 +1568,15 @@ module ListQualificationRequests : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( list_qualification_requests_request,
+      list_qualification_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_qualification_requests_request ->
@@ -1392,6 +1608,15 @@ module ListQualificationTypes : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( list_qualification_types_request,
+      list_qualification_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_qualification_types_request ->
@@ -1422,6 +1647,15 @@ module ListReviewableHITs : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( list_reviewable_hi_ts_request,
+      list_reviewable_hi_ts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_reviewable_hi_ts_request ->
@@ -1451,6 +1685,15 @@ module ListReviewPolicyResultsForHIT : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( list_review_policy_results_for_hit_request,
+      list_review_policy_results_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1485,6 +1728,15 @@ module ListWorkerBlocks : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( list_worker_blocks_request,
+      list_worker_blocks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_worker_blocks_request ->
@@ -1515,6 +1767,15 @@ module ListWorkersWithQualificationType : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( list_workers_with_qualification_type_request,
+      list_workers_with_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workers_with_qualification_type_request ->
@@ -1544,6 +1805,15 @@ module NotifyWorkers : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( notify_workers_request,
+      notify_workers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1576,6 +1846,15 @@ module RejectAssignment : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( reject_assignment_request,
+      reject_assignment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1611,6 +1890,15 @@ module RejectQualificationRequest : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( reject_qualification_request_request,
+      reject_qualification_request_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_qualification_request_request ->
@@ -1642,6 +1930,15 @@ module SendBonus : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( send_bonus_request,
+      send_bonus_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1678,6 +1975,15 @@ module SendTestEventNotification : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( send_test_event_notification_request,
+      send_test_event_notification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_test_event_notification_request ->
@@ -1711,6 +2017,15 @@ module UpdateExpirationForHIT : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( update_expiration_for_hit_request,
+      update_expiration_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_expiration_for_hit_request ->
@@ -1740,6 +2055,15 @@ module UpdateHITReviewStatus : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( update_hit_review_status_request,
+      update_hit_review_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1772,6 +2096,15 @@ module UpdateHITTypeOfHIT : sig
     | `ServiceFault of service_fault ] ->
     string
 
+  val operation :
+    ( update_hit_type_of_hit_request,
+      update_hit_type_of_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_hit_type_of_hit_request ->
@@ -1803,6 +2136,15 @@ module UpdateNotificationSettings : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( update_notification_settings_request,
+      update_notification_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1841,6 +2183,15 @@ module UpdateQualificationType : sig
     | `RequestError of request_error
     | `ServiceFault of service_fault ] ->
     string
+
+  val operation :
+    ( update_qualification_type_request,
+      update_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

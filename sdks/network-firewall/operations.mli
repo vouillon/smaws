@@ -9,6 +9,17 @@ module AcceptNetworkFirewallTransitGatewayAttachment : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( accept_network_firewall_transit_gateway_attachment_request,
+      accept_network_firewall_transit_gateway_attachment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_network_firewall_transit_gateway_attachment_request ->
@@ -55,6 +66,20 @@ module AssociateAvailabilityZones : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( associate_availability_zones_request,
+      associate_availability_zones_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -104,6 +129,19 @@ module AssociateFirewallPolicy : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( associate_firewall_policy_request,
+      associate_firewall_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_firewall_policy_request ->
@@ -148,6 +186,20 @@ module AssociateSubnets : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( associate_subnets_request,
+      associate_subnets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -195,6 +247,17 @@ module AttachRuleGroupsToProxyConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( attach_rule_groups_to_proxy_configuration_request,
+      attach_rule_groups_to_proxy_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_rule_groups_to_proxy_configuration_request ->
@@ -233,6 +296,18 @@ module CreateContainerAssociation : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( create_container_association_request,
+      create_container_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -279,6 +354,19 @@ module CreateFirewall : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( create_firewall_request,
+      create_firewall_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -336,6 +424,18 @@ module CreateFirewallPolicy : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( create_firewall_policy_request,
+      create_firewall_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_firewall_policy_request ->
@@ -377,6 +477,19 @@ module CreateProxy : sig
     | `ThrottlingException of throttling_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( create_proxy_request,
+      create_proxy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -422,6 +535,18 @@ module CreateProxyConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( create_proxy_configuration_request,
+      create_proxy_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_proxy_configuration_request ->
@@ -466,6 +591,17 @@ module CreateProxyRuleGroup : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( create_proxy_rule_group_request,
+      create_proxy_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_proxy_rule_group_request ->
@@ -508,6 +644,16 @@ module CreateProxyRules : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( create_proxy_rules_request,
+      create_proxy_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_proxy_rules_request ->
@@ -544,6 +690,18 @@ module CreateRuleGroup : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( create_rule_group_request,
+      create_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -586,6 +744,18 @@ module CreateTLSInspectionConfiguration : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( create_tls_inspection_configuration_request,
+      create_tls_inspection_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -645,6 +815,20 @@ module CreateVpcEndpointAssociation : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( create_vpc_endpoint_association_request,
+      create_vpc_endpoint_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InsufficientCapacityException of insufficient_capacity_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vpc_endpoint_association_request ->
@@ -691,6 +875,18 @@ module DeleteContainerAssociation : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( delete_container_association_request,
+      delete_container_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_association_request ->
@@ -731,6 +927,19 @@ module DeleteFirewall : sig
     | `ThrottlingException of throttling_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_firewall_request,
+      delete_firewall_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -783,6 +992,19 @@ module DeleteFirewallPolicy : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( delete_firewall_policy_request,
+      delete_firewall_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_firewall_policy_request ->
@@ -820,6 +1042,17 @@ module DeleteNetworkFirewallTransitGatewayAttachment : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( delete_network_firewall_transit_gateway_attachment_request,
+      delete_network_firewall_transit_gateway_attachment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -862,6 +1095,18 @@ module DeleteProxy : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( delete_proxy_request,
+      delete_proxy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_proxy_request ->
@@ -900,6 +1145,17 @@ module DeleteProxyConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( delete_proxy_configuration_request,
+      delete_proxy_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_proxy_configuration_request ->
@@ -934,6 +1190,17 @@ module DeleteProxyRuleGroup : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( delete_proxy_rule_group_request,
+      delete_proxy_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_proxy_rule_group_request ->
@@ -967,6 +1234,17 @@ module DeleteProxyRules : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( delete_proxy_rules_request,
+      delete_proxy_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1005,6 +1283,18 @@ module DeleteResourcePolicy : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( delete_resource_policy_request,
+      delete_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidResourcePolicyException of invalid_resource_policy_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
@@ -1042,6 +1332,19 @@ module DeleteRuleGroup : sig
     | `ThrottlingException of throttling_exception
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
+
+  val operation :
+    ( delete_rule_group_request,
+      delete_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1082,6 +1385,18 @@ module DeleteTLSInspectionConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( delete_tls_inspection_configuration_request,
+      delete_tls_inspection_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_tls_inspection_configuration_request ->
@@ -1118,6 +1433,18 @@ module DeleteVpcEndpointAssociation : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( delete_vpc_endpoint_association_request,
+      delete_vpc_endpoint_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1163,6 +1490,17 @@ module DescribeContainerAssociation : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_container_association_request,
+      describe_container_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_container_association_request ->
@@ -1197,6 +1535,17 @@ module DescribeFirewall : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_firewall_request,
+      describe_firewall_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_firewall_request ->
@@ -1230,6 +1579,17 @@ module DescribeFirewallMetadata : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_firewall_metadata_request,
+      describe_firewall_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1267,6 +1627,17 @@ module DescribeFirewallPolicy : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_firewall_policy_request,
+      describe_firewall_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_firewall_policy_request ->
@@ -1300,6 +1671,17 @@ module DescribeFlowOperation : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_flow_operation_request,
+      describe_flow_operation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1335,6 +1717,17 @@ module DescribeLoggingConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_logging_configuration_request,
+      describe_logging_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_logging_configuration_request ->
@@ -1368,6 +1761,17 @@ module DescribeProxy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_proxy_request,
+      describe_proxy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1403,6 +1807,17 @@ module DescribeProxyConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_proxy_configuration_request,
+      describe_proxy_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_proxy_configuration_request ->
@@ -1436,6 +1851,17 @@ module DescribeProxyRule : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_proxy_rule_request,
+      describe_proxy_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1473,6 +1899,17 @@ module DescribeProxyRuleGroup : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_proxy_rule_group_request,
+      describe_proxy_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_proxy_rule_group_request ->
@@ -1506,6 +1943,17 @@ module DescribeResourcePolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_resource_policy_request,
+      describe_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1542,6 +1990,17 @@ module DescribeRuleGroup : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_rule_group_request,
+      describe_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_rule_group_request ->
@@ -1575,6 +2034,17 @@ module DescribeRuleGroupMetadata : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_rule_group_metadata_request,
+      describe_rule_group_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1612,6 +2082,17 @@ module DescribeRuleGroupSummary : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_rule_group_summary_request,
+      describe_rule_group_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1654,6 +2135,17 @@ module DescribeTLSInspectionConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_tls_inspection_configuration_request,
+      describe_tls_inspection_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tls_inspection_configuration_request ->
@@ -1688,6 +2180,17 @@ module DescribeVpcEndpointAssociation : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_vpc_endpoint_association_request,
+      describe_vpc_endpoint_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_vpc_endpoint_association_request ->
@@ -1721,6 +2224,17 @@ module DetachRuleGroupsFromProxyConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( detach_rule_groups_from_proxy_configuration_request,
+      detach_rule_groups_from_proxy_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1761,6 +2275,19 @@ module DisassociateAvailabilityZones : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( disassociate_availability_zones_request,
+      disassociate_availability_zones_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1809,6 +2336,19 @@ module DisassociateSubnets : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( disassociate_subnets_request,
+      disassociate_subnets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_subnets_request ->
@@ -1850,6 +2390,17 @@ module GetAnalysisReportResults : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( get_analysis_report_results_request,
+      get_analysis_report_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_analysis_report_results_request ->
@@ -1886,6 +2437,17 @@ module ListAnalysisReports : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_analysis_reports_request,
+      list_analysis_reports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_analysis_reports_request ->
@@ -1918,6 +2480,16 @@ module ListContainerAssociations : sig
     | `InvalidRequestException of invalid_request_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_container_associations_request,
+      list_container_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1952,6 +2524,16 @@ module ListFirewallPolicies : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_firewall_policies_request,
+      list_firewall_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_firewall_policies_request ->
@@ -1985,6 +2567,16 @@ module ListFirewalls : sig
     | `InvalidRequestException of invalid_request_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_firewalls_request,
+      list_firewalls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2021,6 +2613,17 @@ module ListFlowOperationResults : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_flow_operation_results_request,
+      list_flow_operation_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2061,6 +2664,17 @@ module ListFlowOperations : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_flow_operations_request,
+      list_flow_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2103,6 +2717,16 @@ module ListProxies : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_proxies_request,
+      list_proxies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_proxies_request ->
@@ -2136,6 +2760,17 @@ module ListProxyConfigurations : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_proxy_configurations_request,
+      list_proxy_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2174,6 +2809,17 @@ module ListProxyRuleGroups : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_proxy_rule_groups_request,
+      list_proxy_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_proxy_rule_groups_request ->
@@ -2210,6 +2856,16 @@ module ListRuleGroups : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_rule_groups_request,
+      list_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_rule_groups_request ->
@@ -2243,6 +2899,17 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2283,6 +2950,16 @@ module ListTLSInspectionConfigurations : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( list_tls_inspection_configurations_request,
+      list_tls_inspection_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tls_inspection_configurations_request ->
@@ -2316,6 +2993,16 @@ module ListVpcEndpointAssociations : sig
     | `InvalidRequestException of invalid_request_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( list_vpc_endpoint_associations_request,
+      list_vpc_endpoint_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2353,6 +3040,18 @@ module PutResourcePolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( put_resource_policy_request,
+      put_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidResourcePolicyException of invalid_resource_policy_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2413,6 +3112,17 @@ module RejectNetworkFirewallTransitGatewayAttachment : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( reject_network_firewall_transit_gateway_attachment_request,
+      reject_network_firewall_transit_gateway_attachment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_network_firewall_transit_gateway_attachment_request ->
@@ -2456,6 +3166,17 @@ module StartAnalysisReport : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( start_analysis_report_request,
+      start_analysis_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_analysis_report_request ->
@@ -2492,6 +3213,17 @@ module StartFlowCapture : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( start_flow_capture_request,
+      start_flow_capture_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2538,6 +3270,17 @@ module StartFlowFlush : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( start_flow_flush_request,
+      start_flow_flush_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_flow_flush_request ->
@@ -2578,6 +3321,17 @@ module TagResource : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -2617,6 +3371,17 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2660,6 +3425,19 @@ module UpdateAvailabilityZoneChangeProtection : sig
     | `ResourceOwnerCheckException of resource_owner_check_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_availability_zone_change_protection_request,
+      update_availability_zone_change_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceOwnerCheckException of resource_owner_check_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2708,6 +3486,18 @@ module UpdateContainerAssociation : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_container_association_request,
+      update_container_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_container_association_request ->
@@ -2747,6 +3537,18 @@ module UpdateFirewallAnalysisSettings : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_firewall_analysis_settings_request,
+      update_firewall_analysis_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_firewall_analysis_settings_request ->
@@ -2784,6 +3586,19 @@ module UpdateFirewallDeleteProtection : sig
     | `ResourceOwnerCheckException of resource_owner_check_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_firewall_delete_protection_request,
+      update_firewall_delete_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceOwnerCheckException of resource_owner_check_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2828,6 +3643,18 @@ module UpdateFirewallDescription : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_firewall_description_request,
+      update_firewall_description_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_firewall_description_request ->
@@ -2868,6 +3695,19 @@ module UpdateFirewallEncryptionConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_firewall_encryption_configuration_request,
+      update_firewall_encryption_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceOwnerCheckException of resource_owner_check_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_firewall_encryption_configuration_request ->
@@ -2907,6 +3747,18 @@ module UpdateFirewallPolicy : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_firewall_policy_request,
+      update_firewall_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_firewall_policy_request ->
@@ -2944,6 +3796,19 @@ module UpdateFirewallPolicyChangeProtection : sig
     | `ResourceOwnerCheckException of resource_owner_check_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_firewall_policy_change_protection_request,
+      update_firewall_policy_change_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceOwnerCheckException of resource_owner_check_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2987,6 +3852,19 @@ module UpdateLoggingConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_logging_configuration_request,
+      update_logging_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `LogDestinationPermissionException of log_destination_permission_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3046,6 +3924,18 @@ module UpdateProxy : sig
     | `UnsupportedOperationException of unsupported_operation_exception ] ->
     string
 
+  val operation :
+    ( update_proxy_request,
+      update_proxy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_proxy_request ->
@@ -3082,6 +3972,17 @@ module UpdateProxyConfiguration : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_proxy_configuration_request,
+      update_proxy_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_proxy_configuration_request ->
@@ -3115,6 +4016,17 @@ module UpdateProxyRule : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_proxy_rule_request,
+      update_proxy_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3150,6 +4062,17 @@ module UpdateProxyRuleGroupPriorities : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_proxy_rule_group_priorities_request,
+      update_proxy_rule_group_priorities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_proxy_rule_group_priorities_request ->
@@ -3183,6 +4106,17 @@ module UpdateProxyRulePriorities : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_proxy_rule_priorities_request,
+      update_proxy_rule_priorities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3218,6 +4152,18 @@ module UpdateRuleGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_rule_group_request,
+      update_rule_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3263,6 +4209,19 @@ module UpdateSubnetChangeProtection : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( update_subnet_change_protection_request,
+      update_subnet_change_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceOwnerCheckException of resource_owner_check_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_subnet_change_protection_request ->
@@ -3301,6 +4260,18 @@ module UpdateTLSInspectionConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( update_tls_inspection_configuration_request,
+      update_tls_inspection_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

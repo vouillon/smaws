@@ -11,6 +11,19 @@ module ContinueServiceDeployment : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( continue_service_deployment_request,
+      continue_service_deployment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceDeploymentNotFoundException of service_deployment_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     continue_service_deployment_request ->
@@ -61,6 +74,17 @@ module DeleteAccountSetting : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( delete_account_setting_request,
+      delete_account_setting_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_account_setting_request ->
@@ -95,6 +119,17 @@ module DeregisterTaskDefinition : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( deregister_task_definition_request,
+      deregister_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -148,6 +183,17 @@ module DescribeTaskDefinition : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( describe_task_definition_request,
+      describe_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_task_definition_request ->
@@ -187,6 +233,17 @@ module DiscoverPollEndpoint : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( discover_poll_endpoint_request,
+      discover_poll_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     discover_poll_endpoint_request ->
@@ -224,6 +281,17 @@ module ListAccountSettings : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_account_settings_request,
+      list_account_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_account_settings_request ->
@@ -258,6 +326,18 @@ module ListServicesByNamespace : sig
     | `NamespaceNotFoundException of namespace_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( list_services_by_namespace_request,
+      list_services_by_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -302,6 +382,18 @@ module ListTagsForResource : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -337,6 +429,17 @@ module ListTaskDefinitionFamilies : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( list_task_definition_families_request,
+      list_task_definition_families_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -378,6 +481,17 @@ module PutAccountSetting : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( put_account_setting_request,
+      put_account_setting_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_account_setting_request ->
@@ -417,6 +531,17 @@ module PutAccountSettingDefault : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( put_account_setting_default_request,
+      put_account_setting_default_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_account_setting_default_request ->
@@ -455,6 +580,20 @@ module TagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -502,6 +641,19 @@ module UntagResource : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -545,6 +697,21 @@ module CreateCapacityProvider : sig
     | `UnsupportedFeatureException of unsupported_feature_exception
     | `UpdateInProgressException of update_in_progress_exception ] ->
     string
+
+  val operation :
+    ( create_capacity_provider_request,
+      create_capacity_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception
+      | `UpdateInProgressException of update_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -594,6 +761,20 @@ module DeleteCapacityProvider : sig
     | `UnsupportedFeatureException of unsupported_feature_exception
     | `UpdateInProgressException of update_in_progress_exception ] ->
     string
+
+  val operation :
+    ( delete_capacity_provider_request,
+      delete_capacity_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception
+      | `UpdateInProgressException of update_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -653,6 +834,19 @@ module DescribeCapacityProviders : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_capacity_providers_request,
+      describe_capacity_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_capacity_providers_request ->
@@ -692,6 +886,19 @@ module UpdateCapacityProvider : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( update_capacity_provider_request,
+      update_capacity_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -736,6 +943,18 @@ module CreateCluster : sig
     | `NamespaceNotFoundException of namespace_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( create_cluster_request,
+      create_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -790,6 +1009,24 @@ module DeleteCluster : sig
     | `ServerException of server_exception
     | `UpdateInProgressException of update_in_progress_exception ] ->
     string
+
+  val operation :
+    ( delete_cluster_request,
+      delete_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterContainsCapacityProviderException of cluster_contains_capacity_provider_exception
+      | `ClusterContainsContainerInstancesException of
+        cluster_contains_container_instances_exception
+      | `ClusterContainsServicesException of cluster_contains_services_exception
+      | `ClusterContainsTasksException of cluster_contains_tasks_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UpdateInProgressException of update_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -850,6 +1087,18 @@ module DeregisterContainerInstance : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( deregister_container_instance_request,
+      deregister_container_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_container_instance_request ->
@@ -897,6 +1146,17 @@ module DescribeClusters : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( describe_clusters_request,
+      describe_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_clusters_request ->
@@ -936,6 +1196,19 @@ module ExecuteCommand : sig
     | `ServerException of server_exception
     | `TargetNotConnectedException of target_not_connected_exception ] ->
     string
+
+  val operation :
+    ( execute_command_request,
+      execute_command_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `TargetNotConnectedException of target_not_connected_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -984,6 +1257,18 @@ module ListAttributes : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_attributes_request,
+      list_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_attributes_request ->
@@ -1026,6 +1311,17 @@ module ListClusters : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_clusters_request,
+      list_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_clusters_request ->
@@ -1060,6 +1356,18 @@ module ListContainerInstances : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( list_container_instances_request,
+      list_container_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1104,6 +1412,20 @@ module PutClusterCapacityProviders : sig
     | `ServerException of server_exception
     | `UpdateInProgressException of update_in_progress_exception ] ->
     string
+
+  val operation :
+    ( put_cluster_capacity_providers_request,
+      put_cluster_capacity_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ServerException of server_exception
+      | `UpdateInProgressException of update_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1163,6 +1485,18 @@ module SubmitAttachmentStateChanges : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( submit_attachment_state_changes_request,
+      submit_attachment_state_changes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     submit_attachment_state_changes_request ->
@@ -1203,6 +1537,18 @@ module SubmitContainerStateChange : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( submit_container_state_change_request,
+      submit_container_state_change_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     submit_container_state_change_request ->
@@ -1242,6 +1588,18 @@ module SubmitTaskStateChange : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( submit_task_state_change_request,
+      submit_task_state_change_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1284,6 +1642,19 @@ module UpdateCluster : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( update_cluster_request,
+      update_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_cluster_request ->
@@ -1323,6 +1694,19 @@ module UpdateClusterSettings : sig
     | `ServerException of server_exception
     | `UpdateInProgressException of update_in_progress_exception ] ->
     string
+
+  val operation :
+    ( update_cluster_settings_request,
+      update_cluster_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UpdateInProgressException of update_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1366,6 +1750,19 @@ module DeleteAttributes : sig
     | `TargetNotFoundException of target_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_attributes_request,
+      delete_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `TargetNotFoundException of target_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_attributes_request ->
@@ -1404,6 +1801,18 @@ module DescribeContainerInstances : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( describe_container_instances_request,
+      describe_container_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1444,6 +1853,19 @@ module ListTasks : sig
     | `ServerException of server_exception
     | `ServiceNotFoundException of service_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_tasks_request,
+      list_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1489,6 +1911,20 @@ module PutAttributes : sig
     | `ServerException of server_exception
     | `TargetNotFoundException of target_not_found_exception ] ->
     string
+
+  val operation :
+    ( put_attributes_request,
+      put_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AttributeLimitExceededException of attribute_limit_exceeded_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `TargetNotFoundException of target_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1538,6 +1974,18 @@ module RegisterContainerInstance : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( register_container_instance_request,
+      register_container_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_container_instance_request ->
@@ -1581,6 +2029,21 @@ module UpdateContainerAgent : sig
     | `ServerException of server_exception
     | `UpdateInProgressException of update_in_progress_exception ] ->
     string
+
+  val operation :
+    ( update_container_agent_request,
+      update_container_agent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `MissingVersionException of missing_version_exception
+      | `NoUpdateAvailableException of no_update_available_exception
+      | `ServerException of server_exception
+      | `UpdateInProgressException of update_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1642,6 +2105,18 @@ module UpdateContainerInstancesState : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( update_container_instances_state_request,
+      update_container_instances_state_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1721,6 +2196,19 @@ module DescribeDaemonDeployments : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_daemon_deployments_request,
+      describe_daemon_deployments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_daemon_deployments_request ->
@@ -1767,6 +2255,20 @@ module CreateDaemon : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( create_daemon_request,
+      create_daemon_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1822,6 +2324,21 @@ module DeleteDaemon : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( delete_daemon_request,
+      delete_daemon_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `DaemonNotActiveException of daemon_not_active_exception
+      | `DaemonNotFoundException of daemon_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_daemon_request ->
@@ -1872,6 +2389,20 @@ module DescribeDaemon : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_daemon_request,
+      describe_daemon_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `DaemonNotFoundException of daemon_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_daemon_request ->
@@ -1914,6 +2445,19 @@ module ListDaemonDeployments : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( list_daemon_deployments_request,
+      list_daemon_deployments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_daemon_deployments_request ->
@@ -1955,6 +2499,19 @@ module ListDaemons : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( list_daemons_request,
+      list_daemons_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1999,6 +2556,22 @@ module UpdateDaemon : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( update_daemon_request,
+      update_daemon_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `DaemonNotActiveException of daemon_not_active_exception
+      | `DaemonNotFoundException of daemon_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2058,6 +2631,19 @@ module DescribeDaemonRevisions : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_daemon_revisions_request,
+      describe_daemon_revisions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_daemon_revisions_request ->
@@ -2102,6 +2688,17 @@ module DeleteDaemonTaskDefinition : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( delete_daemon_task_definition_request,
+      delete_daemon_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_daemon_task_definition_request ->
@@ -2140,6 +2737,17 @@ module DescribeDaemonTaskDefinition : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( describe_daemon_task_definition_request,
+      describe_daemon_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_daemon_task_definition_request ->
@@ -2176,6 +2784,17 @@ module ListDaemonTaskDefinitions : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( list_daemon_task_definitions_request,
+      list_daemon_task_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2214,6 +2833,18 @@ module RegisterDaemonTaskDefinition : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( register_daemon_task_definition_request,
+      register_daemon_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2269,6 +2900,20 @@ module DescribeServiceDeployments : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_service_deployments_request,
+      describe_service_deployments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_deployments_request ->
@@ -2320,6 +2965,22 @@ module CreateExpressGatewayService : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( create_express_gateway_service_request,
+      create_express_gateway_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PlatformTaskDefinitionIncompatibilityException of
+        platform_task_definition_incompatibility_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2379,6 +3040,23 @@ module CreateService : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( create_service_request,
+      create_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `PlatformTaskDefinitionIncompatibilityException of
+        platform_task_definition_incompatibility_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2554,6 +3232,21 @@ module DeleteExpressGatewayService : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( delete_express_gateway_service_request,
+      delete_express_gateway_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_express_gateway_service_request ->
@@ -2605,6 +3298,19 @@ module DeleteService : sig
     | `ServerException of server_exception
     | `ServiceNotFoundException of service_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_service_request,
+      delete_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2667,6 +3373,20 @@ module DescribeExpressGatewayService : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_express_gateway_service_request,
+      describe_express_gateway_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_express_gateway_service_request ->
@@ -2715,6 +3435,18 @@ module DescribeServices : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( describe_services_request,
+      describe_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
@@ -2753,6 +3485,20 @@ module ListServiceDeployments : sig
     | `ServiceNotFoundException of service_not_found_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( list_service_deployments_request,
+      list_service_deployments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2802,6 +3548,18 @@ module ListServices : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_services_request,
+      list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_services_request ->
@@ -2842,6 +3600,20 @@ module StopServiceDeployment : sig
     | `ServiceDeploymentNotFoundException of service_deployment_not_found_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( stop_service_deployment_request,
+      stop_service_deployment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceDeploymentNotFoundException of service_deployment_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2897,6 +3669,21 @@ module UpdateExpressGatewayService : sig
     | `ServiceNotFoundException of service_not_found_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( update_express_gateway_service_request,
+      update_express_gateway_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2955,6 +3742,25 @@ module UpdateService : sig
     | `ServiceNotFoundException of service_not_found_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( update_service_request,
+      update_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `PlatformTaskDefinitionIncompatibilityException of
+        platform_task_definition_incompatibility_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3106,6 +3912,22 @@ module UpdateServicePrimaryTaskSet : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( update_service_primary_task_set_request,
+      update_service_primary_task_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `TaskSetNotFoundException of task_set_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_service_primary_task_set_request ->
@@ -3160,6 +3982,20 @@ module DescribeServiceRevisions : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_service_revisions_request,
+      describe_service_revisions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_revisions_request ->
@@ -3208,6 +4044,17 @@ module DeleteTaskDefinitions : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( delete_task_definitions_request,
+      delete_task_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3262,6 +4109,17 @@ module ListTaskDefinitions : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_task_definitions_request,
+      list_task_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_task_definitions_request ->
@@ -3299,6 +4157,18 @@ module RegisterTaskDefinition : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( register_task_definition_request,
+      register_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3361,6 +4231,18 @@ module DescribeTasks : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( describe_tasks_request,
+      describe_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tasks_request ->
@@ -3404,6 +4286,20 @@ module GetTaskProtection : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( get_task_protection_request,
+      get_task_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3451,6 +4347,24 @@ module RunTask : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( run_task_request,
+      run_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `BlockedException of blocked_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PlatformTaskDefinitionIncompatibilityException of
+        platform_task_definition_incompatibility_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3547,6 +4461,20 @@ module StartTask : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( start_task_request,
+      start_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_task_request ->
@@ -3601,6 +4529,18 @@ module StopTask : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( stop_task_request,
+      stop_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_task_request ->
@@ -3653,6 +4593,20 @@ module UpdateTaskProtection : sig
     | `ServerException of server_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( update_task_protection_request,
+      update_task_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3733,6 +4687,26 @@ module CreateTaskSet : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( create_task_set_request,
+      create_task_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `PlatformTaskDefinitionIncompatibilityException of
+        platform_task_definition_incompatibility_exception
+      | `PlatformUnknownException of platform_unknown_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_task_set_request ->
@@ -3801,6 +4775,23 @@ module DeleteTaskSet : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( delete_task_set_request,
+      delete_task_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `TaskSetNotFoundException of task_set_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_task_set_request ->
@@ -3855,6 +4846,21 @@ module DescribeTaskSets : sig
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
 
+  val operation :
+    ( describe_task_sets_request,
+      describe_task_sets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_task_sets_request ->
@@ -3906,6 +4912,23 @@ module UpdateTaskSet : sig
     | `TaskSetNotFoundException of task_set_not_found_exception
     | `UnsupportedFeatureException of unsupported_feature_exception ] ->
     string
+
+  val operation :
+    ( update_task_set_request,
+      update_task_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `ServiceNotActiveException of service_not_active_exception
+      | `ServiceNotFoundException of service_not_found_exception
+      | `TaskSetNotFoundException of task_set_not_found_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

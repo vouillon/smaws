@@ -74,17 +74,19 @@ module CreateCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cluster_request) =
-    let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.CreateCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cluster_request) -> [])
+      ~input_serializer:(fun (request : create_cluster_request) ->
+        Json_serializers.create_cluster_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.CreateCluster" ~service
       ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
 
+  let request context (request : create_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cluster_request) =
-    let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.CreateCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateParameterGroup = struct
@@ -123,19 +125,20 @@ module CreateParameterGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_parameter_group_request) =
-    let input = Json_serializers.create_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.CreateParameterGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_parameter_group_request) -> [])
+      ~input_serializer:(fun (request : create_parameter_group_request) ->
+        Json_serializers.create_parameter_group_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.CreateParameterGroup" ~service
       ~output_deserializer:Json_deserializers.create_parameter_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_parameter_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_parameter_group_request) =
-    let input = Json_serializers.create_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.CreateParameterGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_parameter_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSubnetGroup = struct
@@ -170,19 +173,20 @@ module CreateSubnetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_subnet_group_request) =
-    let input = Json_serializers.create_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.CreateSubnetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_subnet_group_request) -> [])
+      ~input_serializer:(fun (request : create_subnet_group_request) ->
+        Json_serializers.create_subnet_group_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.CreateSubnetGroup" ~service
       ~output_deserializer:Json_deserializers.create_subnet_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_subnet_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_subnet_group_request) =
-    let input = Json_serializers.create_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.CreateSubnetGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_subnet_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DecreaseReplicationFactor = struct
@@ -219,19 +223,20 @@ module DecreaseReplicationFactor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : decrease_replication_factor_request) =
-    let input = Json_serializers.decrease_replication_factor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DecreaseReplicationFactor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : decrease_replication_factor_request) -> [])
+      ~input_serializer:(fun (request : decrease_replication_factor_request) ->
+        Json_serializers.decrease_replication_factor_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DecreaseReplicationFactor" ~service
       ~output_deserializer:Json_deserializers.decrease_replication_factor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : decrease_replication_factor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : decrease_replication_factor_request) =
-    let input = Json_serializers.decrease_replication_factor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DecreaseReplicationFactor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.decrease_replication_factor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCluster = struct
@@ -265,17 +270,19 @@ module DeleteCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cluster_request) =
-    let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.DeleteCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cluster_request) -> [])
+      ~input_serializer:(fun (request : delete_cluster_request) ->
+        Json_serializers.delete_cluster_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DeleteCluster" ~service
       ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cluster_request) =
-    let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DeleteCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteParameterGroup = struct
@@ -310,19 +317,20 @@ module DeleteParameterGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_parameter_group_request) =
-    let input = Json_serializers.delete_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DeleteParameterGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_parameter_group_request) -> [])
+      ~input_serializer:(fun (request : delete_parameter_group_request) ->
+        Json_serializers.delete_parameter_group_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DeleteParameterGroup" ~service
       ~output_deserializer:Json_deserializers.delete_parameter_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_parameter_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_parameter_group_request) =
-    let input = Json_serializers.delete_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DeleteParameterGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_parameter_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSubnetGroup = struct
@@ -347,19 +355,20 @@ module DeleteSubnetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_subnet_group_request) =
-    let input = Json_serializers.delete_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DeleteSubnetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_subnet_group_request) -> [])
+      ~input_serializer:(fun (request : delete_subnet_group_request) ->
+        Json_serializers.delete_subnet_group_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DeleteSubnetGroup" ~service
       ~output_deserializer:Json_deserializers.delete_subnet_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_subnet_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_subnet_group_request) =
-    let input = Json_serializers.delete_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DeleteSubnetGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_subnet_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeClusters = struct
@@ -389,19 +398,20 @@ module DescribeClusters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_clusters_request) =
-    let input = Json_serializers.describe_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeClusters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_clusters_request) -> [])
+      ~input_serializer:(fun (request : describe_clusters_request) ->
+        Json_serializers.describe_clusters_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DescribeClusters" ~service
       ~output_deserializer:Json_deserializers.describe_clusters_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_clusters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_clusters_request) =
-    let input = Json_serializers.describe_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeClusters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_clusters_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDefaultParameters = struct
@@ -428,19 +438,20 @@ module DescribeDefaultParameters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_default_parameters_request) =
-    let input = Json_serializers.describe_default_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeDefaultParameters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_default_parameters_request) -> [])
+      ~input_serializer:(fun (request : describe_default_parameters_request) ->
+        Json_serializers.describe_default_parameters_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DescribeDefaultParameters" ~service
       ~output_deserializer:Json_deserializers.describe_default_parameters_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_default_parameters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_default_parameters_request) =
-    let input = Json_serializers.describe_default_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeDefaultParameters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_default_parameters_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEvents = struct
@@ -467,17 +478,19 @@ module DescribeEvents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_events_request) =
-    let input = Json_serializers.describe_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.DescribeEvents"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_events_request) -> [])
+      ~input_serializer:(fun (request : describe_events_request) ->
+        Json_serializers.describe_events_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DescribeEvents" ~service
       ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_events_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_events_request) =
-    let input = Json_serializers.describe_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeEvents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeParameterGroups = struct
@@ -508,19 +521,20 @@ module DescribeParameterGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_parameter_groups_request) =
-    let input = Json_serializers.describe_parameter_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeParameterGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_parameter_groups_request) -> [])
+      ~input_serializer:(fun (request : describe_parameter_groups_request) ->
+        Json_serializers.describe_parameter_groups_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DescribeParameterGroups" ~service
       ~output_deserializer:Json_deserializers.describe_parameter_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_parameter_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_parameter_groups_request) =
-    let input = Json_serializers.describe_parameter_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeParameterGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_parameter_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeParameters = struct
@@ -551,19 +565,20 @@ module DescribeParameters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_parameters_request) =
-    let input = Json_serializers.describe_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeParameters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_parameters_request) -> [])
+      ~input_serializer:(fun (request : describe_parameters_request) ->
+        Json_serializers.describe_parameters_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DescribeParameters" ~service
       ~output_deserializer:Json_deserializers.describe_parameters_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_parameters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_parameters_request) =
-    let input = Json_serializers.describe_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeParameters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_parameters_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSubnetGroups = struct
@@ -585,19 +600,20 @@ module DescribeSubnetGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_subnet_groups_request) =
-    let input = Json_serializers.describe_subnet_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeSubnetGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_subnet_groups_request) -> [])
+      ~input_serializer:(fun (request : describe_subnet_groups_request) ->
+        Json_serializers.describe_subnet_groups_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.DescribeSubnetGroups" ~service
       ~output_deserializer:Json_deserializers.describe_subnet_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_subnet_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_subnet_groups_request) =
-    let input = Json_serializers.describe_subnet_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.DescribeSubnetGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_subnet_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module IncreaseReplicationFactor = struct
@@ -647,19 +663,20 @@ module IncreaseReplicationFactor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : increase_replication_factor_request) =
-    let input = Json_serializers.increase_replication_factor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.IncreaseReplicationFactor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : increase_replication_factor_request) -> [])
+      ~input_serializer:(fun (request : increase_replication_factor_request) ->
+        Json_serializers.increase_replication_factor_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.IncreaseReplicationFactor" ~service
       ~output_deserializer:Json_deserializers.increase_replication_factor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : increase_replication_factor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : increase_replication_factor_request) =
-    let input = Json_serializers.increase_replication_factor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.IncreaseReplicationFactor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.increase_replication_factor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTags = struct
@@ -696,17 +713,19 @@ module ListTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_request) -> [])
+      ~input_serializer:(fun (request : list_tags_request) ->
+        Json_serializers.list_tags_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.ListTags" ~service
+      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
+
   let request context (request : list_tags_request) =
-    let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.ListTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tags_request) =
-    let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.ListTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootNode = struct
@@ -743,17 +762,19 @@ module RebootNode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reboot_node_request) =
-    let input = Json_serializers.reboot_node_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.RebootNode"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_node_request) -> [])
+      ~input_serializer:(fun (request : reboot_node_request) ->
+        Json_serializers.reboot_node_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.RebootNode" ~service
       ~output_deserializer:Json_deserializers.reboot_node_response_of_yojson ~error_deserializer
 
+  let request context (request : reboot_node_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_node_request) =
-    let input = Json_serializers.reboot_node_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.RebootNode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_node_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -794,17 +815,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -844,17 +867,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCluster = struct
@@ -896,17 +921,19 @@ module UpdateCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cluster_request) =
-    let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonDAXV3.UpdateCluster"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cluster_request) -> [])
+      ~input_serializer:(fun (request : update_cluster_request) ->
+        Json_serializers.update_cluster_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.UpdateCluster" ~service
       ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
 
+  let request context (request : update_cluster_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cluster_request) =
-    let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.UpdateCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateParameterGroup = struct
@@ -941,19 +968,20 @@ module UpdateParameterGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_parameter_group_request) =
-    let input = Json_serializers.update_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.UpdateParameterGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_parameter_group_request) -> [])
+      ~input_serializer:(fun (request : update_parameter_group_request) ->
+        Json_serializers.update_parameter_group_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.UpdateParameterGroup" ~service
       ~output_deserializer:Json_deserializers.update_parameter_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_parameter_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_parameter_group_request) =
-    let input = Json_serializers.update_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.UpdateParameterGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_parameter_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSubnetGroup = struct
@@ -986,17 +1014,18 @@ module UpdateSubnetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_subnet_group_request) =
-    let input = Json_serializers.update_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.UpdateSubnetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_subnet_group_request) -> [])
+      ~input_serializer:(fun (request : update_subnet_group_request) ->
+        Json_serializers.update_subnet_group_request_to_yojson request)
+      ~shape_name:"AmazonDAXV3.UpdateSubnetGroup" ~service
       ~output_deserializer:Json_deserializers.update_subnet_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_subnet_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_subnet_group_request) =
-    let input = Json_serializers.update_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonDAXV3.UpdateSubnetGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_subnet_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

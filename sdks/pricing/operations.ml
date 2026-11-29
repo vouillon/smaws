@@ -36,19 +36,20 @@ module DescribeServices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_services_request) =
-    let input = Json_serializers.describe_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.DescribeServices" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_services_request) -> [])
+      ~input_serializer:(fun (request : describe_services_request) ->
+        Json_serializers.describe_services_request_to_yojson request)
+      ~shape_name:"AWSPriceListService.DescribeServices" ~service
       ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_services_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_services_request) =
-    let input = Json_serializers.describe_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.DescribeServices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAttributeValues = struct
@@ -86,19 +87,20 @@ module GetAttributeValues = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_attribute_values_request) =
-    let input = Json_serializers.get_attribute_values_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.GetAttributeValues" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_attribute_values_request) -> [])
+      ~input_serializer:(fun (request : get_attribute_values_request) ->
+        Json_serializers.get_attribute_values_request_to_yojson request)
+      ~shape_name:"AWSPriceListService.GetAttributeValues" ~service
       ~output_deserializer:Json_deserializers.get_attribute_values_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_attribute_values_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_attribute_values_request) =
-    let input = Json_serializers.get_attribute_values_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.GetAttributeValues" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_attribute_values_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPriceListFileUrl = struct
@@ -132,19 +134,20 @@ module GetPriceListFileUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_price_list_file_url_request) =
-    let input = Json_serializers.get_price_list_file_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.GetPriceListFileUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_price_list_file_url_request) -> [])
+      ~input_serializer:(fun (request : get_price_list_file_url_request) ->
+        Json_serializers.get_price_list_file_url_request_to_yojson request)
+      ~shape_name:"AWSPriceListService.GetPriceListFileUrl" ~service
       ~output_deserializer:Json_deserializers.get_price_list_file_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_price_list_file_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_price_list_file_url_request) =
-    let input = Json_serializers.get_price_list_file_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.GetPriceListFileUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_price_list_file_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetProducts = struct
@@ -182,17 +185,19 @@ module GetProducts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_products_request) =
-    let input = Json_serializers.get_products_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.GetProducts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_products_request) -> [])
+      ~input_serializer:(fun (request : get_products_request) ->
+        Json_serializers.get_products_request_to_yojson request)
+      ~shape_name:"AWSPriceListService.GetProducts" ~service
       ~output_deserializer:Json_deserializers.get_products_response_of_yojson ~error_deserializer
 
+  let request context (request : get_products_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_products_request) =
-    let input = Json_serializers.get_products_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.GetProducts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_products_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPriceLists = struct
@@ -234,17 +239,18 @@ module ListPriceLists = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_price_lists_request) =
-    let input = Json_serializers.list_price_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.ListPriceLists" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_price_lists_request) -> [])
+      ~input_serializer:(fun (request : list_price_lists_request) ->
+        Json_serializers.list_price_lists_request_to_yojson request)
+      ~shape_name:"AWSPriceListService.ListPriceLists" ~service
       ~output_deserializer:Json_deserializers.list_price_lists_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_price_lists_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_price_lists_request) =
-    let input = Json_serializers.list_price_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPriceListService.ListPriceLists" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_price_lists_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

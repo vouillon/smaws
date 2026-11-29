@@ -13,6 +13,21 @@ module AssociateDRTLogBucket : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_drt_log_bucket_request,
+      associate_drt_log_bucket_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitsExceededException of limits_exceeded_exception
+      | `NoAssociatedRoleException of no_associated_role_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_drt_log_bucket_request ->
@@ -63,6 +78,19 @@ module AssociateDRTRole : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_drt_role_request,
+      associate_drt_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -133,6 +161,19 @@ module AssociateHealthCheck : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_health_check_request,
+      associate_health_check_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `LimitsExceededException of limits_exceeded_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_health_check_request ->
@@ -178,6 +219,18 @@ module AssociateProactiveEngagementDetails : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_proactive_engagement_details_request,
+      associate_proactive_engagement_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -228,6 +281,21 @@ module CreateProtection : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_protection_request,
+      create_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `LimitsExceededException of limits_exceeded_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -286,6 +354,19 @@ module CreateProtectionGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_protection_group_request,
+      create_protection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitsExceededException of limits_exceeded_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_protection_group_request ->
@@ -324,6 +405,15 @@ module CreateSubscription : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
 
+  val operation :
+    ( create_subscription_request,
+      create_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_subscription_request ->
@@ -360,6 +450,16 @@ module DeleteProtection : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_protection_request,
+      delete_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_protection_request ->
@@ -391,6 +491,16 @@ module DeleteProtectionGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_protection_group_request,
+      delete_protection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_protection_group_request ->
@@ -421,6 +531,16 @@ module DeleteSubscription : sig
     | `LockedSubscriptionException of locked_subscription_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_subscription_request,
+      delete_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `LockedSubscriptionException of locked_subscription_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -454,6 +574,15 @@ module DescribeAttack : sig
     | `InternalErrorException of internal_error_exception ] ->
     string
 
+  val operation :
+    ( describe_attack_request,
+      describe_attack_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_attack_request ->
@@ -479,6 +608,14 @@ module DescribeAttackStatistics : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalErrorException of internal_error_exception ] ->
     string
+
+  val operation :
+    ( describe_attack_statistics_request,
+      describe_attack_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalErrorException of internal_error_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -514,6 +651,15 @@ module DescribeDRTAccess : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_drt_access_request,
+      describe_drt_access_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_drt_access_request ->
@@ -543,6 +689,15 @@ module DescribeEmergencyContactSettings : sig
     | `InternalErrorException of internal_error_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_emergency_contact_settings_request,
+      describe_emergency_contact_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -576,6 +731,16 @@ module DescribeProtection : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_protection_request,
+      describe_protection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_protection_request ->
@@ -606,6 +771,15 @@ module DescribeProtectionGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_protection_group_request,
+      describe_protection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_protection_group_request ->
@@ -633,6 +807,15 @@ module DescribeSubscription : sig
     | `InternalErrorException of internal_error_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_subscription_request,
+      describe_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -664,6 +847,18 @@ module DisableApplicationLayerAutomaticResponse : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disable_application_layer_automatic_response_request,
+      disable_application_layer_automatic_response_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -705,6 +900,18 @@ module DisableProactiveEngagement : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disable_proactive_engagement_request,
+      disable_proactive_engagement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_proactive_engagement_request ->
@@ -744,6 +951,19 @@ module DisassociateDRTLogBucket : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_drt_log_bucket_request,
+      disassociate_drt_log_bucket_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `NoAssociatedRoleException of no_associated_role_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -785,6 +1005,17 @@ module DisassociateDRTRole : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disassociate_drt_role_request,
+      disassociate_drt_role_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_drt_role_request ->
@@ -819,6 +1050,18 @@ module DisassociateHealthCheck : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_health_check_request,
+      disassociate_health_check_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -864,6 +1107,19 @@ module EnableApplicationLayerAutomaticResponse : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( enable_application_layer_automatic_response_request,
+      enable_application_layer_automatic_response_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitsExceededException of limits_exceeded_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -925,6 +1181,18 @@ module EnableProactiveEngagement : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( enable_proactive_engagement_request,
+      enable_proactive_engagement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_proactive_engagement_request ->
@@ -959,6 +1227,14 @@ module GetSubscriptionState : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalErrorException of internal_error_exception ] ->
     string
 
+  val operation :
+    ( get_subscription_state_request,
+      get_subscription_state_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalErrorException of internal_error_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_subscription_state_request ->
@@ -986,6 +1262,16 @@ module ListAttacks : sig
     | `InvalidOperationException of invalid_operation_exception
     | `InvalidParameterException of invalid_parameter_exception ] ->
     string
+
+  val operation :
+    ( list_attacks_request,
+      list_attacks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1017,6 +1303,16 @@ module ListProtectionGroups : sig
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_protection_groups_request,
+      list_protection_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1052,6 +1348,16 @@ module ListProtections : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_protections_request,
+      list_protections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_protections_request ->
@@ -1086,6 +1392,16 @@ module ListResourcesInProtectionGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_resources_in_protection_group_request,
+      list_resources_in_protection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resources_in_protection_group_request ->
@@ -1116,6 +1432,16 @@ module ListTagsForResource : sig
     | `InvalidResourceException of invalid_resource_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1151,6 +1477,17 @@ module TagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -1184,6 +1521,17 @@ module UntagResource : sig
     | `InvalidResourceException of invalid_resource_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1219,6 +1567,18 @@ module UpdateApplicationLayerAutomaticResponse : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_application_layer_automatic_response_request,
+      update_application_layer_automatic_response_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1258,6 +1618,17 @@ module UpdateEmergencyContactSettings : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_emergency_contact_settings_request,
+      update_emergency_contact_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_emergency_contact_settings_request ->
@@ -1294,6 +1665,17 @@ module UpdateProtectionGroup : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_protection_group_request,
+      update_protection_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1332,6 +1714,18 @@ module UpdateSubscription : sig
     | `OptimisticLockException of optimistic_lock_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_subscription_request,
+      update_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LockedSubscriptionException of locked_subscription_exception
+      | `OptimisticLockException of optimistic_lock_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

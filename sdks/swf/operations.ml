@@ -19,17 +19,19 @@ module CountClosedWorkflowExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : count_closed_workflow_executions_input) =
-    let input = Json_serializers.count_closed_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountClosedWorkflowExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : count_closed_workflow_executions_input) -> [])
+      ~input_serializer:(fun (request : count_closed_workflow_executions_input) ->
+        Json_serializers.count_closed_workflow_executions_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.CountClosedWorkflowExecutions" ~service
       ~output_deserializer:Json_deserializers.workflow_execution_count_of_yojson ~error_deserializer
 
+  let request context (request : count_closed_workflow_executions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : count_closed_workflow_executions_input) =
-    let input = Json_serializers.count_closed_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountClosedWorkflowExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_execution_count_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CountOpenWorkflowExecutions = struct
@@ -50,17 +52,19 @@ module CountOpenWorkflowExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : count_open_workflow_executions_input) =
-    let input = Json_serializers.count_open_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountOpenWorkflowExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : count_open_workflow_executions_input) -> [])
+      ~input_serializer:(fun (request : count_open_workflow_executions_input) ->
+        Json_serializers.count_open_workflow_executions_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.CountOpenWorkflowExecutions" ~service
       ~output_deserializer:Json_deserializers.workflow_execution_count_of_yojson ~error_deserializer
 
+  let request context (request : count_open_workflow_executions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : count_open_workflow_executions_input) =
-    let input = Json_serializers.count_open_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountOpenWorkflowExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_execution_count_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CountPendingActivityTasks = struct
@@ -81,17 +85,19 @@ module CountPendingActivityTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : count_pending_activity_tasks_input) =
-    let input = Json_serializers.count_pending_activity_tasks_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountPendingActivityTasks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : count_pending_activity_tasks_input) -> [])
+      ~input_serializer:(fun (request : count_pending_activity_tasks_input) ->
+        Json_serializers.count_pending_activity_tasks_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.CountPendingActivityTasks" ~service
       ~output_deserializer:Json_deserializers.pending_task_count_of_yojson ~error_deserializer
 
+  let request context (request : count_pending_activity_tasks_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : count_pending_activity_tasks_input) =
-    let input = Json_serializers.count_pending_activity_tasks_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountPendingActivityTasks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.pending_task_count_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CountPendingDecisionTasks = struct
@@ -112,17 +118,19 @@ module CountPendingDecisionTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : count_pending_decision_tasks_input) =
-    let input = Json_serializers.count_pending_decision_tasks_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountPendingDecisionTasks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : count_pending_decision_tasks_input) -> [])
+      ~input_serializer:(fun (request : count_pending_decision_tasks_input) ->
+        Json_serializers.count_pending_decision_tasks_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.CountPendingDecisionTasks" ~service
       ~output_deserializer:Json_deserializers.pending_task_count_of_yojson ~error_deserializer
 
+  let request context (request : count_pending_decision_tasks_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : count_pending_decision_tasks_input) =
-    let input = Json_serializers.count_pending_decision_tasks_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.CountPendingDecisionTasks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.pending_task_count_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteActivityType = struct
@@ -146,19 +154,20 @@ module DeleteActivityType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_activity_type_input) =
-    let input = Json_serializers.delete_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeleteActivityType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_activity_type_input) -> [])
+      ~input_serializer:(fun (request : delete_activity_type_input) ->
+        Json_serializers.delete_activity_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DeleteActivityType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_activity_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_activity_type_input) =
-    let input = Json_serializers.delete_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeleteActivityType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWorkflowType = struct
@@ -182,19 +191,20 @@ module DeleteWorkflowType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_workflow_type_input) =
-    let input = Json_serializers.delete_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeleteWorkflowType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_workflow_type_input) -> [])
+      ~input_serializer:(fun (request : delete_workflow_type_input) ->
+        Json_serializers.delete_workflow_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DeleteWorkflowType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_workflow_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_workflow_type_input) =
-    let input = Json_serializers.delete_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeleteWorkflowType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeprecateActivityType = struct
@@ -218,19 +228,20 @@ module DeprecateActivityType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deprecate_activity_type_input) =
-    let input = Json_serializers.deprecate_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeprecateActivityType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deprecate_activity_type_input) -> [])
+      ~input_serializer:(fun (request : deprecate_activity_type_input) ->
+        Json_serializers.deprecate_activity_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DeprecateActivityType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : deprecate_activity_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deprecate_activity_type_input) =
-    let input = Json_serializers.deprecate_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeprecateActivityType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeprecateDomain = struct
@@ -254,19 +265,20 @@ module DeprecateDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deprecate_domain_input) =
-    let input = Json_serializers.deprecate_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeprecateDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deprecate_domain_input) -> [])
+      ~input_serializer:(fun (request : deprecate_domain_input) ->
+        Json_serializers.deprecate_domain_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DeprecateDomain" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : deprecate_domain_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deprecate_domain_input) =
-    let input = Json_serializers.deprecate_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeprecateDomain" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeprecateWorkflowType = struct
@@ -290,19 +302,20 @@ module DeprecateWorkflowType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deprecate_workflow_type_input) =
-    let input = Json_serializers.deprecate_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeprecateWorkflowType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deprecate_workflow_type_input) -> [])
+      ~input_serializer:(fun (request : deprecate_workflow_type_input) ->
+        Json_serializers.deprecate_workflow_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DeprecateWorkflowType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : deprecate_workflow_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deprecate_workflow_type_input) =
-    let input = Json_serializers.deprecate_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DeprecateWorkflowType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeActivityType = struct
@@ -323,17 +336,19 @@ module DescribeActivityType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_activity_type_input) =
-    let input = Json_serializers.describe_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeActivityType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_activity_type_input) -> [])
+      ~input_serializer:(fun (request : describe_activity_type_input) ->
+        Json_serializers.describe_activity_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DescribeActivityType" ~service
       ~output_deserializer:Json_deserializers.activity_type_detail_of_yojson ~error_deserializer
 
+  let request context (request : describe_activity_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_activity_type_input) =
-    let input = Json_serializers.describe_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeActivityType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.activity_type_detail_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDomain = struct
@@ -354,17 +369,19 @@ module DescribeDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_domain_input) =
-    let input = Json_serializers.describe_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_domain_input) -> [])
+      ~input_serializer:(fun (request : describe_domain_input) ->
+        Json_serializers.describe_domain_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DescribeDomain" ~service
       ~output_deserializer:Json_deserializers.domain_detail_of_yojson ~error_deserializer
 
+  let request context (request : describe_domain_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_domain_input) =
-    let input = Json_serializers.describe_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.domain_detail_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWorkflowExecution = struct
@@ -385,19 +402,20 @@ module DescribeWorkflowExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_workflow_execution_input) =
-    let input = Json_serializers.describe_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeWorkflowExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_workflow_execution_input) -> [])
+      ~input_serializer:(fun (request : describe_workflow_execution_input) ->
+        Json_serializers.describe_workflow_execution_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DescribeWorkflowExecution" ~service
       ~output_deserializer:Json_deserializers.workflow_execution_detail_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_workflow_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_workflow_execution_input) =
-    let input = Json_serializers.describe_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeWorkflowExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_execution_detail_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWorkflowType = struct
@@ -418,17 +436,19 @@ module DescribeWorkflowType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_workflow_type_input) =
-    let input = Json_serializers.describe_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeWorkflowType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_workflow_type_input) -> [])
+      ~input_serializer:(fun (request : describe_workflow_type_input) ->
+        Json_serializers.describe_workflow_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.DescribeWorkflowType" ~service
       ~output_deserializer:Json_deserializers.workflow_type_detail_of_yojson ~error_deserializer
 
+  let request context (request : describe_workflow_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_workflow_type_input) =
-    let input = Json_serializers.describe_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.DescribeWorkflowType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_type_detail_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetWorkflowExecutionHistory = struct
@@ -449,17 +469,19 @@ module GetWorkflowExecutionHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_workflow_execution_history_input) =
-    let input = Json_serializers.get_workflow_execution_history_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.GetWorkflowExecutionHistory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_workflow_execution_history_input) -> [])
+      ~input_serializer:(fun (request : get_workflow_execution_history_input) ->
+        Json_serializers.get_workflow_execution_history_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.GetWorkflowExecutionHistory" ~service
       ~output_deserializer:Json_deserializers.history_of_yojson ~error_deserializer
 
+  let request context (request : get_workflow_execution_history_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_workflow_execution_history_input) =
-    let input = Json_serializers.get_workflow_execution_history_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.GetWorkflowExecutionHistory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.history_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListActivityTypes = struct
@@ -480,17 +502,19 @@ module ListActivityTypes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_activity_types_input) =
-    let input = Json_serializers.list_activity_types_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListActivityTypes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_activity_types_input) -> [])
+      ~input_serializer:(fun (request : list_activity_types_input) ->
+        Json_serializers.list_activity_types_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.ListActivityTypes" ~service
       ~output_deserializer:Json_deserializers.activity_type_infos_of_yojson ~error_deserializer
 
+  let request context (request : list_activity_types_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_activity_types_input) =
-    let input = Json_serializers.list_activity_types_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListActivityTypes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.activity_type_infos_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListClosedWorkflowExecutions = struct
@@ -511,17 +535,19 @@ module ListClosedWorkflowExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_closed_workflow_executions_input) =
-    let input = Json_serializers.list_closed_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListClosedWorkflowExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_closed_workflow_executions_input) -> [])
+      ~input_serializer:(fun (request : list_closed_workflow_executions_input) ->
+        Json_serializers.list_closed_workflow_executions_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.ListClosedWorkflowExecutions" ~service
       ~output_deserializer:Json_deserializers.workflow_execution_infos_of_yojson ~error_deserializer
 
+  let request context (request : list_closed_workflow_executions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_closed_workflow_executions_input) =
-    let input = Json_serializers.list_closed_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListClosedWorkflowExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_execution_infos_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDomains = struct
@@ -539,17 +565,19 @@ module ListDomains = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_domains_input) =
-    let input = Json_serializers.list_domains_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListDomains" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_domains_input) -> [])
+      ~input_serializer:(fun (request : list_domains_input) ->
+        Json_serializers.list_domains_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.ListDomains" ~service
       ~output_deserializer:Json_deserializers.domain_infos_of_yojson ~error_deserializer
 
+  let request context (request : list_domains_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_domains_input) =
-    let input = Json_serializers.list_domains_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListDomains" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.domain_infos_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOpenWorkflowExecutions = struct
@@ -570,17 +598,19 @@ module ListOpenWorkflowExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_open_workflow_executions_input) =
-    let input = Json_serializers.list_open_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListOpenWorkflowExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_open_workflow_executions_input) -> [])
+      ~input_serializer:(fun (request : list_open_workflow_executions_input) ->
+        Json_serializers.list_open_workflow_executions_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.ListOpenWorkflowExecutions" ~service
       ~output_deserializer:Json_deserializers.workflow_execution_infos_of_yojson ~error_deserializer
 
+  let request context (request : list_open_workflow_executions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_open_workflow_executions_input) =
-    let input = Json_serializers.list_open_workflow_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListOpenWorkflowExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_execution_infos_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -604,19 +634,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+        Json_serializers.list_tags_for_resource_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkflowTypes = struct
@@ -637,17 +668,19 @@ module ListWorkflowTypes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_workflow_types_input) =
-    let input = Json_serializers.list_workflow_types_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListWorkflowTypes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workflow_types_input) -> [])
+      ~input_serializer:(fun (request : list_workflow_types_input) ->
+        Json_serializers.list_workflow_types_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.ListWorkflowTypes" ~service
       ~output_deserializer:Json_deserializers.workflow_type_infos_of_yojson ~error_deserializer
 
+  let request context (request : list_workflow_types_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_workflow_types_input) =
-    let input = Json_serializers.list_workflow_types_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.ListWorkflowTypes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.workflow_type_infos_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PollForActivityTask = struct
@@ -671,17 +704,19 @@ module PollForActivityTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : poll_for_activity_task_input) =
-    let input = Json_serializers.poll_for_activity_task_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.PollForActivityTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : poll_for_activity_task_input) -> [])
+      ~input_serializer:(fun (request : poll_for_activity_task_input) ->
+        Json_serializers.poll_for_activity_task_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.PollForActivityTask" ~service
       ~output_deserializer:Json_deserializers.activity_task_of_yojson ~error_deserializer
 
+  let request context (request : poll_for_activity_task_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : poll_for_activity_task_input) =
-    let input = Json_serializers.poll_for_activity_task_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.PollForActivityTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.activity_task_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PollForDecisionTask = struct
@@ -705,17 +740,19 @@ module PollForDecisionTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : poll_for_decision_task_input) =
-    let input = Json_serializers.poll_for_decision_task_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.PollForDecisionTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : poll_for_decision_task_input) -> [])
+      ~input_serializer:(fun (request : poll_for_decision_task_input) ->
+        Json_serializers.poll_for_decision_task_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.PollForDecisionTask" ~service
       ~output_deserializer:Json_deserializers.decision_task_of_yojson ~error_deserializer
 
+  let request context (request : poll_for_decision_task_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : poll_for_decision_task_input) =
-    let input = Json_serializers.poll_for_decision_task_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.PollForDecisionTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.decision_task_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RecordActivityTaskHeartbeat = struct
@@ -736,17 +773,19 @@ module RecordActivityTaskHeartbeat = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : record_activity_task_heartbeat_input) =
-    let input = Json_serializers.record_activity_task_heartbeat_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RecordActivityTaskHeartbeat" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : record_activity_task_heartbeat_input) -> [])
+      ~input_serializer:(fun (request : record_activity_task_heartbeat_input) ->
+        Json_serializers.record_activity_task_heartbeat_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RecordActivityTaskHeartbeat" ~service
       ~output_deserializer:Json_deserializers.activity_task_status_of_yojson ~error_deserializer
 
+  let request context (request : record_activity_task_heartbeat_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : record_activity_task_heartbeat_input) =
-    let input = Json_serializers.record_activity_task_heartbeat_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RecordActivityTaskHeartbeat" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.activity_task_status_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterActivityType = struct
@@ -773,19 +812,20 @@ module RegisterActivityType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_activity_type_input) =
-    let input = Json_serializers.register_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RegisterActivityType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_activity_type_input) -> [])
+      ~input_serializer:(fun (request : register_activity_type_input) ->
+        Json_serializers.register_activity_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RegisterActivityType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : register_activity_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_activity_type_input) =
-    let input = Json_serializers.register_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RegisterActivityType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterDomain = struct
@@ -813,19 +853,20 @@ module RegisterDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_domain_input) =
-    let input = Json_serializers.register_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RegisterDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_domain_input) -> [])
+      ~input_serializer:(fun (request : register_domain_input) ->
+        Json_serializers.register_domain_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RegisterDomain" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : register_domain_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_domain_input) =
-    let input = Json_serializers.register_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RegisterDomain" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterWorkflowType = struct
@@ -852,19 +893,20 @@ module RegisterWorkflowType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_workflow_type_input) =
-    let input = Json_serializers.register_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RegisterWorkflowType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_workflow_type_input) -> [])
+      ~input_serializer:(fun (request : register_workflow_type_input) ->
+        Json_serializers.register_workflow_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RegisterWorkflowType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : register_workflow_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_workflow_type_input) =
-    let input = Json_serializers.register_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RegisterWorkflowType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RequestCancelWorkflowExecution = struct
@@ -885,19 +927,20 @@ module RequestCancelWorkflowExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : request_cancel_workflow_execution_input) =
-    let input = Json_serializers.request_cancel_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RequestCancelWorkflowExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : request_cancel_workflow_execution_input) -> [])
+      ~input_serializer:(fun (request : request_cancel_workflow_execution_input) ->
+        Json_serializers.request_cancel_workflow_execution_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RequestCancelWorkflowExecution" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : request_cancel_workflow_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : request_cancel_workflow_execution_input) =
-    let input = Json_serializers.request_cancel_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RequestCancelWorkflowExecution" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RespondActivityTaskCanceled = struct
@@ -918,19 +961,20 @@ module RespondActivityTaskCanceled = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : respond_activity_task_canceled_input) =
-    let input = Json_serializers.respond_activity_task_canceled_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondActivityTaskCanceled" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : respond_activity_task_canceled_input) -> [])
+      ~input_serializer:(fun (request : respond_activity_task_canceled_input) ->
+        Json_serializers.respond_activity_task_canceled_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RespondActivityTaskCanceled" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : respond_activity_task_canceled_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : respond_activity_task_canceled_input) =
-    let input = Json_serializers.respond_activity_task_canceled_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondActivityTaskCanceled" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RespondActivityTaskCompleted = struct
@@ -951,19 +995,20 @@ module RespondActivityTaskCompleted = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : respond_activity_task_completed_input) =
-    let input = Json_serializers.respond_activity_task_completed_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondActivityTaskCompleted" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : respond_activity_task_completed_input) -> [])
+      ~input_serializer:(fun (request : respond_activity_task_completed_input) ->
+        Json_serializers.respond_activity_task_completed_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RespondActivityTaskCompleted" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : respond_activity_task_completed_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : respond_activity_task_completed_input) =
-    let input = Json_serializers.respond_activity_task_completed_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondActivityTaskCompleted" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RespondActivityTaskFailed = struct
@@ -984,19 +1029,20 @@ module RespondActivityTaskFailed = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : respond_activity_task_failed_input) =
-    let input = Json_serializers.respond_activity_task_failed_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondActivityTaskFailed" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : respond_activity_task_failed_input) -> [])
+      ~input_serializer:(fun (request : respond_activity_task_failed_input) ->
+        Json_serializers.respond_activity_task_failed_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RespondActivityTaskFailed" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : respond_activity_task_failed_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : respond_activity_task_failed_input) =
-    let input = Json_serializers.respond_activity_task_failed_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondActivityTaskFailed" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RespondDecisionTaskCompleted = struct
@@ -1017,19 +1063,20 @@ module RespondDecisionTaskCompleted = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : respond_decision_task_completed_input) =
-    let input = Json_serializers.respond_decision_task_completed_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondDecisionTaskCompleted" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : respond_decision_task_completed_input) -> [])
+      ~input_serializer:(fun (request : respond_decision_task_completed_input) ->
+        Json_serializers.respond_decision_task_completed_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.RespondDecisionTaskCompleted" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : respond_decision_task_completed_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : respond_decision_task_completed_input) =
-    let input = Json_serializers.respond_decision_task_completed_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.RespondDecisionTaskCompleted" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SignalWorkflowExecution = struct
@@ -1050,19 +1097,20 @@ module SignalWorkflowExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : signal_workflow_execution_input) =
-    let input = Json_serializers.signal_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.SignalWorkflowExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : signal_workflow_execution_input) -> [])
+      ~input_serializer:(fun (request : signal_workflow_execution_input) ->
+        Json_serializers.signal_workflow_execution_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.SignalWorkflowExecution" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : signal_workflow_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : signal_workflow_execution_input) =
-    let input = Json_serializers.signal_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.SignalWorkflowExecution" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartWorkflowExecution = struct
@@ -1097,17 +1145,19 @@ module StartWorkflowExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_workflow_execution_input) =
-    let input = Json_serializers.start_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.StartWorkflowExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_workflow_execution_input) -> [])
+      ~input_serializer:(fun (request : start_workflow_execution_input) ->
+        Json_serializers.start_workflow_execution_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.StartWorkflowExecution" ~service
       ~output_deserializer:Json_deserializers.run_of_yojson ~error_deserializer
 
+  let request context (request : start_workflow_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_workflow_execution_input) =
-    let input = Json_serializers.start_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.StartWorkflowExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.run_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1134,19 +1184,20 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_input) -> [])
+      ~input_serializer:(fun (request : tag_resource_input) ->
+        Json_serializers.tag_resource_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.TagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TerminateWorkflowExecution = struct
@@ -1167,19 +1218,20 @@ module TerminateWorkflowExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : terminate_workflow_execution_input) =
-    let input = Json_serializers.terminate_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.TerminateWorkflowExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : terminate_workflow_execution_input) -> [])
+      ~input_serializer:(fun (request : terminate_workflow_execution_input) ->
+        Json_serializers.terminate_workflow_execution_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.TerminateWorkflowExecution" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : terminate_workflow_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : terminate_workflow_execution_input) =
-    let input = Json_serializers.terminate_workflow_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.TerminateWorkflowExecution" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UndeprecateActivityType = struct
@@ -1203,19 +1255,20 @@ module UndeprecateActivityType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : undeprecate_activity_type_input) =
-    let input = Json_serializers.undeprecate_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UndeprecateActivityType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : undeprecate_activity_type_input) -> [])
+      ~input_serializer:(fun (request : undeprecate_activity_type_input) ->
+        Json_serializers.undeprecate_activity_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.UndeprecateActivityType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : undeprecate_activity_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : undeprecate_activity_type_input) =
-    let input = Json_serializers.undeprecate_activity_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UndeprecateActivityType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UndeprecateDomain = struct
@@ -1240,19 +1293,20 @@ module UndeprecateDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : undeprecate_domain_input) =
-    let input = Json_serializers.undeprecate_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UndeprecateDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : undeprecate_domain_input) -> [])
+      ~input_serializer:(fun (request : undeprecate_domain_input) ->
+        Json_serializers.undeprecate_domain_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.UndeprecateDomain" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : undeprecate_domain_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : undeprecate_domain_input) =
-    let input = Json_serializers.undeprecate_domain_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UndeprecateDomain" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UndeprecateWorkflowType = struct
@@ -1276,19 +1330,20 @@ module UndeprecateWorkflowType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : undeprecate_workflow_type_input) =
-    let input = Json_serializers.undeprecate_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UndeprecateWorkflowType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : undeprecate_workflow_type_input) -> [])
+      ~input_serializer:(fun (request : undeprecate_workflow_type_input) ->
+        Json_serializers.undeprecate_workflow_type_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.UndeprecateWorkflowType" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : undeprecate_workflow_type_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : undeprecate_workflow_type_input) =
-    let input = Json_serializers.undeprecate_workflow_type_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UndeprecateWorkflowType" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1312,17 +1367,18 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_input) -> [])
+      ~input_serializer:(fun (request : untag_resource_input) ->
+        Json_serializers.untag_resource_input_to_yojson request)
+      ~shape_name:"SimpleWorkflowService.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SimpleWorkflowService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

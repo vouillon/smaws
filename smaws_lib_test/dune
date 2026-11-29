@@ -101,7 +101,7 @@
 (test
  (name runner_test)
  (modules runner_test)
- (libraries Smaws_Lib alcotest uri))
+ (libraries Smaws_Lib smaws-clients.dynamodb alcotest uri))
 
 (test
  (name credentials_test)

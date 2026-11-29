@@ -40,19 +40,20 @@ module AddCustomRoutingEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_custom_routing_endpoints_request) =
-    let input = Json_serializers.add_custom_routing_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AddCustomRoutingEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_custom_routing_endpoints_request) -> [])
+      ~input_serializer:(fun (request : add_custom_routing_endpoints_request) ->
+        Json_serializers.add_custom_routing_endpoints_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.AddCustomRoutingEndpoints" ~service
       ~output_deserializer:Json_deserializers.add_custom_routing_endpoints_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_custom_routing_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_custom_routing_endpoints_request) =
-    let input = Json_serializers.add_custom_routing_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AddCustomRoutingEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_custom_routing_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddEndpoints = struct
@@ -91,17 +92,19 @@ module AddEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_endpoints_request) =
-    let input = Json_serializers.add_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AddEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_endpoints_request) -> [])
+      ~input_serializer:(fun (request : add_endpoints_request) ->
+        Json_serializers.add_endpoints_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.AddEndpoints" ~service
       ~output_deserializer:Json_deserializers.add_endpoints_response_of_yojson ~error_deserializer
 
+  let request context (request : add_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_endpoints_request) =
-    let input = Json_serializers.add_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AddEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_endpoints_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AdvertiseByoipCidr = struct
@@ -136,19 +139,20 @@ module AdvertiseByoipCidr = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : advertise_byoip_cidr_request) =
-    let input = Json_serializers.advertise_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AdvertiseByoipCidr" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : advertise_byoip_cidr_request) -> [])
+      ~input_serializer:(fun (request : advertise_byoip_cidr_request) ->
+        Json_serializers.advertise_byoip_cidr_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.AdvertiseByoipCidr" ~service
       ~output_deserializer:Json_deserializers.advertise_byoip_cidr_response_of_yojson
       ~error_deserializer
 
+  let request context (request : advertise_byoip_cidr_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : advertise_byoip_cidr_request) =
-    let input = Json_serializers.advertise_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AdvertiseByoipCidr" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.advertise_byoip_cidr_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AllowCustomRoutingTraffic = struct
@@ -176,19 +180,20 @@ module AllowCustomRoutingTraffic = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : allow_custom_routing_traffic_request) =
-    let input = Json_serializers.allow_custom_routing_traffic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AllowCustomRoutingTraffic" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : allow_custom_routing_traffic_request) -> [])
+      ~input_serializer:(fun (request : allow_custom_routing_traffic_request) ->
+        Json_serializers.allow_custom_routing_traffic_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.AllowCustomRoutingTraffic" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : allow_custom_routing_traffic_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : allow_custom_routing_traffic_request) =
-    let input = Json_serializers.allow_custom_routing_traffic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.AllowCustomRoutingTraffic" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAccelerator = struct
@@ -222,19 +227,20 @@ module CreateAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_accelerator_request) =
-    let input = Json_serializers.create_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateAccelerator" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_accelerator_request) -> [])
+      ~input_serializer:(fun (request : create_accelerator_request) ->
+        Json_serializers.create_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateAccelerator" ~service
       ~output_deserializer:Json_deserializers.create_accelerator_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_accelerator_request) =
-    let input = Json_serializers.create_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateAccelerator" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_accelerator_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCrossAccountAttachment = struct
@@ -268,21 +274,20 @@ module CreateCrossAccountAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_cross_account_attachment_request) =
-    let input = Json_serializers.create_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCrossAccountAttachment" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_cross_account_attachment_request) -> [])
+      ~input_serializer:(fun (request : create_cross_account_attachment_request) ->
+        Json_serializers.create_cross_account_attachment_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateCrossAccountAttachment" ~service
       ~output_deserializer:Json_deserializers.create_cross_account_attachment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_cross_account_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cross_account_attachment_request) =
-    let input = Json_serializers.create_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCrossAccountAttachment" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_cross_account_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCustomRoutingAccelerator = struct
@@ -316,21 +321,20 @@ module CreateCustomRoutingAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_custom_routing_accelerator_request) =
-    let input = Json_serializers.create_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingAccelerator" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_custom_routing_accelerator_request) -> [])
+      ~input_serializer:(fun (request : create_custom_routing_accelerator_request) ->
+        Json_serializers.create_custom_routing_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingAccelerator" ~service
       ~output_deserializer:Json_deserializers.create_custom_routing_accelerator_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_custom_routing_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_custom_routing_accelerator_request) =
-    let input = Json_serializers.create_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingAccelerator" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_custom_routing_accelerator_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCustomRoutingEndpointGroup = struct
@@ -377,23 +381,21 @@ module CreateCustomRoutingEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_custom_routing_endpoint_group_request) =
-    let input = Json_serializers.create_custom_routing_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingEndpointGroup" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_custom_routing_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : create_custom_routing_endpoint_group_request) ->
+        Json_serializers.create_custom_routing_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingEndpointGroup" ~service
       ~output_deserializer:
         Json_deserializers.create_custom_routing_endpoint_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_custom_routing_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_custom_routing_endpoint_group_request) =
-    let input = Json_serializers.create_custom_routing_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingEndpointGroup" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.create_custom_routing_endpoint_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCustomRoutingListener = struct
@@ -428,19 +430,20 @@ module CreateCustomRoutingListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_custom_routing_listener_request) =
-    let input = Json_serializers.create_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_custom_routing_listener_request) -> [])
+      ~input_serializer:(fun (request : create_custom_routing_listener_request) ->
+        Json_serializers.create_custom_routing_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingListener" ~service
       ~output_deserializer:Json_deserializers.create_custom_routing_listener_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_custom_routing_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_custom_routing_listener_request) =
-    let input = Json_serializers.create_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateCustomRoutingListener" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_custom_routing_listener_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEndpointGroup = struct
@@ -483,19 +486,20 @@ module CreateEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_endpoint_group_request) =
-    let input = Json_serializers.create_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateEndpointGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : create_endpoint_group_request) ->
+        Json_serializers.create_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateEndpointGroup" ~service
       ~output_deserializer:Json_deserializers.create_endpoint_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_endpoint_group_request) =
-    let input = Json_serializers.create_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateEndpointGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_endpoint_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateListener = struct
@@ -530,17 +534,19 @@ module CreateListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_listener_request) =
-    let input = Json_serializers.create_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_listener_request) -> [])
+      ~input_serializer:(fun (request : create_listener_request) ->
+        Json_serializers.create_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.CreateListener" ~service
       ~output_deserializer:Json_deserializers.create_listener_response_of_yojson ~error_deserializer
 
+  let request context (request : create_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_listener_request) =
-    let input = Json_serializers.create_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.CreateListener" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_listener_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAccelerator = struct
@@ -583,19 +589,20 @@ module DeleteAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_accelerator_request) =
-    let input = Json_serializers.delete_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteAccelerator" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_accelerator_request) -> [])
+      ~input_serializer:(fun (request : delete_accelerator_request) ->
+        Json_serializers.delete_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteAccelerator" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_accelerator_request) =
-    let input = Json_serializers.delete_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteAccelerator" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCrossAccountAttachment = struct
@@ -631,19 +638,20 @@ module DeleteCrossAccountAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_cross_account_attachment_request) =
-    let input = Json_serializers.delete_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCrossAccountAttachment" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_cross_account_attachment_request) -> [])
+      ~input_serializer:(fun (request : delete_cross_account_attachment_request) ->
+        Json_serializers.delete_cross_account_attachment_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteCrossAccountAttachment" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_cross_account_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cross_account_attachment_request) =
-    let input = Json_serializers.delete_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCrossAccountAttachment" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCustomRoutingAccelerator = struct
@@ -686,19 +694,20 @@ module DeleteCustomRoutingAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_custom_routing_accelerator_request) =
-    let input = Json_serializers.delete_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingAccelerator" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_custom_routing_accelerator_request) -> [])
+      ~input_serializer:(fun (request : delete_custom_routing_accelerator_request) ->
+        Json_serializers.delete_custom_routing_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingAccelerator" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_custom_routing_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_custom_routing_accelerator_request) =
-    let input = Json_serializers.delete_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingAccelerator" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCustomRoutingEndpointGroup = struct
@@ -726,19 +735,20 @@ module DeleteCustomRoutingEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_custom_routing_endpoint_group_request) =
-    let input = Json_serializers.delete_custom_routing_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingEndpointGroup" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_custom_routing_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : delete_custom_routing_endpoint_group_request) ->
+        Json_serializers.delete_custom_routing_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingEndpointGroup" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_custom_routing_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_custom_routing_endpoint_group_request) =
-    let input = Json_serializers.delete_custom_routing_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingEndpointGroup" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCustomRoutingListener = struct
@@ -770,19 +780,20 @@ module DeleteCustomRoutingListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_custom_routing_listener_request) =
-    let input = Json_serializers.delete_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_custom_routing_listener_request) -> [])
+      ~input_serializer:(fun (request : delete_custom_routing_listener_request) ->
+        Json_serializers.delete_custom_routing_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingListener" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_custom_routing_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_custom_routing_listener_request) =
-    let input = Json_serializers.delete_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteCustomRoutingListener" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEndpointGroup = struct
@@ -810,19 +821,20 @@ module DeleteEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_endpoint_group_request) =
-    let input = Json_serializers.delete_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteEndpointGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : delete_endpoint_group_request) ->
+        Json_serializers.delete_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteEndpointGroup" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_endpoint_group_request) =
-    let input = Json_serializers.delete_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteEndpointGroup" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteListener = struct
@@ -854,19 +866,20 @@ module DeleteListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_listener_request) =
-    let input = Json_serializers.delete_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_listener_request) -> [])
+      ~input_serializer:(fun (request : delete_listener_request) ->
+        Json_serializers.delete_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeleteListener" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_listener_request) =
-    let input = Json_serializers.delete_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeleteListener" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DenyCustomRoutingTraffic = struct
@@ -894,19 +907,20 @@ module DenyCustomRoutingTraffic = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deny_custom_routing_traffic_request) =
-    let input = Json_serializers.deny_custom_routing_traffic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DenyCustomRoutingTraffic" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deny_custom_routing_traffic_request) -> [])
+      ~input_serializer:(fun (request : deny_custom_routing_traffic_request) ->
+        Json_serializers.deny_custom_routing_traffic_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DenyCustomRoutingTraffic" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : deny_custom_routing_traffic_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deny_custom_routing_traffic_request) =
-    let input = Json_serializers.deny_custom_routing_traffic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DenyCustomRoutingTraffic" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeprovisionByoipCidr = struct
@@ -941,19 +955,20 @@ module DeprovisionByoipCidr = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deprovision_byoip_cidr_request) =
-    let input = Json_serializers.deprovision_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeprovisionByoipCidr" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deprovision_byoip_cidr_request) -> [])
+      ~input_serializer:(fun (request : deprovision_byoip_cidr_request) ->
+        Json_serializers.deprovision_byoip_cidr_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DeprovisionByoipCidr" ~service
       ~output_deserializer:Json_deserializers.deprovision_byoip_cidr_response_of_yojson
       ~error_deserializer
 
+  let request context (request : deprovision_byoip_cidr_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deprovision_byoip_cidr_request) =
-    let input = Json_serializers.deprovision_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DeprovisionByoipCidr" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.deprovision_byoip_cidr_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAccelerator = struct
@@ -981,19 +996,20 @@ module DescribeAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_accelerator_request) =
-    let input = Json_serializers.describe_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeAccelerator" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_accelerator_request) -> [])
+      ~input_serializer:(fun (request : describe_accelerator_request) ->
+        Json_serializers.describe_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeAccelerator" ~service
       ~output_deserializer:Json_deserializers.describe_accelerator_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_accelerator_request) =
-    let input = Json_serializers.describe_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeAccelerator" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_accelerator_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAcceleratorAttributes = struct
@@ -1021,21 +1037,20 @@ module DescribeAcceleratorAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_accelerator_attributes_request) =
-    let input = Json_serializers.describe_accelerator_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeAcceleratorAttributes" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_accelerator_attributes_request) -> [])
+      ~input_serializer:(fun (request : describe_accelerator_attributes_request) ->
+        Json_serializers.describe_accelerator_attributes_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeAcceleratorAttributes" ~service
       ~output_deserializer:Json_deserializers.describe_accelerator_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_accelerator_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_accelerator_attributes_request) =
-    let input = Json_serializers.describe_accelerator_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeAcceleratorAttributes" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_accelerator_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCrossAccountAttachment = struct
@@ -1066,21 +1081,20 @@ module DescribeCrossAccountAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_cross_account_attachment_request) =
-    let input = Json_serializers.describe_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCrossAccountAttachment" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_cross_account_attachment_request) -> [])
+      ~input_serializer:(fun (request : describe_cross_account_attachment_request) ->
+        Json_serializers.describe_cross_account_attachment_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeCrossAccountAttachment" ~service
       ~output_deserializer:Json_deserializers.describe_cross_account_attachment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_cross_account_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cross_account_attachment_request) =
-    let input = Json_serializers.describe_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCrossAccountAttachment" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_cross_account_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCustomRoutingAccelerator = struct
@@ -1108,21 +1122,20 @@ module DescribeCustomRoutingAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_custom_routing_accelerator_request) =
-    let input = Json_serializers.describe_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingAccelerator" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_custom_routing_accelerator_request) -> [])
+      ~input_serializer:(fun (request : describe_custom_routing_accelerator_request) ->
+        Json_serializers.describe_custom_routing_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingAccelerator" ~service
       ~output_deserializer:Json_deserializers.describe_custom_routing_accelerator_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_custom_routing_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_custom_routing_accelerator_request) =
-    let input = Json_serializers.describe_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingAccelerator" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_custom_routing_accelerator_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCustomRoutingAcceleratorAttributes = struct
@@ -1150,28 +1163,22 @@ module DescribeCustomRoutingAcceleratorAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_custom_routing_accelerator_attributes_request) =
-    let input =
-      Json_serializers.describe_custom_routing_accelerator_attributes_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_custom_routing_accelerator_attributes_request) -> [])
+      ~input_serializer:(fun (request : describe_custom_routing_accelerator_attributes_request) ->
+        Json_serializers.describe_custom_routing_accelerator_attributes_request_to_yojson request)
       ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingAcceleratorAttributes" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_custom_routing_accelerator_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_custom_routing_accelerator_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : describe_custom_routing_accelerator_attributes_request) =
-    let input =
-      Json_serializers.describe_custom_routing_accelerator_attributes_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingAcceleratorAttributes" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_custom_routing_accelerator_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCustomRoutingEndpointGroup = struct
@@ -1199,23 +1206,21 @@ module DescribeCustomRoutingEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_custom_routing_endpoint_group_request) =
-    let input = Json_serializers.describe_custom_routing_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingEndpointGroup" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_custom_routing_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : describe_custom_routing_endpoint_group_request) ->
+        Json_serializers.describe_custom_routing_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingEndpointGroup" ~service
       ~output_deserializer:
         Json_deserializers.describe_custom_routing_endpoint_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_custom_routing_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_custom_routing_endpoint_group_request) =
-    let input = Json_serializers.describe_custom_routing_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingEndpointGroup" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_custom_routing_endpoint_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCustomRoutingListener = struct
@@ -1242,21 +1247,20 @@ module DescribeCustomRoutingListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_custom_routing_listener_request) =
-    let input = Json_serializers.describe_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingListener" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_custom_routing_listener_request) -> [])
+      ~input_serializer:(fun (request : describe_custom_routing_listener_request) ->
+        Json_serializers.describe_custom_routing_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingListener" ~service
       ~output_deserializer:Json_deserializers.describe_custom_routing_listener_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_custom_routing_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_custom_routing_listener_request) =
-    let input = Json_serializers.describe_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeCustomRoutingListener" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_custom_routing_listener_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEndpointGroup = struct
@@ -1284,19 +1288,20 @@ module DescribeEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_endpoint_group_request) =
-    let input = Json_serializers.describe_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeEndpointGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : describe_endpoint_group_request) ->
+        Json_serializers.describe_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeEndpointGroup" ~service
       ~output_deserializer:Json_deserializers.describe_endpoint_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_endpoint_group_request) =
-    let input = Json_serializers.describe_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeEndpointGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_endpoint_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeListener = struct
@@ -1323,19 +1328,20 @@ module DescribeListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_listener_request) =
-    let input = Json_serializers.describe_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_listener_request) -> [])
+      ~input_serializer:(fun (request : describe_listener_request) ->
+        Json_serializers.describe_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.DescribeListener" ~service
       ~output_deserializer:Json_deserializers.describe_listener_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_listener_request) =
-    let input = Json_serializers.describe_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.DescribeListener" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_listener_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccelerators = struct
@@ -1362,19 +1368,20 @@ module ListAccelerators = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_accelerators_request) =
-    let input = Json_serializers.list_accelerators_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListAccelerators" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_accelerators_request) -> [])
+      ~input_serializer:(fun (request : list_accelerators_request) ->
+        Json_serializers.list_accelerators_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListAccelerators" ~service
       ~output_deserializer:Json_deserializers.list_accelerators_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_accelerators_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_accelerators_request) =
-    let input = Json_serializers.list_accelerators_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListAccelerators" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_accelerators_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListByoipCidrs = struct
@@ -1404,19 +1411,20 @@ module ListByoipCidrs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_byoip_cidrs_request) =
-    let input = Json_serializers.list_byoip_cidrs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListByoipCidrs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_byoip_cidrs_request) -> [])
+      ~input_serializer:(fun (request : list_byoip_cidrs_request) ->
+        Json_serializers.list_byoip_cidrs_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListByoipCidrs" ~service
       ~output_deserializer:Json_deserializers.list_byoip_cidrs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_byoip_cidrs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_byoip_cidrs_request) =
-    let input = Json_serializers.list_byoip_cidrs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListByoipCidrs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_byoip_cidrs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCrossAccountAttachments = struct
@@ -1446,19 +1454,20 @@ module ListCrossAccountAttachments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cross_account_attachments_request) =
-    let input = Json_serializers.list_cross_account_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountAttachments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cross_account_attachments_request) -> [])
+      ~input_serializer:(fun (request : list_cross_account_attachments_request) ->
+        Json_serializers.list_cross_account_attachments_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountAttachments" ~service
       ~output_deserializer:Json_deserializers.list_cross_account_attachments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cross_account_attachments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cross_account_attachments_request) =
-    let input = Json_serializers.list_cross_account_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountAttachments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cross_account_attachments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCrossAccountResourceAccounts = struct
@@ -1480,23 +1489,21 @@ module ListCrossAccountResourceAccounts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cross_account_resource_accounts_request) =
-    let input = Json_serializers.list_cross_account_resource_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountResourceAccounts" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cross_account_resource_accounts_request) -> [])
+      ~input_serializer:(fun (request : list_cross_account_resource_accounts_request) ->
+        Json_serializers.list_cross_account_resource_accounts_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountResourceAccounts" ~service
       ~output_deserializer:
         Json_deserializers.list_cross_account_resource_accounts_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cross_account_resource_accounts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cross_account_resource_accounts_request) =
-    let input = Json_serializers.list_cross_account_resource_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountResourceAccounts" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_cross_account_resource_accounts_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCrossAccountResources = struct
@@ -1531,19 +1538,20 @@ module ListCrossAccountResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_cross_account_resources_request) =
-    let input = Json_serializers.list_cross_account_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_cross_account_resources_request) -> [])
+      ~input_serializer:(fun (request : list_cross_account_resources_request) ->
+        Json_serializers.list_cross_account_resources_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountResources" ~service
       ~output_deserializer:Json_deserializers.list_cross_account_resources_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_cross_account_resources_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_cross_account_resources_request) =
-    let input = Json_serializers.list_cross_account_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCrossAccountResources" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_cross_account_resources_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomRoutingAccelerators = struct
@@ -1570,21 +1578,20 @@ module ListCustomRoutingAccelerators = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_custom_routing_accelerators_request) =
-    let input = Json_serializers.list_custom_routing_accelerators_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingAccelerators" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_custom_routing_accelerators_request) -> [])
+      ~input_serializer:(fun (request : list_custom_routing_accelerators_request) ->
+        Json_serializers.list_custom_routing_accelerators_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingAccelerators" ~service
       ~output_deserializer:Json_deserializers.list_custom_routing_accelerators_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_custom_routing_accelerators_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_custom_routing_accelerators_request) =
-    let input = Json_serializers.list_custom_routing_accelerators_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingAccelerators" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_custom_routing_accelerators_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomRoutingEndpointGroups = struct
@@ -1615,21 +1622,20 @@ module ListCustomRoutingEndpointGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_custom_routing_endpoint_groups_request) =
-    let input = Json_serializers.list_custom_routing_endpoint_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingEndpointGroups" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_custom_routing_endpoint_groups_request) -> [])
+      ~input_serializer:(fun (request : list_custom_routing_endpoint_groups_request) ->
+        Json_serializers.list_custom_routing_endpoint_groups_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingEndpointGroups" ~service
       ~output_deserializer:Json_deserializers.list_custom_routing_endpoint_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_custom_routing_endpoint_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_custom_routing_endpoint_groups_request) =
-    let input = Json_serializers.list_custom_routing_endpoint_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingEndpointGroups" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_custom_routing_endpoint_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomRoutingListeners = struct
@@ -1661,19 +1667,20 @@ module ListCustomRoutingListeners = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_custom_routing_listeners_request) =
-    let input = Json_serializers.list_custom_routing_listeners_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingListeners" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_custom_routing_listeners_request) -> [])
+      ~input_serializer:(fun (request : list_custom_routing_listeners_request) ->
+        Json_serializers.list_custom_routing_listeners_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingListeners" ~service
       ~output_deserializer:Json_deserializers.list_custom_routing_listeners_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_custom_routing_listeners_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_custom_routing_listeners_request) =
-    let input = Json_serializers.list_custom_routing_listeners_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingListeners" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_custom_routing_listeners_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomRoutingPortMappings = struct
@@ -1710,21 +1717,20 @@ module ListCustomRoutingPortMappings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_custom_routing_port_mappings_request) =
-    let input = Json_serializers.list_custom_routing_port_mappings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingPortMappings" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_custom_routing_port_mappings_request) -> [])
+      ~input_serializer:(fun (request : list_custom_routing_port_mappings_request) ->
+        Json_serializers.list_custom_routing_port_mappings_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingPortMappings" ~service
       ~output_deserializer:Json_deserializers.list_custom_routing_port_mappings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_custom_routing_port_mappings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_custom_routing_port_mappings_request) =
-    let input = Json_serializers.list_custom_routing_port_mappings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingPortMappings" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_custom_routing_port_mappings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomRoutingPortMappingsByDestination = struct
@@ -1755,28 +1761,22 @@ module ListCustomRoutingPortMappingsByDestination = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_custom_routing_port_mappings_by_destination_request) =
-    let input =
-      Json_serializers.list_custom_routing_port_mappings_by_destination_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_custom_routing_port_mappings_by_destination_request) -> [])
+      ~input_serializer:(fun (request : list_custom_routing_port_mappings_by_destination_request) ->
+        Json_serializers.list_custom_routing_port_mappings_by_destination_request_to_yojson request)
       ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingPortMappingsByDestination" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.list_custom_routing_port_mappings_by_destination_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_custom_routing_port_mappings_by_destination_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_custom_routing_port_mappings_by_destination_request) =
-    let input =
-      Json_serializers.list_custom_routing_port_mappings_by_destination_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListCustomRoutingPortMappingsByDestination" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_custom_routing_port_mappings_by_destination_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEndpointGroups = struct
@@ -1807,19 +1807,20 @@ module ListEndpointGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_endpoint_groups_request) =
-    let input = Json_serializers.list_endpoint_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListEndpointGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_endpoint_groups_request) -> [])
+      ~input_serializer:(fun (request : list_endpoint_groups_request) ->
+        Json_serializers.list_endpoint_groups_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListEndpointGroups" ~service
       ~output_deserializer:Json_deserializers.list_endpoint_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_endpoint_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_endpoint_groups_request) =
-    let input = Json_serializers.list_endpoint_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListEndpointGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_endpoint_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListListeners = struct
@@ -1851,17 +1852,19 @@ module ListListeners = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_listeners_request) =
-    let input = Json_serializers.list_listeners_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListListeners" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_listeners_request) -> [])
+      ~input_serializer:(fun (request : list_listeners_request) ->
+        Json_serializers.list_listeners_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListListeners" ~service
       ~output_deserializer:Json_deserializers.list_listeners_response_of_yojson ~error_deserializer
 
+  let request context (request : list_listeners_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_listeners_request) =
-    let input = Json_serializers.list_listeners_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListListeners" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_listeners_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1903,19 +1906,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ProvisionByoipCidr = struct
@@ -1949,19 +1953,20 @@ module ProvisionByoipCidr = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : provision_byoip_cidr_request) =
-    let input = Json_serializers.provision_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ProvisionByoipCidr" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : provision_byoip_cidr_request) -> [])
+      ~input_serializer:(fun (request : provision_byoip_cidr_request) ->
+        Json_serializers.provision_byoip_cidr_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.ProvisionByoipCidr" ~service
       ~output_deserializer:Json_deserializers.provision_byoip_cidr_response_of_yojson
       ~error_deserializer
 
+  let request context (request : provision_byoip_cidr_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : provision_byoip_cidr_request) =
-    let input = Json_serializers.provision_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.ProvisionByoipCidr" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.provision_byoip_cidr_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveCustomRoutingEndpoints = struct
@@ -1999,19 +2004,20 @@ module RemoveCustomRoutingEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_custom_routing_endpoints_request) =
-    let input = Json_serializers.remove_custom_routing_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.RemoveCustomRoutingEndpoints" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_custom_routing_endpoints_request) -> [])
+      ~input_serializer:(fun (request : remove_custom_routing_endpoints_request) ->
+        Json_serializers.remove_custom_routing_endpoints_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.RemoveCustomRoutingEndpoints" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : remove_custom_routing_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_custom_routing_endpoints_request) =
-    let input = Json_serializers.remove_custom_routing_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.RemoveCustomRoutingEndpoints" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveEndpoints = struct
@@ -2047,19 +2053,20 @@ module RemoveEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_endpoints_request) =
-    let input = Json_serializers.remove_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.RemoveEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_endpoints_request) -> [])
+      ~input_serializer:(fun (request : remove_endpoints_request) ->
+        Json_serializers.remove_endpoints_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.RemoveEndpoints" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : remove_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_endpoints_request) =
-    let input = Json_serializers.remove_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.RemoveEndpoints" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2087,17 +2094,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2125,17 +2134,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAccelerator = struct
@@ -2174,19 +2185,20 @@ module UpdateAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_accelerator_request) =
-    let input = Json_serializers.update_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateAccelerator" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_accelerator_request) -> [])
+      ~input_serializer:(fun (request : update_accelerator_request) ->
+        Json_serializers.update_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateAccelerator" ~service
       ~output_deserializer:Json_deserializers.update_accelerator_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_accelerator_request) =
-    let input = Json_serializers.update_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateAccelerator" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_accelerator_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAcceleratorAttributes = struct
@@ -2222,19 +2234,20 @@ module UpdateAcceleratorAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_accelerator_attributes_request) =
-    let input = Json_serializers.update_accelerator_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateAcceleratorAttributes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_accelerator_attributes_request) -> [])
+      ~input_serializer:(fun (request : update_accelerator_attributes_request) ->
+        Json_serializers.update_accelerator_attributes_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateAcceleratorAttributes" ~service
       ~output_deserializer:Json_deserializers.update_accelerator_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_accelerator_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_accelerator_attributes_request) =
-    let input = Json_serializers.update_accelerator_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateAcceleratorAttributes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_accelerator_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCrossAccountAttachment = struct
@@ -2273,21 +2286,20 @@ module UpdateCrossAccountAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_cross_account_attachment_request) =
-    let input = Json_serializers.update_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCrossAccountAttachment" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_cross_account_attachment_request) -> [])
+      ~input_serializer:(fun (request : update_cross_account_attachment_request) ->
+        Json_serializers.update_cross_account_attachment_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateCrossAccountAttachment" ~service
       ~output_deserializer:Json_deserializers.update_cross_account_attachment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_cross_account_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_cross_account_attachment_request) =
-    let input = Json_serializers.update_cross_account_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCrossAccountAttachment" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_cross_account_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCustomRoutingAccelerator = struct
@@ -2323,21 +2335,20 @@ module UpdateCustomRoutingAccelerator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_custom_routing_accelerator_request) =
-    let input = Json_serializers.update_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingAccelerator" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_custom_routing_accelerator_request) -> [])
+      ~input_serializer:(fun (request : update_custom_routing_accelerator_request) ->
+        Json_serializers.update_custom_routing_accelerator_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingAccelerator" ~service
       ~output_deserializer:Json_deserializers.update_custom_routing_accelerator_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_custom_routing_accelerator_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_custom_routing_accelerator_request) =
-    let input = Json_serializers.update_custom_routing_accelerator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingAccelerator" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_custom_routing_accelerator_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCustomRoutingAcceleratorAttributes = struct
@@ -2373,28 +2384,22 @@ module UpdateCustomRoutingAcceleratorAttributes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_custom_routing_accelerator_attributes_request) =
-    let input =
-      Json_serializers.update_custom_routing_accelerator_attributes_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_custom_routing_accelerator_attributes_request) -> [])
+      ~input_serializer:(fun (request : update_custom_routing_accelerator_attributes_request) ->
+        Json_serializers.update_custom_routing_accelerator_attributes_request_to_yojson request)
       ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingAcceleratorAttributes" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.update_custom_routing_accelerator_attributes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_custom_routing_accelerator_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_custom_routing_accelerator_attributes_request)
       =
-    let input =
-      Json_serializers.update_custom_routing_accelerator_attributes_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingAcceleratorAttributes" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_custom_routing_accelerator_attributes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCustomRoutingListener = struct
@@ -2428,19 +2433,20 @@ module UpdateCustomRoutingListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_custom_routing_listener_request) =
-    let input = Json_serializers.update_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_custom_routing_listener_request) -> [])
+      ~input_serializer:(fun (request : update_custom_routing_listener_request) ->
+        Json_serializers.update_custom_routing_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingListener" ~service
       ~output_deserializer:Json_deserializers.update_custom_routing_listener_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_custom_routing_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_custom_routing_listener_request) =
-    let input = Json_serializers.update_custom_routing_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateCustomRoutingListener" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_custom_routing_listener_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEndpointGroup = struct
@@ -2474,19 +2480,20 @@ module UpdateEndpointGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_endpoint_group_request) =
-    let input = Json_serializers.update_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateEndpointGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_endpoint_group_request) -> [])
+      ~input_serializer:(fun (request : update_endpoint_group_request) ->
+        Json_serializers.update_endpoint_group_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateEndpointGroup" ~service
       ~output_deserializer:Json_deserializers.update_endpoint_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_endpoint_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_endpoint_group_request) =
-    let input = Json_serializers.update_endpoint_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateEndpointGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_endpoint_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateListener = struct
@@ -2520,17 +2527,19 @@ module UpdateListener = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_listener_request) =
-    let input = Json_serializers.update_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateListener" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_listener_request) -> [])
+      ~input_serializer:(fun (request : update_listener_request) ->
+        Json_serializers.update_listener_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.UpdateListener" ~service
       ~output_deserializer:Json_deserializers.update_listener_response_of_yojson ~error_deserializer
 
+  let request context (request : update_listener_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_listener_request) =
-    let input = Json_serializers.update_listener_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.UpdateListener" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_listener_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module WithdrawByoipCidr = struct
@@ -2565,17 +2574,18 @@ module WithdrawByoipCidr = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : withdraw_byoip_cidr_request) =
-    let input = Json_serializers.withdraw_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.WithdrawByoipCidr" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : withdraw_byoip_cidr_request) -> [])
+      ~input_serializer:(fun (request : withdraw_byoip_cidr_request) ->
+        Json_serializers.withdraw_byoip_cidr_request_to_yojson request)
+      ~shape_name:"GlobalAccelerator_V20180706.WithdrawByoipCidr" ~service
       ~output_deserializer:Json_deserializers.withdraw_byoip_cidr_response_of_yojson
       ~error_deserializer
 
+  let request context (request : withdraw_byoip_cidr_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : withdraw_byoip_cidr_request) =
-    let input = Json_serializers.withdraw_byoip_cidr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"GlobalAccelerator_V20180706.WithdrawByoipCidr" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.withdraw_byoip_cidr_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

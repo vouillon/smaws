@@ -68,3 +68,13 @@ let print_structure fmt structure =
 
 let print_signature fmt signature =
   Ppxlib.Pprintast.signature fmt (strip_migration_attributes#signature signature)
+
+(* [fun (request : input_type) -> body], binding [_] instead when [body] is the empty list (an
+   operation without endpoint parameters), so the generated code has no unused variable. *)
+let request_fun ~input_type body =
+  let pattern =
+    match body.Ppxlib.pexp_desc with
+    | Pexp_construct ({ txt = Lident "[]"; _ }, None) -> B.ppat_any
+    | _ -> B.ppat_var (Location.mknoloc "request")
+  in
+  B.pexp_fun Nolabel None (B.ppat_constraint pattern input_type) body

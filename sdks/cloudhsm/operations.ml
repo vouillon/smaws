@@ -24,19 +24,20 @@ module AddTagsToResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_tags_to_resource_request) =
-    let input = Json_serializers.add_tags_to_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.AddTagsToResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_tags_to_resource_request) -> [])
+      ~input_serializer:(fun (request : add_tags_to_resource_request) ->
+        Json_serializers.add_tags_to_resource_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.AddTagsToResource" ~service
       ~output_deserializer:Json_deserializers.add_tags_to_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_tags_to_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_tags_to_resource_request) =
-    let input = Json_serializers.add_tags_to_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.AddTagsToResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_tags_to_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHapg = struct
@@ -62,17 +63,19 @@ module CreateHapg = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hapg_request) =
-    let input = Json_serializers.create_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.CreateHapg" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hapg_request) -> [])
+      ~input_serializer:(fun (request : create_hapg_request) ->
+        Json_serializers.create_hapg_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.CreateHapg" ~service
       ~output_deserializer:Json_deserializers.create_hapg_response_of_yojson ~error_deserializer
 
+  let request context (request : create_hapg_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hapg_request) =
-    let input = Json_serializers.create_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.CreateHapg" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hapg_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHsm = struct
@@ -98,17 +101,19 @@ module CreateHsm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hsm_request) =
-    let input = Json_serializers.create_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.CreateHsm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hsm_request) -> [])
+      ~input_serializer:(fun (request : create_hsm_request) ->
+        Json_serializers.create_hsm_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.CreateHsm" ~service
       ~output_deserializer:Json_deserializers.create_hsm_response_of_yojson ~error_deserializer
 
+  let request context (request : create_hsm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hsm_request) =
-    let input = Json_serializers.create_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.CreateHsm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hsm_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLunaClient = struct
@@ -134,19 +139,20 @@ module CreateLunaClient = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_luna_client_request) =
-    let input = Json_serializers.create_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.CreateLunaClient" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_luna_client_request) -> [])
+      ~input_serializer:(fun (request : create_luna_client_request) ->
+        Json_serializers.create_luna_client_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.CreateLunaClient" ~service
       ~output_deserializer:Json_deserializers.create_luna_client_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_luna_client_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_luna_client_request) =
-    let input = Json_serializers.create_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.CreateLunaClient" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_luna_client_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHapg = struct
@@ -172,17 +178,19 @@ module DeleteHapg = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hapg_request) =
-    let input = Json_serializers.delete_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DeleteHapg" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hapg_request) -> [])
+      ~input_serializer:(fun (request : delete_hapg_request) ->
+        Json_serializers.delete_hapg_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.DeleteHapg" ~service
       ~output_deserializer:Json_deserializers.delete_hapg_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_hapg_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hapg_request) =
-    let input = Json_serializers.delete_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DeleteHapg" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_hapg_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHsm = struct
@@ -208,17 +216,19 @@ module DeleteHsm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hsm_request) =
-    let input = Json_serializers.delete_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DeleteHsm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hsm_request) -> [])
+      ~input_serializer:(fun (request : delete_hsm_request) ->
+        Json_serializers.delete_hsm_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.DeleteHsm" ~service
       ~output_deserializer:Json_deserializers.delete_hsm_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_hsm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hsm_request) =
-    let input = Json_serializers.delete_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DeleteHsm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_hsm_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLunaClient = struct
@@ -244,19 +254,20 @@ module DeleteLunaClient = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_luna_client_request) =
-    let input = Json_serializers.delete_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DeleteLunaClient" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_luna_client_request) -> [])
+      ~input_serializer:(fun (request : delete_luna_client_request) ->
+        Json_serializers.delete_luna_client_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.DeleteLunaClient" ~service
       ~output_deserializer:Json_deserializers.delete_luna_client_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_luna_client_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_luna_client_request) =
-    let input = Json_serializers.delete_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DeleteLunaClient" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_luna_client_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHapg = struct
@@ -282,17 +293,19 @@ module DescribeHapg = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_hapg_request) =
-    let input = Json_serializers.describe_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DescribeHapg" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_hapg_request) -> [])
+      ~input_serializer:(fun (request : describe_hapg_request) ->
+        Json_serializers.describe_hapg_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.DescribeHapg" ~service
       ~output_deserializer:Json_deserializers.describe_hapg_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_hapg_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_hapg_request) =
-    let input = Json_serializers.describe_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DescribeHapg" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_hapg_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHsm = struct
@@ -318,17 +331,19 @@ module DescribeHsm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_hsm_request) =
-    let input = Json_serializers.describe_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DescribeHsm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_hsm_request) -> [])
+      ~input_serializer:(fun (request : describe_hsm_request) ->
+        Json_serializers.describe_hsm_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.DescribeHsm" ~service
       ~output_deserializer:Json_deserializers.describe_hsm_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_hsm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_hsm_request) =
-    let input = Json_serializers.describe_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DescribeHsm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_hsm_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLunaClient = struct
@@ -354,19 +369,20 @@ module DescribeLunaClient = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_luna_client_request) =
-    let input = Json_serializers.describe_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DescribeLunaClient" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_luna_client_request) -> [])
+      ~input_serializer:(fun (request : describe_luna_client_request) ->
+        Json_serializers.describe_luna_client_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.DescribeLunaClient" ~service
       ~output_deserializer:Json_deserializers.describe_luna_client_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_luna_client_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_luna_client_request) =
-    let input = Json_serializers.describe_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.DescribeLunaClient" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_luna_client_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetConfig = struct
@@ -392,17 +408,19 @@ module GetConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_config_request) =
-    let input = Json_serializers.get_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.GetConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_config_request) -> [])
+      ~input_serializer:(fun (request : get_config_request) ->
+        Json_serializers.get_config_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.GetConfig" ~service
       ~output_deserializer:Json_deserializers.get_config_response_of_yojson ~error_deserializer
 
+  let request context (request : get_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_config_request) =
-    let input = Json_serializers.get_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.GetConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_config_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAvailableZones = struct
@@ -428,19 +446,20 @@ module ListAvailableZones = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_available_zones_request) =
-    let input = Json_serializers.list_available_zones_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListAvailableZones" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_available_zones_request) -> [])
+      ~input_serializer:(fun (request : list_available_zones_request) ->
+        Json_serializers.list_available_zones_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ListAvailableZones" ~service
       ~output_deserializer:Json_deserializers.list_available_zones_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_available_zones_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_available_zones_request) =
-    let input = Json_serializers.list_available_zones_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListAvailableZones" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_available_zones_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHapgs = struct
@@ -466,17 +485,19 @@ module ListHapgs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hapgs_request) =
-    let input = Json_serializers.list_hapgs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListHapgs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hapgs_request) -> [])
+      ~input_serializer:(fun (request : list_hapgs_request) ->
+        Json_serializers.list_hapgs_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ListHapgs" ~service
       ~output_deserializer:Json_deserializers.list_hapgs_response_of_yojson ~error_deserializer
 
+  let request context (request : list_hapgs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hapgs_request) =
-    let input = Json_serializers.list_hapgs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListHapgs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hapgs_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHsms = struct
@@ -502,17 +523,19 @@ module ListHsms = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hsms_request) =
-    let input = Json_serializers.list_hsms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListHsms" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hsms_request) -> [])
+      ~input_serializer:(fun (request : list_hsms_request) ->
+        Json_serializers.list_hsms_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ListHsms" ~service
       ~output_deserializer:Json_deserializers.list_hsms_response_of_yojson ~error_deserializer
 
+  let request context (request : list_hsms_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hsms_request) =
-    let input = Json_serializers.list_hsms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListHsms" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hsms_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLunaClients = struct
@@ -538,19 +561,20 @@ module ListLunaClients = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_luna_clients_request) =
-    let input = Json_serializers.list_luna_clients_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListLunaClients" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_luna_clients_request) -> [])
+      ~input_serializer:(fun (request : list_luna_clients_request) ->
+        Json_serializers.list_luna_clients_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ListLunaClients" ~service
       ~output_deserializer:Json_deserializers.list_luna_clients_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_luna_clients_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_luna_clients_request) =
-    let input = Json_serializers.list_luna_clients_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListLunaClients" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_luna_clients_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -576,19 +600,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyHapg = struct
@@ -614,17 +639,19 @@ module ModifyHapg = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : modify_hapg_request) =
-    let input = Json_serializers.modify_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ModifyHapg" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : modify_hapg_request) -> [])
+      ~input_serializer:(fun (request : modify_hapg_request) ->
+        Json_serializers.modify_hapg_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ModifyHapg" ~service
       ~output_deserializer:Json_deserializers.modify_hapg_response_of_yojson ~error_deserializer
 
+  let request context (request : modify_hapg_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_hapg_request) =
-    let input = Json_serializers.modify_hapg_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ModifyHapg" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.modify_hapg_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyHsm = struct
@@ -650,17 +677,19 @@ module ModifyHsm = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : modify_hsm_request) =
-    let input = Json_serializers.modify_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ModifyHsm" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : modify_hsm_request) -> [])
+      ~input_serializer:(fun (request : modify_hsm_request) ->
+        Json_serializers.modify_hsm_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ModifyHsm" ~service
       ~output_deserializer:Json_deserializers.modify_hsm_response_of_yojson ~error_deserializer
 
+  let request context (request : modify_hsm_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_hsm_request) =
-    let input = Json_serializers.modify_hsm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ModifyHsm" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.modify_hsm_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyLunaClient = struct
@@ -678,19 +707,20 @@ module ModifyLunaClient = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : modify_luna_client_request) =
-    let input = Json_serializers.modify_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ModifyLunaClient" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : modify_luna_client_request) -> [])
+      ~input_serializer:(fun (request : modify_luna_client_request) ->
+        Json_serializers.modify_luna_client_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.ModifyLunaClient" ~service
       ~output_deserializer:Json_deserializers.modify_luna_client_response_of_yojson
       ~error_deserializer
 
+  let request context (request : modify_luna_client_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_luna_client_request) =
-    let input = Json_serializers.modify_luna_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.ModifyLunaClient" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.modify_luna_client_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveTagsFromResource = struct
@@ -716,17 +746,18 @@ module RemoveTagsFromResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_tags_from_resource_request) =
-    let input = Json_serializers.remove_tags_from_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.RemoveTagsFromResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_tags_from_resource_request) -> [])
+      ~input_serializer:(fun (request : remove_tags_from_resource_request) ->
+        Json_serializers.remove_tags_from_resource_request_to_yojson request)
+      ~shape_name:"CloudHsmFrontendService.RemoveTagsFromResource" ~service
       ~output_deserializer:Json_deserializers.remove_tags_from_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : remove_tags_from_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_tags_from_resource_request) =
-    let input = Json_serializers.remove_tags_from_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CloudHsmFrontendService.RemoveTagsFromResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.remove_tags_from_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

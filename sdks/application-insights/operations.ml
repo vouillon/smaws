@@ -26,17 +26,19 @@ module AddWorkload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_workload_request) =
-    let input = Json_serializers.add_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.AddWorkload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_workload_request) -> [])
+      ~input_serializer:(fun (request : add_workload_request) ->
+        Json_serializers.add_workload_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.AddWorkload" ~service
       ~output_deserializer:Json_deserializers.add_workload_response_of_yojson ~error_deserializer
 
+  let request context (request : add_workload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_workload_request) =
-    let input = Json_serializers.add_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.AddWorkload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_workload_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplication = struct
@@ -71,19 +73,20 @@ module CreateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.CreateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_request) -> [])
+      ~input_serializer:(fun (request : create_application_request) ->
+        Json_serializers.create_application_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.CreateApplication" ~service
       ~output_deserializer:Json_deserializers.create_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.CreateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateComponent = struct
@@ -111,19 +114,20 @@ module CreateComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_component_request) =
-    let input = Json_serializers.create_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.CreateComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_component_request) -> [])
+      ~input_serializer:(fun (request : create_component_request) ->
+        Json_serializers.create_component_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.CreateComponent" ~service
       ~output_deserializer:Json_deserializers.create_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_component_request) =
-    let input = Json_serializers.create_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.CreateComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLogPattern = struct
@@ -151,19 +155,20 @@ module CreateLogPattern = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_log_pattern_request) =
-    let input = Json_serializers.create_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.CreateLogPattern" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_log_pattern_request) -> [])
+      ~input_serializer:(fun (request : create_log_pattern_request) ->
+        Json_serializers.create_log_pattern_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.CreateLogPattern" ~service
       ~output_deserializer:Json_deserializers.create_log_pattern_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_log_pattern_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_log_pattern_request) =
-    let input = Json_serializers.create_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.CreateLogPattern" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_log_pattern_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplication = struct
@@ -191,19 +196,20 @@ module DeleteApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DeleteApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_request) -> [])
+      ~input_serializer:(fun (request : delete_application_request) ->
+        Json_serializers.delete_application_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DeleteApplication" ~service
       ~output_deserializer:Json_deserializers.delete_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DeleteApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteComponent = struct
@@ -228,19 +234,20 @@ module DeleteComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_component_request) =
-    let input = Json_serializers.delete_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DeleteComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_component_request) -> [])
+      ~input_serializer:(fun (request : delete_component_request) ->
+        Json_serializers.delete_component_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DeleteComponent" ~service
       ~output_deserializer:Json_deserializers.delete_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_component_request) =
-    let input = Json_serializers.delete_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DeleteComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLogPattern = struct
@@ -268,19 +275,20 @@ module DeleteLogPattern = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_log_pattern_request) =
-    let input = Json_serializers.delete_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DeleteLogPattern" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_log_pattern_request) -> [])
+      ~input_serializer:(fun (request : delete_log_pattern_request) ->
+        Json_serializers.delete_log_pattern_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DeleteLogPattern" ~service
       ~output_deserializer:Json_deserializers.delete_log_pattern_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_log_pattern_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_log_pattern_request) =
-    let input = Json_serializers.delete_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DeleteLogPattern" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_log_pattern_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplication = struct
@@ -305,19 +313,20 @@ module DescribeApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_request) =
-    let input = Json_serializers.describe_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_request) -> [])
+      ~input_serializer:(fun (request : describe_application_request) ->
+        Json_serializers.describe_application_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeApplication" ~service
       ~output_deserializer:Json_deserializers.describe_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_request) =
-    let input = Json_serializers.describe_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeComponent = struct
@@ -342,19 +351,20 @@ module DescribeComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_component_request) =
-    let input = Json_serializers.describe_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_component_request) -> [])
+      ~input_serializer:(fun (request : describe_component_request) ->
+        Json_serializers.describe_component_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeComponent" ~service
       ~output_deserializer:Json_deserializers.describe_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_component_request) =
-    let input = Json_serializers.describe_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeComponentConfiguration = struct
@@ -379,19 +389,20 @@ module DescribeComponentConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_component_configuration_request) =
-    let input = Json_serializers.describe_component_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeComponentConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_component_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_component_configuration_request) ->
+        Json_serializers.describe_component_configuration_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeComponentConfiguration" ~service
       ~output_deserializer:Json_deserializers.describe_component_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_component_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_component_configuration_request) =
-    let input = Json_serializers.describe_component_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeComponentConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_component_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeComponentConfigurationRecommendation = struct
@@ -416,28 +427,22 @@ module DescribeComponentConfigurationRecommendation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_component_configuration_recommendation_request) =
-    let input =
-      Json_serializers.describe_component_configuration_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_component_configuration_recommendation_request) -> [])
+      ~input_serializer:(fun (request : describe_component_configuration_recommendation_request) ->
+        Json_serializers.describe_component_configuration_recommendation_request_to_yojson request)
       ~shape_name:"EC2WindowsBarleyService.DescribeComponentConfigurationRecommendation" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_component_configuration_recommendation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_component_configuration_recommendation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : describe_component_configuration_recommendation_request) =
-    let input =
-      Json_serializers.describe_component_configuration_recommendation_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeComponentConfigurationRecommendation" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_component_configuration_recommendation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLogPattern = struct
@@ -462,19 +467,20 @@ module DescribeLogPattern = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_log_pattern_request) =
-    let input = Json_serializers.describe_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeLogPattern" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_log_pattern_request) -> [])
+      ~input_serializer:(fun (request : describe_log_pattern_request) ->
+        Json_serializers.describe_log_pattern_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeLogPattern" ~service
       ~output_deserializer:Json_deserializers.describe_log_pattern_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_log_pattern_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_log_pattern_request) =
-    let input = Json_serializers.describe_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeLogPattern" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_log_pattern_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeObservation = struct
@@ -499,19 +505,20 @@ module DescribeObservation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_observation_request) =
-    let input = Json_serializers.describe_observation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeObservation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_observation_request) -> [])
+      ~input_serializer:(fun (request : describe_observation_request) ->
+        Json_serializers.describe_observation_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeObservation" ~service
       ~output_deserializer:Json_deserializers.describe_observation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_observation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_observation_request) =
-    let input = Json_serializers.describe_observation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeObservation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_observation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProblem = struct
@@ -536,19 +543,20 @@ module DescribeProblem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_problem_request) =
-    let input = Json_serializers.describe_problem_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeProblem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_problem_request) -> [])
+      ~input_serializer:(fun (request : describe_problem_request) ->
+        Json_serializers.describe_problem_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeProblem" ~service
       ~output_deserializer:Json_deserializers.describe_problem_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_problem_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_problem_request) =
-    let input = Json_serializers.describe_problem_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeProblem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_problem_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProblemObservations = struct
@@ -573,19 +581,20 @@ module DescribeProblemObservations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_problem_observations_request) =
-    let input = Json_serializers.describe_problem_observations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeProblemObservations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_problem_observations_request) -> [])
+      ~input_serializer:(fun (request : describe_problem_observations_request) ->
+        Json_serializers.describe_problem_observations_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeProblemObservations" ~service
       ~output_deserializer:Json_deserializers.describe_problem_observations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_problem_observations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_problem_observations_request) =
-    let input = Json_serializers.describe_problem_observations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeProblemObservations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_problem_observations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWorkload = struct
@@ -610,19 +619,20 @@ module DescribeWorkload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_workload_request) =
-    let input = Json_serializers.describe_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeWorkload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_workload_request) -> [])
+      ~input_serializer:(fun (request : describe_workload_request) ->
+        Json_serializers.describe_workload_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.DescribeWorkload" ~service
       ~output_deserializer:Json_deserializers.describe_workload_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_workload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_workload_request) =
-    let input = Json_serializers.describe_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.DescribeWorkload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_workload_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplications = struct
@@ -643,19 +653,20 @@ module ListApplications = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_applications_request) =
-    let input = Json_serializers.list_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListApplications" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_applications_request) -> [])
+      ~input_serializer:(fun (request : list_applications_request) ->
+        Json_serializers.list_applications_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListApplications" ~service
       ~output_deserializer:Json_deserializers.list_applications_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_applications_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_applications_request) =
-    let input = Json_serializers.list_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListApplications" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_applications_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListComponents = struct
@@ -680,17 +691,19 @@ module ListComponents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_components_request) =
-    let input = Json_serializers.list_components_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListComponents" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_components_request) -> [])
+      ~input_serializer:(fun (request : list_components_request) ->
+        Json_serializers.list_components_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListComponents" ~service
       ~output_deserializer:Json_deserializers.list_components_response_of_yojson ~error_deserializer
 
+  let request context (request : list_components_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_components_request) =
-    let input = Json_serializers.list_components_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListComponents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_components_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListConfigurationHistory = struct
@@ -715,19 +728,20 @@ module ListConfigurationHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_configuration_history_request) =
-    let input = Json_serializers.list_configuration_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListConfigurationHistory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_configuration_history_request) -> [])
+      ~input_serializer:(fun (request : list_configuration_history_request) ->
+        Json_serializers.list_configuration_history_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListConfigurationHistory" ~service
       ~output_deserializer:Json_deserializers.list_configuration_history_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_configuration_history_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_configuration_history_request) =
-    let input = Json_serializers.list_configuration_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListConfigurationHistory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_configuration_history_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLogPatternSets = struct
@@ -752,19 +766,20 @@ module ListLogPatternSets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_log_pattern_sets_request) =
-    let input = Json_serializers.list_log_pattern_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListLogPatternSets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_log_pattern_sets_request) -> [])
+      ~input_serializer:(fun (request : list_log_pattern_sets_request) ->
+        Json_serializers.list_log_pattern_sets_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListLogPatternSets" ~service
       ~output_deserializer:Json_deserializers.list_log_pattern_sets_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_log_pattern_sets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_log_pattern_sets_request) =
-    let input = Json_serializers.list_log_pattern_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListLogPatternSets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_log_pattern_sets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLogPatterns = struct
@@ -789,19 +804,20 @@ module ListLogPatterns = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_log_patterns_request) =
-    let input = Json_serializers.list_log_patterns_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListLogPatterns" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_log_patterns_request) -> [])
+      ~input_serializer:(fun (request : list_log_patterns_request) ->
+        Json_serializers.list_log_patterns_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListLogPatterns" ~service
       ~output_deserializer:Json_deserializers.list_log_patterns_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_log_patterns_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_log_patterns_request) =
-    let input = Json_serializers.list_log_patterns_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListLogPatterns" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_log_patterns_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProblems = struct
@@ -826,17 +842,19 @@ module ListProblems = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_problems_request) =
-    let input = Json_serializers.list_problems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListProblems" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_problems_request) -> [])
+      ~input_serializer:(fun (request : list_problems_request) ->
+        Json_serializers.list_problems_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListProblems" ~service
       ~output_deserializer:Json_deserializers.list_problems_response_of_yojson ~error_deserializer
 
+  let request context (request : list_problems_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_problems_request) =
-    let input = Json_serializers.list_problems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListProblems" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_problems_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -857,19 +875,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkloads = struct
@@ -894,17 +913,19 @@ module ListWorkloads = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_workloads_request) =
-    let input = Json_serializers.list_workloads_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListWorkloads" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workloads_request) -> [])
+      ~input_serializer:(fun (request : list_workloads_request) ->
+        Json_serializers.list_workloads_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.ListWorkloads" ~service
       ~output_deserializer:Json_deserializers.list_workloads_response_of_yojson ~error_deserializer
 
+  let request context (request : list_workloads_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_workloads_request) =
-    let input = Json_serializers.list_workloads_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.ListWorkloads" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_workloads_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveWorkload = struct
@@ -929,17 +950,19 @@ module RemoveWorkload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_workload_request) =
-    let input = Json_serializers.remove_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.RemoveWorkload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_workload_request) -> [])
+      ~input_serializer:(fun (request : remove_workload_request) ->
+        Json_serializers.remove_workload_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.RemoveWorkload" ~service
       ~output_deserializer:Json_deserializers.remove_workload_response_of_yojson ~error_deserializer
 
+  let request context (request : remove_workload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_workload_request) =
-    let input = Json_serializers.remove_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.RemoveWorkload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.remove_workload_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -963,17 +986,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -994,17 +1019,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateApplication = struct
@@ -1029,19 +1056,20 @@ module UpdateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_application_request) -> [])
+      ~input_serializer:(fun (request : update_application_request) ->
+        Json_serializers.update_application_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UpdateApplication" ~service
       ~output_deserializer:Json_deserializers.update_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateComponent = struct
@@ -1069,19 +1097,20 @@ module UpdateComponent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_component_request) =
-    let input = Json_serializers.update_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateComponent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_component_request) -> [])
+      ~input_serializer:(fun (request : update_component_request) ->
+        Json_serializers.update_component_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UpdateComponent" ~service
       ~output_deserializer:Json_deserializers.update_component_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_component_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_component_request) =
-    let input = Json_serializers.update_component_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateComponent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_component_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateComponentConfiguration = struct
@@ -1109,19 +1138,20 @@ module UpdateComponentConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_component_configuration_request) =
-    let input = Json_serializers.update_component_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateComponentConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_component_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_component_configuration_request) ->
+        Json_serializers.update_component_configuration_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UpdateComponentConfiguration" ~service
       ~output_deserializer:Json_deserializers.update_component_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_component_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_component_configuration_request) =
-    let input = Json_serializers.update_component_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateComponentConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_component_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLogPattern = struct
@@ -1149,19 +1179,20 @@ module UpdateLogPattern = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_log_pattern_request) =
-    let input = Json_serializers.update_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateLogPattern" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_log_pattern_request) -> [])
+      ~input_serializer:(fun (request : update_log_pattern_request) ->
+        Json_serializers.update_log_pattern_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UpdateLogPattern" ~service
       ~output_deserializer:Json_deserializers.update_log_pattern_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_log_pattern_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_log_pattern_request) =
-    let input = Json_serializers.update_log_pattern_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateLogPattern" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_log_pattern_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProblem = struct
@@ -1186,17 +1217,19 @@ module UpdateProblem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_problem_request) =
-    let input = Json_serializers.update_problem_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateProblem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_problem_request) -> [])
+      ~input_serializer:(fun (request : update_problem_request) ->
+        Json_serializers.update_problem_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UpdateProblem" ~service
       ~output_deserializer:Json_deserializers.update_problem_response_of_yojson ~error_deserializer
 
+  let request context (request : update_problem_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_problem_request) =
-    let input = Json_serializers.update_problem_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateProblem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_problem_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateWorkload = struct
@@ -1221,15 +1254,17 @@ module UpdateWorkload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_workload_request) =
-    let input = Json_serializers.update_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateWorkload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_workload_request) -> [])
+      ~input_serializer:(fun (request : update_workload_request) ->
+        Json_serializers.update_workload_request_to_yojson request)
+      ~shape_name:"EC2WindowsBarleyService.UpdateWorkload" ~service
       ~output_deserializer:Json_deserializers.update_workload_response_of_yojson ~error_deserializer
 
+  let request context (request : update_workload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_workload_request) =
-    let input = Json_serializers.update_workload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EC2WindowsBarleyService.UpdateWorkload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_workload_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

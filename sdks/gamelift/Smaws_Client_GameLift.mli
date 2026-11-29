@@ -2147,6 +2147,17 @@ module AcceptMatch : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( accept_match_input,
+      accept_match_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_match_input ->
@@ -2206,6 +2217,19 @@ module ClaimGameServer : sig
     | `OutOfCapacityException of out_of_capacity_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( claim_game_server_input,
+      claim_game_server_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `OutOfCapacityException of out_of_capacity_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2272,6 +2296,19 @@ module CreateAlias : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( create_alias_input,
+      create_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_alias_input ->
@@ -2327,6 +2364,18 @@ module CreateBuild : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_build_input,
+      create_build_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2399,6 +2448,20 @@ module CreateContainerFleet : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( create_container_fleet_input,
+      create_container_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2501,6 +2564,20 @@ module CreateContainerGroupDefinition : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( create_container_group_definition_input,
+      create_container_group_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2615,6 +2692,22 @@ module CreateFleet : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( create_fleet_input,
+      create_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `NotReadyException of not_ready_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_input ->
@@ -2718,6 +2811,22 @@ module CreateFleetLocations : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( create_fleet_locations_input,
+      create_fleet_locations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `NotReadyException of not_ready_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_locations_input ->
@@ -2784,6 +2893,18 @@ module CreateGameServerGroup : sig
     | `LimitExceededException of limit_exceeded_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_game_server_group_input,
+      create_game_server_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2859,6 +2980,24 @@ module CreateGameSession : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( create_game_session_input,
+      create_game_session_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2944,6 +3083,19 @@ module CreateGameSessionQueue : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_game_session_queue_input,
+      create_game_session_queue_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3048,6 +3200,19 @@ module CreateLocation : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( create_location_input,
+      create_location_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_input ->
@@ -3089,6 +3254,19 @@ module CreateMatchmakingConfiguration : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( create_matchmaking_configuration_input,
+      create_matchmaking_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3150,6 +3328,18 @@ module CreateMatchmakingRuleSet : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( create_matchmaking_rule_set_input,
+      create_matchmaking_rule_set_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_matchmaking_rule_set_input ->
@@ -3206,6 +3396,20 @@ module CreatePlayerSession : sig
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_player_session_input,
+      create_player_session_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `GameSessionFullException of game_session_full_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3268,6 +3472,20 @@ module CreatePlayerSessions : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( create_player_sessions_input,
+      create_player_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `GameSessionFullException of game_session_full_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_player_sessions_input ->
@@ -3326,6 +3544,18 @@ module CreateScript : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_script_input,
+      create_script_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3390,6 +3620,17 @@ module CreateVpcPeeringAuthorization : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_vpc_peering_authorization_input,
+      create_vpc_peering_authorization_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3458,6 +3699,17 @@ module CreateVpcPeeringConnection : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( create_vpc_peering_connection_input,
+      create_vpc_peering_connection_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3529,6 +3781,18 @@ module DeleteAlias : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( delete_alias_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_alias_input ->
@@ -3573,6 +3837,18 @@ module DeleteBuild : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( delete_build_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3623,6 +3899,19 @@ module DeleteContainerFleet : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( delete_container_fleet_input,
+      delete_container_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_fleet_input ->
@@ -3671,6 +3960,19 @@ module DeleteContainerGroupDefinition : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( delete_container_group_definition_input,
+      delete_container_group_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3736,6 +4038,19 @@ module DeleteFleet : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( delete_fleet_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_input ->
@@ -3789,6 +4104,18 @@ module DeleteFleetLocations : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( delete_fleet_locations_input,
+      delete_fleet_locations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_locations_input ->
@@ -3835,6 +4162,17 @@ module DeleteGameServerGroup : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( delete_game_server_group_input,
+      delete_game_server_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3891,6 +4229,18 @@ module DeleteGameSessionQueue : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( delete_game_session_queue_input,
+      delete_game_session_queue_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_game_session_queue_input ->
@@ -3931,6 +4281,17 @@ module DeleteLocation : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( delete_location_input,
+      delete_location_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3973,6 +4334,18 @@ module DeleteMatchmakingConfiguration : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( delete_matchmaking_configuration_input,
+      delete_matchmaking_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_matchmaking_configuration_input ->
@@ -4013,6 +4386,18 @@ module DeleteMatchmakingRuleSet : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( delete_matchmaking_rule_set_input,
+      delete_matchmaking_rule_set_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4058,6 +4443,18 @@ module DeleteScalingPolicy : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( delete_scaling_policy_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_scaling_policy_input ->
@@ -4101,6 +4498,18 @@ module DeleteScript : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( delete_script_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4152,6 +4561,17 @@ module DeleteVpcPeeringAuthorization : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( delete_vpc_peering_authorization_input,
+      delete_vpc_peering_authorization_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vpc_peering_authorization_input ->
@@ -4194,6 +4614,17 @@ module DeleteVpcPeeringConnection : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( delete_vpc_peering_connection_input,
+      delete_vpc_peering_connection_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4239,6 +4670,17 @@ module DeregisterCompute : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( deregister_compute_input,
+      deregister_compute_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_compute_input ->
@@ -4279,6 +4721,17 @@ module DeregisterGameServer : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( deregister_game_server_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4323,6 +4776,17 @@ module DescribeAlias : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_alias_input,
+      describe_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_alias_input ->
@@ -4365,6 +4829,17 @@ module DescribeBuild : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_build_input,
+      describe_build_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4409,6 +4884,18 @@ module DescribeCompute : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_compute_input,
+      describe_compute_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4465,6 +4952,18 @@ module DescribeContainerFleet : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_container_fleet_input,
+      describe_container_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_container_fleet_input ->
@@ -4515,6 +5014,18 @@ module DescribeContainerGroupDefinition : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_container_group_definition_input,
+      describe_container_group_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4570,6 +5081,19 @@ module DescribeContainerGroupPortMappings : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_container_group_port_mappings_input,
+      describe_container_group_port_mappings_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4635,6 +5159,17 @@ module DescribeEC2InstanceLimits : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_ec2_instance_limits_input,
+      describe_ec2_instance_limits_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4710,6 +5245,17 @@ module DescribeFleetAttributes : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_fleet_attributes_input,
+      describe_fleet_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_attributes_input ->
@@ -4761,6 +5307,18 @@ module DescribeFleetCapacity : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_fleet_capacity_input,
+      describe_fleet_capacity_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4826,6 +5384,18 @@ module DescribeFleetDeployment : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_fleet_deployment_input,
+      describe_fleet_deployment_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_deployment_input ->
@@ -4872,6 +5442,18 @@ module DescribeFleetEvents : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_fleet_events_input,
+      describe_fleet_events_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4920,6 +5502,18 @@ module DescribeFleetLocationAttributes : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_fleet_location_attributes_input,
+      describe_fleet_location_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4975,6 +5569,18 @@ module DescribeFleetLocationCapacity : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_fleet_location_capacity_input,
+      describe_fleet_location_capacity_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5032,6 +5638,18 @@ module DescribeFleetLocationUtilization : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_fleet_location_utilization_input,
+      describe_fleet_location_utilization_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_utilization_input ->
@@ -5085,6 +5703,18 @@ module DescribeFleetPortSettings : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_fleet_port_settings_input,
+      describe_fleet_port_settings_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_port_settings_input ->
@@ -5136,6 +5766,17 @@ module DescribeFleetUtilization : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_fleet_utilization_input,
+      describe_fleet_utilization_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5197,6 +5838,17 @@ module DescribeGameServer : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_game_server_input,
+      describe_game_server_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_input ->
@@ -5238,6 +5890,17 @@ module DescribeGameServerGroup : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_game_server_group_input,
+      describe_game_server_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5282,6 +5945,17 @@ module DescribeGameServerInstances : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_game_server_instances_input,
+      describe_game_server_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5332,6 +6006,19 @@ module DescribeGameSessionDetails : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_game_session_details_input,
+      describe_game_session_details_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5395,6 +6082,17 @@ module DescribeGameSessionPlacement : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_game_session_placement_input,
+      describe_game_session_placement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_placement_input ->
@@ -5440,6 +6138,17 @@ module DescribeGameSessionQueues : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_game_session_queues_input,
+      describe_game_session_queues_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_queues_input ->
@@ -5482,6 +6191,19 @@ module DescribeGameSessions : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( describe_game_sessions_input,
+      describe_game_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5551,6 +6273,18 @@ module DescribeInstances : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_instances_input,
+      describe_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_instances_input ->
@@ -5614,6 +6348,16 @@ module DescribeMatchmaking : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_matchmaking_input,
+      describe_matchmaking_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_input ->
@@ -5661,6 +6405,16 @@ module DescribeMatchmakingConfigurations : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_matchmaking_configurations_input,
+      describe_matchmaking_configurations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_configurations_input ->
@@ -5704,6 +6458,17 @@ module DescribeMatchmakingRuleSets : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_matchmaking_rule_sets_input,
+      describe_matchmaking_rule_sets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_rule_sets_input ->
@@ -5746,6 +6511,17 @@ module DescribePlayerSessions : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_player_sessions_input,
+      describe_player_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5800,6 +6576,17 @@ module DescribeRuntimeConfiguration : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_runtime_configuration_input,
+      describe_runtime_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_runtime_configuration_input ->
@@ -5851,6 +6638,18 @@ module DescribeScalingPolicies : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( describe_scaling_policies_input,
+      describe_scaling_policies_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_policies_input ->
@@ -5894,6 +6693,17 @@ module DescribeScript : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_script_input,
+      describe_script_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5939,6 +6749,16 @@ module DescribeVpcPeeringAuthorizations : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( describe_vpc_peering_authorizations_input,
+      describe_vpc_peering_authorizations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_vpc_peering_authorizations_input ->
@@ -5978,6 +6798,17 @@ module DescribeVpcPeeringConnections : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( describe_vpc_peering_connections_input,
+      describe_vpc_peering_connections_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6025,6 +6856,18 @@ module GetComputeAccess : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( get_compute_access_input,
+      get_compute_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6080,6 +6923,18 @@ module GetComputeAuthToken : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( get_compute_auth_token_input,
+      get_compute_auth_token_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6140,6 +6995,17 @@ module GetGameSessionLogUrl : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( get_game_session_log_url_input,
+      get_game_session_log_url_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_game_session_log_url_input ->
@@ -6185,6 +7051,17 @@ module GetInstanceAccess : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( get_instance_access_input,
+      get_instance_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6253,6 +7130,20 @@ module GetPlayerConnectionDetails : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( get_player_connection_details_input,
+      get_player_connection_details_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_player_connection_details_input ->
@@ -6309,6 +7200,16 @@ module ListAliases : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( list_aliases_input,
+      list_aliases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_input ->
@@ -6348,6 +7249,16 @@ module ListBuilds : sig
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( list_builds_input,
+      list_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6392,6 +7303,17 @@ module ListCompute : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( list_compute_input,
+      list_compute_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6443,6 +7365,17 @@ module ListContainerFleets : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( list_container_fleets_input,
+      list_container_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_container_fleets_input ->
@@ -6491,6 +7424,18 @@ module ListContainerGroupDefinitionVersions : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( list_container_group_definition_versions_input,
+      list_container_group_definition_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6545,6 +7490,17 @@ module ListContainerGroupDefinitions : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( list_container_group_definitions_input,
+      list_container_group_definitions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definitions_input ->
@@ -6597,6 +7553,18 @@ module ListFleetDeployments : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( list_fleet_deployments_input,
+      list_fleet_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_fleet_deployments_input ->
@@ -6643,6 +7611,17 @@ module ListFleets : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( list_fleets_input,
+      list_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6692,6 +7671,16 @@ module ListGameServerGroups : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( list_game_server_groups_input,
+      list_game_server_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_game_server_groups_input ->
@@ -6723,6 +7712,16 @@ module ListGameServers : sig
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( list_game_servers_input,
+      list_game_servers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6762,6 +7761,16 @@ module ListLocations : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( list_locations_input,
+      list_locations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_locations_input ->
@@ -6799,6 +7808,16 @@ module ListScripts : sig
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( list_scripts_input,
+      list_scripts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6842,6 +7861,18 @@ module ListTagsForResource : sig
     | `TaggingFailedException of tagging_failed_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6894,6 +7925,18 @@ module PutScalingPolicy : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( put_scaling_policy_input,
+      put_scaling_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6985,6 +8028,19 @@ module RegisterCompute : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( register_compute_input,
+      register_compute_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotReadyException of not_ready_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_compute_input ->
@@ -7049,6 +8105,18 @@ module RegisterGameServer : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( register_game_server_input,
+      register_game_server_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_game_server_input ->
@@ -7100,6 +8168,17 @@ module RequestUploadCredentials : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( request_upload_credentials_input,
+      request_upload_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     request_upload_credentials_input ->
@@ -7150,6 +8229,18 @@ module ResolveAlias : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( resolve_alias_input,
+      resolve_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     resolve_alias_input ->
@@ -7195,6 +8286,17 @@ module ResumeGameServerGroup : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( resume_game_server_group_input,
+      resume_game_server_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7244,6 +8346,19 @@ module SearchGameSessions : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( search_game_sessions_input,
+      search_game_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7345,6 +8460,18 @@ module StartFleetActions : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( start_fleet_actions_input,
+      start_fleet_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_fleet_actions_input ->
@@ -7397,6 +8524,18 @@ module StartGameSessionPlacement : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( start_game_session_placement_input,
+      start_game_session_placement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7496,6 +8635,17 @@ module StartMatchBackfill : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( start_match_backfill_input,
+      start_match_backfill_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_match_backfill_input ->
@@ -7561,6 +8711,17 @@ module StartMatchmaking : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( start_matchmaking_input,
+      start_matchmaking_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_matchmaking_input ->
@@ -7617,6 +8778,18 @@ module StopFleetActions : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( stop_fleet_actions_input,
+      stop_fleet_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7676,6 +8849,17 @@ module StopGameSessionPlacement : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( stop_game_session_placement_input,
+      stop_game_session_placement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_game_session_placement_input ->
@@ -7719,6 +8903,17 @@ module StopMatchmaking : sig
     | `NotFoundException of not_found_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( stop_matchmaking_input,
+      stop_matchmaking_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7766,6 +8961,17 @@ module SuspendGameServerGroup : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( suspend_game_server_group_input,
+      suspend_game_server_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7821,6 +9027,18 @@ module TagResource : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -7875,6 +9093,19 @@ module TerminateGameSession : sig
     | `NotReadyException of not_ready_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( terminate_game_session_input,
+      terminate_game_session_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `NotReadyException of not_ready_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7953,6 +9184,18 @@ module UntagResource : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TaggingFailedException of tagging_failed_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -8006,6 +9249,17 @@ module UpdateAlias : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_alias_input,
+      update_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_alias_input ->
@@ -8048,6 +9302,17 @@ module UpdateBuild : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( update_build_input,
+      update_build_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8095,6 +9360,20 @@ module UpdateContainerFleet : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( update_container_fleet_input,
+      update_container_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `NotReadyException of not_ready_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8174,6 +9453,19 @@ module UpdateContainerGroupDefinition : sig
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
 
+  val operation :
+    ( update_container_group_definition_input,
+      update_container_group_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_container_group_definition_input ->
@@ -8243,6 +9535,20 @@ module UpdateFleetAttributes : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_fleet_attributes_input,
+      update_fleet_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_attributes_input ->
@@ -8300,6 +9606,21 @@ module UpdateFleetCapacity : sig
     | `UnauthorizedException of unauthorized_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( update_fleet_capacity_input,
+      update_fleet_capacity_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8394,6 +9715,20 @@ module UpdateFleetPortSettings : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_fleet_port_settings_input,
+      update_fleet_port_settings_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_port_settings_input ->
@@ -8449,6 +9784,17 @@ module UpdateGameServer : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_game_server_input,
+      update_game_server_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_server_input ->
@@ -8503,6 +9849,17 @@ module UpdateGameServerGroup : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_game_server_group_input,
+      update_game_server_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_server_group_input ->
@@ -8555,6 +9912,20 @@ module UpdateGameSession : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_game_session_input,
+      update_game_session_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `NotReadyException of not_ready_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_session_input ->
@@ -8603,6 +9974,17 @@ module UpdateGameSessionQueue : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_game_session_queue_input,
+      update_game_session_queue_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_session_queue_input ->
@@ -8643,6 +10025,17 @@ module UpdateMatchmakingConfiguration : sig
     | `NotFoundException of not_found_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( update_matchmaking_configuration_input,
+      update_matchmaking_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8686,6 +10079,19 @@ module UpdateRuntimeConfiguration : sig
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception ] ->
     string
+
+  val operation :
+    ( update_runtime_configuration_input,
+      update_runtime_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidFleetStatusException of invalid_fleet_status_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8741,6 +10147,17 @@ module UpdateScript : sig
     | `UnauthorizedException of unauthorized_exception ] ->
     string
 
+  val operation :
+    ( update_script_input,
+      update_script_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_script_input ->
@@ -8791,6 +10208,16 @@ module ValidateMatchmakingRuleSet : sig
     | `InvalidRequestException of invalid_request_exception
     | `UnsupportedRegionException of unsupported_region_exception ] ->
     string
+
+  val operation :
+    ( validate_matchmaking_rule_set_input,
+      validate_matchmaking_rule_set_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -29,19 +29,20 @@ module CreateAutoPredictor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_auto_predictor_request) =
-    let input = Json_serializers.create_auto_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateAutoPredictor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_auto_predictor_request) -> [])
+      ~input_serializer:(fun (request : create_auto_predictor_request) ->
+        Json_serializers.create_auto_predictor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateAutoPredictor" ~service
       ~output_deserializer:Json_deserializers.create_auto_predictor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_auto_predictor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_auto_predictor_request) =
-    let input = Json_serializers.create_auto_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateAutoPredictor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_auto_predictor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDataset = struct
@@ -65,17 +66,19 @@ module CreateDataset = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_dataset_request) =
-    let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateDataset" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_dataset_request) -> [])
+      ~input_serializer:(fun (request : create_dataset_request) ->
+        Json_serializers.create_dataset_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateDataset" ~service
       ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 
+  let request context (request : create_dataset_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_dataset_request) =
-    let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateDataset" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDatasetGroup = struct
@@ -106,19 +109,20 @@ module CreateDatasetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_dataset_group_request) =
-    let input = Json_serializers.create_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateDatasetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_dataset_group_request) -> [])
+      ~input_serializer:(fun (request : create_dataset_group_request) ->
+        Json_serializers.create_dataset_group_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateDatasetGroup" ~service
       ~output_deserializer:Json_deserializers.create_dataset_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_dataset_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_dataset_group_request) =
-    let input = Json_serializers.create_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateDatasetGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_dataset_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDatasetImportJob = struct
@@ -149,19 +153,20 @@ module CreateDatasetImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_dataset_import_job_request) =
-    let input = Json_serializers.create_dataset_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateDatasetImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_dataset_import_job_request) -> [])
+      ~input_serializer:(fun (request : create_dataset_import_job_request) ->
+        Json_serializers.create_dataset_import_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateDatasetImportJob" ~service
       ~output_deserializer:Json_deserializers.create_dataset_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_dataset_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_dataset_import_job_request) =
-    let input = Json_serializers.create_dataset_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateDatasetImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_dataset_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateExplainability = struct
@@ -192,19 +197,20 @@ module CreateExplainability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_explainability_request) =
-    let input = Json_serializers.create_explainability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateExplainability" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_explainability_request) -> [])
+      ~input_serializer:(fun (request : create_explainability_request) ->
+        Json_serializers.create_explainability_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateExplainability" ~service
       ~output_deserializer:Json_deserializers.create_explainability_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_explainability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_explainability_request) =
-    let input = Json_serializers.create_explainability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateExplainability" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_explainability_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateExplainabilityExport = struct
@@ -235,19 +241,20 @@ module CreateExplainabilityExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_explainability_export_request) =
-    let input = Json_serializers.create_explainability_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateExplainabilityExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_explainability_export_request) -> [])
+      ~input_serializer:(fun (request : create_explainability_export_request) ->
+        Json_serializers.create_explainability_export_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateExplainabilityExport" ~service
       ~output_deserializer:Json_deserializers.create_explainability_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_explainability_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_explainability_export_request) =
-    let input = Json_serializers.create_explainability_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateExplainabilityExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_explainability_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateForecast = struct
@@ -278,17 +285,19 @@ module CreateForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_forecast_request) =
-    let input = Json_serializers.create_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_forecast_request) -> [])
+      ~input_serializer:(fun (request : create_forecast_request) ->
+        Json_serializers.create_forecast_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateForecast" ~service
       ~output_deserializer:Json_deserializers.create_forecast_response_of_yojson ~error_deserializer
 
+  let request context (request : create_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_forecast_request) =
-    let input = Json_serializers.create_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateForecast" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_forecast_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateForecastExportJob = struct
@@ -319,19 +328,20 @@ module CreateForecastExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_forecast_export_job_request) =
-    let input = Json_serializers.create_forecast_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateForecastExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_forecast_export_job_request) -> [])
+      ~input_serializer:(fun (request : create_forecast_export_job_request) ->
+        Json_serializers.create_forecast_export_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateForecastExportJob" ~service
       ~output_deserializer:Json_deserializers.create_forecast_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_forecast_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_forecast_export_job_request) =
-    let input = Json_serializers.create_forecast_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateForecastExportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_forecast_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateMonitor = struct
@@ -362,17 +372,19 @@ module CreateMonitor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_monitor_request) =
-    let input = Json_serializers.create_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateMonitor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_monitor_request) -> [])
+      ~input_serializer:(fun (request : create_monitor_request) ->
+        Json_serializers.create_monitor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateMonitor" ~service
       ~output_deserializer:Json_deserializers.create_monitor_response_of_yojson ~error_deserializer
 
+  let request context (request : create_monitor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_monitor_request) =
-    let input = Json_serializers.create_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateMonitor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_monitor_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePredictor = struct
@@ -403,19 +415,20 @@ module CreatePredictor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_predictor_request) =
-    let input = Json_serializers.create_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreatePredictor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_predictor_request) -> [])
+      ~input_serializer:(fun (request : create_predictor_request) ->
+        Json_serializers.create_predictor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreatePredictor" ~service
       ~output_deserializer:Json_deserializers.create_predictor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_predictor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_predictor_request) =
-    let input = Json_serializers.create_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreatePredictor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_predictor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePredictorBacktestExportJob = struct
@@ -446,21 +459,21 @@ module CreatePredictorBacktestExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_predictor_backtest_export_job_request) =
-    let input = Json_serializers.create_predictor_backtest_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreatePredictorBacktestExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_predictor_backtest_export_job_request) -> [])
+      ~input_serializer:(fun (request : create_predictor_backtest_export_job_request) ->
+        Json_serializers.create_predictor_backtest_export_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreatePredictorBacktestExportJob" ~service
       ~output_deserializer:
         Json_deserializers.create_predictor_backtest_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_predictor_backtest_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_predictor_backtest_export_job_request) =
-    let input = Json_serializers.create_predictor_backtest_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreatePredictorBacktestExportJob" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_predictor_backtest_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWhatIfAnalysis = struct
@@ -491,19 +504,20 @@ module CreateWhatIfAnalysis = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_what_if_analysis_request) =
-    let input = Json_serializers.create_what_if_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateWhatIfAnalysis" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_what_if_analysis_request) -> [])
+      ~input_serializer:(fun (request : create_what_if_analysis_request) ->
+        Json_serializers.create_what_if_analysis_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateWhatIfAnalysis" ~service
       ~output_deserializer:Json_deserializers.create_what_if_analysis_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_what_if_analysis_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_what_if_analysis_request) =
-    let input = Json_serializers.create_what_if_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateWhatIfAnalysis" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_what_if_analysis_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWhatIfForecast = struct
@@ -534,19 +548,20 @@ module CreateWhatIfForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_what_if_forecast_request) =
-    let input = Json_serializers.create_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateWhatIfForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_what_if_forecast_request) -> [])
+      ~input_serializer:(fun (request : create_what_if_forecast_request) ->
+        Json_serializers.create_what_if_forecast_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateWhatIfForecast" ~service
       ~output_deserializer:Json_deserializers.create_what_if_forecast_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_what_if_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_what_if_forecast_request) =
-    let input = Json_serializers.create_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateWhatIfForecast" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_what_if_forecast_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWhatIfForecastExport = struct
@@ -577,19 +592,20 @@ module CreateWhatIfForecastExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_what_if_forecast_export_request) =
-    let input = Json_serializers.create_what_if_forecast_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateWhatIfForecastExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_what_if_forecast_export_request) -> [])
+      ~input_serializer:(fun (request : create_what_if_forecast_export_request) ->
+        Json_serializers.create_what_if_forecast_export_request_to_yojson request)
+      ~shape_name:"AmazonForecast.CreateWhatIfForecastExport" ~service
       ~output_deserializer:Json_deserializers.create_what_if_forecast_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_what_if_forecast_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_what_if_forecast_export_request) =
-    let input = Json_serializers.create_what_if_forecast_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.CreateWhatIfForecastExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_what_if_forecast_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDataset = struct
@@ -613,19 +629,20 @@ module DeleteDataset = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_dataset_request) =
-    let input = Json_serializers.delete_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteDataset" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_dataset_request) -> [])
+      ~input_serializer:(fun (request : delete_dataset_request) ->
+        Json_serializers.delete_dataset_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteDataset" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_dataset_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_dataset_request) =
-    let input = Json_serializers.delete_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteDataset" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDatasetGroup = struct
@@ -649,19 +666,20 @@ module DeleteDatasetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_dataset_group_request) =
-    let input = Json_serializers.delete_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteDatasetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_dataset_group_request) -> [])
+      ~input_serializer:(fun (request : delete_dataset_group_request) ->
+        Json_serializers.delete_dataset_group_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteDatasetGroup" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_dataset_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_dataset_group_request) =
-    let input = Json_serializers.delete_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteDatasetGroup" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDatasetImportJob = struct
@@ -685,19 +703,20 @@ module DeleteDatasetImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_dataset_import_job_request) =
-    let input = Json_serializers.delete_dataset_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteDatasetImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_dataset_import_job_request) -> [])
+      ~input_serializer:(fun (request : delete_dataset_import_job_request) ->
+        Json_serializers.delete_dataset_import_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteDatasetImportJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_dataset_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_dataset_import_job_request) =
-    let input = Json_serializers.delete_dataset_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteDatasetImportJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteExplainability = struct
@@ -721,19 +740,20 @@ module DeleteExplainability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_explainability_request) =
-    let input = Json_serializers.delete_explainability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteExplainability" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_explainability_request) -> [])
+      ~input_serializer:(fun (request : delete_explainability_request) ->
+        Json_serializers.delete_explainability_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteExplainability" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_explainability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_explainability_request) =
-    let input = Json_serializers.delete_explainability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteExplainability" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteExplainabilityExport = struct
@@ -757,19 +777,20 @@ module DeleteExplainabilityExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_explainability_export_request) =
-    let input = Json_serializers.delete_explainability_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteExplainabilityExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_explainability_export_request) -> [])
+      ~input_serializer:(fun (request : delete_explainability_export_request) ->
+        Json_serializers.delete_explainability_export_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteExplainabilityExport" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_explainability_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_explainability_export_request) =
-    let input = Json_serializers.delete_explainability_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteExplainabilityExport" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteForecast = struct
@@ -793,19 +814,20 @@ module DeleteForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_forecast_request) =
-    let input = Json_serializers.delete_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_forecast_request) -> [])
+      ~input_serializer:(fun (request : delete_forecast_request) ->
+        Json_serializers.delete_forecast_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteForecast" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_forecast_request) =
-    let input = Json_serializers.delete_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteForecast" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteForecastExportJob = struct
@@ -829,19 +851,20 @@ module DeleteForecastExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_forecast_export_job_request) =
-    let input = Json_serializers.delete_forecast_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteForecastExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_forecast_export_job_request) -> [])
+      ~input_serializer:(fun (request : delete_forecast_export_job_request) ->
+        Json_serializers.delete_forecast_export_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteForecastExportJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_forecast_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_forecast_export_job_request) =
-    let input = Json_serializers.delete_forecast_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteForecastExportJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteMonitor = struct
@@ -865,19 +888,20 @@ module DeleteMonitor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_monitor_request) =
-    let input = Json_serializers.delete_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteMonitor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_monitor_request) -> [])
+      ~input_serializer:(fun (request : delete_monitor_request) ->
+        Json_serializers.delete_monitor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteMonitor" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_monitor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_monitor_request) =
-    let input = Json_serializers.delete_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteMonitor" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePredictor = struct
@@ -901,19 +925,20 @@ module DeletePredictor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_predictor_request) =
-    let input = Json_serializers.delete_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeletePredictor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_predictor_request) -> [])
+      ~input_serializer:(fun (request : delete_predictor_request) ->
+        Json_serializers.delete_predictor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeletePredictor" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_predictor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_predictor_request) =
-    let input = Json_serializers.delete_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeletePredictor" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePredictorBacktestExportJob = struct
@@ -937,19 +962,20 @@ module DeletePredictorBacktestExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_predictor_backtest_export_job_request) =
-    let input = Json_serializers.delete_predictor_backtest_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeletePredictorBacktestExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_predictor_backtest_export_job_request) -> [])
+      ~input_serializer:(fun (request : delete_predictor_backtest_export_job_request) ->
+        Json_serializers.delete_predictor_backtest_export_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeletePredictorBacktestExportJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_predictor_backtest_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_predictor_backtest_export_job_request) =
-    let input = Json_serializers.delete_predictor_backtest_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeletePredictorBacktestExportJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourceTree = struct
@@ -973,19 +999,20 @@ module DeleteResourceTree = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_tree_request) =
-    let input = Json_serializers.delete_resource_tree_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteResourceTree" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_tree_request) -> [])
+      ~input_serializer:(fun (request : delete_resource_tree_request) ->
+        Json_serializers.delete_resource_tree_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteResourceTree" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_tree_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_tree_request) =
-    let input = Json_serializers.delete_resource_tree_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteResourceTree" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWhatIfAnalysis = struct
@@ -1009,19 +1036,20 @@ module DeleteWhatIfAnalysis = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_what_if_analysis_request) =
-    let input = Json_serializers.delete_what_if_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteWhatIfAnalysis" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_what_if_analysis_request) -> [])
+      ~input_serializer:(fun (request : delete_what_if_analysis_request) ->
+        Json_serializers.delete_what_if_analysis_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteWhatIfAnalysis" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_what_if_analysis_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_what_if_analysis_request) =
-    let input = Json_serializers.delete_what_if_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteWhatIfAnalysis" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWhatIfForecast = struct
@@ -1045,19 +1073,20 @@ module DeleteWhatIfForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_what_if_forecast_request) =
-    let input = Json_serializers.delete_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteWhatIfForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_what_if_forecast_request) -> [])
+      ~input_serializer:(fun (request : delete_what_if_forecast_request) ->
+        Json_serializers.delete_what_if_forecast_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteWhatIfForecast" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_what_if_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_what_if_forecast_request) =
-    let input = Json_serializers.delete_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteWhatIfForecast" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWhatIfForecastExport = struct
@@ -1081,19 +1110,20 @@ module DeleteWhatIfForecastExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_what_if_forecast_export_request) =
-    let input = Json_serializers.delete_what_if_forecast_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteWhatIfForecastExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_what_if_forecast_export_request) -> [])
+      ~input_serializer:(fun (request : delete_what_if_forecast_export_request) ->
+        Json_serializers.delete_what_if_forecast_export_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DeleteWhatIfForecastExport" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_what_if_forecast_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_what_if_forecast_export_request) =
-    let input = Json_serializers.delete_what_if_forecast_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DeleteWhatIfForecastExport" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAutoPredictor = struct
@@ -1114,19 +1144,20 @@ module DescribeAutoPredictor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_auto_predictor_request) =
-    let input = Json_serializers.describe_auto_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeAutoPredictor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_auto_predictor_request) -> [])
+      ~input_serializer:(fun (request : describe_auto_predictor_request) ->
+        Json_serializers.describe_auto_predictor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeAutoPredictor" ~service
       ~output_deserializer:Json_deserializers.describe_auto_predictor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_auto_predictor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_auto_predictor_request) =
-    let input = Json_serializers.describe_auto_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeAutoPredictor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_auto_predictor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDataset = struct
@@ -1147,19 +1178,20 @@ module DescribeDataset = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_dataset_request) =
-    let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeDataset" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_dataset_request) -> [])
+      ~input_serializer:(fun (request : describe_dataset_request) ->
+        Json_serializers.describe_dataset_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeDataset" ~service
       ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_dataset_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_dataset_request) =
-    let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeDataset" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDatasetGroup = struct
@@ -1180,19 +1212,20 @@ module DescribeDatasetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_dataset_group_request) =
-    let input = Json_serializers.describe_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeDatasetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_dataset_group_request) -> [])
+      ~input_serializer:(fun (request : describe_dataset_group_request) ->
+        Json_serializers.describe_dataset_group_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeDatasetGroup" ~service
       ~output_deserializer:Json_deserializers.describe_dataset_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_dataset_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_dataset_group_request) =
-    let input = Json_serializers.describe_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeDatasetGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_dataset_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDatasetImportJob = struct
@@ -1213,19 +1246,20 @@ module DescribeDatasetImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_dataset_import_job_request) =
-    let input = Json_serializers.describe_dataset_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeDatasetImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_dataset_import_job_request) -> [])
+      ~input_serializer:(fun (request : describe_dataset_import_job_request) ->
+        Json_serializers.describe_dataset_import_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeDatasetImportJob" ~service
       ~output_deserializer:Json_deserializers.describe_dataset_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_dataset_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_dataset_import_job_request) =
-    let input = Json_serializers.describe_dataset_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeDatasetImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_dataset_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeExplainability = struct
@@ -1246,19 +1280,20 @@ module DescribeExplainability = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_explainability_request) =
-    let input = Json_serializers.describe_explainability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeExplainability" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_explainability_request) -> [])
+      ~input_serializer:(fun (request : describe_explainability_request) ->
+        Json_serializers.describe_explainability_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeExplainability" ~service
       ~output_deserializer:Json_deserializers.describe_explainability_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_explainability_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_explainability_request) =
-    let input = Json_serializers.describe_explainability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeExplainability" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_explainability_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeExplainabilityExport = struct
@@ -1279,19 +1314,20 @@ module DescribeExplainabilityExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_explainability_export_request) =
-    let input = Json_serializers.describe_explainability_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeExplainabilityExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_explainability_export_request) -> [])
+      ~input_serializer:(fun (request : describe_explainability_export_request) ->
+        Json_serializers.describe_explainability_export_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeExplainabilityExport" ~service
       ~output_deserializer:Json_deserializers.describe_explainability_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_explainability_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_explainability_export_request) =
-    let input = Json_serializers.describe_explainability_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeExplainabilityExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_explainability_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeForecast = struct
@@ -1312,19 +1348,20 @@ module DescribeForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_forecast_request) =
-    let input = Json_serializers.describe_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_forecast_request) -> [])
+      ~input_serializer:(fun (request : describe_forecast_request) ->
+        Json_serializers.describe_forecast_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeForecast" ~service
       ~output_deserializer:Json_deserializers.describe_forecast_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_forecast_request) =
-    let input = Json_serializers.describe_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeForecast" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_forecast_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeForecastExportJob = struct
@@ -1345,19 +1382,20 @@ module DescribeForecastExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_forecast_export_job_request) =
-    let input = Json_serializers.describe_forecast_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeForecastExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_forecast_export_job_request) -> [])
+      ~input_serializer:(fun (request : describe_forecast_export_job_request) ->
+        Json_serializers.describe_forecast_export_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeForecastExportJob" ~service
       ~output_deserializer:Json_deserializers.describe_forecast_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_forecast_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_forecast_export_job_request) =
-    let input = Json_serializers.describe_forecast_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeForecastExportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_forecast_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeMonitor = struct
@@ -1378,19 +1416,20 @@ module DescribeMonitor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_monitor_request) =
-    let input = Json_serializers.describe_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeMonitor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_monitor_request) -> [])
+      ~input_serializer:(fun (request : describe_monitor_request) ->
+        Json_serializers.describe_monitor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeMonitor" ~service
       ~output_deserializer:Json_deserializers.describe_monitor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_monitor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_monitor_request) =
-    let input = Json_serializers.describe_monitor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeMonitor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_monitor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePredictor = struct
@@ -1411,19 +1450,20 @@ module DescribePredictor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_predictor_request) =
-    let input = Json_serializers.describe_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribePredictor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_predictor_request) -> [])
+      ~input_serializer:(fun (request : describe_predictor_request) ->
+        Json_serializers.describe_predictor_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribePredictor" ~service
       ~output_deserializer:Json_deserializers.describe_predictor_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_predictor_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_predictor_request) =
-    let input = Json_serializers.describe_predictor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribePredictor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_predictor_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePredictorBacktestExportJob = struct
@@ -1444,21 +1484,21 @@ module DescribePredictorBacktestExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_predictor_backtest_export_job_request) =
-    let input = Json_serializers.describe_predictor_backtest_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribePredictorBacktestExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_predictor_backtest_export_job_request) -> [])
+      ~input_serializer:(fun (request : describe_predictor_backtest_export_job_request) ->
+        Json_serializers.describe_predictor_backtest_export_job_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribePredictorBacktestExportJob" ~service
       ~output_deserializer:
         Json_deserializers.describe_predictor_backtest_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_predictor_backtest_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_predictor_backtest_export_job_request) =
-    let input = Json_serializers.describe_predictor_backtest_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribePredictorBacktestExportJob" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_predictor_backtest_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWhatIfAnalysis = struct
@@ -1479,19 +1519,20 @@ module DescribeWhatIfAnalysis = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_what_if_analysis_request) =
-    let input = Json_serializers.describe_what_if_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeWhatIfAnalysis" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_what_if_analysis_request) -> [])
+      ~input_serializer:(fun (request : describe_what_if_analysis_request) ->
+        Json_serializers.describe_what_if_analysis_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeWhatIfAnalysis" ~service
       ~output_deserializer:Json_deserializers.describe_what_if_analysis_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_what_if_analysis_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_what_if_analysis_request) =
-    let input = Json_serializers.describe_what_if_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeWhatIfAnalysis" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_what_if_analysis_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWhatIfForecast = struct
@@ -1512,19 +1553,20 @@ module DescribeWhatIfForecast = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_what_if_forecast_request) =
-    let input = Json_serializers.describe_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeWhatIfForecast" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_what_if_forecast_request) -> [])
+      ~input_serializer:(fun (request : describe_what_if_forecast_request) ->
+        Json_serializers.describe_what_if_forecast_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeWhatIfForecast" ~service
       ~output_deserializer:Json_deserializers.describe_what_if_forecast_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_what_if_forecast_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_what_if_forecast_request) =
-    let input = Json_serializers.describe_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeWhatIfForecast" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_what_if_forecast_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeWhatIfForecastExport = struct
@@ -1545,19 +1587,20 @@ module DescribeWhatIfForecastExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_what_if_forecast_export_request) =
-    let input = Json_serializers.describe_what_if_forecast_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeWhatIfForecastExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_what_if_forecast_export_request) -> [])
+      ~input_serializer:(fun (request : describe_what_if_forecast_export_request) ->
+        Json_serializers.describe_what_if_forecast_export_request_to_yojson request)
+      ~shape_name:"AmazonForecast.DescribeWhatIfForecastExport" ~service
       ~output_deserializer:Json_deserializers.describe_what_if_forecast_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_what_if_forecast_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_what_if_forecast_export_request) =
-    let input = Json_serializers.describe_what_if_forecast_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.DescribeWhatIfForecastExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_what_if_forecast_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccuracyMetrics = struct
@@ -1581,19 +1624,20 @@ module GetAccuracyMetrics = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_accuracy_metrics_request) =
-    let input = Json_serializers.get_accuracy_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.GetAccuracyMetrics" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_accuracy_metrics_request) -> [])
+      ~input_serializer:(fun (request : get_accuracy_metrics_request) ->
+        Json_serializers.get_accuracy_metrics_request_to_yojson request)
+      ~shape_name:"AmazonForecast.GetAccuracyMetrics" ~service
       ~output_deserializer:Json_deserializers.get_accuracy_metrics_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_accuracy_metrics_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_accuracy_metrics_request) =
-    let input = Json_serializers.get_accuracy_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.GetAccuracyMetrics" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_accuracy_metrics_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDatasetGroups = struct
@@ -1611,19 +1655,20 @@ module ListDatasetGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_dataset_groups_request) =
-    let input = Json_serializers.list_dataset_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListDatasetGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_dataset_groups_request) -> [])
+      ~input_serializer:(fun (request : list_dataset_groups_request) ->
+        Json_serializers.list_dataset_groups_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListDatasetGroups" ~service
       ~output_deserializer:Json_deserializers.list_dataset_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_dataset_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_dataset_groups_request) =
-    let input = Json_serializers.list_dataset_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListDatasetGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_dataset_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDatasetImportJobs = struct
@@ -1644,19 +1689,20 @@ module ListDatasetImportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_dataset_import_jobs_request) =
-    let input = Json_serializers.list_dataset_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListDatasetImportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_dataset_import_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_dataset_import_jobs_request) ->
+        Json_serializers.list_dataset_import_jobs_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListDatasetImportJobs" ~service
       ~output_deserializer:Json_deserializers.list_dataset_import_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_dataset_import_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_dataset_import_jobs_request) =
-    let input = Json_serializers.list_dataset_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListDatasetImportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_dataset_import_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDatasets = struct
@@ -1674,17 +1720,19 @@ module ListDatasets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_datasets_request) =
-    let input = Json_serializers.list_datasets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListDatasets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_datasets_request) -> [])
+      ~input_serializer:(fun (request : list_datasets_request) ->
+        Json_serializers.list_datasets_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListDatasets" ~service
       ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson ~error_deserializer
 
+  let request context (request : list_datasets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_datasets_request) =
-    let input = Json_serializers.list_datasets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListDatasets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListExplainabilities = struct
@@ -1705,19 +1753,20 @@ module ListExplainabilities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_explainabilities_request) =
-    let input = Json_serializers.list_explainabilities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListExplainabilities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_explainabilities_request) -> [])
+      ~input_serializer:(fun (request : list_explainabilities_request) ->
+        Json_serializers.list_explainabilities_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListExplainabilities" ~service
       ~output_deserializer:Json_deserializers.list_explainabilities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_explainabilities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_explainabilities_request) =
-    let input = Json_serializers.list_explainabilities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListExplainabilities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_explainabilities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListExplainabilityExports = struct
@@ -1738,19 +1787,20 @@ module ListExplainabilityExports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_explainability_exports_request) =
-    let input = Json_serializers.list_explainability_exports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListExplainabilityExports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_explainability_exports_request) -> [])
+      ~input_serializer:(fun (request : list_explainability_exports_request) ->
+        Json_serializers.list_explainability_exports_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListExplainabilityExports" ~service
       ~output_deserializer:Json_deserializers.list_explainability_exports_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_explainability_exports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_explainability_exports_request) =
-    let input = Json_serializers.list_explainability_exports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListExplainabilityExports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_explainability_exports_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListForecastExportJobs = struct
@@ -1771,19 +1821,20 @@ module ListForecastExportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_forecast_export_jobs_request) =
-    let input = Json_serializers.list_forecast_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListForecastExportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_forecast_export_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_forecast_export_jobs_request) ->
+        Json_serializers.list_forecast_export_jobs_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListForecastExportJobs" ~service
       ~output_deserializer:Json_deserializers.list_forecast_export_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_forecast_export_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_forecast_export_jobs_request) =
-    let input = Json_serializers.list_forecast_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListForecastExportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_forecast_export_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListForecasts = struct
@@ -1804,17 +1855,19 @@ module ListForecasts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_forecasts_request) =
-    let input = Json_serializers.list_forecasts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListForecasts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_forecasts_request) -> [])
+      ~input_serializer:(fun (request : list_forecasts_request) ->
+        Json_serializers.list_forecasts_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListForecasts" ~service
       ~output_deserializer:Json_deserializers.list_forecasts_response_of_yojson ~error_deserializer
 
+  let request context (request : list_forecasts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_forecasts_request) =
-    let input = Json_serializers.list_forecasts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListForecasts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_forecasts_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMonitorEvaluations = struct
@@ -1839,19 +1892,20 @@ module ListMonitorEvaluations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_monitor_evaluations_request) =
-    let input = Json_serializers.list_monitor_evaluations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListMonitorEvaluations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_monitor_evaluations_request) -> [])
+      ~input_serializer:(fun (request : list_monitor_evaluations_request) ->
+        Json_serializers.list_monitor_evaluations_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListMonitorEvaluations" ~service
       ~output_deserializer:Json_deserializers.list_monitor_evaluations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_monitor_evaluations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_monitor_evaluations_request) =
-    let input = Json_serializers.list_monitor_evaluations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListMonitorEvaluations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_monitor_evaluations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMonitors = struct
@@ -1872,17 +1926,19 @@ module ListMonitors = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_monitors_request) =
-    let input = Json_serializers.list_monitors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListMonitors" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_monitors_request) -> [])
+      ~input_serializer:(fun (request : list_monitors_request) ->
+        Json_serializers.list_monitors_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListMonitors" ~service
       ~output_deserializer:Json_deserializers.list_monitors_response_of_yojson ~error_deserializer
 
+  let request context (request : list_monitors_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_monitors_request) =
-    let input = Json_serializers.list_monitors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListMonitors" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_monitors_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPredictorBacktestExportJobs = struct
@@ -1903,19 +1959,20 @@ module ListPredictorBacktestExportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_predictor_backtest_export_jobs_request) =
-    let input = Json_serializers.list_predictor_backtest_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListPredictorBacktestExportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_predictor_backtest_export_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_predictor_backtest_export_jobs_request) ->
+        Json_serializers.list_predictor_backtest_export_jobs_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListPredictorBacktestExportJobs" ~service
       ~output_deserializer:Json_deserializers.list_predictor_backtest_export_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_predictor_backtest_export_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_predictor_backtest_export_jobs_request) =
-    let input = Json_serializers.list_predictor_backtest_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListPredictorBacktestExportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_predictor_backtest_export_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPredictors = struct
@@ -1936,17 +1993,19 @@ module ListPredictors = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_predictors_request) =
-    let input = Json_serializers.list_predictors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListPredictors" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_predictors_request) -> [])
+      ~input_serializer:(fun (request : list_predictors_request) ->
+        Json_serializers.list_predictors_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListPredictors" ~service
       ~output_deserializer:Json_deserializers.list_predictors_response_of_yojson ~error_deserializer
 
+  let request context (request : list_predictors_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_predictors_request) =
-    let input = Json_serializers.list_predictors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListPredictors" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_predictors_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1967,19 +2026,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWhatIfAnalyses = struct
@@ -2000,19 +2060,20 @@ module ListWhatIfAnalyses = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_what_if_analyses_request) =
-    let input = Json_serializers.list_what_if_analyses_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListWhatIfAnalyses" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_what_if_analyses_request) -> [])
+      ~input_serializer:(fun (request : list_what_if_analyses_request) ->
+        Json_serializers.list_what_if_analyses_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListWhatIfAnalyses" ~service
       ~output_deserializer:Json_deserializers.list_what_if_analyses_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_what_if_analyses_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_what_if_analyses_request) =
-    let input = Json_serializers.list_what_if_analyses_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListWhatIfAnalyses" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_what_if_analyses_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWhatIfForecastExports = struct
@@ -2033,19 +2094,20 @@ module ListWhatIfForecastExports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_what_if_forecast_exports_request) =
-    let input = Json_serializers.list_what_if_forecast_exports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListWhatIfForecastExports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_what_if_forecast_exports_request) -> [])
+      ~input_serializer:(fun (request : list_what_if_forecast_exports_request) ->
+        Json_serializers.list_what_if_forecast_exports_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListWhatIfForecastExports" ~service
       ~output_deserializer:Json_deserializers.list_what_if_forecast_exports_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_what_if_forecast_exports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_what_if_forecast_exports_request) =
-    let input = Json_serializers.list_what_if_forecast_exports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListWhatIfForecastExports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_what_if_forecast_exports_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWhatIfForecasts = struct
@@ -2066,19 +2128,20 @@ module ListWhatIfForecasts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_what_if_forecasts_request) =
-    let input = Json_serializers.list_what_if_forecasts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListWhatIfForecasts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_what_if_forecasts_request) -> [])
+      ~input_serializer:(fun (request : list_what_if_forecasts_request) ->
+        Json_serializers.list_what_if_forecasts_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ListWhatIfForecasts" ~service
       ~output_deserializer:Json_deserializers.list_what_if_forecasts_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_what_if_forecasts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_what_if_forecasts_request) =
-    let input = Json_serializers.list_what_if_forecasts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ListWhatIfForecasts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_what_if_forecasts_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResumeResource = struct
@@ -2105,19 +2168,20 @@ module ResumeResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : resume_resource_request) =
-    let input = Json_serializers.resume_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ResumeResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : resume_resource_request) -> [])
+      ~input_serializer:(fun (request : resume_resource_request) ->
+        Json_serializers.resume_resource_request_to_yojson request)
+      ~shape_name:"AmazonForecast.ResumeResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : resume_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : resume_resource_request) =
-    let input = Json_serializers.resume_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.ResumeResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopResource = struct
@@ -2141,19 +2205,20 @@ module StopResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_resource_request) =
-    let input = Json_serializers.stop_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.StopResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_resource_request) -> [])
+      ~input_serializer:(fun (request : stop_resource_request) ->
+        Json_serializers.stop_resource_request_to_yojson request)
+      ~shape_name:"AmazonForecast.StopResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_resource_request) =
-    let input = Json_serializers.stop_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.StopResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2177,17 +2242,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonForecast.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AmazonForecast.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2208,17 +2275,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AmazonForecast.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDatasetGroup = struct
@@ -2242,17 +2311,18 @@ module UpdateDatasetGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_dataset_group_request) =
-    let input = Json_serializers.update_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.UpdateDatasetGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_dataset_group_request) -> [])
+      ~input_serializer:(fun (request : update_dataset_group_request) ->
+        Json_serializers.update_dataset_group_request_to_yojson request)
+      ~shape_name:"AmazonForecast.UpdateDatasetGroup" ~service
       ~output_deserializer:Json_deserializers.update_dataset_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_dataset_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_dataset_group_request) =
-    let input = Json_serializers.update_dataset_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonForecast.UpdateDatasetGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_dataset_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

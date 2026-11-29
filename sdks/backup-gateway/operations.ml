@@ -15,19 +15,20 @@ module AssociateGatewayToServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_gateway_to_server_input) =
-    let input = Json_serializers.associate_gateway_to_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.AssociateGatewayToServer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_gateway_to_server_input) -> [])
+      ~input_serializer:(fun (request : associate_gateway_to_server_input) ->
+        Json_serializers.associate_gateway_to_server_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.AssociateGatewayToServer" ~service
       ~output_deserializer:Json_deserializers.associate_gateway_to_server_output_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_gateway_to_server_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_gateway_to_server_input) =
-    let input = Json_serializers.associate_gateway_to_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.AssociateGatewayToServer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_gateway_to_server_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGateway = struct
@@ -38,17 +39,19 @@ module CreateGateway = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_gateway_input) =
-    let input = Json_serializers.create_gateway_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.CreateGateway" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_gateway_input) -> [])
+      ~input_serializer:(fun (request : create_gateway_input) ->
+        Json_serializers.create_gateway_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.CreateGateway" ~service
       ~output_deserializer:Json_deserializers.create_gateway_output_of_yojson ~error_deserializer
 
+  let request context (request : create_gateway_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_gateway_input) =
-    let input = Json_serializers.create_gateway_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.CreateGateway" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_gateway_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteGateway = struct
@@ -66,17 +69,19 @@ module DeleteGateway = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_gateway_input) =
-    let input = Json_serializers.delete_gateway_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.DeleteGateway" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_gateway_input) -> [])
+      ~input_serializer:(fun (request : delete_gateway_input) ->
+        Json_serializers.delete_gateway_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.DeleteGateway" ~service
       ~output_deserializer:Json_deserializers.delete_gateway_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_gateway_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_gateway_input) =
-    let input = Json_serializers.delete_gateway_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.DeleteGateway" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_gateway_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHypervisor = struct
@@ -100,17 +105,19 @@ module DeleteHypervisor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_hypervisor_input) =
-    let input = Json_serializers.delete_hypervisor_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.DeleteHypervisor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hypervisor_input) -> [])
+      ~input_serializer:(fun (request : delete_hypervisor_input) ->
+        Json_serializers.delete_hypervisor_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.DeleteHypervisor" ~service
       ~output_deserializer:Json_deserializers.delete_hypervisor_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_hypervisor_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_hypervisor_input) =
-    let input = Json_serializers.delete_hypervisor_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.DeleteHypervisor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_hypervisor_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateGatewayFromServer = struct
@@ -131,21 +138,20 @@ module DisassociateGatewayFromServer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_gateway_from_server_input) =
-    let input = Json_serializers.disassociate_gateway_from_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.DisassociateGatewayFromServer" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_gateway_from_server_input) -> [])
+      ~input_serializer:(fun (request : disassociate_gateway_from_server_input) ->
+        Json_serializers.disassociate_gateway_from_server_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.DisassociateGatewayFromServer" ~service
       ~output_deserializer:Json_deserializers.disassociate_gateway_from_server_output_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_gateway_from_server_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_gateway_from_server_input) =
-    let input = Json_serializers.disassociate_gateway_from_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.DisassociateGatewayFromServer" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.disassociate_gateway_from_server_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBandwidthRateLimitSchedule = struct
@@ -163,21 +169,20 @@ module GetBandwidthRateLimitSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_bandwidth_rate_limit_schedule_input) =
-    let input = Json_serializers.get_bandwidth_rate_limit_schedule_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetBandwidthRateLimitSchedule" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_bandwidth_rate_limit_schedule_input) -> [])
+      ~input_serializer:(fun (request : get_bandwidth_rate_limit_schedule_input) ->
+        Json_serializers.get_bandwidth_rate_limit_schedule_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.GetBandwidthRateLimitSchedule" ~service
       ~output_deserializer:Json_deserializers.get_bandwidth_rate_limit_schedule_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_bandwidth_rate_limit_schedule_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_bandwidth_rate_limit_schedule_input) =
-    let input = Json_serializers.get_bandwidth_rate_limit_schedule_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetBandwidthRateLimitSchedule" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.get_bandwidth_rate_limit_schedule_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetGateway = struct
@@ -195,17 +200,19 @@ module GetGateway = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_gateway_input) =
-    let input = Json_serializers.get_gateway_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetGateway" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_gateway_input) -> [])
+      ~input_serializer:(fun (request : get_gateway_input) ->
+        Json_serializers.get_gateway_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.GetGateway" ~service
       ~output_deserializer:Json_deserializers.get_gateway_output_of_yojson ~error_deserializer
 
+  let request context (request : get_gateway_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_gateway_input) =
-    let input = Json_serializers.get_gateway_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetGateway" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_gateway_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetHypervisor = struct
@@ -223,17 +230,19 @@ module GetHypervisor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_hypervisor_input) =
-    let input = Json_serializers.get_hypervisor_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetHypervisor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_hypervisor_input) -> [])
+      ~input_serializer:(fun (request : get_hypervisor_input) ->
+        Json_serializers.get_hypervisor_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.GetHypervisor" ~service
       ~output_deserializer:Json_deserializers.get_hypervisor_output_of_yojson ~error_deserializer
 
+  let request context (request : get_hypervisor_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_hypervisor_input) =
-    let input = Json_serializers.get_hypervisor_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetHypervisor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_hypervisor_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetHypervisorPropertyMappings = struct
@@ -251,21 +260,20 @@ module GetHypervisorPropertyMappings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_hypervisor_property_mappings_input) =
-    let input = Json_serializers.get_hypervisor_property_mappings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetHypervisorPropertyMappings" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_hypervisor_property_mappings_input) -> [])
+      ~input_serializer:(fun (request : get_hypervisor_property_mappings_input) ->
+        Json_serializers.get_hypervisor_property_mappings_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.GetHypervisorPropertyMappings" ~service
       ~output_deserializer:Json_deserializers.get_hypervisor_property_mappings_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_hypervisor_property_mappings_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_hypervisor_property_mappings_input) =
-    let input = Json_serializers.get_hypervisor_property_mappings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetHypervisorPropertyMappings" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.get_hypervisor_property_mappings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetVirtualMachine = struct
@@ -283,19 +291,20 @@ module GetVirtualMachine = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_virtual_machine_input) =
-    let input = Json_serializers.get_virtual_machine_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetVirtualMachine" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_virtual_machine_input) -> [])
+      ~input_serializer:(fun (request : get_virtual_machine_input) ->
+        Json_serializers.get_virtual_machine_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.GetVirtualMachine" ~service
       ~output_deserializer:Json_deserializers.get_virtual_machine_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_virtual_machine_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_virtual_machine_input) =
-    let input = Json_serializers.get_virtual_machine_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.GetVirtualMachine" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_virtual_machine_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportHypervisorConfiguration = struct
@@ -315,21 +324,20 @@ module ImportHypervisorConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_hypervisor_configuration_input) =
-    let input = Json_serializers.import_hypervisor_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ImportHypervisorConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_hypervisor_configuration_input) -> [])
+      ~input_serializer:(fun (request : import_hypervisor_configuration_input) ->
+        Json_serializers.import_hypervisor_configuration_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.ImportHypervisorConfiguration" ~service
       ~output_deserializer:Json_deserializers.import_hypervisor_configuration_output_of_yojson
       ~error_deserializer
 
+  let request context (request : import_hypervisor_configuration_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_hypervisor_configuration_input) =
-    let input = Json_serializers.import_hypervisor_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ImportHypervisorConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.import_hypervisor_configuration_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListGateways = struct
@@ -340,17 +348,19 @@ module ListGateways = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_gateways_input) =
-    let input = Json_serializers.list_gateways_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListGateways" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_gateways_input) -> [])
+      ~input_serializer:(fun (request : list_gateways_input) ->
+        Json_serializers.list_gateways_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.ListGateways" ~service
       ~output_deserializer:Json_deserializers.list_gateways_output_of_yojson ~error_deserializer
 
+  let request context (request : list_gateways_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_gateways_input) =
-    let input = Json_serializers.list_gateways_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListGateways" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_gateways_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListHypervisors = struct
@@ -361,17 +371,19 @@ module ListHypervisors = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_hypervisors_input) =
-    let input = Json_serializers.list_hypervisors_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListHypervisors" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_hypervisors_input) -> [])
+      ~input_serializer:(fun (request : list_hypervisors_input) ->
+        Json_serializers.list_hypervisors_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.ListHypervisors" ~service
       ~output_deserializer:Json_deserializers.list_hypervisors_output_of_yojson ~error_deserializer
 
+  let request context (request : list_hypervisors_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_hypervisors_input) =
-    let input = Json_serializers.list_hypervisors_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListHypervisors" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_hypervisors_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -389,19 +401,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+        Json_serializers.list_tags_for_resource_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVirtualMachines = struct
@@ -412,19 +425,20 @@ module ListVirtualMachines = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_virtual_machines_input) =
-    let input = Json_serializers.list_virtual_machines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListVirtualMachines" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_virtual_machines_input) -> [])
+      ~input_serializer:(fun (request : list_virtual_machines_input) ->
+        Json_serializers.list_virtual_machines_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.ListVirtualMachines" ~service
       ~output_deserializer:Json_deserializers.list_virtual_machines_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_virtual_machines_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_virtual_machines_input) =
-    let input = Json_serializers.list_virtual_machines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.ListVirtualMachines" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_virtual_machines_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutBandwidthRateLimitSchedule = struct
@@ -442,21 +456,20 @@ module PutBandwidthRateLimitSchedule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_bandwidth_rate_limit_schedule_input) =
-    let input = Json_serializers.put_bandwidth_rate_limit_schedule_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.PutBandwidthRateLimitSchedule" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_bandwidth_rate_limit_schedule_input) -> [])
+      ~input_serializer:(fun (request : put_bandwidth_rate_limit_schedule_input) ->
+        Json_serializers.put_bandwidth_rate_limit_schedule_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.PutBandwidthRateLimitSchedule" ~service
       ~output_deserializer:Json_deserializers.put_bandwidth_rate_limit_schedule_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_bandwidth_rate_limit_schedule_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_bandwidth_rate_limit_schedule_input) =
-    let input = Json_serializers.put_bandwidth_rate_limit_schedule_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.PutBandwidthRateLimitSchedule" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.put_bandwidth_rate_limit_schedule_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutHypervisorPropertyMappings = struct
@@ -480,21 +493,20 @@ module PutHypervisorPropertyMappings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_hypervisor_property_mappings_input) =
-    let input = Json_serializers.put_hypervisor_property_mappings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.PutHypervisorPropertyMappings" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_hypervisor_property_mappings_input) -> [])
+      ~input_serializer:(fun (request : put_hypervisor_property_mappings_input) ->
+        Json_serializers.put_hypervisor_property_mappings_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.PutHypervisorPropertyMappings" ~service
       ~output_deserializer:Json_deserializers.put_hypervisor_property_mappings_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_hypervisor_property_mappings_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_hypervisor_property_mappings_input) =
-    let input = Json_serializers.put_hypervisor_property_mappings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.PutHypervisorPropertyMappings" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.put_hypervisor_property_mappings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutMaintenanceStartTime = struct
@@ -515,19 +527,20 @@ module PutMaintenanceStartTime = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_maintenance_start_time_input) =
-    let input = Json_serializers.put_maintenance_start_time_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.PutMaintenanceStartTime" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_maintenance_start_time_input) -> [])
+      ~input_serializer:(fun (request : put_maintenance_start_time_input) ->
+        Json_serializers.put_maintenance_start_time_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.PutMaintenanceStartTime" ~service
       ~output_deserializer:Json_deserializers.put_maintenance_start_time_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_maintenance_start_time_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_maintenance_start_time_input) =
-    let input = Json_serializers.put_maintenance_start_time_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.PutMaintenanceStartTime" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_maintenance_start_time_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartVirtualMachinesMetadataSync = struct
@@ -548,21 +561,20 @@ module StartVirtualMachinesMetadataSync = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_virtual_machines_metadata_sync_input) =
-    let input = Json_serializers.start_virtual_machines_metadata_sync_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.StartVirtualMachinesMetadataSync" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_virtual_machines_metadata_sync_input) -> [])
+      ~input_serializer:(fun (request : start_virtual_machines_metadata_sync_input) ->
+        Json_serializers.start_virtual_machines_metadata_sync_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.StartVirtualMachinesMetadataSync" ~service
       ~output_deserializer:Json_deserializers.start_virtual_machines_metadata_sync_output_of_yojson
       ~error_deserializer
 
+  let request context (request : start_virtual_machines_metadata_sync_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_virtual_machines_metadata_sync_input) =
-    let input = Json_serializers.start_virtual_machines_metadata_sync_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.StartVirtualMachinesMetadataSync" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.start_virtual_machines_metadata_sync_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -580,17 +592,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_input) -> [])
+      ~input_serializer:(fun (request : tag_resource_input) ->
+        Json_serializers.tag_resource_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestHypervisorConfiguration = struct
@@ -611,19 +625,20 @@ module TestHypervisorConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : test_hypervisor_configuration_input) =
-    let input = Json_serializers.test_hypervisor_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.TestHypervisorConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : test_hypervisor_configuration_input) -> [])
+      ~input_serializer:(fun (request : test_hypervisor_configuration_input) ->
+        Json_serializers.test_hypervisor_configuration_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.TestHypervisorConfiguration" ~service
       ~output_deserializer:Json_deserializers.test_hypervisor_configuration_output_of_yojson
       ~error_deserializer
 
+  let request context (request : test_hypervisor_configuration_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : test_hypervisor_configuration_input) =
-    let input = Json_serializers.test_hypervisor_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.TestHypervisorConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.test_hypervisor_configuration_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -641,17 +656,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_input) -> [])
+      ~input_serializer:(fun (request : untag_resource_input) ->
+        Json_serializers.untag_resource_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateGatewayInformation = struct
@@ -672,19 +689,20 @@ module UpdateGatewayInformation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_gateway_information_input) =
-    let input = Json_serializers.update_gateway_information_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UpdateGatewayInformation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_gateway_information_input) -> [])
+      ~input_serializer:(fun (request : update_gateway_information_input) ->
+        Json_serializers.update_gateway_information_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.UpdateGatewayInformation" ~service
       ~output_deserializer:Json_deserializers.update_gateway_information_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_gateway_information_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_gateway_information_input) =
-    let input = Json_serializers.update_gateway_information_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UpdateGatewayInformation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_gateway_information_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateGatewaySoftwareNow = struct
@@ -702,19 +720,20 @@ module UpdateGatewaySoftwareNow = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_gateway_software_now_input) =
-    let input = Json_serializers.update_gateway_software_now_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UpdateGatewaySoftwareNow" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_gateway_software_now_input) -> [])
+      ~input_serializer:(fun (request : update_gateway_software_now_input) ->
+        Json_serializers.update_gateway_software_now_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.UpdateGatewaySoftwareNow" ~service
       ~output_deserializer:Json_deserializers.update_gateway_software_now_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_gateway_software_now_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_gateway_software_now_input) =
-    let input = Json_serializers.update_gateway_software_now_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UpdateGatewaySoftwareNow" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_gateway_software_now_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHypervisor = struct
@@ -738,15 +757,17 @@ module UpdateHypervisor = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_hypervisor_input) =
-    let input = Json_serializers.update_hypervisor_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UpdateHypervisor" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hypervisor_input) -> [])
+      ~input_serializer:(fun (request : update_hypervisor_input) ->
+        Json_serializers.update_hypervisor_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.UpdateHypervisor" ~service
       ~output_deserializer:Json_deserializers.update_hypervisor_output_of_yojson ~error_deserializer
 
+  let request context (request : update_hypervisor_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_hypervisor_input) =
-    let input = Json_serializers.update_hypervisor_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"BackupOnPremises_v20210101.UpdateHypervisor" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hypervisor_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -26,19 +26,20 @@ module GetAccountActivity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_account_activity_request) =
-    let input = Json_serializers.get_account_activity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.GetAccountActivity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_account_activity_request) -> [])
+      ~input_serializer:(fun (request : get_account_activity_request) ->
+        Json_serializers.get_account_activity_request_to_yojson request)
+      ~shape_name:"AWSFreeTierService.GetAccountActivity" ~service
       ~output_deserializer:Json_deserializers.get_account_activity_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_account_activity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_account_activity_request) =
-    let input = Json_serializers.get_account_activity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.GetAccountActivity" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_account_activity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccountPlanState = struct
@@ -69,19 +70,20 @@ module GetAccountPlanState = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_account_plan_state_request) =
-    let input = Json_serializers.get_account_plan_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.GetAccountPlanState" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_account_plan_state_request) -> [])
+      ~input_serializer:(fun (request : get_account_plan_state_request) ->
+        Json_serializers.get_account_plan_state_request_to_yojson request)
+      ~shape_name:"AWSFreeTierService.GetAccountPlanState" ~service
       ~output_deserializer:Json_deserializers.get_account_plan_state_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_account_plan_state_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_account_plan_state_request) =
-    let input = Json_serializers.get_account_plan_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.GetAccountPlanState" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_account_plan_state_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetFreeTierUsage = struct
@@ -105,19 +107,20 @@ module GetFreeTierUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_free_tier_usage_request) =
-    let input = Json_serializers.get_free_tier_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.GetFreeTierUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_free_tier_usage_request) -> [])
+      ~input_serializer:(fun (request : get_free_tier_usage_request) ->
+        Json_serializers.get_free_tier_usage_request_to_yojson request)
+      ~shape_name:"AWSFreeTierService.GetFreeTierUsage" ~service
       ~output_deserializer:Json_deserializers.get_free_tier_usage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_free_tier_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_free_tier_usage_request) =
-    let input = Json_serializers.get_free_tier_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.GetFreeTierUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_free_tier_usage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccountActivities = struct
@@ -141,19 +144,20 @@ module ListAccountActivities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_account_activities_request) =
-    let input = Json_serializers.list_account_activities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.ListAccountActivities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_account_activities_request) -> [])
+      ~input_serializer:(fun (request : list_account_activities_request) ->
+        Json_serializers.list_account_activities_request_to_yojson request)
+      ~shape_name:"AWSFreeTierService.ListAccountActivities" ~service
       ~output_deserializer:Json_deserializers.list_account_activities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_account_activities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_account_activities_request) =
-    let input = Json_serializers.list_account_activities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.ListAccountActivities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_account_activities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpgradeAccountPlan = struct
@@ -184,17 +188,18 @@ module UpgradeAccountPlan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : upgrade_account_plan_request) =
-    let input = Json_serializers.upgrade_account_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.UpgradeAccountPlan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : upgrade_account_plan_request) -> [])
+      ~input_serializer:(fun (request : upgrade_account_plan_request) ->
+        Json_serializers.upgrade_account_plan_request_to_yojson request)
+      ~shape_name:"AWSFreeTierService.UpgradeAccountPlan" ~service
       ~output_deserializer:Json_deserializers.upgrade_account_plan_response_of_yojson
       ~error_deserializer
 
+  let request context (request : upgrade_account_plan_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : upgrade_account_plan_request) =
-    let input = Json_serializers.upgrade_account_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSFreeTierService.UpgradeAccountPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.upgrade_account_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

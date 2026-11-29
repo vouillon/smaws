@@ -146,17 +146,19 @@ module AddTagsToResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_tags_to_resource_message) -> [])
+      ~input_serializer:(fun (request : add_tags_to_resource_message) ->
+        add_tags_to_resource_message_to_query [] request)
+      ~action:"AddTagsToResource" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+
   let request context (request : add_tags_to_resource_message) =
-    let fields = add_tags_to_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AddTagsToResource"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : add_tags_to_resource_message) =
-    let fields = add_tags_to_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"AddTagsToResource" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AuthorizeCacheSecurityGroupIngress = struct
@@ -212,19 +214,20 @@ module AuthorizeCacheSecurityGroupIngress = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : authorize_cache_security_group_ingress_message) =
-    let fields = authorize_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : authorize_cache_security_group_ingress_message) -> [])
+      ~input_serializer:(fun (request : authorize_cache_security_group_ingress_message) ->
+        authorize_cache_security_group_ingress_message_to_query [] request)
       ~action:"AuthorizeCacheSecurityGroupIngress"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:authorize_cache_security_group_ingress_result_of_xml ~error_deserializer
 
+  let request context (request : authorize_cache_security_group_ingress_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : authorize_cache_security_group_ingress_message) =
-    let fields = authorize_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"AuthorizeCacheSecurityGroupIngress"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:authorize_cache_security_group_ingress_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchApplyUpdateAction = struct
@@ -252,18 +255,20 @@ module BatchApplyUpdateAction = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : batch_apply_update_action_message) =
-    let fields = batch_apply_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"BatchApplyUpdateAction"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : batch_apply_update_action_message) -> [])
+      ~input_serializer:(fun (request : batch_apply_update_action_message) ->
+        batch_apply_update_action_message_to_query [] request)
+      ~action:"BatchApplyUpdateAction"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
 
+  let request context (request : batch_apply_update_action_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_apply_update_action_message) =
-    let fields = batch_apply_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"BatchApplyUpdateAction"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchStopUpdateAction = struct
@@ -291,18 +296,20 @@ module BatchStopUpdateAction = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : batch_stop_update_action_message) =
-    let fields = batch_stop_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"BatchStopUpdateAction"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : batch_stop_update_action_message) -> [])
+      ~input_serializer:(fun (request : batch_stop_update_action_message) ->
+        batch_stop_update_action_message_to_query [] request)
+      ~action:"BatchStopUpdateAction"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
 
+  let request context (request : batch_stop_update_action_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_stop_update_action_message) =
-    let fields = batch_stop_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"BatchStopUpdateAction"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CompleteMigration = struct
@@ -339,18 +346,19 @@ module CompleteMigration = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : complete_migration_message) -> [])
+      ~input_serializer:(fun (request : complete_migration_message) ->
+        complete_migration_message_to_query [] request)
+      ~action:"CompleteMigration" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:complete_migration_response_of_xml ~error_deserializer
+
   let request context (request : complete_migration_message) =
-    let fields = complete_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CompleteMigration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:complete_migration_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : complete_migration_message) =
-    let fields = complete_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CompleteMigration" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:complete_migration_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopyServerlessCacheSnapshot = struct
@@ -432,18 +440,20 @@ module CopyServerlessCacheSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : copy_serverless_cache_snapshot_request) =
-    let fields = copy_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CopyServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : copy_serverless_cache_snapshot_request) -> [])
+      ~input_serializer:(fun (request : copy_serverless_cache_snapshot_request) ->
+        copy_serverless_cache_snapshot_request_to_query [] request)
+      ~action:"CopyServerlessCacheSnapshot"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:copy_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
+  let request context (request : copy_serverless_cache_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : copy_serverless_cache_snapshot_request) =
-    let fields = copy_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CopyServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:copy_serverless_cache_snapshot_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopySnapshot = struct
@@ -512,17 +522,19 @@ module CopySnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : copy_snapshot_message) -> [])
+      ~input_serializer:(fun (request : copy_snapshot_message) ->
+        copy_snapshot_message_to_query [] request)
+      ~action:"CopySnapshot" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:copy_snapshot_result_of_xml ~error_deserializer
+
   let request context (request : copy_snapshot_message) =
-    let fields = copy_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CopySnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:copy_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : copy_snapshot_message) =
-    let fields = copy_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CopySnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:copy_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCacheCluster = struct
@@ -655,18 +667,19 @@ module CreateCacheCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_cache_cluster_message) -> [])
+      ~input_serializer:(fun (request : create_cache_cluster_message) ->
+        create_cache_cluster_message_to_query [] request)
+      ~action:"CreateCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:create_cache_cluster_result_of_xml ~error_deserializer
+
   let request context (request : create_cache_cluster_message) =
-    let fields = create_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_cache_cluster_message) =
-    let fields = create_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:create_cache_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCacheParameterGroup = struct
@@ -730,18 +743,20 @@ module CreateCacheParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_cache_parameter_group_message) =
-    let fields = create_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_cache_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : create_cache_parameter_group_message) ->
+        create_cache_parameter_group_message_to_query [] request)
+      ~action:"CreateCacheParameterGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_cache_parameter_group_result_of_xml ~error_deserializer
 
+  let request context (request : create_cache_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cache_parameter_group_message) =
-    let fields = create_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_cache_parameter_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCacheSecurityGroup = struct
@@ -796,18 +811,20 @@ module CreateCacheSecurityGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_cache_security_group_message) =
-    let fields = create_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheSecurityGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_cache_security_group_message) -> [])
+      ~input_serializer:(fun (request : create_cache_security_group_message) ->
+        create_cache_security_group_message_to_query [] request)
+      ~action:"CreateCacheSecurityGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_cache_security_group_result_of_xml ~error_deserializer
 
+  let request context (request : create_cache_security_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cache_security_group_message) =
-    let fields = create_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateCacheSecurityGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_cache_security_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCacheSubnetGroup = struct
@@ -868,18 +885,20 @@ module CreateCacheSubnetGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_cache_subnet_group_message) =
-    let fields = create_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheSubnetGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_cache_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : create_cache_subnet_group_message) ->
+        create_cache_subnet_group_message_to_query [] request)
+      ~action:"CreateCacheSubnetGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_cache_subnet_group_result_of_xml ~error_deserializer
 
+  let request context (request : create_cache_subnet_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_cache_subnet_group_message) =
-    let fields = create_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateCacheSubnetGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_cache_subnet_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGlobalReplicationGroup = struct
@@ -934,18 +953,20 @@ module CreateGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_global_replication_group_message) =
-    let fields = create_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : create_global_replication_group_message) ->
+        create_global_replication_group_message_to_query [] request)
+      ~action:"CreateGlobalReplicationGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_global_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : create_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_global_replication_group_message) =
-    let fields = create_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_global_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateReplicationGroup = struct
@@ -1120,18 +1141,20 @@ module CreateReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_replication_group_message) =
-    let fields = create_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_replication_group_message) -> [])
+      ~input_serializer:(fun (request : create_replication_group_message) ->
+        create_replication_group_message_to_query [] request)
+      ~action:"CreateReplicationGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : create_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_replication_group_message) =
-    let fields = create_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateServerlessCache = struct
@@ -1236,18 +1259,20 @@ module CreateServerlessCache = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_serverless_cache_request) =
-    let fields = create_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateServerlessCache"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_serverless_cache_request) -> [])
+      ~input_serializer:(fun (request : create_serverless_cache_request) ->
+        create_serverless_cache_request_to_query [] request)
+      ~action:"CreateServerlessCache"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_serverless_cache_response_of_xml ~error_deserializer
 
+  let request context (request : create_serverless_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_serverless_cache_request) =
-    let fields = create_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateServerlessCache"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_serverless_cache_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateServerlessCacheSnapshot = struct
@@ -1328,18 +1353,20 @@ module CreateServerlessCacheSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_serverless_cache_snapshot_request) =
-    let fields = create_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_serverless_cache_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_serverless_cache_snapshot_request) ->
+        create_serverless_cache_snapshot_request_to_query [] request)
+      ~action:"CreateServerlessCacheSnapshot"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:create_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
+  let request context (request : create_serverless_cache_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_serverless_cache_snapshot_request) =
-    let fields = create_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_serverless_cache_snapshot_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSnapshot = struct
@@ -1434,17 +1461,19 @@ module CreateSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_snapshot_message) -> [])
+      ~input_serializer:(fun (request : create_snapshot_message) ->
+        create_snapshot_message_to_query [] request)
+      ~action:"CreateSnapshot" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:create_snapshot_result_of_xml ~error_deserializer
+
   let request context (request : create_snapshot_message) =
-    let fields = create_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_snapshot_message) =
-    let fields = create_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUser = struct
@@ -1514,17 +1543,19 @@ module CreateUser = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_user_message) =
-    let fields = create_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateUser"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_user_message) -> [])
+      ~input_serializer:(fun (request : create_user_message) ->
+        create_user_message_to_query [] request)
+      ~action:"CreateUser" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:user_of_xml ~error_deserializer
 
+  let request context (request : create_user_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_user_message) =
-    let fields = create_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateUser"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUserGroup = struct
@@ -1601,17 +1632,19 @@ module CreateUserGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_user_group_message) -> [])
+      ~input_serializer:(fun (request : create_user_group_message) ->
+        create_user_group_message_to_query [] request)
+      ~action:"CreateUserGroup" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:user_group_of_xml ~error_deserializer
+
   let request context (request : create_user_group_message) =
-    let fields = create_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateUserGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_group_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_user_group_message) =
-    let fields = create_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateUserGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_group_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DecreaseNodeGroupsInGlobalReplicationGroup = struct
@@ -1658,22 +1691,22 @@ module DecreaseNodeGroupsInGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : decrease_node_groups_in_global_replication_group_message) =
-    let fields = decrease_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : decrease_node_groups_in_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : decrease_node_groups_in_global_replication_group_message) ->
+        decrease_node_groups_in_global_replication_group_message_to_query [] request)
       ~action:"DecreaseNodeGroupsInGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:decrease_node_groups_in_global_replication_group_result_of_xml
       ~error_deserializer
 
+  let request context (request : decrease_node_groups_in_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : decrease_node_groups_in_global_replication_group_message) =
-    let fields = decrease_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DecreaseNodeGroupsInGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:decrease_node_groups_in_global_replication_group_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DecreaseReplicaCount = struct
@@ -1788,18 +1821,20 @@ module DecreaseReplicaCount = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : decrease_replica_count_message) =
-    let fields = decrease_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DecreaseReplicaCount"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : decrease_replica_count_message) -> [])
+      ~input_serializer:(fun (request : decrease_replica_count_message) ->
+        decrease_replica_count_message_to_query [] request)
+      ~action:"DecreaseReplicaCount"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:decrease_replica_count_result_of_xml ~error_deserializer
 
+  let request context (request : decrease_replica_count_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : decrease_replica_count_message) =
-    let fields = decrease_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DecreaseReplicaCount"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:decrease_replica_count_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCacheCluster = struct
@@ -1869,18 +1904,19 @@ module DeleteCacheCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_cache_cluster_message) -> [])
+      ~input_serializer:(fun (request : delete_cache_cluster_message) ->
+        delete_cache_cluster_message_to_query [] request)
+      ~action:"DeleteCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:delete_cache_cluster_result_of_xml ~error_deserializer
+
   let request context (request : delete_cache_cluster_message) =
-    let fields = delete_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_cache_cluster_message) =
-    let fields = delete_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:delete_cache_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCacheParameterGroup = struct
@@ -1927,18 +1963,20 @@ module DeleteCacheParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_cache_parameter_group_message) =
-    let fields = delete_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_cache_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : delete_cache_parameter_group_message) ->
+        delete_cache_parameter_group_message_to_query [] request)
+      ~action:"DeleteCacheParameterGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_cache_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cache_parameter_group_message) =
-    let fields = delete_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCacheSecurityGroup = struct
@@ -1985,18 +2023,20 @@ module DeleteCacheSecurityGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_cache_security_group_message) =
-    let fields = delete_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheSecurityGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_cache_security_group_message) -> [])
+      ~input_serializer:(fun (request : delete_cache_security_group_message) ->
+        delete_cache_security_group_message_to_query [] request)
+      ~action:"DeleteCacheSecurityGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_cache_security_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cache_security_group_message) =
-    let fields = delete_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteCacheSecurityGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCacheSubnetGroup = struct
@@ -2023,18 +2063,20 @@ module DeleteCacheSubnetGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_cache_subnet_group_message) =
-    let fields = delete_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheSubnetGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_cache_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : delete_cache_subnet_group_message) ->
+        delete_cache_subnet_group_message_to_query [] request)
+      ~action:"DeleteCacheSubnetGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_cache_subnet_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_cache_subnet_group_message) =
-    let fields = delete_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteCacheSubnetGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteGlobalReplicationGroup = struct
@@ -2072,18 +2114,20 @@ module DeleteGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_global_replication_group_message) =
-    let fields = delete_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : delete_global_replication_group_message) ->
+        delete_global_replication_group_message_to_query [] request)
+      ~action:"DeleteGlobalReplicationGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:delete_global_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : delete_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_global_replication_group_message) =
-    let fields = delete_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_global_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteReplicationGroup = struct
@@ -2154,18 +2198,20 @@ module DeleteReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_replication_group_message) =
-    let fields = delete_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_replication_group_message) -> [])
+      ~input_serializer:(fun (request : delete_replication_group_message) ->
+        delete_replication_group_message_to_query [] request)
+      ~action:"DeleteReplicationGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:delete_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : delete_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_replication_group_message) =
-    let fields = delete_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteServerlessCache = struct
@@ -2237,18 +2283,20 @@ module DeleteServerlessCache = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_serverless_cache_request) =
-    let fields = delete_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteServerlessCache"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_serverless_cache_request) -> [])
+      ~input_serializer:(fun (request : delete_serverless_cache_request) ->
+        delete_serverless_cache_request_to_query [] request)
+      ~action:"DeleteServerlessCache"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:delete_serverless_cache_response_of_xml ~error_deserializer
 
+  let request context (request : delete_serverless_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_serverless_cache_request) =
-    let fields = delete_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteServerlessCache"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_serverless_cache_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteServerlessCacheSnapshot = struct
@@ -2295,18 +2343,20 @@ module DeleteServerlessCacheSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_serverless_cache_snapshot_request) =
-    let fields = delete_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_serverless_cache_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_serverless_cache_snapshot_request) ->
+        delete_serverless_cache_snapshot_request_to_query [] request)
+      ~action:"DeleteServerlessCacheSnapshot"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:delete_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
+  let request context (request : delete_serverless_cache_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_serverless_cache_snapshot_request) =
-    let fields = delete_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_serverless_cache_snapshot_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSnapshot = struct
@@ -2351,17 +2401,19 @@ module DeleteSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_snapshot_message) -> [])
+      ~input_serializer:(fun (request : delete_snapshot_message) ->
+        delete_snapshot_message_to_query [] request)
+      ~action:"DeleteSnapshot" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:delete_snapshot_result_of_xml ~error_deserializer
+
   let request context (request : delete_snapshot_message) =
-    let fields = delete_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_snapshot_message) =
-    let fields = delete_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteUser = struct
@@ -2415,17 +2467,19 @@ module DeleteUser = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_user_message) =
-    let fields = delete_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteUser"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_user_message) -> [])
+      ~input_serializer:(fun (request : delete_user_message) ->
+        delete_user_message_to_query [] request)
+      ~action:"DeleteUser" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:user_of_xml ~error_deserializer
 
+  let request context (request : delete_user_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_user_message) =
-    let fields = delete_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteUser"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteUserGroup = struct
@@ -2470,17 +2524,19 @@ module DeleteUserGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_user_group_message) -> [])
+      ~input_serializer:(fun (request : delete_user_group_message) ->
+        delete_user_group_message_to_query [] request)
+      ~action:"DeleteUserGroup" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:user_group_of_xml ~error_deserializer
+
   let request context (request : delete_user_group_message) =
-    let fields = delete_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteUserGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_group_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_user_group_message) =
-    let fields = delete_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteUserGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_group_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCacheClusters = struct
@@ -2517,18 +2573,20 @@ module DescribeCacheClusters = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_cache_clusters_message) =
-    let fields = describe_cache_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheClusters"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_cache_clusters_message) -> [])
+      ~input_serializer:(fun (request : describe_cache_clusters_message) ->
+        describe_cache_clusters_message_to_query [] request)
+      ~action:"DescribeCacheClusters"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_cluster_message_of_xml ~error_deserializer
 
+  let request context (request : describe_cache_clusters_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cache_clusters_message) =
-    let fields = describe_cache_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCacheClusters"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_cluster_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCacheEngineVersions = struct
@@ -2537,18 +2595,20 @@ module DescribeCacheEngineVersions = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_cache_engine_versions_message) =
-    let fields = describe_cache_engine_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheEngineVersions"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_cache_engine_versions_message) -> [])
+      ~input_serializer:(fun (request : describe_cache_engine_versions_message) ->
+        describe_cache_engine_versions_message_to_query [] request)
+      ~action:"DescribeCacheEngineVersions"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_engine_version_message_of_xml ~error_deserializer
 
+  let request context (request : describe_cache_engine_versions_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cache_engine_versions_message) =
-    let fields = describe_cache_engine_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCacheEngineVersions"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_engine_version_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCacheParameterGroups = struct
@@ -2586,18 +2646,20 @@ module DescribeCacheParameterGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_cache_parameter_groups_message) =
-    let fields = describe_cache_parameter_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheParameterGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_cache_parameter_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_cache_parameter_groups_message) ->
+        describe_cache_parameter_groups_message_to_query [] request)
+      ~action:"DescribeCacheParameterGroups"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_parameter_groups_message_of_xml ~error_deserializer
 
+  let request context (request : describe_cache_parameter_groups_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cache_parameter_groups_message) =
-    let fields = describe_cache_parameter_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCacheParameterGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_parameter_groups_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCacheParameters = struct
@@ -2635,18 +2697,20 @@ module DescribeCacheParameters = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_cache_parameters_message) =
-    let fields = describe_cache_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheParameters"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_cache_parameters_message) -> [])
+      ~input_serializer:(fun (request : describe_cache_parameters_message) ->
+        describe_cache_parameters_message_to_query [] request)
+      ~action:"DescribeCacheParameters"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_parameter_group_details_of_xml ~error_deserializer
 
+  let request context (request : describe_cache_parameters_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cache_parameters_message) =
-    let fields = describe_cache_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCacheParameters"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_parameter_group_details_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCacheSecurityGroups = struct
@@ -2684,18 +2748,20 @@ module DescribeCacheSecurityGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_cache_security_groups_message) =
-    let fields = describe_cache_security_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheSecurityGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_cache_security_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_cache_security_groups_message) ->
+        describe_cache_security_groups_message_to_query [] request)
+      ~action:"DescribeCacheSecurityGroups"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_security_group_message_of_xml ~error_deserializer
 
+  let request context (request : describe_cache_security_groups_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cache_security_groups_message) =
-    let fields = describe_cache_security_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCacheSecurityGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_security_group_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCacheSubnetGroups = struct
@@ -2714,18 +2780,20 @@ module DescribeCacheSubnetGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_cache_subnet_groups_message) =
-    let fields = describe_cache_subnet_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheSubnetGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_cache_subnet_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_cache_subnet_groups_message) ->
+        describe_cache_subnet_groups_message_to_query [] request)
+      ~action:"DescribeCacheSubnetGroups"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_subnet_group_message_of_xml ~error_deserializer
 
+  let request context (request : describe_cache_subnet_groups_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_cache_subnet_groups_message) =
-    let fields = describe_cache_subnet_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCacheSubnetGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_subnet_group_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEngineDefaultParameters = struct
@@ -2754,19 +2822,20 @@ module DescribeEngineDefaultParameters = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_engine_default_parameters_message) =
-    let fields = describe_engine_default_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_engine_default_parameters_message) -> [])
+      ~input_serializer:(fun (request : describe_engine_default_parameters_message) ->
+        describe_engine_default_parameters_message_to_query [] request)
       ~action:"DescribeEngineDefaultParameters"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:describe_engine_default_parameters_result_of_xml ~error_deserializer
 
+  let request context (request : describe_engine_default_parameters_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_engine_default_parameters_message) =
-    let fields = describe_engine_default_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeEngineDefaultParameters"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_engine_default_parameters_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEvents = struct
@@ -2795,17 +2864,19 @@ module DescribeEvents = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_events_message) -> [])
+      ~input_serializer:(fun (request : describe_events_message) ->
+        describe_events_message_to_query [] request)
+      ~action:"DescribeEvents" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:events_message_of_xml ~error_deserializer
+
   let request context (request : describe_events_message) =
-    let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEvents"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:events_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_events_message) =
-    let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeEvents"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:events_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeGlobalReplicationGroups = struct
@@ -2843,19 +2914,20 @@ module DescribeGlobalReplicationGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_global_replication_groups_message) =
-    let fields = describe_global_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_global_replication_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_global_replication_groups_message) ->
+        describe_global_replication_groups_message_to_query [] request)
       ~action:"DescribeGlobalReplicationGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:describe_global_replication_groups_result_of_xml ~error_deserializer
 
+  let request context (request : describe_global_replication_groups_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_global_replication_groups_message) =
-    let fields = describe_global_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeGlobalReplicationGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_global_replication_groups_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeReplicationGroups = struct
@@ -2892,18 +2964,20 @@ module DescribeReplicationGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_replication_groups_message) =
-    let fields = describe_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeReplicationGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_replication_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_replication_groups_message) ->
+        describe_replication_groups_message_to_query [] request)
+      ~action:"DescribeReplicationGroups"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:replication_group_message_of_xml ~error_deserializer
 
+  let request context (request : describe_replication_groups_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_replication_groups_message) =
-    let fields = describe_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeReplicationGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:replication_group_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeReservedCacheNodes = struct
@@ -2941,18 +3015,20 @@ module DescribeReservedCacheNodes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_reserved_cache_nodes_message) =
-    let fields = describe_reserved_cache_nodes_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeReservedCacheNodes"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_reserved_cache_nodes_message) -> [])
+      ~input_serializer:(fun (request : describe_reserved_cache_nodes_message) ->
+        describe_reserved_cache_nodes_message_to_query [] request)
+      ~action:"DescribeReservedCacheNodes"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:reserved_cache_node_message_of_xml ~error_deserializer
 
+  let request context (request : describe_reserved_cache_nodes_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_reserved_cache_nodes_message) =
-    let fields = describe_reserved_cache_nodes_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeReservedCacheNodes"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:reserved_cache_node_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeReservedCacheNodesOfferings = struct
@@ -2990,19 +3066,20 @@ module DescribeReservedCacheNodesOfferings = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_reserved_cache_nodes_offerings_message) =
-    let fields = describe_reserved_cache_nodes_offerings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_reserved_cache_nodes_offerings_message) -> [])
+      ~input_serializer:(fun (request : describe_reserved_cache_nodes_offerings_message) ->
+        describe_reserved_cache_nodes_offerings_message_to_query [] request)
       ~action:"DescribeReservedCacheNodesOfferings"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:reserved_cache_nodes_offering_message_of_xml ~error_deserializer
 
+  let request context (request : describe_reserved_cache_nodes_offerings_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_reserved_cache_nodes_offerings_message) =
-    let fields = describe_reserved_cache_nodes_offerings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeReservedCacheNodesOfferings"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:reserved_cache_nodes_offering_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeServerlessCacheSnapshots = struct
@@ -3048,19 +3125,20 @@ module DescribeServerlessCacheSnapshots = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_serverless_cache_snapshots_request) =
-    let fields = describe_serverless_cache_snapshots_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_serverless_cache_snapshots_request) -> [])
+      ~input_serializer:(fun (request : describe_serverless_cache_snapshots_request) ->
+        describe_serverless_cache_snapshots_request_to_query [] request)
       ~action:"DescribeServerlessCacheSnapshots"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:describe_serverless_cache_snapshots_response_of_xml ~error_deserializer
 
+  let request context (request : describe_serverless_cache_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_serverless_cache_snapshots_request) =
-    let fields = describe_serverless_cache_snapshots_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeServerlessCacheSnapshots"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_serverless_cache_snapshots_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeServerlessCaches = struct
@@ -3097,18 +3175,20 @@ module DescribeServerlessCaches = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_serverless_caches_request) =
-    let fields = describe_serverless_caches_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeServerlessCaches"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_serverless_caches_request) -> [])
+      ~input_serializer:(fun (request : describe_serverless_caches_request) ->
+        describe_serverless_caches_request_to_query [] request)
+      ~action:"DescribeServerlessCaches"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:describe_serverless_caches_response_of_xml ~error_deserializer
 
+  let request context (request : describe_serverless_caches_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_serverless_caches_request) =
-    let fields = describe_serverless_caches_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeServerlessCaches"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_serverless_caches_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeServiceUpdates = struct
@@ -3145,18 +3225,20 @@ module DescribeServiceUpdates = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_service_updates_message) =
-    let fields = describe_service_updates_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeServiceUpdates"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_service_updates_message) -> [])
+      ~input_serializer:(fun (request : describe_service_updates_message) ->
+        describe_service_updates_message_to_query [] request)
+      ~action:"DescribeServiceUpdates"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:service_updates_message_of_xml ~error_deserializer
 
+  let request context (request : describe_service_updates_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_service_updates_message) =
-    let fields = describe_service_updates_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeServiceUpdates"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:service_updates_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSnapshots = struct
@@ -3201,18 +3283,19 @@ module DescribeSnapshots = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_snapshots_message) -> [])
+      ~input_serializer:(fun (request : describe_snapshots_message) ->
+        describe_snapshots_message_to_query [] request)
+      ~action:"DescribeSnapshots" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:describe_snapshots_list_message_of_xml ~error_deserializer
+
   let request context (request : describe_snapshots_message) =
-    let fields = describe_snapshots_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeSnapshots"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_snapshots_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_snapshots_message) =
-    let fields = describe_snapshots_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeSnapshots" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:describe_snapshots_list_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUpdateActions = struct
@@ -3241,18 +3324,20 @@ module DescribeUpdateActions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_update_actions_message) =
-    let fields = describe_update_actions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeUpdateActions"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_update_actions_message) -> [])
+      ~input_serializer:(fun (request : describe_update_actions_message) ->
+        describe_update_actions_message_to_query [] request)
+      ~action:"DescribeUpdateActions"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:update_actions_message_of_xml ~error_deserializer
 
+  let request context (request : describe_update_actions_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_update_actions_message) =
-    let fields = describe_update_actions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeUpdateActions"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:update_actions_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUserGroups = struct
@@ -3289,18 +3374,19 @@ module DescribeUserGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_user_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_user_groups_message) ->
+        describe_user_groups_message_to_query [] request)
+      ~action:"DescribeUserGroups" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:describe_user_groups_result_of_xml ~error_deserializer
+
   let request context (request : describe_user_groups_message) =
-    let fields = describe_user_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeUserGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_user_groups_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_user_groups_message) =
-    let fields = describe_user_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeUserGroups" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:describe_user_groups_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUsers = struct
@@ -3337,17 +3423,19 @@ module DescribeUsers = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_users_message) -> [])
+      ~input_serializer:(fun (request : describe_users_message) ->
+        describe_users_message_to_query [] request)
+      ~action:"DescribeUsers" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:describe_users_result_of_xml ~error_deserializer
+
   let request context (request : describe_users_message) =
-    let fields = describe_users_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeUsers"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_users_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_users_message) =
-    let fields = describe_users_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeUsers"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_users_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateGlobalReplicationGroup = struct
@@ -3394,19 +3482,20 @@ module DisassociateGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : disassociate_global_replication_group_message) =
-    let fields = disassociate_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : disassociate_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : disassociate_global_replication_group_message) ->
+        disassociate_global_replication_group_message_to_query [] request)
       ~action:"DisassociateGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:disassociate_global_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : disassociate_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_global_replication_group_message) =
-    let fields = disassociate_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DisassociateGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:disassociate_global_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExportServerlessCacheSnapshot = struct
@@ -3453,18 +3542,20 @@ module ExportServerlessCacheSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : export_serverless_cache_snapshot_request) =
-    let fields = export_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ExportServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : export_serverless_cache_snapshot_request) -> [])
+      ~input_serializer:(fun (request : export_serverless_cache_snapshot_request) ->
+        export_serverless_cache_snapshot_request_to_query [] request)
+      ~action:"ExportServerlessCacheSnapshot"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:export_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
+  let request context (request : export_serverless_cache_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : export_serverless_cache_snapshot_request) =
-    let fields = export_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ExportServerlessCacheSnapshot"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:export_serverless_cache_snapshot_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module FailoverGlobalReplicationGroup = struct
@@ -3511,19 +3602,20 @@ module FailoverGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : failover_global_replication_group_message) =
-    let fields = failover_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : failover_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : failover_global_replication_group_message) ->
+        failover_global_replication_group_message_to_query [] request)
       ~action:"FailoverGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:failover_global_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : failover_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : failover_global_replication_group_message) =
-    let fields = failover_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"FailoverGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:failover_global_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module IncreaseNodeGroupsInGlobalReplicationGroup = struct
@@ -3561,22 +3653,22 @@ module IncreaseNodeGroupsInGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : increase_node_groups_in_global_replication_group_message) =
-    let fields = increase_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : increase_node_groups_in_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : increase_node_groups_in_global_replication_group_message) ->
+        increase_node_groups_in_global_replication_group_message_to_query [] request)
       ~action:"IncreaseNodeGroupsInGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:increase_node_groups_in_global_replication_group_result_of_xml
       ~error_deserializer
 
+  let request context (request : increase_node_groups_in_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : increase_node_groups_in_global_replication_group_message) =
-    let fields = increase_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"IncreaseNodeGroupsInGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:increase_node_groups_in_global_replication_group_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module IncreaseReplicaCount = struct
@@ -3690,18 +3782,20 @@ module IncreaseReplicaCount = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : increase_replica_count_message) =
-    let fields = increase_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"IncreaseReplicaCount"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : increase_replica_count_message) -> [])
+      ~input_serializer:(fun (request : increase_replica_count_message) ->
+        increase_replica_count_message_to_query [] request)
+      ~action:"IncreaseReplicaCount"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:increase_replica_count_result_of_xml ~error_deserializer
 
+  let request context (request : increase_replica_count_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : increase_replica_count_message) =
-    let fields = increase_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"IncreaseReplicaCount"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:increase_replica_count_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAllowedNodeTypeModifications = struct
@@ -3746,19 +3840,20 @@ module ListAllowedNodeTypeModifications = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_allowed_node_type_modifications_message) =
-    let fields = list_allowed_node_type_modifications_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_allowed_node_type_modifications_message) -> [])
+      ~input_serializer:(fun (request : list_allowed_node_type_modifications_message) ->
+        list_allowed_node_type_modifications_message_to_query [] request)
       ~action:"ListAllowedNodeTypeModifications"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:allowed_node_type_modifications_message_of_xml ~error_deserializer
 
+  let request context (request : list_allowed_node_type_modifications_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_allowed_node_type_modifications_message) =
-    let fields = list_allowed_node_type_modifications_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListAllowedNodeTypeModifications"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:allowed_node_type_modifications_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -3896,17 +3991,19 @@ module ListTagsForResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_message) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_message) ->
+        list_tags_for_resource_message_to_query [] request)
+      ~action:"ListTagsForResource" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+
   let request context (request : list_tags_for_resource_message) =
-    let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTagsForResource"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tags_for_resource_message) =
-    let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListTagsForResource" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyCacheCluster = struct
@@ -4013,18 +4110,19 @@ module ModifyCacheCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_cache_cluster_message) -> [])
+      ~input_serializer:(fun (request : modify_cache_cluster_message) ->
+        modify_cache_cluster_message_to_query [] request)
+      ~action:"ModifyCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:modify_cache_cluster_result_of_xml ~error_deserializer
+
   let request context (request : modify_cache_cluster_message) =
-    let fields = modify_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : modify_cache_cluster_message) =
-    let fields = modify_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:modify_cache_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyCacheParameterGroup = struct
@@ -4080,18 +4178,20 @@ module ModifyCacheParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_cache_parameter_group_message) =
-    let fields = modify_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_cache_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : modify_cache_parameter_group_message) ->
+        modify_cache_parameter_group_message_to_query [] request)
+      ~action:"ModifyCacheParameterGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
 
+  let request context (request : modify_cache_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_cache_parameter_group_message) =
-    let fields = modify_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyCacheSubnetGroup = struct
@@ -4142,18 +4242,20 @@ module ModifyCacheSubnetGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_cache_subnet_group_message) =
-    let fields = modify_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyCacheSubnetGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_cache_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : modify_cache_subnet_group_message) ->
+        modify_cache_subnet_group_message_to_query [] request)
+      ~action:"ModifyCacheSubnetGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:modify_cache_subnet_group_result_of_xml ~error_deserializer
 
+  let request context (request : modify_cache_subnet_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_cache_subnet_group_message) =
-    let fields = modify_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyCacheSubnetGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_cache_subnet_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyGlobalReplicationGroup = struct
@@ -4191,18 +4293,20 @@ module ModifyGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_global_replication_group_message) =
-    let fields = modify_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : modify_global_replication_group_message) ->
+        modify_global_replication_group_message_to_query [] request)
+      ~action:"ModifyGlobalReplicationGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:modify_global_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : modify_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_global_replication_group_message) =
-    let fields = modify_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_global_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyReplicationGroup = struct
@@ -4350,18 +4454,20 @@ module ModifyReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_replication_group_message) =
-    let fields = modify_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_replication_group_message) -> [])
+      ~input_serializer:(fun (request : modify_replication_group_message) ->
+        modify_replication_group_message_to_query [] request)
+      ~action:"ModifyReplicationGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:modify_replication_group_result_of_xml ~error_deserializer
 
+  let request context (request : modify_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_replication_group_message) =
-    let fields = modify_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_replication_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyReplicationGroupShardConfiguration = struct
@@ -4458,22 +4564,22 @@ module ModifyReplicationGroupShardConfiguration = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_replication_group_shard_configuration_message) =
-    let fields = modify_replication_group_shard_configuration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_replication_group_shard_configuration_message) -> [])
+      ~input_serializer:(fun (request : modify_replication_group_shard_configuration_message) ->
+        modify_replication_group_shard_configuration_message_to_query [] request)
       ~action:"ModifyReplicationGroupShardConfiguration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:modify_replication_group_shard_configuration_result_of_xml
       ~error_deserializer
 
+  let request context (request : modify_replication_group_shard_configuration_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_replication_group_shard_configuration_message)
       =
-    let fields = modify_replication_group_shard_configuration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyReplicationGroupShardConfiguration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_replication_group_shard_configuration_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyServerlessCache = struct
@@ -4552,18 +4658,20 @@ module ModifyServerlessCache = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_serverless_cache_request) =
-    let fields = modify_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyServerlessCache"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_serverless_cache_request) -> [])
+      ~input_serializer:(fun (request : modify_serverless_cache_request) ->
+        modify_serverless_cache_request_to_query [] request)
+      ~action:"ModifyServerlessCache"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:modify_serverless_cache_response_of_xml ~error_deserializer
 
+  let request context (request : modify_serverless_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_serverless_cache_request) =
-    let fields = modify_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyServerlessCache"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_serverless_cache_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyUser = struct
@@ -4617,17 +4725,19 @@ module ModifyUser = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_user_message) =
-    let fields = modify_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyUser"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_user_message) -> [])
+      ~input_serializer:(fun (request : modify_user_message) ->
+        modify_user_message_to_query [] request)
+      ~action:"ModifyUser" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:user_of_xml ~error_deserializer
 
+  let request context (request : modify_user_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_user_message) =
-    let fields = modify_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ModifyUser"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyUserGroup = struct
@@ -4705,17 +4815,19 @@ module ModifyUserGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_user_group_message) -> [])
+      ~input_serializer:(fun (request : modify_user_group_message) ->
+        modify_user_group_message_to_query [] request)
+      ~action:"ModifyUserGroup" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:user_group_of_xml ~error_deserializer
+
   let request context (request : modify_user_group_message) =
-    let fields = modify_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyUserGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_group_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : modify_user_group_message) =
-    let fields = modify_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ModifyUserGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:user_group_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PurchaseReservedCacheNodesOffering = struct
@@ -4779,19 +4891,20 @@ module PurchaseReservedCacheNodesOffering = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : purchase_reserved_cache_nodes_offering_message) =
-    let fields = purchase_reserved_cache_nodes_offering_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : purchase_reserved_cache_nodes_offering_message) -> [])
+      ~input_serializer:(fun (request : purchase_reserved_cache_nodes_offering_message) ->
+        purchase_reserved_cache_nodes_offering_message_to_query [] request)
       ~action:"PurchaseReservedCacheNodesOffering"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:purchase_reserved_cache_nodes_offering_result_of_xml ~error_deserializer
 
+  let request context (request : purchase_reserved_cache_nodes_offering_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : purchase_reserved_cache_nodes_offering_message) =
-    let fields = purchase_reserved_cache_nodes_offering_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"PurchaseReservedCacheNodesOffering"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:purchase_reserved_cache_nodes_offering_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebalanceSlotsInGlobalReplicationGroup = struct
@@ -4829,22 +4942,22 @@ module RebalanceSlotsInGlobalReplicationGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : rebalance_slots_in_global_replication_group_message) =
-    let fields = rebalance_slots_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : rebalance_slots_in_global_replication_group_message) -> [])
+      ~input_serializer:(fun (request : rebalance_slots_in_global_replication_group_message) ->
+        rebalance_slots_in_global_replication_group_message_to_query [] request)
       ~action:"RebalanceSlotsInGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:rebalance_slots_in_global_replication_group_result_of_xml
       ~error_deserializer
 
+  let request context (request : rebalance_slots_in_global_replication_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : rebalance_slots_in_global_replication_group_message)
       =
-    let fields = rebalance_slots_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RebalanceSlotsInGlobalReplicationGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:rebalance_slots_in_global_replication_group_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootCacheCluster = struct
@@ -4871,18 +4984,19 @@ module RebootCacheCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : reboot_cache_cluster_message) -> [])
+      ~input_serializer:(fun (request : reboot_cache_cluster_message) ->
+        reboot_cache_cluster_message_to_query [] request)
+      ~action:"RebootCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:reboot_cache_cluster_result_of_xml ~error_deserializer
+
   let request context (request : reboot_cache_cluster_message) =
-    let fields = reboot_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RebootCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:reboot_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : reboot_cache_cluster_message) =
-    let fields = reboot_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RebootCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
-      ~service ~context ~fields ~output_deserializer:reboot_cache_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveTagsFromResource = struct
@@ -5028,18 +5142,20 @@ module RemoveTagsFromResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : remove_tags_from_resource_message) =
-    let fields = remove_tags_from_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RemoveTagsFromResource"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : remove_tags_from_resource_message) -> [])
+      ~input_serializer:(fun (request : remove_tags_from_resource_message) ->
+        remove_tags_from_resource_message_to_query [] request)
+      ~action:"RemoveTagsFromResource"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 
+  let request context (request : remove_tags_from_resource_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_tags_from_resource_message) =
-    let fields = remove_tags_from_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RemoveTagsFromResource"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResetCacheParameterGroup = struct
@@ -5095,18 +5211,20 @@ module ResetCacheParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : reset_cache_parameter_group_message) =
-    let fields = reset_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ResetCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : reset_cache_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : reset_cache_parameter_group_message) ->
+        reset_cache_parameter_group_message_to_query [] request)
+      ~action:"ResetCacheParameterGroup"
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
 
+  let request context (request : reset_cache_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reset_cache_parameter_group_message) =
-    let fields = reset_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ResetCacheParameterGroup"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RevokeCacheSecurityGroupIngress = struct
@@ -5161,19 +5279,20 @@ module RevokeCacheSecurityGroupIngress = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : revoke_cache_security_group_ingress_message) =
-    let fields = revoke_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : revoke_cache_security_group_ingress_message) -> [])
+      ~input_serializer:(fun (request : revoke_cache_security_group_ingress_message) ->
+        revoke_cache_security_group_ingress_message_to_query [] request)
       ~action:"RevokeCacheSecurityGroupIngress"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
+      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service
       ~output_deserializer:revoke_cache_security_group_ingress_result_of_xml ~error_deserializer
 
+  let request context (request : revoke_cache_security_group_ingress_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : revoke_cache_security_group_ingress_message) =
-    let fields = revoke_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RevokeCacheSecurityGroupIngress"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:revoke_cache_security_group_ingress_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartMigration = struct
@@ -5219,17 +5338,19 @@ module StartMigration = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : start_migration_message) -> [])
+      ~input_serializer:(fun (request : start_migration_message) ->
+        start_migration_message_to_query [] request)
+      ~action:"StartMigration" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:start_migration_response_of_xml ~error_deserializer
+
   let request context (request : start_migration_message) =
-    let fields = start_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StartMigration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:start_migration_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : start_migration_message) =
-    let fields = start_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"StartMigration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:start_migration_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestFailover = struct
@@ -5316,17 +5437,19 @@ module TestFailover = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : test_failover_message) -> [])
+      ~input_serializer:(fun (request : test_failover_message) ->
+        test_failover_message_to_query [] request)
+      ~action:"TestFailover" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:test_failover_result_of_xml ~error_deserializer
+
   let request context (request : test_failover_message) =
-    let fields = test_failover_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TestFailover"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:test_failover_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : test_failover_message) =
-    let fields = test_failover_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TestFailover"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:test_failover_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestMigration = struct
@@ -5372,15 +5495,17 @@ module TestMigration = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : test_migration_message) -> [])
+      ~input_serializer:(fun (request : test_migration_message) ->
+        test_migration_message_to_query [] request)
+      ~action:"TestMigration" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~output_deserializer:test_migration_response_of_xml ~error_deserializer
+
   let request context (request : test_migration_message) =
-    let fields = test_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TestMigration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:test_migration_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : test_migration_message) =
-    let fields = test_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TestMigration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:test_migration_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

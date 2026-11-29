@@ -31,19 +31,20 @@ module AcceptSharedDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_shared_directory_request) =
-    let input = Json_serializers.accept_shared_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AcceptSharedDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_shared_directory_request) -> [])
+      ~input_serializer:(fun (request : accept_shared_directory_request) ->
+        Json_serializers.accept_shared_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.AcceptSharedDirectory" ~service
       ~output_deserializer:Json_deserializers.accept_shared_directory_result_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_shared_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_shared_directory_request) =
-    let input = Json_serializers.accept_shared_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AcceptSharedDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.accept_shared_directory_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddIpRoutes = struct
@@ -86,17 +87,19 @@ module AddIpRoutes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_ip_routes_request) =
-    let input = Json_serializers.add_ip_routes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AddIpRoutes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_ip_routes_request) -> [])
+      ~input_serializer:(fun (request : add_ip_routes_request) ->
+        Json_serializers.add_ip_routes_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.AddIpRoutes" ~service
       ~output_deserializer:Json_deserializers.add_ip_routes_result_of_yojson ~error_deserializer
 
+  let request context (request : add_ip_routes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_ip_routes_request) =
-    let input = Json_serializers.add_ip_routes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AddIpRoutes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_ip_routes_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddRegion = struct
@@ -152,17 +155,19 @@ module AddRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_region_request) =
-    let input = Json_serializers.add_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AddRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_region_request) -> [])
+      ~input_serializer:(fun (request : add_region_request) ->
+        Json_serializers.add_region_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.AddRegion" ~service
       ~output_deserializer:Json_deserializers.add_region_result_of_yojson ~error_deserializer
 
+  let request context (request : add_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_region_request) =
-    let input = Json_serializers.add_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AddRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_region_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddTagsToResource = struct
@@ -194,19 +199,20 @@ module AddTagsToResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_tags_to_resource_request) =
-    let input = Json_serializers.add_tags_to_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AddTagsToResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_tags_to_resource_request) -> [])
+      ~input_serializer:(fun (request : add_tags_to_resource_request) ->
+        Json_serializers.add_tags_to_resource_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.AddTagsToResource" ~service
       ~output_deserializer:Json_deserializers.add_tags_to_resource_result_of_yojson
       ~error_deserializer
 
+  let request context (request : add_tags_to_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_tags_to_resource_request) =
-    let input = Json_serializers.add_tags_to_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.AddTagsToResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_tags_to_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelSchemaExtension = struct
@@ -230,19 +236,20 @@ module CancelSchemaExtension = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_schema_extension_request) =
-    let input = Json_serializers.cancel_schema_extension_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CancelSchemaExtension" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_schema_extension_request) -> [])
+      ~input_serializer:(fun (request : cancel_schema_extension_request) ->
+        Json_serializers.cancel_schema_extension_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CancelSchemaExtension" ~service
       ~output_deserializer:Json_deserializers.cancel_schema_extension_result_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_schema_extension_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_schema_extension_request) =
-    let input = Json_serializers.cancel_schema_extension_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CancelSchemaExtension" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_schema_extension_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ConnectDirectory = struct
@@ -271,17 +278,19 @@ module ConnectDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : connect_directory_request) =
-    let input = Json_serializers.connect_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ConnectDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : connect_directory_request) -> [])
+      ~input_serializer:(fun (request : connect_directory_request) ->
+        Json_serializers.connect_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ConnectDirectory" ~service
       ~output_deserializer:Json_deserializers.connect_directory_result_of_yojson ~error_deserializer
 
+  let request context (request : connect_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : connect_directory_request) =
-    let input = Json_serializers.connect_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ConnectDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.connect_directory_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAlias = struct
@@ -314,17 +323,19 @@ module CreateAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_alias_request) =
-    let input = Json_serializers.create_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateAlias" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_alias_request) -> [])
+      ~input_serializer:(fun (request : create_alias_request) ->
+        Json_serializers.create_alias_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateAlias" ~service
       ~output_deserializer:Json_deserializers.create_alias_result_of_yojson ~error_deserializer
 
+  let request context (request : create_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_alias_request) =
-    let input = Json_serializers.create_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_alias_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateComputer = struct
@@ -372,17 +383,19 @@ module CreateComputer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_computer_request) =
-    let input = Json_serializers.create_computer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateComputer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_computer_request) -> [])
+      ~input_serializer:(fun (request : create_computer_request) ->
+        Json_serializers.create_computer_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateComputer" ~service
       ~output_deserializer:Json_deserializers.create_computer_result_of_yojson ~error_deserializer
 
+  let request context (request : create_computer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_computer_request) =
-    let input = Json_serializers.create_computer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateComputer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_computer_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateConditionalForwarder = struct
@@ -425,19 +438,20 @@ module CreateConditionalForwarder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_conditional_forwarder_request) =
-    let input = Json_serializers.create_conditional_forwarder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateConditionalForwarder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_conditional_forwarder_request) -> [])
+      ~input_serializer:(fun (request : create_conditional_forwarder_request) ->
+        Json_serializers.create_conditional_forwarder_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateConditionalForwarder" ~service
       ~output_deserializer:Json_deserializers.create_conditional_forwarder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_conditional_forwarder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_conditional_forwarder_request) =
-    let input = Json_serializers.create_conditional_forwarder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateConditionalForwarder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_conditional_forwarder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDirectory = struct
@@ -466,17 +480,19 @@ module CreateDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_directory_request) =
-    let input = Json_serializers.create_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_directory_request) -> [])
+      ~input_serializer:(fun (request : create_directory_request) ->
+        Json_serializers.create_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateDirectory" ~service
       ~output_deserializer:Json_deserializers.create_directory_result_of_yojson ~error_deserializer
 
+  let request context (request : create_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_directory_request) =
-    let input = Json_serializers.create_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_directory_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateHybridAD = struct
@@ -519,17 +535,19 @@ module CreateHybridAD = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_hybrid_ad_request) =
-    let input = Json_serializers.create_hybrid_ad_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateHybridAD" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_hybrid_ad_request) -> [])
+      ~input_serializer:(fun (request : create_hybrid_ad_request) ->
+        Json_serializers.create_hybrid_ad_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateHybridAD" ~service
       ~output_deserializer:Json_deserializers.create_hybrid_ad_result_of_yojson ~error_deserializer
 
+  let request context (request : create_hybrid_ad_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_hybrid_ad_request) =
-    let input = Json_serializers.create_hybrid_ad_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateHybridAD" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_hybrid_ad_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLogSubscription = struct
@@ -568,19 +586,20 @@ module CreateLogSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_log_subscription_request) =
-    let input = Json_serializers.create_log_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateLogSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_log_subscription_request) -> [])
+      ~input_serializer:(fun (request : create_log_subscription_request) ->
+        Json_serializers.create_log_subscription_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateLogSubscription" ~service
       ~output_deserializer:Json_deserializers.create_log_subscription_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_log_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_log_subscription_request) =
-    let input = Json_serializers.create_log_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateLogSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_log_subscription_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateMicrosoftAD = struct
@@ -614,19 +633,20 @@ module CreateMicrosoftAD = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_microsoft_ad_request) =
-    let input = Json_serializers.create_microsoft_ad_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateMicrosoftAD" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_microsoft_ad_request) -> [])
+      ~input_serializer:(fun (request : create_microsoft_ad_request) ->
+        Json_serializers.create_microsoft_ad_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateMicrosoftAD" ~service
       ~output_deserializer:Json_deserializers.create_microsoft_ad_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_microsoft_ad_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_microsoft_ad_request) =
-    let input = Json_serializers.create_microsoft_ad_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateMicrosoftAD" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_microsoft_ad_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSnapshot = struct
@@ -659,17 +679,19 @@ module CreateSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_snapshot_request) =
-    let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_snapshot_request) ->
+        Json_serializers.create_snapshot_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_snapshot_result_of_yojson ~error_deserializer
 
+  let request context (request : create_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_snapshot_request) =
-    let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_snapshot_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrust = struct
@@ -707,17 +729,19 @@ module CreateTrust = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_trust_request) =
-    let input = Json_serializers.create_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateTrust" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_trust_request) -> [])
+      ~input_serializer:(fun (request : create_trust_request) ->
+        Json_serializers.create_trust_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.CreateTrust" ~service
       ~output_deserializer:Json_deserializers.create_trust_result_of_yojson ~error_deserializer
 
+  let request context (request : create_trust_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_trust_request) =
-    let input = Json_serializers.create_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.CreateTrust" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_trust_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteADAssessment = struct
@@ -750,19 +774,20 @@ module DeleteADAssessment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_ad_assessment_request) =
-    let input = Json_serializers.delete_ad_assessment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteADAssessment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_ad_assessment_request) -> [])
+      ~input_serializer:(fun (request : delete_ad_assessment_request) ->
+        Json_serializers.delete_ad_assessment_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeleteADAssessment" ~service
       ~output_deserializer:Json_deserializers.delete_ad_assessment_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_ad_assessment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_ad_assessment_request) =
-    let input = Json_serializers.delete_ad_assessment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteADAssessment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_ad_assessment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteConditionalForwarder = struct
@@ -800,19 +825,20 @@ module DeleteConditionalForwarder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_conditional_forwarder_request) =
-    let input = Json_serializers.delete_conditional_forwarder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteConditionalForwarder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_conditional_forwarder_request) -> [])
+      ~input_serializer:(fun (request : delete_conditional_forwarder_request) ->
+        Json_serializers.delete_conditional_forwarder_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeleteConditionalForwarder" ~service
       ~output_deserializer:Json_deserializers.delete_conditional_forwarder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_conditional_forwarder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_conditional_forwarder_request) =
-    let input = Json_serializers.delete_conditional_forwarder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteConditionalForwarder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_conditional_forwarder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDirectory = struct
@@ -836,17 +862,19 @@ module DeleteDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_directory_request) =
-    let input = Json_serializers.delete_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_directory_request) -> [])
+      ~input_serializer:(fun (request : delete_directory_request) ->
+        Json_serializers.delete_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeleteDirectory" ~service
       ~output_deserializer:Json_deserializers.delete_directory_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_directory_request) =
-    let input = Json_serializers.delete_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_directory_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLogSubscription = struct
@@ -875,19 +903,20 @@ module DeleteLogSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_log_subscription_request) =
-    let input = Json_serializers.delete_log_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteLogSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_log_subscription_request) -> [])
+      ~input_serializer:(fun (request : delete_log_subscription_request) ->
+        Json_serializers.delete_log_subscription_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeleteLogSubscription" ~service
       ~output_deserializer:Json_deserializers.delete_log_subscription_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_log_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_log_subscription_request) =
-    let input = Json_serializers.delete_log_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteLogSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_log_subscription_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSnapshot = struct
@@ -915,17 +944,19 @@ module DeleteSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_snapshot_request) =
-    let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_snapshot_request) ->
+        Json_serializers.delete_snapshot_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeleteSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_snapshot_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_snapshot_request) =
-    let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_snapshot_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTrust = struct
@@ -958,17 +989,19 @@ module DeleteTrust = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_trust_request) =
-    let input = Json_serializers.delete_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteTrust" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_trust_request) -> [])
+      ~input_serializer:(fun (request : delete_trust_request) ->
+        Json_serializers.delete_trust_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeleteTrust" ~service
       ~output_deserializer:Json_deserializers.delete_trust_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_trust_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_trust_request) =
-    let input = Json_serializers.delete_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeleteTrust" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_trust_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeregisterCertificate = struct
@@ -1016,19 +1049,20 @@ module DeregisterCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deregister_certificate_request) =
-    let input = Json_serializers.deregister_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeregisterCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deregister_certificate_request) -> [])
+      ~input_serializer:(fun (request : deregister_certificate_request) ->
+        Json_serializers.deregister_certificate_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeregisterCertificate" ~service
       ~output_deserializer:Json_deserializers.deregister_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : deregister_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deregister_certificate_request) =
-    let input = Json_serializers.deregister_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeregisterCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.deregister_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeregisterEventTopic = struct
@@ -1056,19 +1090,20 @@ module DeregisterEventTopic = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deregister_event_topic_request) =
-    let input = Json_serializers.deregister_event_topic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeregisterEventTopic" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deregister_event_topic_request) -> [])
+      ~input_serializer:(fun (request : deregister_event_topic_request) ->
+        Json_serializers.deregister_event_topic_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DeregisterEventTopic" ~service
       ~output_deserializer:Json_deserializers.deregister_event_topic_result_of_yojson
       ~error_deserializer
 
+  let request context (request : deregister_event_topic_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deregister_event_topic_request) =
-    let input = Json_serializers.deregister_event_topic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DeregisterEventTopic" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.deregister_event_topic_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeADAssessment = struct
@@ -1101,19 +1136,20 @@ module DescribeADAssessment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_ad_assessment_request) =
-    let input = Json_serializers.describe_ad_assessment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeADAssessment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_ad_assessment_request) -> [])
+      ~input_serializer:(fun (request : describe_ad_assessment_request) ->
+        Json_serializers.describe_ad_assessment_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeADAssessment" ~service
       ~output_deserializer:Json_deserializers.describe_ad_assessment_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_ad_assessment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_ad_assessment_request) =
-    let input = Json_serializers.describe_ad_assessment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeADAssessment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_ad_assessment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCAEnrollmentPolicy = struct
@@ -1143,19 +1179,20 @@ module DescribeCAEnrollmentPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_ca_enrollment_policy_request) =
-    let input = Json_serializers.describe_ca_enrollment_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeCAEnrollmentPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_ca_enrollment_policy_request) -> [])
+      ~input_serializer:(fun (request : describe_ca_enrollment_policy_request) ->
+        Json_serializers.describe_ca_enrollment_policy_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeCAEnrollmentPolicy" ~service
       ~output_deserializer:Json_deserializers.describe_ca_enrollment_policy_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_ca_enrollment_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_ca_enrollment_policy_request) =
-    let input = Json_serializers.describe_ca_enrollment_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeCAEnrollmentPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_ca_enrollment_policy_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCertificate = struct
@@ -1194,19 +1231,20 @@ module DescribeCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_certificate_request) =
-    let input = Json_serializers.describe_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_certificate_request) -> [])
+      ~input_serializer:(fun (request : describe_certificate_request) ->
+        Json_serializers.describe_certificate_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeCertificate" ~service
       ~output_deserializer:Json_deserializers.describe_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_certificate_request) =
-    let input = Json_serializers.describe_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeClientAuthenticationSettings = struct
@@ -1243,27 +1281,21 @@ module DescribeClientAuthenticationSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_client_authentication_settings_request) =
-    let input =
-      Json_serializers.describe_client_authentication_settings_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeClientAuthenticationSettings" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_client_authentication_settings_request) -> [])
+      ~input_serializer:(fun (request : describe_client_authentication_settings_request) ->
+        Json_serializers.describe_client_authentication_settings_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeClientAuthenticationSettings" ~service
       ~output_deserializer:
         Json_deserializers.describe_client_authentication_settings_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_client_authentication_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_client_authentication_settings_request) =
-    let input =
-      Json_serializers.describe_client_authentication_settings_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeClientAuthenticationSettings" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_client_authentication_settings_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeConditionalForwarders = struct
@@ -1301,19 +1333,20 @@ module DescribeConditionalForwarders = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_conditional_forwarders_request) =
-    let input = Json_serializers.describe_conditional_forwarders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeConditionalForwarders" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_conditional_forwarders_request) -> [])
+      ~input_serializer:(fun (request : describe_conditional_forwarders_request) ->
+        Json_serializers.describe_conditional_forwarders_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeConditionalForwarders" ~service
       ~output_deserializer:Json_deserializers.describe_conditional_forwarders_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_conditional_forwarders_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_conditional_forwarders_request) =
-    let input = Json_serializers.describe_conditional_forwarders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeConditionalForwarders" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_conditional_forwarders_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDirectories = struct
@@ -1345,19 +1378,20 @@ module DescribeDirectories = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_directories_request) =
-    let input = Json_serializers.describe_directories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeDirectories" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_directories_request) -> [])
+      ~input_serializer:(fun (request : describe_directories_request) ->
+        Json_serializers.describe_directories_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeDirectories" ~service
       ~output_deserializer:Json_deserializers.describe_directories_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_directories_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_directories_request) =
-    let input = Json_serializers.describe_directories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeDirectories" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_directories_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDirectoryDataAccess = struct
@@ -1390,19 +1424,20 @@ module DescribeDirectoryDataAccess = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_directory_data_access_request) =
-    let input = Json_serializers.describe_directory_data_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeDirectoryDataAccess" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_directory_data_access_request) -> [])
+      ~input_serializer:(fun (request : describe_directory_data_access_request) ->
+        Json_serializers.describe_directory_data_access_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeDirectoryDataAccess" ~service
       ~output_deserializer:Json_deserializers.describe_directory_data_access_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_directory_data_access_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_directory_data_access_request) =
-    let input = Json_serializers.describe_directory_data_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeDirectoryDataAccess" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_directory_data_access_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDomainControllers = struct
@@ -1439,19 +1474,20 @@ module DescribeDomainControllers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_domain_controllers_request) =
-    let input = Json_serializers.describe_domain_controllers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeDomainControllers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_domain_controllers_request) -> [])
+      ~input_serializer:(fun (request : describe_domain_controllers_request) ->
+        Json_serializers.describe_domain_controllers_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeDomainControllers" ~service
       ~output_deserializer:Json_deserializers.describe_domain_controllers_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_domain_controllers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_domain_controllers_request) =
-    let input = Json_serializers.describe_domain_controllers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeDomainControllers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_domain_controllers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEventTopics = struct
@@ -1479,19 +1515,20 @@ module DescribeEventTopics = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_event_topics_request) =
-    let input = Json_serializers.describe_event_topics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeEventTopics" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_event_topics_request) -> [])
+      ~input_serializer:(fun (request : describe_event_topics_request) ->
+        Json_serializers.describe_event_topics_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeEventTopics" ~service
       ~output_deserializer:Json_deserializers.describe_event_topics_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_event_topics_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_event_topics_request) =
-    let input = Json_serializers.describe_event_topics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeEventTopics" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_event_topics_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHybridADUpdate = struct
@@ -1529,19 +1566,20 @@ module DescribeHybridADUpdate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_hybrid_ad_update_request) =
-    let input = Json_serializers.describe_hybrid_ad_update_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeHybridADUpdate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_hybrid_ad_update_request) -> [])
+      ~input_serializer:(fun (request : describe_hybrid_ad_update_request) ->
+        Json_serializers.describe_hybrid_ad_update_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeHybridADUpdate" ~service
       ~output_deserializer:Json_deserializers.describe_hybrid_ad_update_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_hybrid_ad_update_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_hybrid_ad_update_request) =
-    let input = Json_serializers.describe_hybrid_ad_update_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeHybridADUpdate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_hybrid_ad_update_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLDAPSSettings = struct
@@ -1579,19 +1617,20 @@ module DescribeLDAPSSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_ldaps_settings_request) =
-    let input = Json_serializers.describe_ldaps_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeLDAPSSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_ldaps_settings_request) -> [])
+      ~input_serializer:(fun (request : describe_ldaps_settings_request) ->
+        Json_serializers.describe_ldaps_settings_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeLDAPSSettings" ~service
       ~output_deserializer:Json_deserializers.describe_ldaps_settings_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_ldaps_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_ldaps_settings_request) =
-    let input = Json_serializers.describe_ldaps_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeLDAPSSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_ldaps_settings_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeRegions = struct
@@ -1632,17 +1671,19 @@ module DescribeRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_regions_request) =
-    let input = Json_serializers.describe_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeRegions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_regions_request) -> [])
+      ~input_serializer:(fun (request : describe_regions_request) ->
+        Json_serializers.describe_regions_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeRegions" ~service
       ~output_deserializer:Json_deserializers.describe_regions_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_regions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_regions_request) =
-    let input = Json_serializers.describe_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeRegions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_regions_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSettings = struct
@@ -1680,17 +1721,19 @@ module DescribeSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_settings_request) =
-    let input = Json_serializers.describe_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_settings_request) -> [])
+      ~input_serializer:(fun (request : describe_settings_request) ->
+        Json_serializers.describe_settings_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeSettings" ~service
       ~output_deserializer:Json_deserializers.describe_settings_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_settings_request) =
-    let input = Json_serializers.describe_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_settings_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSharedDirectories = struct
@@ -1727,19 +1770,20 @@ module DescribeSharedDirectories = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_shared_directories_request) =
-    let input = Json_serializers.describe_shared_directories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeSharedDirectories" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_shared_directories_request) -> [])
+      ~input_serializer:(fun (request : describe_shared_directories_request) ->
+        Json_serializers.describe_shared_directories_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeSharedDirectories" ~service
       ~output_deserializer:Json_deserializers.describe_shared_directories_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_shared_directories_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_shared_directories_request) =
-    let input = Json_serializers.describe_shared_directories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeSharedDirectories" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_shared_directories_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSnapshots = struct
@@ -1771,19 +1815,20 @@ module DescribeSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_snapshots_request) =
-    let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_snapshots_request) -> [])
+      ~input_serializer:(fun (request : describe_snapshots_request) ->
+        Json_serializers.describe_snapshots_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeSnapshots" ~service
       ~output_deserializer:Json_deserializers.describe_snapshots_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_snapshots_request) =
-    let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_snapshots_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrusts = struct
@@ -1820,17 +1865,19 @@ module DescribeTrusts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_trusts_request) =
-    let input = Json_serializers.describe_trusts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeTrusts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_trusts_request) -> [])
+      ~input_serializer:(fun (request : describe_trusts_request) ->
+        Json_serializers.describe_trusts_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeTrusts" ~service
       ~output_deserializer:Json_deserializers.describe_trusts_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_trusts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_trusts_request) =
-    let input = Json_serializers.describe_trusts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeTrusts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_trusts_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUpdateDirectory = struct
@@ -1866,19 +1913,20 @@ module DescribeUpdateDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_update_directory_request) =
-    let input = Json_serializers.describe_update_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeUpdateDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_update_directory_request) -> [])
+      ~input_serializer:(fun (request : describe_update_directory_request) ->
+        Json_serializers.describe_update_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DescribeUpdateDirectory" ~service
       ~output_deserializer:Json_deserializers.describe_update_directory_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_update_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_update_directory_request) =
-    let input = Json_serializers.describe_update_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DescribeUpdateDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_update_directory_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableCAEnrollmentPolicy = struct
@@ -1924,19 +1972,20 @@ module DisableCAEnrollmentPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_ca_enrollment_policy_request) =
-    let input = Json_serializers.disable_ca_enrollment_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableCAEnrollmentPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_ca_enrollment_policy_request) -> [])
+      ~input_serializer:(fun (request : disable_ca_enrollment_policy_request) ->
+        Json_serializers.disable_ca_enrollment_policy_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DisableCAEnrollmentPolicy" ~service
       ~output_deserializer:Json_deserializers.disable_ca_enrollment_policy_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_ca_enrollment_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_ca_enrollment_policy_request) =
-    let input = Json_serializers.disable_ca_enrollment_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableCAEnrollmentPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_ca_enrollment_policy_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableClientAuthentication = struct
@@ -1974,19 +2023,20 @@ module DisableClientAuthentication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_client_authentication_request) =
-    let input = Json_serializers.disable_client_authentication_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableClientAuthentication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_client_authentication_request) -> [])
+      ~input_serializer:(fun (request : disable_client_authentication_request) ->
+        Json_serializers.disable_client_authentication_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DisableClientAuthentication" ~service
       ~output_deserializer:Json_deserializers.disable_client_authentication_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_client_authentication_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_client_authentication_request) =
-    let input = Json_serializers.disable_client_authentication_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableClientAuthentication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_client_authentication_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableDirectoryDataAccess = struct
@@ -2029,19 +2079,20 @@ module DisableDirectoryDataAccess = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_directory_data_access_request) =
-    let input = Json_serializers.disable_directory_data_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableDirectoryDataAccess" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_directory_data_access_request) -> [])
+      ~input_serializer:(fun (request : disable_directory_data_access_request) ->
+        Json_serializers.disable_directory_data_access_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DisableDirectoryDataAccess" ~service
       ~output_deserializer:Json_deserializers.disable_directory_data_access_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_directory_data_access_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_directory_data_access_request) =
-    let input = Json_serializers.disable_directory_data_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableDirectoryDataAccess" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_directory_data_access_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableLDAPS = struct
@@ -2084,17 +2135,19 @@ module DisableLDAPS = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_ldaps_request) =
-    let input = Json_serializers.disable_ldaps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableLDAPS" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_ldaps_request) -> [])
+      ~input_serializer:(fun (request : disable_ldaps_request) ->
+        Json_serializers.disable_ldaps_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DisableLDAPS" ~service
       ~output_deserializer:Json_deserializers.disable_ldaps_result_of_yojson ~error_deserializer
 
+  let request context (request : disable_ldaps_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_ldaps_request) =
-    let input = Json_serializers.disable_ldaps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableLDAPS" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_ldaps_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableRadius = struct
@@ -2118,17 +2171,19 @@ module DisableRadius = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_radius_request) =
-    let input = Json_serializers.disable_radius_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableRadius" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_radius_request) -> [])
+      ~input_serializer:(fun (request : disable_radius_request) ->
+        Json_serializers.disable_radius_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DisableRadius" ~service
       ~output_deserializer:Json_deserializers.disable_radius_result_of_yojson ~error_deserializer
 
+  let request context (request : disable_radius_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_radius_request) =
-    let input = Json_serializers.disable_radius_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableRadius" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_radius_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableSso = struct
@@ -2162,17 +2217,19 @@ module DisableSso = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_sso_request) =
-    let input = Json_serializers.disable_sso_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableSso" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_sso_request) -> [])
+      ~input_serializer:(fun (request : disable_sso_request) ->
+        Json_serializers.disable_sso_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.DisableSso" ~service
       ~output_deserializer:Json_deserializers.disable_sso_result_of_yojson ~error_deserializer
 
+  let request context (request : disable_sso_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_sso_request) =
-    let input = Json_serializers.disable_sso_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.DisableSso" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_sso_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableCAEnrollmentPolicy = struct
@@ -2223,19 +2280,20 @@ module EnableCAEnrollmentPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_ca_enrollment_policy_request) =
-    let input = Json_serializers.enable_ca_enrollment_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableCAEnrollmentPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_ca_enrollment_policy_request) -> [])
+      ~input_serializer:(fun (request : enable_ca_enrollment_policy_request) ->
+        Json_serializers.enable_ca_enrollment_policy_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.EnableCAEnrollmentPolicy" ~service
       ~output_deserializer:Json_deserializers.enable_ca_enrollment_policy_result_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_ca_enrollment_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_ca_enrollment_policy_request) =
-    let input = Json_serializers.enable_ca_enrollment_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableCAEnrollmentPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_ca_enrollment_policy_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableClientAuthentication = struct
@@ -2278,19 +2336,20 @@ module EnableClientAuthentication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_client_authentication_request) =
-    let input = Json_serializers.enable_client_authentication_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableClientAuthentication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_client_authentication_request) -> [])
+      ~input_serializer:(fun (request : enable_client_authentication_request) ->
+        Json_serializers.enable_client_authentication_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.EnableClientAuthentication" ~service
       ~output_deserializer:Json_deserializers.enable_client_authentication_result_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_client_authentication_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_client_authentication_request) =
-    let input = Json_serializers.enable_client_authentication_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableClientAuthentication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_client_authentication_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableDirectoryDataAccess = struct
@@ -2333,19 +2392,20 @@ module EnableDirectoryDataAccess = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_directory_data_access_request) =
-    let input = Json_serializers.enable_directory_data_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableDirectoryDataAccess" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_directory_data_access_request) -> [])
+      ~input_serializer:(fun (request : enable_directory_data_access_request) ->
+        Json_serializers.enable_directory_data_access_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.EnableDirectoryDataAccess" ~service
       ~output_deserializer:Json_deserializers.enable_directory_data_access_result_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_directory_data_access_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_directory_data_access_request) =
-    let input = Json_serializers.enable_directory_data_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableDirectoryDataAccess" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_directory_data_access_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableLDAPS = struct
@@ -2393,17 +2453,19 @@ module EnableLDAPS = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_ldaps_request) =
-    let input = Json_serializers.enable_ldaps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableLDAPS" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_ldaps_request) -> [])
+      ~input_serializer:(fun (request : enable_ldaps_request) ->
+        Json_serializers.enable_ldaps_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.EnableLDAPS" ~service
       ~output_deserializer:Json_deserializers.enable_ldaps_result_of_yojson ~error_deserializer
 
+  let request context (request : enable_ldaps_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_ldaps_request) =
-    let input = Json_serializers.enable_ldaps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableLDAPS" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_ldaps_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableRadius = struct
@@ -2436,17 +2498,19 @@ module EnableRadius = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_radius_request) =
-    let input = Json_serializers.enable_radius_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableRadius" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_radius_request) -> [])
+      ~input_serializer:(fun (request : enable_radius_request) ->
+        Json_serializers.enable_radius_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.EnableRadius" ~service
       ~output_deserializer:Json_deserializers.enable_radius_result_of_yojson ~error_deserializer
 
+  let request context (request : enable_radius_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_radius_request) =
-    let input = Json_serializers.enable_radius_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableRadius" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_radius_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableSso = struct
@@ -2480,17 +2544,19 @@ module EnableSso = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_sso_request) =
-    let input = Json_serializers.enable_sso_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableSso" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_sso_request) -> [])
+      ~input_serializer:(fun (request : enable_sso_request) ->
+        Json_serializers.enable_sso_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.EnableSso" ~service
       ~output_deserializer:Json_deserializers.enable_sso_result_of_yojson ~error_deserializer
 
+  let request context (request : enable_sso_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_sso_request) =
-    let input = Json_serializers.enable_sso_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.EnableSso" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_sso_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDirectoryLimits = struct
@@ -2514,19 +2580,20 @@ module GetDirectoryLimits = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_directory_limits_request) =
-    let input = Json_serializers.get_directory_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.GetDirectoryLimits" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_directory_limits_request) -> [])
+      ~input_serializer:(fun (request : get_directory_limits_request) ->
+        Json_serializers.get_directory_limits_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.GetDirectoryLimits" ~service
       ~output_deserializer:Json_deserializers.get_directory_limits_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_directory_limits_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_directory_limits_request) =
-    let input = Json_serializers.get_directory_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.GetDirectoryLimits" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_directory_limits_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSnapshotLimits = struct
@@ -2550,19 +2617,20 @@ module GetSnapshotLimits = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_snapshot_limits_request) =
-    let input = Json_serializers.get_snapshot_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.GetSnapshotLimits" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_snapshot_limits_request) -> [])
+      ~input_serializer:(fun (request : get_snapshot_limits_request) ->
+        Json_serializers.get_snapshot_limits_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.GetSnapshotLimits" ~service
       ~output_deserializer:Json_deserializers.get_snapshot_limits_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_snapshot_limits_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_snapshot_limits_request) =
-    let input = Json_serializers.get_snapshot_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.GetSnapshotLimits" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_snapshot_limits_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListADAssessments = struct
@@ -2596,19 +2664,20 @@ module ListADAssessments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ad_assessments_request) =
-    let input = Json_serializers.list_ad_assessments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListADAssessments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ad_assessments_request) -> [])
+      ~input_serializer:(fun (request : list_ad_assessments_request) ->
+        Json_serializers.list_ad_assessments_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ListADAssessments" ~service
       ~output_deserializer:Json_deserializers.list_ad_assessments_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_ad_assessments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ad_assessments_request) =
-    let input = Json_serializers.list_ad_assessments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListADAssessments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_ad_assessments_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCertificates = struct
@@ -2646,17 +2715,19 @@ module ListCertificates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_certificates_request) =
-    let input = Json_serializers.list_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListCertificates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_certificates_request) -> [])
+      ~input_serializer:(fun (request : list_certificates_request) ->
+        Json_serializers.list_certificates_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ListCertificates" ~service
       ~output_deserializer:Json_deserializers.list_certificates_result_of_yojson ~error_deserializer
 
+  let request context (request : list_certificates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_certificates_request) =
-    let input = Json_serializers.list_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListCertificates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_certificates_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListIpRoutes = struct
@@ -2688,17 +2759,19 @@ module ListIpRoutes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ip_routes_request) =
-    let input = Json_serializers.list_ip_routes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListIpRoutes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ip_routes_request) -> [])
+      ~input_serializer:(fun (request : list_ip_routes_request) ->
+        Json_serializers.list_ip_routes_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ListIpRoutes" ~service
       ~output_deserializer:Json_deserializers.list_ip_routes_result_of_yojson ~error_deserializer
 
+  let request context (request : list_ip_routes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ip_routes_request) =
-    let input = Json_serializers.list_ip_routes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListIpRoutes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_ip_routes_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLogSubscriptions = struct
@@ -2726,19 +2799,20 @@ module ListLogSubscriptions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_log_subscriptions_request) =
-    let input = Json_serializers.list_log_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListLogSubscriptions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_log_subscriptions_request) -> [])
+      ~input_serializer:(fun (request : list_log_subscriptions_request) ->
+        Json_serializers.list_log_subscriptions_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ListLogSubscriptions" ~service
       ~output_deserializer:Json_deserializers.list_log_subscriptions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_log_subscriptions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_log_subscriptions_request) =
-    let input = Json_serializers.list_log_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListLogSubscriptions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_log_subscriptions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSchemaExtensions = struct
@@ -2766,19 +2840,20 @@ module ListSchemaExtensions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_schema_extensions_request) =
-    let input = Json_serializers.list_schema_extensions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListSchemaExtensions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_schema_extensions_request) -> [])
+      ~input_serializer:(fun (request : list_schema_extensions_request) ->
+        Json_serializers.list_schema_extensions_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ListSchemaExtensions" ~service
       ~output_deserializer:Json_deserializers.list_schema_extensions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_schema_extensions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_schema_extensions_request) =
-    let input = Json_serializers.list_schema_extensions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListSchemaExtensions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_schema_extensions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -2810,19 +2885,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterCertificate = struct
@@ -2875,19 +2951,20 @@ module RegisterCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_certificate_request) =
-    let input = Json_serializers.register_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RegisterCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_certificate_request) -> [])
+      ~input_serializer:(fun (request : register_certificate_request) ->
+        Json_serializers.register_certificate_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RegisterCertificate" ~service
       ~output_deserializer:Json_deserializers.register_certificate_result_of_yojson
       ~error_deserializer
 
+  let request context (request : register_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_certificate_request) =
-    let input = Json_serializers.register_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RegisterCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_certificate_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterEventTopic = struct
@@ -2915,19 +2992,20 @@ module RegisterEventTopic = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_event_topic_request) =
-    let input = Json_serializers.register_event_topic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RegisterEventTopic" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_event_topic_request) -> [])
+      ~input_serializer:(fun (request : register_event_topic_request) ->
+        Json_serializers.register_event_topic_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RegisterEventTopic" ~service
       ~output_deserializer:Json_deserializers.register_event_topic_result_of_yojson
       ~error_deserializer
 
+  let request context (request : register_event_topic_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_event_topic_request) =
-    let input = Json_serializers.register_event_topic_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RegisterEventTopic" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_event_topic_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectSharedDirectory = struct
@@ -2960,19 +3038,20 @@ module RejectSharedDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_shared_directory_request) =
-    let input = Json_serializers.reject_shared_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RejectSharedDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_shared_directory_request) -> [])
+      ~input_serializer:(fun (request : reject_shared_directory_request) ->
+        Json_serializers.reject_shared_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RejectSharedDirectory" ~service
       ~output_deserializer:Json_deserializers.reject_shared_directory_result_of_yojson
       ~error_deserializer
 
+  let request context (request : reject_shared_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reject_shared_directory_request) =
-    let input = Json_serializers.reject_shared_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RejectSharedDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reject_shared_directory_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveIpRoutes = struct
@@ -3005,17 +3084,19 @@ module RemoveIpRoutes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_ip_routes_request) =
-    let input = Json_serializers.remove_ip_routes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RemoveIpRoutes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_ip_routes_request) -> [])
+      ~input_serializer:(fun (request : remove_ip_routes_request) ->
+        Json_serializers.remove_ip_routes_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RemoveIpRoutes" ~service
       ~output_deserializer:Json_deserializers.remove_ip_routes_result_of_yojson ~error_deserializer
 
+  let request context (request : remove_ip_routes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_ip_routes_request) =
-    let input = Json_serializers.remove_ip_routes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RemoveIpRoutes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.remove_ip_routes_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveRegion = struct
@@ -3053,17 +3134,19 @@ module RemoveRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_region_request) =
-    let input = Json_serializers.remove_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RemoveRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_region_request) -> [])
+      ~input_serializer:(fun (request : remove_region_request) ->
+        Json_serializers.remove_region_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RemoveRegion" ~service
       ~output_deserializer:Json_deserializers.remove_region_result_of_yojson ~error_deserializer
 
+  let request context (request : remove_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_region_request) =
-    let input = Json_serializers.remove_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RemoveRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.remove_region_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveTagsFromResource = struct
@@ -3091,19 +3174,20 @@ module RemoveTagsFromResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_tags_from_resource_request) =
-    let input = Json_serializers.remove_tags_from_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RemoveTagsFromResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_tags_from_resource_request) -> [])
+      ~input_serializer:(fun (request : remove_tags_from_resource_request) ->
+        Json_serializers.remove_tags_from_resource_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RemoveTagsFromResource" ~service
       ~output_deserializer:Json_deserializers.remove_tags_from_resource_result_of_yojson
       ~error_deserializer
 
+  let request context (request : remove_tags_from_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_tags_from_resource_request) =
-    let input = Json_serializers.remove_tags_from_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RemoveTagsFromResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.remove_tags_from_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResetUserPassword = struct
@@ -3145,19 +3229,20 @@ module ResetUserPassword = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reset_user_password_request) =
-    let input = Json_serializers.reset_user_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ResetUserPassword" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reset_user_password_request) -> [])
+      ~input_serializer:(fun (request : reset_user_password_request) ->
+        Json_serializers.reset_user_password_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ResetUserPassword" ~service
       ~output_deserializer:Json_deserializers.reset_user_password_result_of_yojson
       ~error_deserializer
 
+  let request context (request : reset_user_password_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reset_user_password_request) =
-    let input = Json_serializers.reset_user_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ResetUserPassword" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reset_user_password_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreFromSnapshot = struct
@@ -3185,19 +3270,20 @@ module RestoreFromSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_from_snapshot_request) =
-    let input = Json_serializers.restore_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RestoreFromSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : restore_from_snapshot_request) -> [])
+      ~input_serializer:(fun (request : restore_from_snapshot_request) ->
+        Json_serializers.restore_from_snapshot_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.RestoreFromSnapshot" ~service
       ~output_deserializer:Json_deserializers.restore_from_snapshot_result_of_yojson
       ~error_deserializer
 
+  let request context (request : restore_from_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_from_snapshot_request) =
-    let input = Json_serializers.restore_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.RestoreFromSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_from_snapshot_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ShareDirectory = struct
@@ -3248,17 +3334,19 @@ module ShareDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : share_directory_request) =
-    let input = Json_serializers.share_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ShareDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : share_directory_request) -> [])
+      ~input_serializer:(fun (request : share_directory_request) ->
+        Json_serializers.share_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.ShareDirectory" ~service
       ~output_deserializer:Json_deserializers.share_directory_result_of_yojson ~error_deserializer
 
+  let request context (request : share_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : share_directory_request) =
-    let input = Json_serializers.share_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.ShareDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.share_directory_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartADAssessment = struct
@@ -3297,19 +3385,20 @@ module StartADAssessment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_ad_assessment_request) =
-    let input = Json_serializers.start_ad_assessment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.StartADAssessment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_ad_assessment_request) -> [])
+      ~input_serializer:(fun (request : start_ad_assessment_request) ->
+        Json_serializers.start_ad_assessment_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.StartADAssessment" ~service
       ~output_deserializer:Json_deserializers.start_ad_assessment_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_ad_assessment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_ad_assessment_request) =
-    let input = Json_serializers.start_ad_assessment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.StartADAssessment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_ad_assessment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSchemaExtension = struct
@@ -3347,19 +3436,20 @@ module StartSchemaExtension = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_schema_extension_request) =
-    let input = Json_serializers.start_schema_extension_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.StartSchemaExtension" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_schema_extension_request) -> [])
+      ~input_serializer:(fun (request : start_schema_extension_request) ->
+        Json_serializers.start_schema_extension_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.StartSchemaExtension" ~service
       ~output_deserializer:Json_deserializers.start_schema_extension_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_schema_extension_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_schema_extension_request) =
-    let input = Json_serializers.start_schema_extension_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.StartSchemaExtension" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_schema_extension_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UnshareDirectory = struct
@@ -3390,17 +3480,19 @@ module UnshareDirectory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : unshare_directory_request) =
-    let input = Json_serializers.unshare_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UnshareDirectory" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : unshare_directory_request) -> [])
+      ~input_serializer:(fun (request : unshare_directory_request) ->
+        Json_serializers.unshare_directory_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UnshareDirectory" ~service
       ~output_deserializer:Json_deserializers.unshare_directory_result_of_yojson ~error_deserializer
 
+  let request context (request : unshare_directory_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : unshare_directory_request) =
-    let input = Json_serializers.unshare_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UnshareDirectory" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.unshare_directory_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateConditionalForwarder = struct
@@ -3438,19 +3530,20 @@ module UpdateConditionalForwarder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_conditional_forwarder_request) =
-    let input = Json_serializers.update_conditional_forwarder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateConditionalForwarder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_conditional_forwarder_request) -> [])
+      ~input_serializer:(fun (request : update_conditional_forwarder_request) ->
+        Json_serializers.update_conditional_forwarder_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateConditionalForwarder" ~service
       ~output_deserializer:Json_deserializers.update_conditional_forwarder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_conditional_forwarder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_conditional_forwarder_request) =
-    let input = Json_serializers.update_conditional_forwarder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateConditionalForwarder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_conditional_forwarder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDirectorySetup = struct
@@ -3502,19 +3595,20 @@ module UpdateDirectorySetup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_directory_setup_request) =
-    let input = Json_serializers.update_directory_setup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateDirectorySetup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_directory_setup_request) -> [])
+      ~input_serializer:(fun (request : update_directory_setup_request) ->
+        Json_serializers.update_directory_setup_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateDirectorySetup" ~service
       ~output_deserializer:Json_deserializers.update_directory_setup_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_directory_setup_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_directory_setup_request) =
-    let input = Json_serializers.update_directory_setup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateDirectorySetup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_directory_setup_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateHybridAD = struct
@@ -3553,17 +3647,19 @@ module UpdateHybridAD = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_hybrid_ad_request) =
-    let input = Json_serializers.update_hybrid_ad_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateHybridAD" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_hybrid_ad_request) -> [])
+      ~input_serializer:(fun (request : update_hybrid_ad_request) ->
+        Json_serializers.update_hybrid_ad_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateHybridAD" ~service
       ~output_deserializer:Json_deserializers.update_hybrid_ad_result_of_yojson ~error_deserializer
 
+  let request context (request : update_hybrid_ad_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_hybrid_ad_request) =
-    let input = Json_serializers.update_hybrid_ad_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateHybridAD" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_hybrid_ad_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNumberOfDomainControllers = struct
@@ -3606,21 +3702,20 @@ module UpdateNumberOfDomainControllers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_number_of_domain_controllers_request) =
-    let input = Json_serializers.update_number_of_domain_controllers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateNumberOfDomainControllers" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_number_of_domain_controllers_request) -> [])
+      ~input_serializer:(fun (request : update_number_of_domain_controllers_request) ->
+        Json_serializers.update_number_of_domain_controllers_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateNumberOfDomainControllers" ~service
       ~output_deserializer:Json_deserializers.update_number_of_domain_controllers_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_number_of_domain_controllers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_number_of_domain_controllers_request) =
-    let input = Json_serializers.update_number_of_domain_controllers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateNumberOfDomainControllers" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_number_of_domain_controllers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRadius = struct
@@ -3648,17 +3743,19 @@ module UpdateRadius = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_radius_request) =
-    let input = Json_serializers.update_radius_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateRadius" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_radius_request) -> [])
+      ~input_serializer:(fun (request : update_radius_request) ->
+        Json_serializers.update_radius_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateRadius" ~service
       ~output_deserializer:Json_deserializers.update_radius_result_of_yojson ~error_deserializer
 
+  let request context (request : update_radius_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_radius_request) =
-    let input = Json_serializers.update_radius_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateRadius" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_radius_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSettings = struct
@@ -3707,17 +3804,19 @@ module UpdateSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_settings_request) =
-    let input = Json_serializers.update_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_settings_request) -> [])
+      ~input_serializer:(fun (request : update_settings_request) ->
+        Json_serializers.update_settings_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateSettings" ~service
       ~output_deserializer:Json_deserializers.update_settings_result_of_yojson ~error_deserializer
 
+  let request context (request : update_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_settings_request) =
-    let input = Json_serializers.update_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_settings_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTrust = struct
@@ -3745,17 +3844,19 @@ module UpdateTrust = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_trust_request) =
-    let input = Json_serializers.update_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateTrust" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_trust_request) -> [])
+      ~input_serializer:(fun (request : update_trust_request) ->
+        Json_serializers.update_trust_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.UpdateTrust" ~service
       ~output_deserializer:Json_deserializers.update_trust_result_of_yojson ~error_deserializer
 
+  let request context (request : update_trust_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_trust_request) =
-    let input = Json_serializers.update_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.UpdateTrust" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_trust_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifyTrust = struct
@@ -3788,15 +3889,17 @@ module VerifyTrust = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : verify_trust_request) =
-    let input = Json_serializers.verify_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.VerifyTrust" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : verify_trust_request) -> [])
+      ~input_serializer:(fun (request : verify_trust_request) ->
+        Json_serializers.verify_trust_request_to_yojson request)
+      ~shape_name:"DirectoryService_20150416.VerifyTrust" ~service
       ~output_deserializer:Json_deserializers.verify_trust_result_of_yojson ~error_deserializer
 
+  let request context (request : verify_trust_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : verify_trust_request) =
-    let input = Json_serializers.verify_trust_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DirectoryService_20150416.VerifyTrust" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.verify_trust_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

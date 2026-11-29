@@ -1163,6 +1163,15 @@ module BatchGetNamedQuery : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( batch_get_named_query_input,
+      batch_get_named_query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_named_query_input ->
@@ -1199,6 +1208,15 @@ module BatchGetPreparedStatement : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( batch_get_prepared_statement_input,
+      batch_get_prepared_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_prepared_statement_input ->
@@ -1231,6 +1249,15 @@ module BatchGetQueryExecution : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( batch_get_query_execution_input,
+      batch_get_query_execution_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1265,6 +1292,15 @@ module CancelCapacityReservation : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( cancel_capacity_reservation_input,
+      cancel_capacity_reservation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_capacity_reservation_input ->
@@ -1297,6 +1333,15 @@ module CreateCapacityReservation : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_capacity_reservation_input,
+      create_capacity_reservation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_capacity_reservation_input ->
@@ -1326,6 +1371,15 @@ module CreateDataCatalog : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_data_catalog_input,
+      create_data_catalog_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1365,6 +1419,15 @@ module CreateNamedQuery : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_named_query_input,
+      create_named_query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_named_query_input ->
@@ -1395,6 +1458,16 @@ module CreateNotebook : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( create_notebook_input,
+      create_notebook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1428,6 +1501,15 @@ module CreatePreparedStatement : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_prepared_statement_input,
+      create_prepared_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_prepared_statement_input ->
@@ -1456,6 +1538,16 @@ module CreatePresignedNotebookUrl : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_presigned_notebook_url_request,
+      create_presigned_notebook_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1492,6 +1584,15 @@ module CreateWorkGroup : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_work_group_input,
+      create_work_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_work_group_input ->
@@ -1521,6 +1622,15 @@ module DeleteCapacityReservation : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( delete_capacity_reservation_input,
+      delete_capacity_reservation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1555,6 +1665,15 @@ module DeleteDataCatalog : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_data_catalog_input,
+      delete_data_catalog_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_catalog_input ->
@@ -1582,6 +1701,15 @@ module DeleteNamedQuery : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( delete_named_query_input,
+      delete_named_query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1612,6 +1740,16 @@ module DeleteNotebook : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( delete_notebook_input,
+      delete_notebook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1644,6 +1782,16 @@ module DeletePreparedStatement : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_prepared_statement_input,
+      delete_prepared_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_prepared_statement_input ->
@@ -1674,6 +1822,15 @@ module DeleteWorkGroup : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_work_group_input,
+      delete_work_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_work_group_input ->
@@ -1703,6 +1860,16 @@ module ExportNotebook : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( export_notebook_input,
+      export_notebook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1735,6 +1902,16 @@ module GetCalculationExecution : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_calculation_execution_request,
+      get_calculation_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_calculation_execution_request ->
@@ -1765,6 +1942,16 @@ module GetCalculationExecutionCode : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_calculation_execution_code_request,
+      get_calculation_execution_code_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1797,6 +1984,16 @@ module GetCalculationExecutionStatus : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_calculation_execution_status_request,
+      get_calculation_execution_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_calculation_execution_status_request ->
@@ -1827,6 +2024,15 @@ module GetCapacityAssignmentConfiguration : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( get_capacity_assignment_configuration_input,
+      get_capacity_assignment_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_capacity_assignment_configuration_input ->
@@ -1856,6 +2062,15 @@ module GetCapacityReservation : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( get_capacity_reservation_input,
+      get_capacity_reservation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_capacity_reservation_input ->
@@ -1883,6 +2098,15 @@ module GetDataCatalog : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( get_data_catalog_input,
+      get_data_catalog_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1913,6 +2137,16 @@ module GetDatabase : sig
     | `MetadataException of metadata_exception ] ->
     string
 
+  val operation :
+    ( get_database_input,
+      get_database_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `MetadataException of metadata_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_database_input ->
@@ -1942,6 +2176,15 @@ module GetNamedQuery : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( get_named_query_input,
+      get_named_query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1974,6 +2217,16 @@ module GetNotebookMetadata : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_notebook_metadata_input,
+      get_notebook_metadata_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_notebook_metadata_input ->
@@ -2004,6 +2257,16 @@ module GetPreparedStatement : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_prepared_statement_input,
+      get_prepared_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2036,6 +2299,15 @@ module GetQueryExecution : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( get_query_execution_input,
+      get_query_execution_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_query_execution_input ->
@@ -2067,6 +2339,16 @@ module GetQueryResults : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( get_query_results_input,
+      get_query_results_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2111,6 +2393,15 @@ module GetQueryRuntimeStatistics : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( get_query_runtime_statistics_input,
+      get_query_runtime_statistics_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_query_runtime_statistics_input ->
@@ -2147,6 +2438,16 @@ module GetResourceDashboard : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_resource_dashboard_request,
+      get_resource_dashboard_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_dashboard_request ->
@@ -2177,6 +2478,16 @@ module GetSession : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_session_request,
+      get_session_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2211,6 +2522,16 @@ module GetSessionEndpoint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_session_endpoint_request,
+      get_session_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_session_endpoint_request ->
@@ -2241,6 +2562,16 @@ module GetSessionStatus : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_session_status_request,
+      get_session_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2273,6 +2604,16 @@ module GetTableMetadata : sig
     | `MetadataException of metadata_exception ] ->
     string
 
+  val operation :
+    ( get_table_metadata_input,
+      get_table_metadata_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `MetadataException of metadata_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_table_metadata_input ->
@@ -2303,6 +2644,15 @@ module GetWorkGroup : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( get_work_group_input,
+      get_work_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_work_group_input ->
@@ -2331,6 +2681,16 @@ module ImportNotebook : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( import_notebook_input,
+      import_notebook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2369,6 +2729,16 @@ module ListApplicationDPUSizes : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_application_dpu_sizes_input,
+      list_application_dpu_sizes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_application_dpu_sizes_input ->
@@ -2402,6 +2772,16 @@ module ListCalculationExecutions : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_calculation_executions_request,
+      list_calculation_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_calculation_executions_request ->
@@ -2434,6 +2814,15 @@ module ListCapacityReservations : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_capacity_reservations_input,
+      list_capacity_reservations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_capacity_reservations_input ->
@@ -2461,6 +2850,15 @@ module ListDataCatalogs : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( list_data_catalogs_input,
+      list_data_catalogs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2494,6 +2892,16 @@ module ListDatabases : sig
     | `MetadataException of metadata_exception ] ->
     string
 
+  val operation :
+    ( list_databases_input,
+      list_databases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `MetadataException of metadata_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_databases_input ->
@@ -2524,6 +2932,15 @@ module ListEngineVersions : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_engine_versions_input,
+      list_engine_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_engine_versions_input ->
@@ -2553,6 +2970,16 @@ module ListExecutors : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_executors_request,
+      list_executors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2586,6 +3013,15 @@ module ListNamedQueries : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_named_queries_input,
+      list_named_queries_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_named_queries_input ->
@@ -2618,6 +3054,16 @@ module ListNotebookMetadata : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_notebook_metadata_input,
+      list_notebook_metadata_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_notebook_metadata_input ->
@@ -2648,6 +3094,16 @@ module ListNotebookSessions : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_notebook_sessions_request,
+      list_notebook_sessions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2682,6 +3138,15 @@ module ListPreparedStatements : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_prepared_statements_input,
+      list_prepared_statements_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_prepared_statements_input ->
@@ -2709,6 +3174,15 @@ module ListQueryExecutions : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( list_query_executions_input,
+      list_query_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2743,6 +3217,16 @@ module ListSessions : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_sessions_request,
+      list_sessions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_sessions_request ->
@@ -2776,6 +3260,16 @@ module ListTableMetadata : sig
     | `MetadataException of metadata_exception ] ->
     string
 
+  val operation :
+    ( list_table_metadata_input,
+      list_table_metadata_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `MetadataException of metadata_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_table_metadata_input ->
@@ -2807,6 +3301,16 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
@@ -2837,6 +3341,15 @@ module ListWorkGroups : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_work_groups_input,
+      list_work_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_work_groups_input ->
@@ -2864,6 +3377,15 @@ module PutCapacityAssignmentConfiguration : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( put_capacity_assignment_configuration_input,
+      put_capacity_assignment_configuration_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2896,6 +3418,16 @@ module StartCalculationExecution : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( start_calculation_execution_request,
+      start_calculation_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2933,6 +3465,16 @@ module StartQueryExecution : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( start_query_execution_input,
+      start_query_execution_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2972,6 +3514,18 @@ module StartSession : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( start_session_request,
+      start_session_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `SessionAlreadyExistsException of session_already_exists_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_session_request ->
@@ -3008,6 +3562,16 @@ module StopCalculationExecution : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_calculation_execution_request,
+      stop_calculation_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3046,6 +3610,15 @@ module StopQueryExecution : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( stop_query_execution_input,
+      stop_query_execution_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_query_execution_input ->
@@ -3075,6 +3648,16 @@ module TagResource : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_input,
+      tag_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3118,6 +3701,16 @@ module TerminateSession : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( terminate_session_request,
+      terminate_session_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     terminate_session_request ->
@@ -3153,6 +3746,16 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_input,
+      untag_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
@@ -3182,6 +3785,15 @@ module UpdateCapacityReservation : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_capacity_reservation_input,
+      update_capacity_reservation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3213,6 +3825,15 @@ module UpdateDataCatalog : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_data_catalog_input,
+      update_data_catalog_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_data_catalog_input ->
@@ -3240,6 +3861,15 @@ module UpdateNamedQuery : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_named_query_input,
+      update_named_query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3270,6 +3900,16 @@ module UpdateNotebook : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_notebook_input,
+      update_notebook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3302,6 +3942,16 @@ module UpdateNotebookMetadata : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( update_notebook_metadata_input,
+      update_notebook_metadata_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_notebook_metadata_input ->
@@ -3333,6 +3983,16 @@ module UpdatePreparedStatement : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_prepared_statement_input,
+      update_prepared_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_prepared_statement_input ->
@@ -3363,6 +4023,15 @@ module UpdateWorkGroup : sig
     | `InternalServerException of internal_server_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_work_group_input,
+      update_work_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

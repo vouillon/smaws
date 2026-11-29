@@ -1571,6 +1571,16 @@ module AcceptPortfolioShare : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( accept_portfolio_share_input,
+      accept_portfolio_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_portfolio_share_input ->
@@ -1602,6 +1612,17 @@ module AssociateBudgetWithResource : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_budget_with_resource_input,
+      associate_budget_with_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1635,6 +1656,16 @@ module AssociatePrincipalWithPortfolio : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_principal_with_portfolio_input,
+      associate_principal_with_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1686,6 +1717,16 @@ module AssociateProductWithPortfolio : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_product_with_portfolio_input,
+      associate_product_with_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_product_with_portfolio_input ->
@@ -1719,6 +1760,17 @@ module AssociateServiceActionWithProvisioningArtifact : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_service_action_with_provisioning_artifact_input,
+      associate_service_action_with_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1756,6 +1808,19 @@ module AssociateTagOptionWithResource : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( associate_tag_option_with_resource_input,
+      associate_tag_option_with_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_tag_option_with_resource_input ->
@@ -1791,6 +1856,14 @@ module BatchAssociateServiceActionWithProvisioningArtifact : sig
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
 
+  val operation :
+    ( batch_associate_service_action_with_provisioning_artifact_input,
+      batch_associate_service_action_with_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_service_action_with_provisioning_artifact_input ->
@@ -1815,6 +1888,14 @@ module BatchDisassociateServiceActionFromProvisioningArtifact : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
+
+  val operation :
+    ( batch_disassociate_service_action_from_provisioning_artifact_input,
+      batch_disassociate_service_action_from_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1842,6 +1923,15 @@ module CopyProduct : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( copy_product_input,
+      copy_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1879,6 +1969,17 @@ module CreateConstraint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_constraint_input,
+      create_constraint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_constraint_input ->
@@ -1912,6 +2013,16 @@ module CreatePortfolio : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( create_portfolio_input,
+      create_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_portfolio_input ->
@@ -1944,6 +2055,18 @@ module CreatePortfolioShare : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_portfolio_share_input,
+      create_portfolio_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2000,6 +2123,16 @@ module CreateProduct : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( create_product_input,
+      create_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_product_input ->
@@ -2035,6 +2168,16 @@ module CreateProvisionedProductPlan : sig
     | `InvalidStateException of invalid_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_provisioned_product_plan_input,
+      create_provisioned_product_plan_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2074,6 +2217,16 @@ module CreateProvisioningArtifact : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_provisioning_artifact_input,
+      create_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_provisioning_artifact_input ->
@@ -2109,6 +2262,15 @@ module CreateServiceAction : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_service_action_input,
+      create_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_service_action_input ->
@@ -2137,6 +2299,16 @@ module CreateTagOption : sig
     | `LimitExceededException of limit_exceeded_exception
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
+
+  val operation :
+    ( create_tag_option_input,
+      create_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2168,6 +2340,15 @@ module DeleteConstraint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_constraint_input,
+      delete_constraint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_constraint_input ->
@@ -2198,6 +2379,17 @@ module DeletePortfolio : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
+
+  val operation :
+    ( delete_portfolio_input,
+      delete_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2236,6 +2428,17 @@ module DeletePortfolioShare : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_portfolio_share_input,
+      delete_portfolio_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2276,6 +2479,17 @@ module DeleteProduct : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( delete_product_input,
+      delete_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_product_input ->
@@ -2311,6 +2525,15 @@ module DeleteProvisionedProductPlan : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_provisioned_product_plan_input,
+      delete_provisioned_product_plan_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_provisioned_product_plan_input ->
@@ -2339,6 +2562,16 @@ module DeleteProvisioningArtifact : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_provisioning_artifact_input,
+      delete_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2376,6 +2609,16 @@ module DeleteServiceAction : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_service_action_input,
+      delete_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_action_input ->
@@ -2406,6 +2649,16 @@ module DeleteTagOption : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
+
+  val operation :
+    ( delete_tag_option_input,
+      delete_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2438,6 +2691,14 @@ module DescribeConstraint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_constraint_input,
+      describe_constraint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_constraint_input ->
@@ -2463,6 +2724,14 @@ module DescribeCopyProductStatus : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_copy_product_status_input,
+      describe_copy_product_status_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_copy_product_status_input ->
@@ -2487,6 +2756,14 @@ module DescribePortfolio : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_portfolio_input,
+      describe_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2516,6 +2793,16 @@ module DescribePortfolioShareStatus : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_portfolio_share_status_input,
+      describe_portfolio_share_status_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2548,6 +2835,15 @@ module DescribePortfolioShares : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_portfolio_shares_input,
+      describe_portfolio_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2584,6 +2880,15 @@ module DescribeProduct : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_product_input,
+      describe_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_product_input ->
@@ -2615,6 +2920,15 @@ module DescribeProductAsAdmin : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_product_as_admin_input,
+      describe_product_as_admin_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_product_as_admin_input ->
@@ -2644,6 +2958,15 @@ module DescribeProductView : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_product_view_input,
+      describe_product_view_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_product_view_input ->
@@ -2671,6 +2994,15 @@ module DescribeProvisionedProduct : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_provisioned_product_input,
+      describe_provisioned_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2700,6 +3032,15 @@ module DescribeProvisionedProductPlan : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_provisioned_product_plan_input,
+      describe_provisioned_product_plan_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioned_product_plan_input ->
@@ -2727,6 +3068,15 @@ module DescribeProvisioningArtifact : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_provisioning_artifact_input,
+      describe_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2757,6 +3107,15 @@ module DescribeProvisioningParameters : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_provisioning_parameters_input,
+      describe_provisioning_parameters_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2793,6 +3152,14 @@ module DescribeRecord : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_record_input,
+      describe_record_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_record_input ->
@@ -2826,6 +3193,14 @@ module DescribeServiceAction : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_service_action_input,
+      describe_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_action_input ->
@@ -2851,6 +3226,15 @@ module DescribeServiceActionExecutionParameters : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_service_action_execution_parameters_input,
+      describe_service_action_execution_parameters_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2882,6 +3266,15 @@ module DescribeTagOption : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( describe_tag_option_input,
+      describe_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tag_option_input ->
@@ -2910,6 +3303,16 @@ module DisableAWSOrganizationsAccess : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disable_aws_organizations_access_input,
+      disable_aws_organizations_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidStateException of invalid_state_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2952,6 +3355,14 @@ module DisassociateBudgetFromResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disassociate_budget_from_resource_input,
+      disassociate_budget_from_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_budget_from_resource_input ->
@@ -2977,6 +3388,15 @@ module DisassociatePrincipalFromPortfolio : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_principal_from_portfolio_input,
+      disassociate_principal_from_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3027,6 +3447,16 @@ module DisassociateProductFromPortfolio : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disassociate_product_from_portfolio_input,
+      disassociate_product_from_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_product_from_portfolio_input ->
@@ -3059,6 +3489,15 @@ module DisassociateServiceActionFromProvisioningArtifact : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disassociate_service_action_from_provisioning_artifact_input,
+      disassociate_service_action_from_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_service_action_from_provisioning_artifact_input ->
@@ -3089,6 +3528,15 @@ module DisassociateTagOptionFromResource : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( disassociate_tag_option_from_resource_input,
+      disassociate_tag_option_from_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_tag_option_from_resource_input ->
@@ -3117,6 +3565,16 @@ module EnableAWSOrganizationsAccess : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( enable_aws_organizations_access_input,
+      enable_aws_organizations_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidStateException of invalid_state_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3163,6 +3621,16 @@ module ExecuteProvisionedProductPlan : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( execute_provisioned_product_plan_input,
+      execute_provisioned_product_plan_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_provisioned_product_plan_input ->
@@ -3195,6 +3663,16 @@ module ExecuteProvisionedProductServiceAction : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( execute_provisioned_product_service_action_input,
+      execute_provisioned_product_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_provisioned_product_service_action_input ->
@@ -3225,6 +3703,15 @@ module GetAWSOrganizationsAccessStatus : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_aws_organizations_access_status_input,
+      get_aws_organizations_access_status_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_aws_organizations_access_status_input ->
@@ -3254,6 +3741,15 @@ module GetProvisionedProductOutputs : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_provisioned_product_outputs_input,
+      get_provisioned_product_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3287,6 +3783,17 @@ module ImportAsProvisionedProduct : sig
     | `InvalidStateException of invalid_state_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( import_as_provisioned_product_input,
+      import_as_provisioned_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3338,6 +3845,15 @@ module ListAcceptedPortfolioShares : sig
     | `OperationNotSupportedException of operation_not_supported_exception ] ->
     string
 
+  val operation :
+    ( list_accepted_portfolio_shares_input,
+      list_accepted_portfolio_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_accepted_portfolio_shares_input ->
@@ -3370,6 +3886,15 @@ module ListBudgetsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_budgets_for_resource_input,
+      list_budgets_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_budgets_for_resource_input ->
@@ -3398,6 +3923,15 @@ module ListConstraintsForPortfolio : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_constraints_for_portfolio_input,
+      list_constraints_for_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_constraints_for_portfolio_input ->
@@ -3425,6 +3959,15 @@ module ListLaunchPaths : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_launch_paths_input,
+      list_launch_paths_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3463,6 +4006,16 @@ module ListOrganizationPortfolioAccess : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_organization_portfolio_access_input,
+      list_organization_portfolio_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_organization_portfolio_access_input ->
@@ -3496,6 +4049,15 @@ module ListPortfolioAccess : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_portfolio_access_input,
+      list_portfolio_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_portfolio_access_input ->
@@ -3526,6 +4088,14 @@ module ListPortfolios : sig
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
 
+  val operation :
+    ( list_portfolios_input,
+      list_portfolios_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_input ->
@@ -3551,6 +4121,15 @@ module ListPortfoliosForProduct : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_portfolios_for_product_input,
+      list_portfolios_for_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3579,6 +4158,15 @@ module ListPrincipalsForPortfolio : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_principals_for_portfolio_input,
+      list_principals_for_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3610,6 +4198,15 @@ module ListProvisionedProductPlans : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_provisioned_product_plans_input,
+      list_provisioned_product_plans_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_provisioned_product_plans_input ->
@@ -3639,6 +4236,15 @@ module ListProvisioningArtifacts : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_provisioning_artifacts_input,
+      list_provisioning_artifacts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_provisioning_artifacts_input ->
@@ -3666,6 +4272,15 @@ module ListProvisioningArtifactsForServiceAction : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_provisioning_artifacts_for_service_action_input,
+      list_provisioning_artifacts_for_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3695,6 +4310,14 @@ module ListRecordHistory : sig
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
 
+  val operation :
+    ( list_record_history_input,
+      list_record_history_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_record_history_input ->
@@ -3721,6 +4344,16 @@ module ListResourcesForTagOption : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
+
+  val operation :
+    ( list_resources_for_tag_option_input,
+      list_resources_for_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3751,6 +4384,14 @@ module ListServiceActions : sig
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
 
+  val operation :
+    ( list_service_actions_input,
+      list_service_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_input ->
@@ -3776,6 +4417,15 @@ module ListServiceActionsForProvisioningArtifact : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_service_actions_for_provisioning_artifact_input,
+      list_service_actions_for_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3806,6 +4456,15 @@ module ListStackInstancesForProvisionedProduct : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_stack_instances_for_provisioned_product_input,
+      list_stack_instances_for_provisioned_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3838,6 +4497,15 @@ module ListTagOptions : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( list_tag_options_input,
+      list_tag_options_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tag_options_input ->
@@ -3865,6 +4533,15 @@ module NotifyProvisionProductEngineWorkflowResult : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( notify_provision_product_engine_workflow_result_input,
+      notify_provision_product_engine_workflow_result_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3894,6 +4571,15 @@ module NotifyTerminateProvisionedProductEngineWorkflowResult : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( notify_terminate_provisioned_product_engine_workflow_result_input,
+      notify_terminate_provisioned_product_engine_workflow_result_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     notify_terminate_provisioned_product_engine_workflow_result_input ->
@@ -3921,6 +4607,15 @@ module NotifyUpdateProvisionedProductEngineWorkflowResult : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( notify_update_provisioned_product_engine_workflow_result_input,
+      notify_update_provisioned_product_engine_workflow_result_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3950,6 +4645,16 @@ module ProvisionProduct : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( provision_product_input,
+      provision_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3992,6 +4697,14 @@ module RejectPortfolioShare : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( reject_portfolio_share_input,
+      reject_portfolio_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_portfolio_share_input ->
@@ -4016,6 +4729,14 @@ module ScanProvisionedProducts : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
+
+  val operation :
+    ( scan_provisioned_products_input,
+      scan_provisioned_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4044,6 +4765,14 @@ module SearchProducts : sig
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
 
+  val operation :
+    ( search_products_input,
+      search_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_products_input ->
@@ -4069,6 +4798,15 @@ module SearchProductsAsAdmin : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( search_products_as_admin_input,
+      search_products_as_admin_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4097,6 +4835,14 @@ module SearchProvisionedProducts : sig
     | `InvalidParametersException of invalid_parameters_exception ] ->
     string
 
+  val operation :
+    ( search_provisioned_products_input,
+      search_provisioned_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_provisioned_products_input ->
@@ -4121,6 +4867,14 @@ module TerminateProvisionedProduct : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( terminate_provisioned_product_input,
+      terminate_provisioned_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4151,6 +4905,15 @@ module UpdateConstraint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_constraint_input,
+      update_constraint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_constraint_input ->
@@ -4180,6 +4943,17 @@ module UpdatePortfolio : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
+
+  val operation :
+    ( update_portfolio_input,
+      update_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4215,6 +4989,17 @@ module UpdatePortfolioShare : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_portfolio_share_input,
+      update_portfolio_share_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4269,6 +5054,16 @@ module UpdateProduct : sig
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
 
+  val operation :
+    ( update_product_input,
+      update_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_product_input ->
@@ -4298,6 +5093,15 @@ module UpdateProvisionedProduct : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_provisioned_product_input,
+      update_provisioned_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4333,6 +5137,16 @@ module UpdateProvisionedProductProperties : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_provisioned_product_properties_input,
+      update_provisioned_product_properties_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `InvalidStateException of invalid_state_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_provisioned_product_properties_input ->
@@ -4362,6 +5176,15 @@ module UpdateProvisioningArtifact : sig
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_provisioning_artifact_input,
+      update_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4394,6 +5217,15 @@ module UpdateServiceAction : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_service_action_input,
+      update_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_service_action_input ->
@@ -4424,6 +5256,17 @@ module UpdateTagOption : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
     string
+
+  val operation :
+    ( update_tag_option_input,
+      update_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateResourceException of duplicate_resource_exception
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

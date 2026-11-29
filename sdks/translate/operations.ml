@@ -42,19 +42,20 @@ module CreateParallelData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_parallel_data_request) =
-    let input = Json_serializers.create_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.CreateParallelData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_parallel_data_request) -> [])
+      ~input_serializer:(fun (request : create_parallel_data_request) ->
+        Json_serializers.create_parallel_data_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.CreateParallelData" ~service
       ~output_deserializer:Json_deserializers.create_parallel_data_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_parallel_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_parallel_data_request) =
-    let input = Json_serializers.create_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.CreateParallelData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_parallel_data_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteParallelData = struct
@@ -85,19 +86,20 @@ module DeleteParallelData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_parallel_data_request) =
-    let input = Json_serializers.delete_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.DeleteParallelData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_parallel_data_request) -> [])
+      ~input_serializer:(fun (request : delete_parallel_data_request) ->
+        Json_serializers.delete_parallel_data_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.DeleteParallelData" ~service
       ~output_deserializer:Json_deserializers.delete_parallel_data_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_parallel_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_parallel_data_request) =
-    let input = Json_serializers.delete_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.DeleteParallelData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_parallel_data_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTerminology = struct
@@ -127,19 +129,20 @@ module DeleteTerminology = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_terminology_request) =
-    let input = Json_serializers.delete_terminology_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.DeleteTerminology" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_terminology_request) -> [])
+      ~input_serializer:(fun (request : delete_terminology_request) ->
+        Json_serializers.delete_terminology_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.DeleteTerminology" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_terminology_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_terminology_request) =
-    let input = Json_serializers.delete_terminology_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.DeleteTerminology" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTextTranslationJob = struct
@@ -165,21 +168,20 @@ module DescribeTextTranslationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_text_translation_job_request) =
-    let input = Json_serializers.describe_text_translation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.DescribeTextTranslationJob" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_text_translation_job_request) -> [])
+      ~input_serializer:(fun (request : describe_text_translation_job_request) ->
+        Json_serializers.describe_text_translation_job_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.DescribeTextTranslationJob" ~service
       ~output_deserializer:Json_deserializers.describe_text_translation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_text_translation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_text_translation_job_request) =
-    let input = Json_serializers.describe_text_translation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.DescribeTextTranslationJob" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_text_translation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetParallelData = struct
@@ -209,19 +211,20 @@ module GetParallelData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_parallel_data_request) =
-    let input = Json_serializers.get_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.GetParallelData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_parallel_data_request) -> [])
+      ~input_serializer:(fun (request : get_parallel_data_request) ->
+        Json_serializers.get_parallel_data_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.GetParallelData" ~service
       ~output_deserializer:Json_deserializers.get_parallel_data_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_parallel_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_parallel_data_request) =
-    let input = Json_serializers.get_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.GetParallelData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_parallel_data_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTerminology = struct
@@ -251,17 +254,19 @@ module GetTerminology = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_terminology_request) =
-    let input = Json_serializers.get_terminology_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.GetTerminology" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_terminology_request) -> [])
+      ~input_serializer:(fun (request : get_terminology_request) ->
+        Json_serializers.get_terminology_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.GetTerminology" ~service
       ~output_deserializer:Json_deserializers.get_terminology_response_of_yojson ~error_deserializer
 
+  let request context (request : get_terminology_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_terminology_request) =
-    let input = Json_serializers.get_terminology_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.GetTerminology" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_terminology_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportTerminology = struct
@@ -298,19 +303,20 @@ module ImportTerminology = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_terminology_request) =
-    let input = Json_serializers.import_terminology_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ImportTerminology" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_terminology_request) -> [])
+      ~input_serializer:(fun (request : import_terminology_request) ->
+        Json_serializers.import_terminology_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.ImportTerminology" ~service
       ~output_deserializer:Json_deserializers.import_terminology_response_of_yojson
       ~error_deserializer
 
+  let request context (request : import_terminology_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_terminology_request) =
-    let input = Json_serializers.import_terminology_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ImportTerminology" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_terminology_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLanguages = struct
@@ -341,17 +347,19 @@ module ListLanguages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_languages_request) =
-    let input = Json_serializers.list_languages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListLanguages" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_languages_request) -> [])
+      ~input_serializer:(fun (request : list_languages_request) ->
+        Json_serializers.list_languages_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.ListLanguages" ~service
       ~output_deserializer:Json_deserializers.list_languages_response_of_yojson ~error_deserializer
 
+  let request context (request : list_languages_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_languages_request) =
-    let input = Json_serializers.list_languages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListLanguages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_languages_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListParallelData = struct
@@ -377,19 +385,20 @@ module ListParallelData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_parallel_data_request) =
-    let input = Json_serializers.list_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListParallelData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_parallel_data_request) -> [])
+      ~input_serializer:(fun (request : list_parallel_data_request) ->
+        Json_serializers.list_parallel_data_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.ListParallelData" ~service
       ~output_deserializer:Json_deserializers.list_parallel_data_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_parallel_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_parallel_data_request) =
-    let input = Json_serializers.list_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListParallelData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_parallel_data_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -415,19 +424,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTerminologies = struct
@@ -453,19 +463,20 @@ module ListTerminologies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_terminologies_request) =
-    let input = Json_serializers.list_terminologies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListTerminologies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_terminologies_request) -> [])
+      ~input_serializer:(fun (request : list_terminologies_request) ->
+        Json_serializers.list_terminologies_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.ListTerminologies" ~service
       ~output_deserializer:Json_deserializers.list_terminologies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_terminologies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_terminologies_request) =
-    let input = Json_serializers.list_terminologies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListTerminologies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_terminologies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTextTranslationJobs = struct
@@ -494,19 +505,20 @@ module ListTextTranslationJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_text_translation_jobs_request) =
-    let input = Json_serializers.list_text_translation_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListTextTranslationJobs" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_text_translation_jobs_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_text_translation_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_text_translation_jobs_request) ->
+        Json_serializers.list_text_translation_jobs_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.ListTextTranslationJobs" ~service
+      ~output_deserializer:Json_deserializers.list_text_translation_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_text_translation_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_text_translation_jobs_request) =
-    let input = Json_serializers.list_text_translation_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.ListTextTranslationJobs" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_text_translation_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartTextTranslationJob = struct
@@ -545,19 +557,20 @@ module StartTextTranslationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_text_translation_job_request) =
-    let input = Json_serializers.start_text_translation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.StartTextTranslationJob" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_text_translation_job_response_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_text_translation_job_request) -> [])
+      ~input_serializer:(fun (request : start_text_translation_job_request) ->
+        Json_serializers.start_text_translation_job_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.StartTextTranslationJob" ~service
+      ~output_deserializer:Json_deserializers.start_text_translation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_text_translation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_text_translation_job_request) =
-    let input = Json_serializers.start_text_translation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.StartTextTranslationJob" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_text_translation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopTextTranslationJob = struct
@@ -583,19 +596,20 @@ module StopTextTranslationJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_text_translation_job_request) =
-    let input = Json_serializers.stop_text_translation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.StopTextTranslationJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_text_translation_job_request) -> [])
+      ~input_serializer:(fun (request : stop_text_translation_job_request) ->
+        Json_serializers.stop_text_translation_job_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.StopTextTranslationJob" ~service
       ~output_deserializer:Json_deserializers.stop_text_translation_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_text_translation_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_text_translation_job_request) =
-    let input = Json_serializers.stop_text_translation_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.StopTextTranslationJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_text_translation_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -629,17 +643,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TranslateDocument = struct
@@ -681,19 +697,20 @@ module TranslateDocument = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : translate_document_request) =
-    let input = Json_serializers.translate_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.TranslateDocument" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : translate_document_request) -> [])
+      ~input_serializer:(fun (request : translate_document_request) ->
+        Json_serializers.translate_document_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.TranslateDocument" ~service
       ~output_deserializer:Json_deserializers.translate_document_response_of_yojson
       ~error_deserializer
 
+  let request context (request : translate_document_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : translate_document_request) =
-    let input = Json_serializers.translate_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.TranslateDocument" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.translate_document_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TranslateText = struct
@@ -741,17 +758,19 @@ module TranslateText = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : translate_text_request) =
-    let input = Json_serializers.translate_text_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.TranslateText" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : translate_text_request) -> [])
+      ~input_serializer:(fun (request : translate_text_request) ->
+        Json_serializers.translate_text_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.TranslateText" ~service
       ~output_deserializer:Json_deserializers.translate_text_response_of_yojson ~error_deserializer
 
+  let request context (request : translate_text_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : translate_text_request) =
-    let input = Json_serializers.translate_text_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.TranslateText" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.translate_text_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -782,17 +801,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateParallelData = struct
@@ -837,17 +858,18 @@ module UpdateParallelData = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_parallel_data_request) =
-    let input = Json_serializers.update_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.UpdateParallelData" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_parallel_data_request) -> [])
+      ~input_serializer:(fun (request : update_parallel_data_request) ->
+        Json_serializers.update_parallel_data_request_to_yojson request)
+      ~shape_name:"AWSShineFrontendService_20170701.UpdateParallelData" ~service
       ~output_deserializer:Json_deserializers.update_parallel_data_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_parallel_data_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_parallel_data_request) =
-    let input = Json_serializers.update_parallel_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShineFrontendService_20170701.UpdateParallelData" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_parallel_data_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

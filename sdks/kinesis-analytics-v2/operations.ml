@@ -37,27 +37,21 @@ module AddApplicationCloudWatchLoggingOption = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_application_cloud_watch_logging_option_request) =
-    let input =
-      Json_serializers.add_application_cloud_watch_logging_option_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_application_cloud_watch_logging_option_request) -> [])
+      ~input_serializer:(fun (request : add_application_cloud_watch_logging_option_request) ->
+        Json_serializers.add_application_cloud_watch_logging_option_request_to_yojson request)
       ~shape_name:"KinesisAnalytics_20180523.AddApplicationCloudWatchLoggingOption" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.add_application_cloud_watch_logging_option_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_application_cloud_watch_logging_option_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_application_cloud_watch_logging_option_request) =
-    let input =
-      Json_serializers.add_application_cloud_watch_logging_option_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationCloudWatchLoggingOption" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.add_application_cloud_watch_logging_option_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddApplicationInput = struct
@@ -95,19 +89,20 @@ module AddApplicationInput = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_application_input_request) =
-    let input = Json_serializers.add_application_input_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationInput" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_application_input_request) -> [])
+      ~input_serializer:(fun (request : add_application_input_request) ->
+        Json_serializers.add_application_input_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.AddApplicationInput" ~service
       ~output_deserializer:Json_deserializers.add_application_input_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_application_input_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_application_input_request) =
-    let input = Json_serializers.add_application_input_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationInput" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_application_input_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddApplicationInputProcessingConfiguration = struct
@@ -141,28 +136,22 @@ module AddApplicationInputProcessingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_application_input_processing_configuration_request) =
-    let input =
-      Json_serializers.add_application_input_processing_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_application_input_processing_configuration_request) -> [])
+      ~input_serializer:(fun (request : add_application_input_processing_configuration_request) ->
+        Json_serializers.add_application_input_processing_configuration_request_to_yojson request)
       ~shape_name:"KinesisAnalytics_20180523.AddApplicationInputProcessingConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.add_application_input_processing_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_application_input_processing_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : add_application_input_processing_configuration_request) =
-    let input =
-      Json_serializers.add_application_input_processing_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationInputProcessingConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.add_application_input_processing_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddApplicationOutput = struct
@@ -196,19 +185,20 @@ module AddApplicationOutput = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_application_output_request) =
-    let input = Json_serializers.add_application_output_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationOutput" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_application_output_request) -> [])
+      ~input_serializer:(fun (request : add_application_output_request) ->
+        Json_serializers.add_application_output_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.AddApplicationOutput" ~service
       ~output_deserializer:Json_deserializers.add_application_output_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_application_output_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_application_output_request) =
-    let input = Json_serializers.add_application_output_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationOutput" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_application_output_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddApplicationReferenceDataSource = struct
@@ -242,23 +232,21 @@ module AddApplicationReferenceDataSource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_application_reference_data_source_request) =
-    let input = Json_serializers.add_application_reference_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationReferenceDataSource" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_application_reference_data_source_request) -> [])
+      ~input_serializer:(fun (request : add_application_reference_data_source_request) ->
+        Json_serializers.add_application_reference_data_source_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.AddApplicationReferenceDataSource" ~service
       ~output_deserializer:
         Json_deserializers.add_application_reference_data_source_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_application_reference_data_source_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_application_reference_data_source_request) =
-    let input = Json_serializers.add_application_reference_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationReferenceDataSource" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.add_application_reference_data_source_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddApplicationVpcConfiguration = struct
@@ -293,21 +281,20 @@ module AddApplicationVpcConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_application_vpc_configuration_request) =
-    let input = Json_serializers.add_application_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationVpcConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_application_vpc_configuration_request) -> [])
+      ~input_serializer:(fun (request : add_application_vpc_configuration_request) ->
+        Json_serializers.add_application_vpc_configuration_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.AddApplicationVpcConfiguration" ~service
       ~output_deserializer:Json_deserializers.add_application_vpc_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : add_application_vpc_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_application_vpc_configuration_request) =
-    let input = Json_serializers.add_application_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.AddApplicationVpcConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.add_application_vpc_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplication = struct
@@ -352,19 +339,20 @@ module CreateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.CreateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_request) -> [])
+      ~input_serializer:(fun (request : create_application_request) ->
+        Json_serializers.create_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.CreateApplication" ~service
       ~output_deserializer:Json_deserializers.create_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.CreateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplicationPresignedUrl = struct
@@ -389,19 +377,20 @@ module CreateApplicationPresignedUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_presigned_url_request) =
-    let input = Json_serializers.create_application_presigned_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.CreateApplicationPresignedUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_presigned_url_request) -> [])
+      ~input_serializer:(fun (request : create_application_presigned_url_request) ->
+        Json_serializers.create_application_presigned_url_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.CreateApplicationPresignedUrl" ~service
       ~output_deserializer:Json_deserializers.create_application_presigned_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_presigned_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_presigned_url_request) =
-    let input = Json_serializers.create_application_presigned_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.CreateApplicationPresignedUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_presigned_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplicationSnapshot = struct
@@ -443,19 +432,20 @@ module CreateApplicationSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_snapshot_request) =
-    let input = Json_serializers.create_application_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.CreateApplicationSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_application_snapshot_request) ->
+        Json_serializers.create_application_snapshot_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.CreateApplicationSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_application_snapshot_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_snapshot_request) =
-    let input = Json_serializers.create_application_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.CreateApplicationSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplication = struct
@@ -494,19 +484,20 @@ module DeleteApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_request) -> [])
+      ~input_serializer:(fun (request : delete_application_request) ->
+        Json_serializers.delete_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DeleteApplication" ~service
       ~output_deserializer:Json_deserializers.delete_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationCloudWatchLoggingOption = struct
@@ -545,28 +536,22 @@ module DeleteApplicationCloudWatchLoggingOption = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_cloud_watch_logging_option_request) =
-    let input =
-      Json_serializers.delete_application_cloud_watch_logging_option_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_cloud_watch_logging_option_request) -> [])
+      ~input_serializer:(fun (request : delete_application_cloud_watch_logging_option_request) ->
+        Json_serializers.delete_application_cloud_watch_logging_option_request_to_yojson request)
       ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationCloudWatchLoggingOption" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_application_cloud_watch_logging_option_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_cloud_watch_logging_option_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : delete_application_cloud_watch_logging_option_request) =
-    let input =
-      Json_serializers.delete_application_cloud_watch_logging_option_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationCloudWatchLoggingOption" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.delete_application_cloud_watch_logging_option_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationInputProcessingConfiguration = struct
@@ -600,28 +585,23 @@ module DeleteApplicationInputProcessingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_input_processing_configuration_request) =
-    let input =
-      Json_serializers.delete_application_input_processing_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_input_processing_configuration_request) -> [])
+      ~input_serializer:(fun
+          (request : delete_application_input_processing_configuration_request) ->
+        Json_serializers.delete_application_input_processing_configuration_request_to_yojson request)
       ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationInputProcessingConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_application_input_processing_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_input_processing_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : delete_application_input_processing_configuration_request) =
-    let input =
-      Json_serializers.delete_application_input_processing_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationInputProcessingConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.delete_application_input_processing_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationOutput = struct
@@ -655,19 +635,20 @@ module DeleteApplicationOutput = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_output_request) =
-    let input = Json_serializers.delete_application_output_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationOutput" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_output_request) -> [])
+      ~input_serializer:(fun (request : delete_application_output_request) ->
+        Json_serializers.delete_application_output_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationOutput" ~service
       ~output_deserializer:Json_deserializers.delete_application_output_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_output_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_output_request) =
-    let input = Json_serializers.delete_application_output_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationOutput" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_output_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationReferenceDataSource = struct
@@ -701,27 +682,21 @@ module DeleteApplicationReferenceDataSource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_reference_data_source_request) =
-    let input =
-      Json_serializers.delete_application_reference_data_source_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationReferenceDataSource" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_reference_data_source_request) -> [])
+      ~input_serializer:(fun (request : delete_application_reference_data_source_request) ->
+        Json_serializers.delete_application_reference_data_source_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationReferenceDataSource" ~service
       ~output_deserializer:
         Json_deserializers.delete_application_reference_data_source_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_reference_data_source_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_reference_data_source_request) =
-    let input =
-      Json_serializers.delete_application_reference_data_source_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationReferenceDataSource" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.delete_application_reference_data_source_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationSnapshot = struct
@@ -760,19 +735,20 @@ module DeleteApplicationSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_snapshot_request) =
-    let input = Json_serializers.delete_application_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_application_snapshot_request) ->
+        Json_serializers.delete_application_snapshot_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_application_snapshot_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_snapshot_request) =
-    let input = Json_serializers.delete_application_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationVpcConfiguration = struct
@@ -807,23 +783,21 @@ module DeleteApplicationVpcConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_vpc_configuration_request) =
-    let input = Json_serializers.delete_application_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationVpcConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_vpc_configuration_request) -> [])
+      ~input_serializer:(fun (request : delete_application_vpc_configuration_request) ->
+        Json_serializers.delete_application_vpc_configuration_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationVpcConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.delete_application_vpc_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_vpc_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_vpc_configuration_request) =
-    let input = Json_serializers.delete_application_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DeleteApplicationVpcConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.delete_application_vpc_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplication = struct
@@ -849,19 +823,20 @@ module DescribeApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_request) =
-    let input = Json_serializers.describe_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_request) -> [])
+      ~input_serializer:(fun (request : describe_application_request) ->
+        Json_serializers.describe_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DescribeApplication" ~service
       ~output_deserializer:Json_deserializers.describe_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_request) =
-    let input = Json_serializers.describe_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplicationOperation = struct
@@ -888,19 +863,20 @@ module DescribeApplicationOperation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_operation_request) =
-    let input = Json_serializers.describe_application_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationOperation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_operation_request) -> [])
+      ~input_serializer:(fun (request : describe_application_operation_request) ->
+        Json_serializers.describe_application_operation_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationOperation" ~service
       ~output_deserializer:Json_deserializers.describe_application_operation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_operation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_operation_request) =
-    let input = Json_serializers.describe_application_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationOperation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_operation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplicationSnapshot = struct
@@ -927,19 +903,20 @@ module DescribeApplicationSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_snapshot_request) =
-    let input = Json_serializers.describe_application_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_snapshot_request) -> [])
+      ~input_serializer:(fun (request : describe_application_snapshot_request) ->
+        Json_serializers.describe_application_snapshot_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationSnapshot" ~service
       ~output_deserializer:Json_deserializers.describe_application_snapshot_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_snapshot_request) =
-    let input = Json_serializers.describe_application_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplicationVersion = struct
@@ -966,19 +943,20 @@ module DescribeApplicationVersion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_version_request) =
-    let input = Json_serializers.describe_application_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationVersion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_version_request) -> [])
+      ~input_serializer:(fun (request : describe_application_version_request) ->
+        Json_serializers.describe_application_version_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationVersion" ~service
       ~output_deserializer:Json_deserializers.describe_application_version_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_version_request) =
-    let input = Json_serializers.describe_application_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DescribeApplicationVersion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_version_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DiscoverInputSchema = struct
@@ -1021,19 +999,20 @@ module DiscoverInputSchema = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : discover_input_schema_request) =
-    let input = Json_serializers.discover_input_schema_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DiscoverInputSchema" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : discover_input_schema_request) -> [])
+      ~input_serializer:(fun (request : discover_input_schema_request) ->
+        Json_serializers.discover_input_schema_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.DiscoverInputSchema" ~service
       ~output_deserializer:Json_deserializers.discover_input_schema_response_of_yojson
       ~error_deserializer
 
+  let request context (request : discover_input_schema_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : discover_input_schema_request) =
-    let input = Json_serializers.discover_input_schema_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.DiscoverInputSchema" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.discover_input_schema_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationOperations = struct
@@ -1060,19 +1039,20 @@ module ListApplicationOperations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_operations_request) =
-    let input = Json_serializers.list_application_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplicationOperations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_operations_request) -> [])
+      ~input_serializer:(fun (request : list_application_operations_request) ->
+        Json_serializers.list_application_operations_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.ListApplicationOperations" ~service
       ~output_deserializer:Json_deserializers.list_application_operations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_operations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_operations_request) =
-    let input = Json_serializers.list_application_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplicationOperations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_operations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationSnapshots = struct
@@ -1095,19 +1075,20 @@ module ListApplicationSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_snapshots_request) =
-    let input = Json_serializers.list_application_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplicationSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_snapshots_request) -> [])
+      ~input_serializer:(fun (request : list_application_snapshots_request) ->
+        Json_serializers.list_application_snapshots_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.ListApplicationSnapshots" ~service
       ~output_deserializer:Json_deserializers.list_application_snapshots_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_snapshots_request) =
-    let input = Json_serializers.list_application_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplicationSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_snapshots_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationVersions = struct
@@ -1134,19 +1115,20 @@ module ListApplicationVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_versions_request) =
-    let input = Json_serializers.list_application_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplicationVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_versions_request) -> [])
+      ~input_serializer:(fun (request : list_application_versions_request) ->
+        Json_serializers.list_application_versions_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.ListApplicationVersions" ~service
       ~output_deserializer:Json_deserializers.list_application_versions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_versions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_versions_request) =
-    let input = Json_serializers.list_application_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplicationVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_versions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplications = struct
@@ -1164,19 +1146,20 @@ module ListApplications = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_applications_request) =
-    let input = Json_serializers.list_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplications" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_applications_request) -> [])
+      ~input_serializer:(fun (request : list_applications_request) ->
+        Json_serializers.list_applications_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.ListApplications" ~service
       ~output_deserializer:Json_deserializers.list_applications_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_applications_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_applications_request) =
-    let input = Json_serializers.list_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListApplications" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_applications_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1203,19 +1186,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RollbackApplication = struct
@@ -1254,19 +1238,20 @@ module RollbackApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : rollback_application_request) =
-    let input = Json_serializers.rollback_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.RollbackApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : rollback_application_request) -> [])
+      ~input_serializer:(fun (request : rollback_application_request) ->
+        Json_serializers.rollback_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.RollbackApplication" ~service
       ~output_deserializer:Json_deserializers.rollback_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : rollback_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : rollback_application_request) =
-    let input = Json_serializers.rollback_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.RollbackApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.rollback_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartApplication = struct
@@ -1300,19 +1285,20 @@ module StartApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_application_request) =
-    let input = Json_serializers.start_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.StartApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_application_request) -> [])
+      ~input_serializer:(fun (request : start_application_request) ->
+        Json_serializers.start_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.StartApplication" ~service
       ~output_deserializer:Json_deserializers.start_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_application_request) =
-    let input = Json_serializers.start_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.StartApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopApplication = struct
@@ -1351,19 +1337,20 @@ module StopApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_application_request) =
-    let input = Json_serializers.stop_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.StopApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_application_request) -> [])
+      ~input_serializer:(fun (request : stop_application_request) ->
+        Json_serializers.stop_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.StopApplication" ~service
       ~output_deserializer:Json_deserializers.stop_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_application_request) =
-    let input = Json_serializers.stop_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.StopApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1396,17 +1383,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1439,17 +1428,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateApplication = struct
@@ -1495,19 +1486,20 @@ module UpdateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.UpdateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_application_request) -> [])
+      ~input_serializer:(fun (request : update_application_request) ->
+        Json_serializers.update_application_request_to_yojson request)
+      ~shape_name:"KinesisAnalytics_20180523.UpdateApplication" ~service
       ~output_deserializer:Json_deserializers.update_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.UpdateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateApplicationMaintenanceConfiguration = struct
@@ -1542,26 +1534,20 @@ module UpdateApplicationMaintenanceConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_application_maintenance_configuration_request) =
-    let input =
-      Json_serializers.update_application_maintenance_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_application_maintenance_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_application_maintenance_configuration_request) ->
+        Json_serializers.update_application_maintenance_configuration_request_to_yojson request)
       ~shape_name:"KinesisAnalytics_20180523.UpdateApplicationMaintenanceConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.update_application_maintenance_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_application_maintenance_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_application_maintenance_configuration_request)
       =
-    let input =
-      Json_serializers.update_application_maintenance_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KinesisAnalytics_20180523.UpdateApplicationMaintenanceConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_application_maintenance_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

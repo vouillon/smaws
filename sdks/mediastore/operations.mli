@@ -8,6 +8,16 @@ module CreateContainer : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_container_input,
+      create_container_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `InternalServerError of internal_server_error
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_input ->
@@ -40,6 +50,16 @@ module DeleteContainer : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( delete_container_input,
+      delete_container_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -76,6 +96,17 @@ module DeleteContainerPolicy : sig
     | `PolicyNotFoundException of policy_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_container_policy_input,
+      delete_container_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `PolicyNotFoundException of policy_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_policy_input ->
@@ -109,6 +140,17 @@ module DeleteCorsPolicy : sig
     | `CorsPolicyNotFoundException of cors_policy_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( delete_cors_policy_input,
+      delete_cors_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `CorsPolicyNotFoundException of cors_policy_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -149,6 +191,17 @@ module DeleteLifecyclePolicy : sig
     | `PolicyNotFoundException of policy_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_lifecycle_policy_input,
+      delete_lifecycle_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `PolicyNotFoundException of policy_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_lifecycle_policy_input ->
@@ -185,6 +238,17 @@ module DeleteMetricPolicy : sig
     | `PolicyNotFoundException of policy_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_metric_policy_input,
+      delete_metric_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `PolicyNotFoundException of policy_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_metric_policy_input ->
@@ -218,6 +282,15 @@ module DescribeContainer : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( describe_container_input,
+      describe_container_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -257,6 +330,17 @@ module GetContainerPolicy : sig
     | `PolicyNotFoundException of policy_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_container_policy_input,
+      get_container_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `PolicyNotFoundException of policy_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_policy_input ->
@@ -293,6 +377,17 @@ module GetCorsPolicy : sig
     | `CorsPolicyNotFoundException of cors_policy_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( get_cors_policy_input,
+      get_cors_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `CorsPolicyNotFoundException of cors_policy_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -332,6 +427,17 @@ module GetLifecyclePolicy : sig
     | `PolicyNotFoundException of policy_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_lifecycle_policy_input,
+      get_lifecycle_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `PolicyNotFoundException of policy_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_lifecycle_policy_input ->
@@ -366,6 +472,17 @@ module GetMetricPolicy : sig
     | `PolicyNotFoundException of policy_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_metric_policy_input,
+      get_metric_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `PolicyNotFoundException of policy_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_metric_policy_input ->
@@ -394,6 +511,13 @@ end
 module ListContainers : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
+
+  val operation :
+    ( list_containers_input,
+      list_containers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -429,6 +553,16 @@ module ListTagsForResource : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
@@ -459,6 +593,16 @@ module PutContainerPolicy : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( put_container_policy_input,
+      put_container_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -495,6 +639,16 @@ module PutCorsPolicy : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( put_cors_policy_input,
+      put_cors_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -538,6 +692,16 @@ module PutLifecyclePolicy : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( put_lifecycle_policy_input,
+      put_lifecycle_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_lifecycle_policy_input ->
@@ -575,6 +739,16 @@ module PutMetricPolicy : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( put_metric_policy_input,
+      put_metric_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_metric_policy_input ->
@@ -608,6 +782,16 @@ module StartAccessLogging : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( start_access_logging_input,
+      start_access_logging_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -643,6 +827,16 @@ module StopAccessLogging : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( stop_access_logging_input,
+      stop_access_logging_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_access_logging_input ->
@@ -676,6 +870,16 @@ module TagResource : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( tag_resource_input,
+      tag_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -713,6 +917,16 @@ module UntagResource : sig
     | `ContainerNotFoundException of container_not_found_exception
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( untag_resource_input,
+      untag_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ContainerInUseException of container_in_use_exception
+      | `ContainerNotFoundException of container_not_found_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

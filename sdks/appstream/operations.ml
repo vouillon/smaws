@@ -33,21 +33,20 @@ module AssociateAppBlockBuilderAppBlock = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_app_block_builder_app_block_request) =
-    let input = Json_serializers.associate_app_block_builder_app_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateAppBlockBuilderAppBlock" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_app_block_builder_app_block_request) -> [])
+      ~input_serializer:(fun (request : associate_app_block_builder_app_block_request) ->
+        Json_serializers.associate_app_block_builder_app_block_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.AssociateAppBlockBuilderAppBlock" ~service
       ~output_deserializer:Json_deserializers.associate_app_block_builder_app_block_result_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_app_block_builder_app_block_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_app_block_builder_app_block_request) =
-    let input = Json_serializers.associate_app_block_builder_app_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateAppBlockBuilderAppBlock" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.associate_app_block_builder_app_block_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateApplicationFleet = struct
@@ -82,19 +81,20 @@ module AssociateApplicationFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_application_fleet_request) =
-    let input = Json_serializers.associate_application_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateApplicationFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_application_fleet_request) -> [])
+      ~input_serializer:(fun (request : associate_application_fleet_request) ->
+        Json_serializers.associate_application_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.AssociateApplicationFleet" ~service
       ~output_deserializer:Json_deserializers.associate_application_fleet_result_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_application_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_application_fleet_request) =
-    let input = Json_serializers.associate_application_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateApplicationFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_application_fleet_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateApplicationToEntitlement = struct
@@ -123,21 +123,20 @@ module AssociateApplicationToEntitlement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_application_to_entitlement_request) =
-    let input = Json_serializers.associate_application_to_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateApplicationToEntitlement" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_application_to_entitlement_request) -> [])
+      ~input_serializer:(fun (request : associate_application_to_entitlement_request) ->
+        Json_serializers.associate_application_to_entitlement_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.AssociateApplicationToEntitlement" ~service
       ~output_deserializer:Json_deserializers.associate_application_to_entitlement_result_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_application_to_entitlement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_application_to_entitlement_request) =
-    let input = Json_serializers.associate_application_to_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateApplicationToEntitlement" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.associate_application_to_entitlement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateFleet = struct
@@ -175,17 +174,19 @@ module AssociateFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_fleet_request) =
-    let input = Json_serializers.associate_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_fleet_request) -> [])
+      ~input_serializer:(fun (request : associate_fleet_request) ->
+        Json_serializers.associate_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.AssociateFleet" ~service
       ~output_deserializer:Json_deserializers.associate_fleet_result_of_yojson ~error_deserializer
 
+  let request context (request : associate_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_fleet_request) =
-    let input = Json_serializers.associate_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_fleet_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateSoftwareToImageBuilder = struct
@@ -221,19 +222,20 @@ module AssociateSoftwareToImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_software_to_image_builder_request) =
-    let input = Json_serializers.associate_software_to_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateSoftwareToImageBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_software_to_image_builder_request) -> [])
+      ~input_serializer:(fun (request : associate_software_to_image_builder_request) ->
+        Json_serializers.associate_software_to_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.AssociateSoftwareToImageBuilder" ~service
       ~output_deserializer:Json_deserializers.associate_software_to_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_software_to_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_software_to_image_builder_request) =
-    let input = Json_serializers.associate_software_to_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.AssociateSoftwareToImageBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_software_to_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchAssociateUserStack = struct
@@ -256,19 +258,20 @@ module BatchAssociateUserStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_associate_user_stack_request) =
-    let input = Json_serializers.batch_associate_user_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.BatchAssociateUserStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_associate_user_stack_request) -> [])
+      ~input_serializer:(fun (request : batch_associate_user_stack_request) ->
+        Json_serializers.batch_associate_user_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.BatchAssociateUserStack" ~service
       ~output_deserializer:Json_deserializers.batch_associate_user_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_associate_user_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_associate_user_stack_request) =
-    let input = Json_serializers.batch_associate_user_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.BatchAssociateUserStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_associate_user_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchDisassociateUserStack = struct
@@ -291,19 +294,20 @@ module BatchDisassociateUserStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_disassociate_user_stack_request) =
-    let input = Json_serializers.batch_disassociate_user_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.BatchDisassociateUserStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_disassociate_user_stack_request) -> [])
+      ~input_serializer:(fun (request : batch_disassociate_user_stack_request) ->
+        Json_serializers.batch_disassociate_user_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.BatchDisassociateUserStack" ~service
       ~output_deserializer:Json_deserializers.batch_disassociate_user_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_disassociate_user_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_disassociate_user_stack_request) =
-    let input = Json_serializers.batch_disassociate_user_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.BatchDisassociateUserStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_disassociate_user_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopyImage = struct
@@ -340,17 +344,19 @@ module CopyImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : copy_image_request) =
-    let input = Json_serializers.copy_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CopyImage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : copy_image_request) -> [])
+      ~input_serializer:(fun (request : copy_image_request) ->
+        Json_serializers.copy_image_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CopyImage" ~service
       ~output_deserializer:Json_deserializers.copy_image_response_of_yojson ~error_deserializer
 
+  let request context (request : copy_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : copy_image_request) =
-    let input = Json_serializers.copy_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CopyImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.copy_image_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAppBlock = struct
@@ -380,17 +386,19 @@ module CreateAppBlock = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_app_block_request) =
-    let input = Json_serializers.create_app_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateAppBlock" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_app_block_request) -> [])
+      ~input_serializer:(fun (request : create_app_block_request) ->
+        Json_serializers.create_app_block_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateAppBlock" ~service
       ~output_deserializer:Json_deserializers.create_app_block_result_of_yojson ~error_deserializer
 
+  let request context (request : create_app_block_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_app_block_request) =
-    let input = Json_serializers.create_app_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateAppBlock" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_app_block_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAppBlockBuilder = struct
@@ -444,19 +452,20 @@ module CreateAppBlockBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_app_block_builder_request) =
-    let input = Json_serializers.create_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateAppBlockBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_app_block_builder_request) -> [])
+      ~input_serializer:(fun (request : create_app_block_builder_request) ->
+        Json_serializers.create_app_block_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateAppBlockBuilder" ~service
       ~output_deserializer:Json_deserializers.create_app_block_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_app_block_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_app_block_builder_request) =
-    let input = Json_serializers.create_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateAppBlockBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_app_block_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAppBlockBuilderStreamingURL = struct
@@ -478,23 +487,21 @@ module CreateAppBlockBuilderStreamingURL = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_app_block_builder_streaming_url_request) =
-    let input = Json_serializers.create_app_block_builder_streaming_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateAppBlockBuilderStreamingURL" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_app_block_builder_streaming_url_request) -> [])
+      ~input_serializer:(fun (request : create_app_block_builder_streaming_url_request) ->
+        Json_serializers.create_app_block_builder_streaming_url_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateAppBlockBuilderStreamingURL" ~service
       ~output_deserializer:
         Json_deserializers.create_app_block_builder_streaming_url_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_app_block_builder_streaming_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_app_block_builder_streaming_url_request) =
-    let input = Json_serializers.create_app_block_builder_streaming_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateAppBlockBuilderStreamingURL" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.create_app_block_builder_streaming_url_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplication = struct
@@ -528,19 +535,20 @@ module CreateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_request) -> [])
+      ~input_serializer:(fun (request : create_application_request) ->
+        Json_serializers.create_application_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateApplication" ~service
       ~output_deserializer:Json_deserializers.create_application_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDirectoryConfig = struct
@@ -576,19 +584,20 @@ module CreateDirectoryConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_directory_config_request) =
-    let input = Json_serializers.create_directory_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateDirectoryConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_directory_config_request) -> [])
+      ~input_serializer:(fun (request : create_directory_config_request) ->
+        Json_serializers.create_directory_config_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateDirectoryConfig" ~service
       ~output_deserializer:Json_deserializers.create_directory_config_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_directory_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_directory_config_request) =
-    let input = Json_serializers.create_directory_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateDirectoryConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_directory_config_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEntitlement = struct
@@ -618,19 +627,20 @@ module CreateEntitlement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_entitlement_request) =
-    let input = Json_serializers.create_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateEntitlement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_entitlement_request) -> [])
+      ~input_serializer:(fun (request : create_entitlement_request) ->
+        Json_serializers.create_entitlement_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateEntitlement" ~service
       ~output_deserializer:Json_deserializers.create_entitlement_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_entitlement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_entitlement_request) =
-    let input = Json_serializers.create_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateEntitlement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_entitlement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateExportImageTask = struct
@@ -671,19 +681,20 @@ module CreateExportImageTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_export_image_task_request) =
-    let input = Json_serializers.create_export_image_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateExportImageTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_export_image_task_request) -> [])
+      ~input_serializer:(fun (request : create_export_image_task_request) ->
+        Json_serializers.create_export_image_task_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateExportImageTask" ~service
       ~output_deserializer:Json_deserializers.create_export_image_task_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_export_image_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_export_image_task_request) =
-    let input = Json_serializers.create_export_image_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateExportImageTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_export_image_task_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFleet = struct
@@ -741,17 +752,19 @@ module CreateFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_fleet_request) =
-    let input = Json_serializers.create_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_fleet_request) -> [])
+      ~input_serializer:(fun (request : create_fleet_request) ->
+        Json_serializers.create_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateFleet" ~service
       ~output_deserializer:Json_deserializers.create_fleet_result_of_yojson ~error_deserializer
 
+  let request context (request : create_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_fleet_request) =
-    let input = Json_serializers.create_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_fleet_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateImageBuilder = struct
@@ -809,19 +822,20 @@ module CreateImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_image_builder_request) =
-    let input = Json_serializers.create_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateImageBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_image_builder_request) -> [])
+      ~input_serializer:(fun (request : create_image_builder_request) ->
+        Json_serializers.create_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateImageBuilder" ~service
       ~output_deserializer:Json_deserializers.create_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_image_builder_request) =
-    let input = Json_serializers.create_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateImageBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateImageBuilderStreamingURL = struct
@@ -843,19 +857,20 @@ module CreateImageBuilderStreamingURL = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_image_builder_streaming_url_request) =
-    let input = Json_serializers.create_image_builder_streaming_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateImageBuilderStreamingURL" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_image_builder_streaming_url_request) -> [])
+      ~input_serializer:(fun (request : create_image_builder_streaming_url_request) ->
+        Json_serializers.create_image_builder_streaming_url_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateImageBuilderStreamingURL" ~service
       ~output_deserializer:Json_deserializers.create_image_builder_streaming_url_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_image_builder_streaming_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_image_builder_streaming_url_request) =
-    let input = Json_serializers.create_image_builder_streaming_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateImageBuilderStreamingURL" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_image_builder_streaming_url_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateImportedImage = struct
@@ -904,19 +919,20 @@ module CreateImportedImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_imported_image_request) =
-    let input = Json_serializers.create_imported_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateImportedImage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_imported_image_request) -> [])
+      ~input_serializer:(fun (request : create_imported_image_request) ->
+        Json_serializers.create_imported_image_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateImportedImage" ~service
       ~output_deserializer:Json_deserializers.create_imported_image_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_imported_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_imported_image_request) =
-    let input = Json_serializers.create_imported_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateImportedImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_imported_image_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateStack = struct
@@ -962,17 +978,19 @@ module CreateStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_stack_request) =
-    let input = Json_serializers.create_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_stack_request) -> [])
+      ~input_serializer:(fun (request : create_stack_request) ->
+        Json_serializers.create_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateStack" ~service
       ~output_deserializer:Json_deserializers.create_stack_result_of_yojson ~error_deserializer
 
+  let request context (request : create_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_stack_request) =
-    let input = Json_serializers.create_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_stack_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateStreamingURL = struct
@@ -1003,19 +1021,20 @@ module CreateStreamingURL = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_streaming_url_request) =
-    let input = Json_serializers.create_streaming_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateStreamingURL" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_streaming_url_request) -> [])
+      ~input_serializer:(fun (request : create_streaming_url_request) ->
+        Json_serializers.create_streaming_url_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateStreamingURL" ~service
       ~output_deserializer:Json_deserializers.create_streaming_url_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_streaming_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_streaming_url_request) =
-    let input = Json_serializers.create_streaming_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateStreamingURL" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_streaming_url_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateThemeForStack = struct
@@ -1053,19 +1072,20 @@ module CreateThemeForStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_theme_for_stack_request) =
-    let input = Json_serializers.create_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateThemeForStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_theme_for_stack_request) -> [])
+      ~input_serializer:(fun (request : create_theme_for_stack_request) ->
+        Json_serializers.create_theme_for_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateThemeForStack" ~service
       ~output_deserializer:Json_deserializers.create_theme_for_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_theme_for_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_theme_for_stack_request) =
-    let input = Json_serializers.create_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateThemeForStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_theme_for_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUpdatedImage = struct
@@ -1107,19 +1127,20 @@ module CreateUpdatedImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_updated_image_request) =
-    let input = Json_serializers.create_updated_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateUpdatedImage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_updated_image_request) -> [])
+      ~input_serializer:(fun (request : create_updated_image_request) ->
+        Json_serializers.create_updated_image_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateUpdatedImage" ~service
       ~output_deserializer:Json_deserializers.create_updated_image_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_updated_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_updated_image_request) =
-    let input = Json_serializers.create_updated_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateUpdatedImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_updated_image_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUsageReportSubscription = struct
@@ -1143,19 +1164,20 @@ module CreateUsageReportSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_usage_report_subscription_request) =
-    let input = Json_serializers.create_usage_report_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateUsageReportSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_usage_report_subscription_request) -> [])
+      ~input_serializer:(fun (request : create_usage_report_subscription_request) ->
+        Json_serializers.create_usage_report_subscription_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateUsageReportSubscription" ~service
       ~output_deserializer:Json_deserializers.create_usage_report_subscription_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_usage_report_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_usage_report_subscription_request) =
-    let input = Json_serializers.create_usage_report_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateUsageReportSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_usage_report_subscription_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUser = struct
@@ -1189,17 +1211,19 @@ module CreateUser = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_user_request) =
-    let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateUser" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_user_request) -> [])
+      ~input_serializer:(fun (request : create_user_request) ->
+        Json_serializers.create_user_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.CreateUser" ~service
       ~output_deserializer:Json_deserializers.create_user_result_of_yojson ~error_deserializer
 
+  let request context (request : create_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_user_request) =
-    let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.CreateUser" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_user_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAppBlock = struct
@@ -1225,17 +1249,19 @@ module DeleteAppBlock = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_app_block_request) =
-    let input = Json_serializers.delete_app_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteAppBlock" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_app_block_request) -> [])
+      ~input_serializer:(fun (request : delete_app_block_request) ->
+        Json_serializers.delete_app_block_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteAppBlock" ~service
       ~output_deserializer:Json_deserializers.delete_app_block_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_app_block_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_app_block_request) =
-    let input = Json_serializers.delete_app_block_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteAppBlock" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_app_block_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAppBlockBuilder = struct
@@ -1265,19 +1291,20 @@ module DeleteAppBlockBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_app_block_builder_request) =
-    let input = Json_serializers.delete_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteAppBlockBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_app_block_builder_request) -> [])
+      ~input_serializer:(fun (request : delete_app_block_builder_request) ->
+        Json_serializers.delete_app_block_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteAppBlockBuilder" ~service
       ~output_deserializer:Json_deserializers.delete_app_block_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_app_block_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_app_block_builder_request) =
-    let input = Json_serializers.delete_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteAppBlockBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_app_block_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplication = struct
@@ -1307,19 +1334,20 @@ module DeleteApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_request) -> [])
+      ~input_serializer:(fun (request : delete_application_request) ->
+        Json_serializers.delete_application_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteApplication" ~service
       ~output_deserializer:Json_deserializers.delete_application_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDirectoryConfig = struct
@@ -1340,19 +1368,20 @@ module DeleteDirectoryConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_directory_config_request) =
-    let input = Json_serializers.delete_directory_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteDirectoryConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_directory_config_request) -> [])
+      ~input_serializer:(fun (request : delete_directory_config_request) ->
+        Json_serializers.delete_directory_config_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteDirectoryConfig" ~service
       ~output_deserializer:Json_deserializers.delete_directory_config_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_directory_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_directory_config_request) =
-    let input = Json_serializers.delete_directory_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteDirectoryConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_directory_config_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEntitlement = struct
@@ -1383,19 +1412,20 @@ module DeleteEntitlement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_entitlement_request) =
-    let input = Json_serializers.delete_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteEntitlement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_entitlement_request) -> [])
+      ~input_serializer:(fun (request : delete_entitlement_request) ->
+        Json_serializers.delete_entitlement_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteEntitlement" ~service
       ~output_deserializer:Json_deserializers.delete_entitlement_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_entitlement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_entitlement_request) =
-    let input = Json_serializers.delete_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteEntitlement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_entitlement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFleet = struct
@@ -1421,17 +1451,19 @@ module DeleteFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_fleet_request) =
-    let input = Json_serializers.delete_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_fleet_request) -> [])
+      ~input_serializer:(fun (request : delete_fleet_request) ->
+        Json_serializers.delete_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteFleet" ~service
       ~output_deserializer:Json_deserializers.delete_fleet_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_fleet_request) =
-    let input = Json_serializers.delete_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_fleet_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteImage = struct
@@ -1461,17 +1493,19 @@ module DeleteImage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_image_request) =
-    let input = Json_serializers.delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteImage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_image_request) -> [])
+      ~input_serializer:(fun (request : delete_image_request) ->
+        Json_serializers.delete_image_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteImage" ~service
       ~output_deserializer:Json_deserializers.delete_image_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_image_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_image_request) =
-    let input = Json_serializers.delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteImage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_image_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteImageBuilder = struct
@@ -1498,19 +1532,20 @@ module DeleteImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_image_builder_request) =
-    let input = Json_serializers.delete_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteImageBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_image_builder_request) -> [])
+      ~input_serializer:(fun (request : delete_image_builder_request) ->
+        Json_serializers.delete_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteImageBuilder" ~service
       ~output_deserializer:Json_deserializers.delete_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_image_builder_request) =
-    let input = Json_serializers.delete_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteImageBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteImagePermissions = struct
@@ -1532,19 +1567,20 @@ module DeleteImagePermissions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_image_permissions_request) =
-    let input = Json_serializers.delete_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteImagePermissions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_image_permissions_request) -> [])
+      ~input_serializer:(fun (request : delete_image_permissions_request) ->
+        Json_serializers.delete_image_permissions_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteImagePermissions" ~service
       ~output_deserializer:Json_deserializers.delete_image_permissions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_image_permissions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_image_permissions_request) =
-    let input = Json_serializers.delete_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteImagePermissions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_image_permissions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteStack = struct
@@ -1574,17 +1610,19 @@ module DeleteStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_stack_request) =
-    let input = Json_serializers.delete_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_stack_request) -> [])
+      ~input_serializer:(fun (request : delete_stack_request) ->
+        Json_serializers.delete_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteStack" ~service
       ~output_deserializer:Json_deserializers.delete_stack_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_stack_request) =
-    let input = Json_serializers.delete_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_stack_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteThemeForStack = struct
@@ -1611,19 +1649,20 @@ module DeleteThemeForStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_theme_for_stack_request) =
-    let input = Json_serializers.delete_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteThemeForStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_theme_for_stack_request) -> [])
+      ~input_serializer:(fun (request : delete_theme_for_stack_request) ->
+        Json_serializers.delete_theme_for_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteThemeForStack" ~service
       ~output_deserializer:Json_deserializers.delete_theme_for_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_theme_for_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_theme_for_stack_request) =
-    let input = Json_serializers.delete_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteThemeForStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_theme_for_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteUsageReportSubscription = struct
@@ -1645,19 +1684,20 @@ module DeleteUsageReportSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_usage_report_subscription_request) =
-    let input = Json_serializers.delete_usage_report_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteUsageReportSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_usage_report_subscription_request) -> [])
+      ~input_serializer:(fun (request : delete_usage_report_subscription_request) ->
+        Json_serializers.delete_usage_report_subscription_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteUsageReportSubscription" ~service
       ~output_deserializer:Json_deserializers.delete_usage_report_subscription_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_usage_report_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_usage_report_subscription_request) =
-    let input = Json_serializers.delete_usage_report_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteUsageReportSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_usage_report_subscription_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteUser = struct
@@ -1675,17 +1715,19 @@ module DeleteUser = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_user_request) =
-    let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteUser" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_user_request) -> [])
+      ~input_serializer:(fun (request : delete_user_request) ->
+        Json_serializers.delete_user_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DeleteUser" ~service
       ~output_deserializer:Json_deserializers.delete_user_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_user_request) =
-    let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DeleteUser" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_user_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAppBlockBuilderAppBlockAssociations = struct
@@ -1708,28 +1750,23 @@ module DescribeAppBlockBuilderAppBlockAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_app_block_builder_app_block_associations_request) =
-    let input =
-      Json_serializers.describe_app_block_builder_app_block_associations_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_app_block_builder_app_block_associations_request) -> [])
+      ~input_serializer:(fun
+          (request : describe_app_block_builder_app_block_associations_request) ->
+        Json_serializers.describe_app_block_builder_app_block_associations_request_to_yojson request)
       ~shape_name:"PhotonAdminProxyService.DescribeAppBlockBuilderAppBlockAssociations" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_app_block_builder_app_block_associations_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_app_block_builder_app_block_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : describe_app_block_builder_app_block_associations_request) =
-    let input =
-      Json_serializers.describe_app_block_builder_app_block_associations_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppBlockBuilderAppBlockAssociations" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_app_block_builder_app_block_associations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAppBlockBuilders = struct
@@ -1751,19 +1788,20 @@ module DescribeAppBlockBuilders = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_app_block_builders_request) =
-    let input = Json_serializers.describe_app_block_builders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppBlockBuilders" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_app_block_builders_request) -> [])
+      ~input_serializer:(fun (request : describe_app_block_builders_request) ->
+        Json_serializers.describe_app_block_builders_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeAppBlockBuilders" ~service
       ~output_deserializer:Json_deserializers.describe_app_block_builders_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_app_block_builders_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_app_block_builders_request) =
-    let input = Json_serializers.describe_app_block_builders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppBlockBuilders" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_app_block_builders_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAppBlocks = struct
@@ -1785,19 +1823,20 @@ module DescribeAppBlocks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_app_blocks_request) =
-    let input = Json_serializers.describe_app_blocks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppBlocks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_app_blocks_request) -> [])
+      ~input_serializer:(fun (request : describe_app_blocks_request) ->
+        Json_serializers.describe_app_blocks_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeAppBlocks" ~service
       ~output_deserializer:Json_deserializers.describe_app_blocks_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_app_blocks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_app_blocks_request) =
-    let input = Json_serializers.describe_app_blocks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppBlocks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_app_blocks_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplicationFleetAssociations = struct
@@ -1820,27 +1859,21 @@ module DescribeApplicationFleetAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_fleet_associations_request) =
-    let input =
-      Json_serializers.describe_application_fleet_associations_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeApplicationFleetAssociations" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_fleet_associations_request) -> [])
+      ~input_serializer:(fun (request : describe_application_fleet_associations_request) ->
+        Json_serializers.describe_application_fleet_associations_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeApplicationFleetAssociations" ~service
       ~output_deserializer:
         Json_deserializers.describe_application_fleet_associations_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_fleet_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_fleet_associations_request) =
-    let input =
-      Json_serializers.describe_application_fleet_associations_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeApplicationFleetAssociations" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_application_fleet_associations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplications = struct
@@ -1862,19 +1895,20 @@ module DescribeApplications = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_applications_request) =
-    let input = Json_serializers.describe_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeApplications" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_applications_request) -> [])
+      ~input_serializer:(fun (request : describe_applications_request) ->
+        Json_serializers.describe_applications_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeApplications" ~service
       ~output_deserializer:Json_deserializers.describe_applications_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_applications_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_applications_request) =
-    let input = Json_serializers.describe_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeApplications" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_applications_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAppLicenseUsage = struct
@@ -1901,19 +1935,20 @@ module DescribeAppLicenseUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_app_license_usage_request) =
-    let input = Json_serializers.describe_app_license_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppLicenseUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_app_license_usage_request) -> [])
+      ~input_serializer:(fun (request : describe_app_license_usage_request) ->
+        Json_serializers.describe_app_license_usage_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeAppLicenseUsage" ~service
       ~output_deserializer:Json_deserializers.describe_app_license_usage_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_app_license_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_app_license_usage_request) =
-    let input = Json_serializers.describe_app_license_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeAppLicenseUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_app_license_usage_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDirectoryConfigs = struct
@@ -1931,19 +1966,20 @@ module DescribeDirectoryConfigs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_directory_configs_request) =
-    let input = Json_serializers.describe_directory_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeDirectoryConfigs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_directory_configs_request) -> [])
+      ~input_serializer:(fun (request : describe_directory_configs_request) ->
+        Json_serializers.describe_directory_configs_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeDirectoryConfigs" ~service
       ~output_deserializer:Json_deserializers.describe_directory_configs_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_directory_configs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_directory_configs_request) =
-    let input = Json_serializers.describe_directory_configs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeDirectoryConfigs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_directory_configs_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEntitlements = struct
@@ -1969,19 +2005,20 @@ module DescribeEntitlements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_entitlements_request) =
-    let input = Json_serializers.describe_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeEntitlements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_entitlements_request) -> [])
+      ~input_serializer:(fun (request : describe_entitlements_request) ->
+        Json_serializers.describe_entitlements_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeEntitlements" ~service
       ~output_deserializer:Json_deserializers.describe_entitlements_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_entitlements_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_entitlements_request) =
-    let input = Json_serializers.describe_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeEntitlements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_entitlements_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFleets = struct
@@ -1999,17 +2036,19 @@ module DescribeFleets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_fleets_request) =
-    let input = Json_serializers.describe_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeFleets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_fleets_request) -> [])
+      ~input_serializer:(fun (request : describe_fleets_request) ->
+        Json_serializers.describe_fleets_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeFleets" ~service
       ~output_deserializer:Json_deserializers.describe_fleets_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_fleets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_fleets_request) =
-    let input = Json_serializers.describe_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeFleets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_fleets_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeImageBuilders = struct
@@ -2027,19 +2066,20 @@ module DescribeImageBuilders = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_image_builders_request) =
-    let input = Json_serializers.describe_image_builders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeImageBuilders" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_image_builders_request) -> [])
+      ~input_serializer:(fun (request : describe_image_builders_request) ->
+        Json_serializers.describe_image_builders_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeImageBuilders" ~service
       ~output_deserializer:Json_deserializers.describe_image_builders_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_image_builders_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_image_builders_request) =
-    let input = Json_serializers.describe_image_builders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeImageBuilders" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_image_builders_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeImagePermissions = struct
@@ -2057,19 +2097,20 @@ module DescribeImagePermissions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_image_permissions_request) =
-    let input = Json_serializers.describe_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeImagePermissions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_image_permissions_request) -> [])
+      ~input_serializer:(fun (request : describe_image_permissions_request) ->
+        Json_serializers.describe_image_permissions_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeImagePermissions" ~service
       ~output_deserializer:Json_deserializers.describe_image_permissions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_image_permissions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_image_permissions_request) =
-    let input = Json_serializers.describe_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeImagePermissions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_image_permissions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeImages = struct
@@ -2092,17 +2133,19 @@ module DescribeImages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_images_request) =
-    let input = Json_serializers.describe_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeImages" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_images_request) -> [])
+      ~input_serializer:(fun (request : describe_images_request) ->
+        Json_serializers.describe_images_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeImages" ~service
       ~output_deserializer:Json_deserializers.describe_images_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_images_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_images_request) =
-    let input = Json_serializers.describe_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeImages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_images_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSessions = struct
@@ -2121,17 +2164,19 @@ module DescribeSessions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_sessions_request) =
-    let input = Json_serializers.describe_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeSessions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_sessions_request) -> [])
+      ~input_serializer:(fun (request : describe_sessions_request) ->
+        Json_serializers.describe_sessions_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeSessions" ~service
       ~output_deserializer:Json_deserializers.describe_sessions_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_sessions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_sessions_request) =
-    let input = Json_serializers.describe_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeSessions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_sessions_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSoftwareAssociations = struct
@@ -2153,19 +2198,20 @@ module DescribeSoftwareAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_software_associations_request) =
-    let input = Json_serializers.describe_software_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeSoftwareAssociations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_software_associations_request) -> [])
+      ~input_serializer:(fun (request : describe_software_associations_request) ->
+        Json_serializers.describe_software_associations_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeSoftwareAssociations" ~service
       ~output_deserializer:Json_deserializers.describe_software_associations_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_software_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_software_associations_request) =
-    let input = Json_serializers.describe_software_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeSoftwareAssociations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_software_associations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStacks = struct
@@ -2183,17 +2229,19 @@ module DescribeStacks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_stacks_request) =
-    let input = Json_serializers.describe_stacks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeStacks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_stacks_request) -> [])
+      ~input_serializer:(fun (request : describe_stacks_request) ->
+        Json_serializers.describe_stacks_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeStacks" ~service
       ~output_deserializer:Json_deserializers.describe_stacks_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_stacks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_stacks_request) =
-    let input = Json_serializers.describe_stacks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeStacks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_stacks_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeThemeForStack = struct
@@ -2215,19 +2263,20 @@ module DescribeThemeForStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_theme_for_stack_request) =
-    let input = Json_serializers.describe_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeThemeForStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_theme_for_stack_request) -> [])
+      ~input_serializer:(fun (request : describe_theme_for_stack_request) ->
+        Json_serializers.describe_theme_for_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeThemeForStack" ~service
       ~output_deserializer:Json_deserializers.describe_theme_for_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_theme_for_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_theme_for_stack_request) =
-    let input = Json_serializers.describe_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeThemeForStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_theme_for_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUsageReportSubscriptions = struct
@@ -2249,21 +2298,20 @@ module DescribeUsageReportSubscriptions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_usage_report_subscriptions_request) =
-    let input = Json_serializers.describe_usage_report_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeUsageReportSubscriptions" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_usage_report_subscriptions_request) -> [])
+      ~input_serializer:(fun (request : describe_usage_report_subscriptions_request) ->
+        Json_serializers.describe_usage_report_subscriptions_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeUsageReportSubscriptions" ~service
       ~output_deserializer:Json_deserializers.describe_usage_report_subscriptions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_usage_report_subscriptions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_usage_report_subscriptions_request) =
-    let input = Json_serializers.describe_usage_report_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeUsageReportSubscriptions" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_usage_report_subscriptions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUsers = struct
@@ -2290,17 +2338,19 @@ module DescribeUsers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_users_request) =
-    let input = Json_serializers.describe_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeUsers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_users_request) -> [])
+      ~input_serializer:(fun (request : describe_users_request) ->
+        Json_serializers.describe_users_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeUsers" ~service
       ~output_deserializer:Json_deserializers.describe_users_result_of_yojson ~error_deserializer
 
+  let request context (request : describe_users_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_users_request) =
-    let input = Json_serializers.describe_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeUsers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_users_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeUserStackAssociations = struct
@@ -2323,19 +2373,20 @@ module DescribeUserStackAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_user_stack_associations_request) =
-    let input = Json_serializers.describe_user_stack_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeUserStackAssociations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_user_stack_associations_request) -> [])
+      ~input_serializer:(fun (request : describe_user_stack_associations_request) ->
+        Json_serializers.describe_user_stack_associations_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DescribeUserStackAssociations" ~service
       ~output_deserializer:Json_deserializers.describe_user_stack_associations_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_user_stack_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_user_stack_associations_request) =
-    let input = Json_serializers.describe_user_stack_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DescribeUserStackAssociations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_user_stack_associations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableUser = struct
@@ -2353,17 +2404,19 @@ module DisableUser = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_user_request) =
-    let input = Json_serializers.disable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisableUser" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_user_request) -> [])
+      ~input_serializer:(fun (request : disable_user_request) ->
+        Json_serializers.disable_user_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DisableUser" ~service
       ~output_deserializer:Json_deserializers.disable_user_result_of_yojson ~error_deserializer
 
+  let request context (request : disable_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_user_request) =
-    let input = Json_serializers.disable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisableUser" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_user_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateAppBlockBuilderAppBlock = struct
@@ -2395,27 +2448,21 @@ module DisassociateAppBlockBuilderAppBlock = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_app_block_builder_app_block_request) =
-    let input =
-      Json_serializers.disassociate_app_block_builder_app_block_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateAppBlockBuilderAppBlock" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_app_block_builder_app_block_request) -> [])
+      ~input_serializer:(fun (request : disassociate_app_block_builder_app_block_request) ->
+        Json_serializers.disassociate_app_block_builder_app_block_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DisassociateAppBlockBuilderAppBlock" ~service
       ~output_deserializer:
         Json_deserializers.disassociate_app_block_builder_app_block_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_app_block_builder_app_block_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_app_block_builder_app_block_request) =
-    let input =
-      Json_serializers.disassociate_app_block_builder_app_block_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateAppBlockBuilderAppBlock" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.disassociate_app_block_builder_app_block_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateApplicationFleet = struct
@@ -2443,19 +2490,20 @@ module DisassociateApplicationFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_application_fleet_request) =
-    let input = Json_serializers.disassociate_application_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateApplicationFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_application_fleet_request) -> [])
+      ~input_serializer:(fun (request : disassociate_application_fleet_request) ->
+        Json_serializers.disassociate_application_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DisassociateApplicationFleet" ~service
       ~output_deserializer:Json_deserializers.disassociate_application_fleet_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_application_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_application_fleet_request) =
-    let input = Json_serializers.disassociate_application_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateApplicationFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_application_fleet_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateApplicationFromEntitlement = struct
@@ -2481,27 +2529,21 @@ module DisassociateApplicationFromEntitlement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_application_from_entitlement_request) =
-    let input =
-      Json_serializers.disassociate_application_from_entitlement_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateApplicationFromEntitlement" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_application_from_entitlement_request) -> [])
+      ~input_serializer:(fun (request : disassociate_application_from_entitlement_request) ->
+        Json_serializers.disassociate_application_from_entitlement_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DisassociateApplicationFromEntitlement" ~service
       ~output_deserializer:
         Json_deserializers.disassociate_application_from_entitlement_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_application_from_entitlement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_application_from_entitlement_request) =
-    let input =
-      Json_serializers.disassociate_application_from_entitlement_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateApplicationFromEntitlement" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.disassociate_application_from_entitlement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateFleet = struct
@@ -2531,19 +2573,20 @@ module DisassociateFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_fleet_request) =
-    let input = Json_serializers.disassociate_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_fleet_request) -> [])
+      ~input_serializer:(fun (request : disassociate_fleet_request) ->
+        Json_serializers.disassociate_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DisassociateFleet" ~service
       ~output_deserializer:Json_deserializers.disassociate_fleet_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_fleet_request) =
-    let input = Json_serializers.disassociate_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_fleet_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateSoftwareFromImageBuilder = struct
@@ -2575,27 +2618,21 @@ module DisassociateSoftwareFromImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_software_from_image_builder_request) =
-    let input =
-      Json_serializers.disassociate_software_from_image_builder_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateSoftwareFromImageBuilder" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_software_from_image_builder_request) -> [])
+      ~input_serializer:(fun (request : disassociate_software_from_image_builder_request) ->
+        Json_serializers.disassociate_software_from_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DisassociateSoftwareFromImageBuilder" ~service
       ~output_deserializer:
         Json_deserializers.disassociate_software_from_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_software_from_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_software_from_image_builder_request) =
-    let input =
-      Json_serializers.disassociate_software_from_image_builder_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DisassociateSoftwareFromImageBuilder" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.disassociate_software_from_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DrainSessionInstance = struct
@@ -2622,19 +2659,20 @@ module DrainSessionInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : drain_session_instance_request) =
-    let input = Json_serializers.drain_session_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DrainSessionInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : drain_session_instance_request) -> [])
+      ~input_serializer:(fun (request : drain_session_instance_request) ->
+        Json_serializers.drain_session_instance_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.DrainSessionInstance" ~service
       ~output_deserializer:Json_deserializers.drain_session_instance_result_of_yojson
       ~error_deserializer
 
+  let request context (request : drain_session_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : drain_session_instance_request) =
-    let input = Json_serializers.drain_session_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.DrainSessionInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.drain_session_instance_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableUser = struct
@@ -2656,17 +2694,19 @@ module EnableUser = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_user_request) =
-    let input = Json_serializers.enable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.EnableUser" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_user_request) -> [])
+      ~input_serializer:(fun (request : enable_user_request) ->
+        Json_serializers.enable_user_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.EnableUser" ~service
       ~output_deserializer:Json_deserializers.enable_user_result_of_yojson ~error_deserializer
 
+  let request context (request : enable_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_user_request) =
-    let input = Json_serializers.enable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.EnableUser" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_user_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExpireSession = struct
@@ -2677,17 +2717,19 @@ module ExpireSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : expire_session_request) =
-    let input = Json_serializers.expire_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ExpireSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : expire_session_request) -> [])
+      ~input_serializer:(fun (request : expire_session_request) ->
+        Json_serializers.expire_session_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.ExpireSession" ~service
       ~output_deserializer:Json_deserializers.expire_session_result_of_yojson ~error_deserializer
 
+  let request context (request : expire_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : expire_session_request) =
-    let input = Json_serializers.expire_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ExpireSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.expire_session_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetExportImageTask = struct
@@ -2709,19 +2751,20 @@ module GetExportImageTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_export_image_task_request) =
-    let input = Json_serializers.get_export_image_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.GetExportImageTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_export_image_task_request) -> [])
+      ~input_serializer:(fun (request : get_export_image_task_request) ->
+        Json_serializers.get_export_image_task_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.GetExportImageTask" ~service
       ~output_deserializer:Json_deserializers.get_export_image_task_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_export_image_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_export_image_task_request) =
-    let input = Json_serializers.get_export_image_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.GetExportImageTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_export_image_task_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAssociatedFleets = struct
@@ -2732,19 +2775,20 @@ module ListAssociatedFleets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_associated_fleets_request) =
-    let input = Json_serializers.list_associated_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListAssociatedFleets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_associated_fleets_request) -> [])
+      ~input_serializer:(fun (request : list_associated_fleets_request) ->
+        Json_serializers.list_associated_fleets_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.ListAssociatedFleets" ~service
       ~output_deserializer:Json_deserializers.list_associated_fleets_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_associated_fleets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_associated_fleets_request) =
-    let input = Json_serializers.list_associated_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListAssociatedFleets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_associated_fleets_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAssociatedStacks = struct
@@ -2755,19 +2799,20 @@ module ListAssociatedStacks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_associated_stacks_request) =
-    let input = Json_serializers.list_associated_stacks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListAssociatedStacks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_associated_stacks_request) -> [])
+      ~input_serializer:(fun (request : list_associated_stacks_request) ->
+        Json_serializers.list_associated_stacks_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.ListAssociatedStacks" ~service
       ~output_deserializer:Json_deserializers.list_associated_stacks_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_associated_stacks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_associated_stacks_request) =
-    let input = Json_serializers.list_associated_stacks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListAssociatedStacks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_associated_stacks_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEntitledApplications = struct
@@ -2793,19 +2838,20 @@ module ListEntitledApplications = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_entitled_applications_request) =
-    let input = Json_serializers.list_entitled_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListEntitledApplications" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_entitled_applications_request) -> [])
+      ~input_serializer:(fun (request : list_entitled_applications_request) ->
+        Json_serializers.list_entitled_applications_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.ListEntitledApplications" ~service
       ~output_deserializer:Json_deserializers.list_entitled_applications_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_entitled_applications_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_entitled_applications_request) =
-    let input = Json_serializers.list_entitled_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListEntitledApplications" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_entitled_applications_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListExportImageTasks = struct
@@ -2823,19 +2869,20 @@ module ListExportImageTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_export_image_tasks_request) =
-    let input = Json_serializers.list_export_image_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListExportImageTasks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_export_image_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_export_image_tasks_request) ->
+        Json_serializers.list_export_image_tasks_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.ListExportImageTasks" ~service
       ~output_deserializer:Json_deserializers.list_export_image_tasks_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_export_image_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_export_image_tasks_request) =
-    let input = Json_serializers.list_export_image_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListExportImageTasks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_export_image_tasks_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -2853,19 +2900,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartAppBlockBuilder = struct
@@ -2907,19 +2955,20 @@ module StartAppBlockBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_app_block_builder_request) =
-    let input = Json_serializers.start_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartAppBlockBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_app_block_builder_request) -> [])
+      ~input_serializer:(fun (request : start_app_block_builder_request) ->
+        Json_serializers.start_app_block_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StartAppBlockBuilder" ~service
       ~output_deserializer:Json_deserializers.start_app_block_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_app_block_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_app_block_builder_request) =
-    let input = Json_serializers.start_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartAppBlockBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_app_block_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartFleet = struct
@@ -2964,17 +3013,19 @@ module StartFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_fleet_request) =
-    let input = Json_serializers.start_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_fleet_request) -> [])
+      ~input_serializer:(fun (request : start_fleet_request) ->
+        Json_serializers.start_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StartFleet" ~service
       ~output_deserializer:Json_deserializers.start_fleet_result_of_yojson ~error_deserializer
 
+  let request context (request : start_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_fleet_request) =
-    let input = Json_serializers.start_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_fleet_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartImageBuilder = struct
@@ -3009,19 +3060,20 @@ module StartImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_image_builder_request) =
-    let input = Json_serializers.start_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartImageBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_image_builder_request) -> [])
+      ~input_serializer:(fun (request : start_image_builder_request) ->
+        Json_serializers.start_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StartImageBuilder" ~service
       ~output_deserializer:Json_deserializers.start_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_image_builder_request) =
-    let input = Json_serializers.start_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartImageBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSoftwareDeploymentToImageBuilder = struct
@@ -3048,27 +3100,21 @@ module StartSoftwareDeploymentToImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_software_deployment_to_image_builder_request) =
-    let input =
-      Json_serializers.start_software_deployment_to_image_builder_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartSoftwareDeploymentToImageBuilder" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_software_deployment_to_image_builder_request) -> [])
+      ~input_serializer:(fun (request : start_software_deployment_to_image_builder_request) ->
+        Json_serializers.start_software_deployment_to_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StartSoftwareDeploymentToImageBuilder" ~service
       ~output_deserializer:
         Json_deserializers.start_software_deployment_to_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_software_deployment_to_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_software_deployment_to_image_builder_request) =
-    let input =
-      Json_serializers.start_software_deployment_to_image_builder_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StartSoftwareDeploymentToImageBuilder" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.start_software_deployment_to_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAppBlockBuilder = struct
@@ -3095,19 +3141,20 @@ module StopAppBlockBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_app_block_builder_request) =
-    let input = Json_serializers.stop_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StopAppBlockBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_app_block_builder_request) -> [])
+      ~input_serializer:(fun (request : stop_app_block_builder_request) ->
+        Json_serializers.stop_app_block_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StopAppBlockBuilder" ~service
       ~output_deserializer:Json_deserializers.stop_app_block_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_app_block_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_app_block_builder_request) =
-    let input = Json_serializers.stop_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StopAppBlockBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_app_block_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopFleet = struct
@@ -3130,17 +3177,19 @@ module StopFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_fleet_request) =
-    let input = Json_serializers.stop_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StopFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_fleet_request) -> [])
+      ~input_serializer:(fun (request : stop_fleet_request) ->
+        Json_serializers.stop_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StopFleet" ~service
       ~output_deserializer:Json_deserializers.stop_fleet_result_of_yojson ~error_deserializer
 
+  let request context (request : stop_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_fleet_request) =
-    let input = Json_serializers.stop_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StopFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_fleet_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopImageBuilder = struct
@@ -3167,19 +3216,20 @@ module StopImageBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_image_builder_request) =
-    let input = Json_serializers.stop_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StopImageBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_image_builder_request) -> [])
+      ~input_serializer:(fun (request : stop_image_builder_request) ->
+        Json_serializers.stop_image_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.StopImageBuilder" ~service
       ~output_deserializer:Json_deserializers.stop_image_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_image_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_image_builder_request) =
-    let input = Json_serializers.stop_image_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.StopImageBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_image_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -3204,17 +3254,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -3232,17 +3284,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAppBlockBuilder = struct
@@ -3295,19 +3349,20 @@ module UpdateAppBlockBuilder = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_app_block_builder_request) =
-    let input = Json_serializers.update_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateAppBlockBuilder" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_app_block_builder_request) -> [])
+      ~input_serializer:(fun (request : update_app_block_builder_request) ->
+        Json_serializers.update_app_block_builder_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateAppBlockBuilder" ~service
       ~output_deserializer:Json_deserializers.update_app_block_builder_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_app_block_builder_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_app_block_builder_request) =
-    let input = Json_serializers.update_app_block_builder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateAppBlockBuilder" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_app_block_builder_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateApplication = struct
@@ -3334,19 +3389,20 @@ module UpdateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_application_request) -> [])
+      ~input_serializer:(fun (request : update_application_request) ->
+        Json_serializers.update_application_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateApplication" ~service
       ~output_deserializer:Json_deserializers.update_application_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_application_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDirectoryConfig = struct
@@ -3383,19 +3439,20 @@ module UpdateDirectoryConfig = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_directory_config_request) =
-    let input = Json_serializers.update_directory_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateDirectoryConfig" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_directory_config_request) -> [])
+      ~input_serializer:(fun (request : update_directory_config_request) ->
+        Json_serializers.update_directory_config_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateDirectoryConfig" ~service
       ~output_deserializer:Json_deserializers.update_directory_config_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_directory_config_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_directory_config_request) =
-    let input = Json_serializers.update_directory_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateDirectoryConfig" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_directory_config_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEntitlement = struct
@@ -3426,19 +3483,20 @@ module UpdateEntitlement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_entitlement_request) =
-    let input = Json_serializers.update_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateEntitlement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_entitlement_request) -> [])
+      ~input_serializer:(fun (request : update_entitlement_request) ->
+        Json_serializers.update_entitlement_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateEntitlement" ~service
       ~output_deserializer:Json_deserializers.update_entitlement_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_entitlement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_entitlement_request) =
-    let input = Json_serializers.update_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateEntitlement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_entitlement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFleet = struct
@@ -3495,17 +3553,19 @@ module UpdateFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_fleet_request) =
-    let input = Json_serializers.update_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_fleet_request) -> [])
+      ~input_serializer:(fun (request : update_fleet_request) ->
+        Json_serializers.update_fleet_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateFleet" ~service
       ~output_deserializer:Json_deserializers.update_fleet_result_of_yojson ~error_deserializer
 
+  let request context (request : update_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_fleet_request) =
-    let input = Json_serializers.update_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_fleet_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateImagePermissions = struct
@@ -3530,19 +3590,20 @@ module UpdateImagePermissions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_image_permissions_request) =
-    let input = Json_serializers.update_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateImagePermissions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_image_permissions_request) -> [])
+      ~input_serializer:(fun (request : update_image_permissions_request) ->
+        Json_serializers.update_image_permissions_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateImagePermissions" ~service
       ~output_deserializer:Json_deserializers.update_image_permissions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_image_permissions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_image_permissions_request) =
-    let input = Json_serializers.update_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateImagePermissions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_image_permissions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateStack = struct
@@ -3591,17 +3652,19 @@ module UpdateStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_stack_request) =
-    let input = Json_serializers.update_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_stack_request) -> [])
+      ~input_serializer:(fun (request : update_stack_request) ->
+        Json_serializers.update_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateStack" ~service
       ~output_deserializer:Json_deserializers.update_stack_result_of_yojson ~error_deserializer
 
+  let request context (request : update_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_stack_request) =
-    let input = Json_serializers.update_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_stack_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateThemeForStack = struct
@@ -3640,17 +3703,18 @@ module UpdateThemeForStack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_theme_for_stack_request) =
-    let input = Json_serializers.update_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateThemeForStack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_theme_for_stack_request) -> [])
+      ~input_serializer:(fun (request : update_theme_for_stack_request) ->
+        Json_serializers.update_theme_for_stack_request_to_yojson request)
+      ~shape_name:"PhotonAdminProxyService.UpdateThemeForStack" ~service
       ~output_deserializer:Json_deserializers.update_theme_for_stack_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_theme_for_stack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_theme_for_stack_request) =
-    let input = Json_serializers.update_theme_for_stack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PhotonAdminProxyService.UpdateThemeForStack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_theme_for_stack_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

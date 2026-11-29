@@ -318,6 +318,18 @@ module AddAttachmentsToSet : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( add_attachments_to_set_request,
+      add_attachments_to_set_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AttachmentLimitExceeded of attachment_limit_exceeded
+      | `AttachmentSetExpired of attachment_set_expired
+      | `AttachmentSetIdNotFound of attachment_set_id_not_found
+      | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_attachments_to_set_request ->
@@ -365,6 +377,17 @@ module AddCommunicationToCase : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( add_communication_to_case_request,
+      add_communication_to_case_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AttachmentSetExpired of attachment_set_expired
+      | `AttachmentSetIdNotFound of attachment_set_id_not_found
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_communication_to_case_request ->
@@ -410,6 +433,17 @@ module CreateCase : sig
     | `CaseCreationLimitExceeded of case_creation_limit_exceeded
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( create_case_request,
+      create_case_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AttachmentSetExpired of attachment_set_expired
+      | `AttachmentSetIdNotFound of attachment_set_id_not_found
+      | `CaseCreationLimitExceeded of case_creation_limit_exceeded
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -469,6 +503,16 @@ module DescribeAttachment : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( describe_attachment_request,
+      describe_attachment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AttachmentIdNotFound of attachment_id_not_found
+      | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_attachment_request ->
@@ -509,6 +553,15 @@ module DescribeCases : sig
     | `CaseIdNotFound of case_id_not_found
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( describe_cases_request,
+      describe_cases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -559,6 +612,15 @@ module DescribeCommunications : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( describe_communications_request,
+      describe_communications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_communications_request ->
@@ -606,6 +668,15 @@ module DescribeCreateCaseOptions : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_create_case_options_request,
+      describe_create_case_options_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_create_case_options_request ->
@@ -644,6 +715,13 @@ module DescribeServices : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
 
+  val operation :
+    ( describe_services_request,
+      describe_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
@@ -681,6 +759,13 @@ module DescribeSeverityLevels : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
 
+  val operation :
+    ( describe_severity_levels_request,
+      describe_severity_levels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_severity_levels_request ->
@@ -713,6 +798,15 @@ module DescribeSupportedLanguages : sig
     | `InternalServerError of internal_server_error
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_supported_languages_request,
+      describe_supported_languages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -752,6 +846,15 @@ module DescribeTrustedAdvisorCheckRefreshStatuses : sig
     | `InternalServerError of internal_server_error
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_trusted_advisor_check_refresh_statuses_request,
+      describe_trusted_advisor_check_refresh_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -796,6 +899,15 @@ module DescribeTrustedAdvisorCheckResult : sig
     | `InternalServerError of internal_server_error
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( describe_trusted_advisor_check_result_request,
+      describe_trusted_advisor_check_result_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -849,6 +961,15 @@ module DescribeTrustedAdvisorCheckSummaries : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_trusted_advisor_check_summaries_request,
+      describe_trusted_advisor_check_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_summaries_request ->
@@ -892,6 +1013,15 @@ module DescribeTrustedAdvisorChecks : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( describe_trusted_advisor_checks_request,
+      describe_trusted_advisor_checks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_checks_request ->
@@ -934,6 +1064,13 @@ module RefreshTrustedAdvisorCheck : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
 
+  val operation :
+    ( refresh_trusted_advisor_check_request,
+      refresh_trusted_advisor_check_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     refresh_trusted_advisor_check_request ->
@@ -974,6 +1111,15 @@ module ResolveCase : sig
     | `CaseIdNotFound of case_id_not_found
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( resolve_case_request,
+      resolve_case_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

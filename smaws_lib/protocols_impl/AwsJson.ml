@@ -138,8 +138,9 @@ let request_id_of_headers headers =
   | None -> find ~f:(String.equal "x-amz-request-id") headers
 
 (** The operation as pure data (see {!Operation}); [request_with_metadata] runs it directly. *)
-let operation ~(endpoint_params : Endpoints.params) ~(shape_name : string)
-    ~(service : Service.descriptor) ~(output_deserializer : json_type -> string list -> 'res)
+let operation ~(endpoint_params : 'input -> Endpoints.params)
+    ~(input_serializer : 'input -> json_type) ~(shape_name : string) ~(service : Service.descriptor)
+    ~(output_deserializer : json_type -> string list -> 'res)
     ~(error_deserializer : json_type -> string list -> 'error) =
   let open Json.DeserializeHelpers in
   let serialize input : Operation.unsigned_request =
@@ -156,7 +157,7 @@ let operation ~(endpoint_params : Endpoints.params) ~(shape_name : string)
       headers =
         ([ ("Content-Type", content_type); ("X-Amz-Target", shape_name) ]
         @ if service.query_compatible then [ ("x-amzn-query-mode", "true") ] else []);
-      body = `String (json_to_string input);
+      body = `String (json_to_string (input_serializer input));
     }
   in
   let parse (response : Operation.response) =
@@ -180,14 +181,16 @@ let operation ~(endpoint_params : Endpoints.params) ~(shape_name : string)
       | Ok error -> Error (error, metadata)
       | Error error -> Error (`JsonParseError error, metadata))
   in
-  Operation.{ service; endpoint_params = (fun _ -> endpoint_params); serialize; parse }
+  Operation.{ service; endpoint_params; serialize; parse }
 
 let request_with_metadata ~(endpoint_params : Endpoints.params) ~(shape_name : string)
     ~(service : Service.descriptor) ~(context : _ Context.t) ~(input : json_type)
     ~(output_deserializer : json_type -> string list -> 'res)
     ~(error_deserializer : json_type -> string list -> 'error) =
   Direct.call context
-    (operation ~endpoint_params ~shape_name ~service ~output_deserializer ~error_deserializer)
+    (operation
+       ~endpoint_params:(fun _ -> endpoint_params)
+       ~input_serializer:Fun.id ~shape_name ~service ~output_deserializer ~error_deserializer)
     input
 
 let request (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)

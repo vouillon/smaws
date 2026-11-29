@@ -32,19 +32,20 @@ module AssociateVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_volume_request) =
-    let input = Json_serializers.associate_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.AssociateVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_volume_request) -> [])
+      ~input_serializer:(fun (request : associate_volume_request) ->
+        Json_serializers.associate_volume_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.AssociateVolume" ~service
       ~output_deserializer:Json_deserializers.associate_volume_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_volume_request) =
-    let input = Json_serializers.associate_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.AssociateVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVolume = struct
@@ -79,17 +80,19 @@ module CreateVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_volume_request) =
-    let input = Json_serializers.create_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.CreateVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_volume_request) -> [])
+      ~input_serializer:(fun (request : create_volume_request) ->
+        Json_serializers.create_volume_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.CreateVolume" ~service
       ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
 
+  let request context (request : create_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_volume_request) =
-    let input = Json_serializers.create_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.CreateVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWorkspaceInstance = struct
@@ -124,19 +127,20 @@ module CreateWorkspaceInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_workspace_instance_request) =
-    let input = Json_serializers.create_workspace_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.CreateWorkspaceInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_workspace_instance_request) -> [])
+      ~input_serializer:(fun (request : create_workspace_instance_request) ->
+        Json_serializers.create_workspace_instance_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.CreateWorkspaceInstance" ~service
       ~output_deserializer:Json_deserializers.create_workspace_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_workspace_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_workspace_instance_request) =
-    let input = Json_serializers.create_workspace_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.CreateWorkspaceInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_workspace_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVolume = struct
@@ -170,17 +174,19 @@ module DeleteVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_volume_request) =
-    let input = Json_serializers.delete_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.DeleteVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_volume_request) -> [])
+      ~input_serializer:(fun (request : delete_volume_request) ->
+        Json_serializers.delete_volume_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.DeleteVolume" ~service
       ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_volume_request) =
-    let input = Json_serializers.delete_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.DeleteVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWorkspaceInstance = struct
@@ -214,19 +220,20 @@ module DeleteWorkspaceInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_workspace_instance_request) =
-    let input = Json_serializers.delete_workspace_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.DeleteWorkspaceInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_workspace_instance_request) -> [])
+      ~input_serializer:(fun (request : delete_workspace_instance_request) ->
+        Json_serializers.delete_workspace_instance_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.DeleteWorkspaceInstance" ~service
       ~output_deserializer:Json_deserializers.delete_workspace_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_workspace_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_workspace_instance_request) =
-    let input = Json_serializers.delete_workspace_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.DeleteWorkspaceInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_workspace_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateVolume = struct
@@ -260,19 +267,20 @@ module DisassociateVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_volume_request) =
-    let input = Json_serializers.disassociate_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.DisassociateVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_volume_request) -> [])
+      ~input_serializer:(fun (request : disassociate_volume_request) ->
+        Json_serializers.disassociate_volume_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.DisassociateVolume" ~service
       ~output_deserializer:Json_deserializers.disassociate_volume_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_volume_request) =
-    let input = Json_serializers.disassociate_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.DisassociateVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetWorkspaceInstance = struct
@@ -303,19 +311,20 @@ module GetWorkspaceInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_workspace_instance_request) =
-    let input = Json_serializers.get_workspace_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.GetWorkspaceInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_workspace_instance_request) -> [])
+      ~input_serializer:(fun (request : get_workspace_instance_request) ->
+        Json_serializers.get_workspace_instance_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.GetWorkspaceInstance" ~service
       ~output_deserializer:Json_deserializers.get_workspace_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_workspace_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_workspace_instance_request) =
-    let input = Json_serializers.get_workspace_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.GetWorkspaceInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_workspace_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInstanceTypes = struct
@@ -342,19 +351,20 @@ module ListInstanceTypes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_instance_types_request) =
-    let input = Json_serializers.list_instance_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListInstanceTypes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_instance_types_request) -> [])
+      ~input_serializer:(fun (request : list_instance_types_request) ->
+        Json_serializers.list_instance_types_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.ListInstanceTypes" ~service
       ~output_deserializer:Json_deserializers.list_instance_types_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_instance_types_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_instance_types_request) =
-    let input = Json_serializers.list_instance_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListInstanceTypes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_instance_types_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRegions = struct
@@ -381,17 +391,19 @@ module ListRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_regions_request) =
-    let input = Json_serializers.list_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListRegions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_regions_request) -> [])
+      ~input_serializer:(fun (request : list_regions_request) ->
+        Json_serializers.list_regions_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.ListRegions" ~service
       ~output_deserializer:Json_deserializers.list_regions_response_of_yojson ~error_deserializer
 
+  let request context (request : list_regions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_regions_request) =
-    let input = Json_serializers.list_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListRegions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_regions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -422,19 +434,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkspaceInstances = struct
@@ -461,19 +474,20 @@ module ListWorkspaceInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_workspace_instances_request) =
-    let input = Json_serializers.list_workspace_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListWorkspaceInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workspace_instances_request) -> [])
+      ~input_serializer:(fun (request : list_workspace_instances_request) ->
+        Json_serializers.list_workspace_instances_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.ListWorkspaceInstances" ~service
       ~output_deserializer:Json_deserializers.list_workspace_instances_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_workspace_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_workspace_instances_request) =
-    let input = Json_serializers.list_workspace_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.ListWorkspaceInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_workspace_instances_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -504,17 +518,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -545,15 +561,17 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"EUCMIFrontendAPIService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"EUCMIFrontendAPIService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

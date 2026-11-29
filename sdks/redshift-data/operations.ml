@@ -38,19 +38,20 @@ module BatchExecuteStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_execute_statement_input) =
-    let input = Json_serializers.batch_execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.BatchExecuteStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_execute_statement_input) -> [])
+      ~input_serializer:(fun (request : batch_execute_statement_input) ->
+        Json_serializers.batch_execute_statement_input_to_yojson request)
+      ~shape_name:"RedshiftData.BatchExecuteStatement" ~service
       ~output_deserializer:Json_deserializers.batch_execute_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_execute_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_execute_statement_input) =
-    let input = Json_serializers.batch_execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.BatchExecuteStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_execute_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelStatement = struct
@@ -82,19 +83,20 @@ module CancelStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_statement_request) =
-    let input = Json_serializers.cancel_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.CancelStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_statement_request) -> [])
+      ~input_serializer:(fun (request : cancel_statement_request) ->
+        Json_serializers.cancel_statement_request_to_yojson request)
+      ~shape_name:"RedshiftData.CancelStatement" ~service
       ~output_deserializer:Json_deserializers.cancel_statement_response_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_statement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_statement_request) =
-    let input = Json_serializers.cancel_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.CancelStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_statement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStatement = struct
@@ -119,19 +121,20 @@ module DescribeStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_statement_request) =
-    let input = Json_serializers.describe_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.DescribeStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_statement_request) -> [])
+      ~input_serializer:(fun (request : describe_statement_request) ->
+        Json_serializers.describe_statement_request_to_yojson request)
+      ~shape_name:"RedshiftData.DescribeStatement" ~service
       ~output_deserializer:Json_deserializers.describe_statement_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_statement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_statement_request) =
-    let input = Json_serializers.describe_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.DescribeStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_statement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTable = struct
@@ -163,17 +166,19 @@ module DescribeTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_table_request) =
-    let input = Json_serializers.describe_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"RedshiftData.DescribeTable"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_table_request) -> [])
+      ~input_serializer:(fun (request : describe_table_request) ->
+        Json_serializers.describe_table_request_to_yojson request)
+      ~shape_name:"RedshiftData.DescribeTable" ~service
       ~output_deserializer:Json_deserializers.describe_table_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_table_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_table_request) =
-    let input = Json_serializers.describe_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.DescribeTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExecuteStatement = struct
@@ -212,17 +217,19 @@ module ExecuteStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : execute_statement_input) =
-    let input = Json_serializers.execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ExecuteStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : execute_statement_input) -> [])
+      ~input_serializer:(fun (request : execute_statement_input) ->
+        Json_serializers.execute_statement_input_to_yojson request)
+      ~shape_name:"RedshiftData.ExecuteStatement" ~service
       ~output_deserializer:Json_deserializers.execute_statement_output_of_yojson ~error_deserializer
 
+  let request context (request : execute_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : execute_statement_input) =
-    let input = Json_serializers.execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ExecuteStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.execute_statement_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetStatementResult = struct
@@ -247,19 +254,20 @@ module GetStatementResult = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_statement_result_request) =
-    let input = Json_serializers.get_statement_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.GetStatementResult" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_statement_result_request) -> [])
+      ~input_serializer:(fun (request : get_statement_result_request) ->
+        Json_serializers.get_statement_result_request_to_yojson request)
+      ~shape_name:"RedshiftData.GetStatementResult" ~service
       ~output_deserializer:Json_deserializers.get_statement_result_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_statement_result_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_statement_result_request) =
-    let input = Json_serializers.get_statement_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.GetStatementResult" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_statement_result_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetStatementResultV2 = struct
@@ -284,19 +292,20 @@ module GetStatementResultV2 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_statement_result_v2_request) =
-    let input = Json_serializers.get_statement_result_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.GetStatementResultV2" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_statement_result_v2_request) -> [])
+      ~input_serializer:(fun (request : get_statement_result_v2_request) ->
+        Json_serializers.get_statement_result_v2_request_to_yojson request)
+      ~shape_name:"RedshiftData.GetStatementResultV2" ~service
       ~output_deserializer:Json_deserializers.get_statement_result_v2_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_statement_result_v2_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_statement_result_v2_request) =
-    let input = Json_serializers.get_statement_result_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.GetStatementResultV2" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_statement_result_v2_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDatabases = struct
@@ -328,17 +337,19 @@ module ListDatabases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_databases_request) =
-    let input = Json_serializers.list_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"RedshiftData.ListDatabases"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_databases_request) -> [])
+      ~input_serializer:(fun (request : list_databases_request) ->
+        Json_serializers.list_databases_request_to_yojson request)
+      ~shape_name:"RedshiftData.ListDatabases" ~service
       ~output_deserializer:Json_deserializers.list_databases_response_of_yojson ~error_deserializer
 
+  let request context (request : list_databases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_databases_request) =
-    let input = Json_serializers.list_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ListDatabases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_databases_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSchemas = struct
@@ -370,17 +381,19 @@ module ListSchemas = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_schemas_request) =
-    let input = Json_serializers.list_schemas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"RedshiftData.ListSchemas"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_schemas_request) -> [])
+      ~input_serializer:(fun (request : list_schemas_request) ->
+        Json_serializers.list_schemas_request_to_yojson request)
+      ~shape_name:"RedshiftData.ListSchemas" ~service
       ~output_deserializer:Json_deserializers.list_schemas_response_of_yojson ~error_deserializer
 
+  let request context (request : list_schemas_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_schemas_request) =
-    let input = Json_serializers.list_schemas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ListSchemas" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_schemas_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListStatements = struct
@@ -405,17 +418,19 @@ module ListStatements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_statements_request) =
-    let input = Json_serializers.list_statements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ListStatements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_statements_request) -> [])
+      ~input_serializer:(fun (request : list_statements_request) ->
+        Json_serializers.list_statements_request_to_yojson request)
+      ~shape_name:"RedshiftData.ListStatements" ~service
       ~output_deserializer:Json_deserializers.list_statements_response_of_yojson ~error_deserializer
 
+  let request context (request : list_statements_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_statements_request) =
-    let input = Json_serializers.list_statements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ListStatements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_statements_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTables = struct
@@ -447,15 +462,17 @@ module ListTables = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tables_request) =
-    let input = Json_serializers.list_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"RedshiftData.ListTables"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tables_request) -> [])
+      ~input_serializer:(fun (request : list_tables_request) ->
+        Json_serializers.list_tables_request_to_yojson request)
+      ~shape_name:"RedshiftData.ListTables" ~service
       ~output_deserializer:Json_deserializers.list_tables_response_of_yojson ~error_deserializer
 
+  let request context (request : list_tables_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tables_request) =
-    let input = Json_serializers.list_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"RedshiftData.ListTables" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tables_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

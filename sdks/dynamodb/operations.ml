@@ -21,19 +21,20 @@ module BatchExecuteStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_execute_statement_input) =
-    let input = Json_serializers.batch_execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.BatchExecuteStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_execute_statement_input) -> [])
+      ~input_serializer:(fun (request : batch_execute_statement_input) ->
+        Json_serializers.batch_execute_statement_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.BatchExecuteStatement" ~service
       ~output_deserializer:Json_deserializers.batch_execute_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_execute_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_execute_statement_input) =
-    let input = Json_serializers.batch_execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.BatchExecuteStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_execute_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetItem = struct
@@ -69,25 +70,22 @@ module BatchGetItem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_item_input) =
-    let input = Json_serializers.batch_get_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : batch_get_item_input) ->
         [
           ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
-        ]
-      ~shape_name:"DynamoDB_20120810.BatchGetItem" ~service ~context ~input
+        ])
+      ~input_serializer:(fun (request : batch_get_item_input) ->
+        Json_serializers.batch_get_item_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.BatchGetItem" ~service
       ~output_deserializer:Json_deserializers.batch_get_item_output_of_yojson ~error_deserializer
 
+  let request context (request : batch_get_item_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_item_input) =
-    let input = Json_serializers.batch_get_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        [
-          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
-        ]
-      ~shape_name:"DynamoDB_20120810.BatchGetItem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchWriteItem = struct
@@ -133,25 +131,22 @@ module BatchWriteItem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_write_item_input) =
-    let input = Json_serializers.batch_write_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : batch_write_item_input) ->
         [
           ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
-        ]
-      ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service ~context ~input
+        ])
+      ~input_serializer:(fun (request : batch_write_item_input) ->
+        Json_serializers.batch_write_item_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service
       ~output_deserializer:Json_deserializers.batch_write_item_output_of_yojson ~error_deserializer
 
+  let request context (request : batch_write_item_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_write_item_input) =
-    let input = Json_serializers.batch_write_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        [
-          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
-        ]
-      ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_write_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateBackup = struct
@@ -189,19 +184,20 @@ module CreateBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_backup_input) =
-    let input = Json_serializers.create_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.CreateBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_backup_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : create_backup_input) ->
+        Json_serializers.create_backup_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.CreateBackup" ~service
       ~output_deserializer:Json_deserializers.create_backup_output_of_yojson ~error_deserializer
 
+  let request context (request : create_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_backup_input) =
-    let input = Json_serializers.create_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.CreateBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_backup_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGlobalTable = struct
@@ -233,21 +229,21 @@ module CreateGlobalTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_global_table_input) =
-    let input = Json_serializers.create_global_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.CreateGlobalTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_global_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ])
+      ~input_serializer:(fun (request : create_global_table_input) ->
+        Json_serializers.create_global_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.CreateGlobalTable" ~service
       ~output_deserializer:Json_deserializers.create_global_table_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_global_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_global_table_input) =
-    let input = Json_serializers.create_global_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.CreateGlobalTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_global_table_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTable = struct
@@ -274,19 +270,20 @@ module CreateTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_table_input) =
-    let input = Json_serializers.create_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.CreateTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : create_table_input) ->
+        Json_serializers.create_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.CreateTable" ~service
       ~output_deserializer:Json_deserializers.create_table_output_of_yojson ~error_deserializer
 
+  let request context (request : create_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_table_input) =
-    let input = Json_serializers.create_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.CreateTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_table_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteBackup = struct
@@ -317,19 +314,20 @@ module DeleteBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_backup_input) =
-    let input = Json_serializers.delete_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.backup_arn) ]
-      ~shape_name:"DynamoDB_20120810.DeleteBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_backup_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.backup_arn) ])
+      ~input_serializer:(fun (request : delete_backup_input) ->
+        Json_serializers.delete_backup_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DeleteBackup" ~service
       ~output_deserializer:Json_deserializers.delete_backup_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_backup_input) =
-    let input = Json_serializers.delete_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.backup_arn) ]
-      ~shape_name:"DynamoDB_20120810.DeleteBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_backup_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteItem = struct
@@ -383,19 +381,20 @@ module DeleteItem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_item_input) =
-    let input = Json_serializers.delete_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DeleteItem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_item_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : delete_item_input) ->
+        Json_serializers.delete_item_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DeleteItem" ~service
       ~output_deserializer:Json_deserializers.delete_item_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_item_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_item_input) =
-    let input = Json_serializers.delete_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DeleteItem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourcePolicy = struct
@@ -430,21 +429,21 @@ module DeleteResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.DeleteResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_resource_policy_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ])
+      ~input_serializer:(fun (request : delete_resource_policy_input) ->
+        Json_serializers.delete_resource_policy_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DeleteResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.delete_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.DeleteResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTable = struct
@@ -475,19 +474,20 @@ module DeleteTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_table_input) =
-    let input = Json_serializers.delete_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DeleteTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : delete_table_input) ->
+        Json_serializers.delete_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DeleteTable" ~service
       ~output_deserializer:Json_deserializers.delete_table_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_table_input) =
-    let input = Json_serializers.delete_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DeleteTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_table_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeBackup = struct
@@ -512,19 +512,20 @@ module DescribeBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_backup_input) =
-    let input = Json_serializers.describe_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.backup_arn) ]
-      ~shape_name:"DynamoDB_20120810.DescribeBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_backup_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.backup_arn) ])
+      ~input_serializer:(fun (request : describe_backup_input) ->
+        Json_serializers.describe_backup_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeBackup" ~service
       ~output_deserializer:Json_deserializers.describe_backup_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_backup_input) =
-    let input = Json_serializers.describe_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.backup_arn) ]
-      ~shape_name:"DynamoDB_20120810.DescribeBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_backup_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeContinuousBackups = struct
@@ -548,21 +549,21 @@ module DescribeContinuousBackups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_continuous_backups_input) =
-    let input = Json_serializers.describe_continuous_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeContinuousBackups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_continuous_backups_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : describe_continuous_backups_input) ->
+        Json_serializers.describe_continuous_backups_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeContinuousBackups" ~service
       ~output_deserializer:Json_deserializers.describe_continuous_backups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_continuous_backups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_continuous_backups_input) =
-    let input = Json_serializers.describe_continuous_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeContinuousBackups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_continuous_backups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeContributorInsights = struct
@@ -583,21 +584,21 @@ module DescribeContributorInsights = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_contributor_insights_input) =
-    let input = Json_serializers.describe_contributor_insights_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeContributorInsights" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_contributor_insights_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : describe_contributor_insights_input) ->
+        Json_serializers.describe_contributor_insights_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeContributorInsights" ~service
       ~output_deserializer:Json_deserializers.describe_contributor_insights_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_contributor_insights_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_contributor_insights_input) =
-    let input = Json_serializers.describe_contributor_insights_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeContributorInsights" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_contributor_insights_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEndpoints = struct
@@ -608,19 +609,20 @@ module DescribeEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_endpoints_request) =
-    let input = Json_serializers.describe_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.DescribeEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_endpoints_request) -> [])
+      ~input_serializer:(fun (request : describe_endpoints_request) ->
+        Json_serializers.describe_endpoints_request_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeEndpoints" ~service
       ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_endpoints_request) =
-    let input = Json_serializers.describe_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.DescribeEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeExport = struct
@@ -644,19 +646,20 @@ module DescribeExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_export_input) =
-    let input = Json_serializers.describe_export_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.export_arn) ]
-      ~shape_name:"DynamoDB_20120810.DescribeExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_export_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.export_arn) ])
+      ~input_serializer:(fun (request : describe_export_input) ->
+        Json_serializers.describe_export_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeExport" ~service
       ~output_deserializer:Json_deserializers.describe_export_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_export_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_export_input) =
-    let input = Json_serializers.describe_export_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.export_arn) ]
-      ~shape_name:"DynamoDB_20120810.DescribeExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_export_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeGlobalTable = struct
@@ -681,21 +684,21 @@ module DescribeGlobalTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_global_table_input) =
-    let input = Json_serializers.describe_global_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeGlobalTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_global_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ])
+      ~input_serializer:(fun (request : describe_global_table_input) ->
+        Json_serializers.describe_global_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeGlobalTable" ~service
       ~output_deserializer:Json_deserializers.describe_global_table_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_global_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_global_table_input) =
-    let input = Json_serializers.describe_global_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeGlobalTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_global_table_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeGlobalTableSettings = struct
@@ -720,21 +723,21 @@ module DescribeGlobalTableSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_global_table_settings_input) =
-    let input = Json_serializers.describe_global_table_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeGlobalTableSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_global_table_settings_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ])
+      ~input_serializer:(fun (request : describe_global_table_settings_input) ->
+        Json_serializers.describe_global_table_settings_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeGlobalTableSettings" ~service
       ~output_deserializer:Json_deserializers.describe_global_table_settings_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_global_table_settings_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_global_table_settings_input) =
-    let input = Json_serializers.describe_global_table_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeGlobalTableSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_global_table_settings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeImport = struct
@@ -752,19 +755,20 @@ module DescribeImport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_import_input) =
-    let input = Json_serializers.describe_import_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.import_arn) ]
-      ~shape_name:"DynamoDB_20120810.DescribeImport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_import_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.import_arn) ])
+      ~input_serializer:(fun (request : describe_import_input) ->
+        Json_serializers.describe_import_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeImport" ~service
       ~output_deserializer:Json_deserializers.describe_import_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_import_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_import_input) =
-    let input = Json_serializers.describe_import_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.import_arn) ]
-      ~shape_name:"DynamoDB_20120810.DescribeImport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_import_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeKinesisStreamingDestination = struct
@@ -789,23 +793,22 @@ module DescribeKinesisStreamingDestination = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_kinesis_streaming_destination_input) =
-    let input = Json_serializers.describe_kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeKinesisStreamingDestination" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_kinesis_streaming_destination_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : describe_kinesis_streaming_destination_input) ->
+        Json_serializers.describe_kinesis_streaming_destination_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeKinesisStreamingDestination" ~service
       ~output_deserializer:
         Json_deserializers.describe_kinesis_streaming_destination_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_kinesis_streaming_destination_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_kinesis_streaming_destination_input) =
-    let input = Json_serializers.describe_kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeKinesisStreamingDestination" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_kinesis_streaming_destination_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLimits = struct
@@ -826,17 +829,19 @@ module DescribeLimits = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_limits_input) =
-    let input = Json_serializers.describe_limits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.DescribeLimits" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_limits_input) -> [])
+      ~input_serializer:(fun (request : describe_limits_input) ->
+        Json_serializers.describe_limits_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeLimits" ~service
       ~output_deserializer:Json_deserializers.describe_limits_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_limits_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_limits_input) =
-    let input = Json_serializers.describe_limits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.DescribeLimits" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_limits_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTable = struct
@@ -861,19 +866,20 @@ module DescribeTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_table_input) =
-    let input = Json_serializers.describe_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : describe_table_input) ->
+        Json_serializers.describe_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeTable" ~service
       ~output_deserializer:Json_deserializers.describe_table_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_table_input) =
-    let input = Json_serializers.describe_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_table_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTableReplicaAutoScaling = struct
@@ -894,21 +900,21 @@ module DescribeTableReplicaAutoScaling = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_table_replica_auto_scaling_input) =
-    let input = Json_serializers.describe_table_replica_auto_scaling_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeTableReplicaAutoScaling" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_table_replica_auto_scaling_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : describe_table_replica_auto_scaling_input) ->
+        Json_serializers.describe_table_replica_auto_scaling_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeTableReplicaAutoScaling" ~service
       ~output_deserializer:Json_deserializers.describe_table_replica_auto_scaling_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_table_replica_auto_scaling_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_table_replica_auto_scaling_input) =
-    let input = Json_serializers.describe_table_replica_auto_scaling_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeTableReplicaAutoScaling" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_table_replica_auto_scaling_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTimeToLive = struct
@@ -933,21 +939,21 @@ module DescribeTimeToLive = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_time_to_live_input) =
-    let input = Json_serializers.describe_time_to_live_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeTimeToLive" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_time_to_live_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : describe_time_to_live_input) ->
+        Json_serializers.describe_time_to_live_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DescribeTimeToLive" ~service
       ~output_deserializer:Json_deserializers.describe_time_to_live_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_time_to_live_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_time_to_live_input) =
-    let input = Json_serializers.describe_time_to_live_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DescribeTimeToLive" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_time_to_live_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableKinesisStreamingDestination = struct
@@ -978,21 +984,21 @@ module DisableKinesisStreamingDestination = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : kinesis_streaming_destination_input) =
-    let input = Json_serializers.kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DisableKinesisStreamingDestination" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : kinesis_streaming_destination_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : kinesis_streaming_destination_input) ->
+        Json_serializers.kinesis_streaming_destination_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.DisableKinesisStreamingDestination" ~service
       ~output_deserializer:Json_deserializers.kinesis_streaming_destination_output_of_yojson
       ~error_deserializer
 
+  let request context (request : kinesis_streaming_destination_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : kinesis_streaming_destination_input) =
-    let input = Json_serializers.kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.DisableKinesisStreamingDestination" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.kinesis_streaming_destination_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableKinesisStreamingDestination = struct
@@ -1023,21 +1029,21 @@ module EnableKinesisStreamingDestination = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : kinesis_streaming_destination_input) =
-    let input = Json_serializers.kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.EnableKinesisStreamingDestination" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : kinesis_streaming_destination_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : kinesis_streaming_destination_input) ->
+        Json_serializers.kinesis_streaming_destination_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.EnableKinesisStreamingDestination" ~service
       ~output_deserializer:Json_deserializers.kinesis_streaming_destination_output_of_yojson
       ~error_deserializer
 
+  let request context (request : kinesis_streaming_destination_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : kinesis_streaming_destination_input) =
-    let input = Json_serializers.kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.EnableKinesisStreamingDestination" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.kinesis_streaming_destination_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExecuteStatement = struct
@@ -1085,17 +1091,19 @@ module ExecuteStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : execute_statement_input) =
-    let input = Json_serializers.execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ExecuteStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : execute_statement_input) -> [])
+      ~input_serializer:(fun (request : execute_statement_input) ->
+        Json_serializers.execute_statement_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ExecuteStatement" ~service
       ~output_deserializer:Json_deserializers.execute_statement_output_of_yojson ~error_deserializer
 
+  let request context (request : execute_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : execute_statement_input) =
-    let input = Json_serializers.execute_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ExecuteStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.execute_statement_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExecuteTransaction = struct
@@ -1140,19 +1148,20 @@ module ExecuteTransaction = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : execute_transaction_input) =
-    let input = Json_serializers.execute_transaction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ExecuteTransaction" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : execute_transaction_input) -> [])
+      ~input_serializer:(fun (request : execute_transaction_input) ->
+        Json_serializers.execute_transaction_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ExecuteTransaction" ~service
       ~output_deserializer:Json_deserializers.execute_transaction_output_of_yojson
       ~error_deserializer
 
+  let request context (request : execute_transaction_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : execute_transaction_input) =
-    let input = Json_serializers.execute_transaction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ExecuteTransaction" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.execute_transaction_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExportTableToPointInTime = struct
@@ -1188,21 +1197,21 @@ module ExportTableToPointInTime = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : export_table_to_point_in_time_input) =
-    let input = Json_serializers.export_table_to_point_in_time_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_arn) ]
-      ~shape_name:"DynamoDB_20120810.ExportTableToPointInTime" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : export_table_to_point_in_time_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_arn) ])
+      ~input_serializer:(fun (request : export_table_to_point_in_time_input) ->
+        Json_serializers.export_table_to_point_in_time_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ExportTableToPointInTime" ~service
       ~output_deserializer:Json_deserializers.export_table_to_point_in_time_output_of_yojson
       ~error_deserializer
 
+  let request context (request : export_table_to_point_in_time_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : export_table_to_point_in_time_input) =
-    let input = Json_serializers.export_table_to_point_in_time_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_arn) ]
-      ~shape_name:"DynamoDB_20120810.ExportTableToPointInTime" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.export_table_to_point_in_time_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetItem = struct
@@ -1238,19 +1247,20 @@ module GetItem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_item_input) =
-    let input = Json_serializers.get_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.GetItem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_item_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : get_item_input) ->
+        Json_serializers.get_item_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.GetItem" ~service
       ~output_deserializer:Json_deserializers.get_item_output_of_yojson ~error_deserializer
 
+  let request context (request : get_item_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_item_input) =
-    let input = Json_serializers.get_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.GetItem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourcePolicy = struct
@@ -1279,21 +1289,21 @@ module GetResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.GetResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_resource_policy_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ])
+      ~input_serializer:(fun (request : get_resource_policy_input) ->
+        Json_serializers.get_resource_policy_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.GetResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.GetResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportTable = struct
@@ -1317,21 +1327,20 @@ module ImportTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_table_input) =
-    let input = Json_serializers.import_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_creation_parameters.table_name) ]
-      ~shape_name:"DynamoDB_20120810.ImportTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : import_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_creation_parameters.table_name) ])
+      ~input_serializer:(fun (request : import_table_input) ->
+        Json_serializers.import_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ImportTable" ~service
       ~output_deserializer:Json_deserializers.import_table_output_of_yojson ~error_deserializer
 
+  let request context (request : import_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_table_input) =
-    let input = Json_serializers.import_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_creation_parameters.table_name) ]
-      ~shape_name:"DynamoDB_20120810.ImportTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_table_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBackups = struct
@@ -1352,27 +1361,21 @@ module ListBackups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_backups_input) =
-    let input = Json_serializers.list_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_name;
-           ])
-      ~shape_name:"DynamoDB_20120810.ListBackups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_backups_input) ->
+        List.filter_map Fun.id
+          [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_name ])
+      ~input_serializer:(fun (request : list_backups_input) ->
+        Json_serializers.list_backups_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListBackups" ~service
       ~output_deserializer:Json_deserializers.list_backups_output_of_yojson ~error_deserializer
 
+  let request context (request : list_backups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_backups_input) =
-    let input = Json_serializers.list_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_name;
-           ])
-      ~shape_name:"DynamoDB_20120810.ListBackups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_backups_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListContributorInsights = struct
@@ -1393,29 +1396,22 @@ module ListContributorInsights = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_contributor_insights_input) =
-    let input = Json_serializers.list_contributor_insights_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_name;
-           ])
-      ~shape_name:"DynamoDB_20120810.ListContributorInsights" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_contributor_insights_input) ->
+        List.filter_map Fun.id
+          [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_name ])
+      ~input_serializer:(fun (request : list_contributor_insights_input) ->
+        Json_serializers.list_contributor_insights_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListContributorInsights" ~service
       ~output_deserializer:Json_deserializers.list_contributor_insights_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_contributor_insights_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_contributor_insights_input) =
-    let input = Json_serializers.list_contributor_insights_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_name;
-           ])
-      ~shape_name:"DynamoDB_20120810.ListContributorInsights" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_contributor_insights_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListExports = struct
@@ -1435,23 +1431,21 @@ module ListExports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_exports_input) =
-    let input = Json_serializers.list_exports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_arn ])
-      ~shape_name:"DynamoDB_20120810.ListExports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_exports_input) ->
+        List.filter_map Fun.id
+          [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_arn ])
+      ~input_serializer:(fun (request : list_exports_input) ->
+        Json_serializers.list_exports_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListExports" ~service
       ~output_deserializer:Json_deserializers.list_exports_output_of_yojson ~error_deserializer
 
+  let request context (request : list_exports_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_exports_input) =
-    let input = Json_serializers.list_exports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_arn ])
-      ~shape_name:"DynamoDB_20120810.ListExports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_exports_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListGlobalTables = struct
@@ -1472,19 +1466,20 @@ module ListGlobalTables = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_global_tables_input) =
-    let input = Json_serializers.list_global_tables_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ListGlobalTables" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_global_tables_input) -> [])
+      ~input_serializer:(fun (request : list_global_tables_input) ->
+        Json_serializers.list_global_tables_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListGlobalTables" ~service
       ~output_deserializer:Json_deserializers.list_global_tables_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_global_tables_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_global_tables_input) =
-    let input = Json_serializers.list_global_tables_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ListGlobalTables" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_global_tables_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListImports = struct
@@ -1501,23 +1496,21 @@ module ListImports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_imports_input) =
-    let input = Json_serializers.list_imports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_arn ])
-      ~shape_name:"DynamoDB_20120810.ListImports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_imports_input) ->
+        List.filter_map Fun.id
+          [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_arn ])
+      ~input_serializer:(fun (request : list_imports_input) ->
+        Json_serializers.list_imports_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListImports" ~service
       ~output_deserializer:Json_deserializers.list_imports_output_of_yojson ~error_deserializer
 
+  let request context (request : list_imports_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_imports_input) =
-    let input = Json_serializers.list_imports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [ Option.map (fun v -> ("ResourceArn", Smaws_Lib.Endpoints.String v)) request.table_arn ])
-      ~shape_name:"DynamoDB_20120810.ListImports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_imports_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTables = struct
@@ -1538,17 +1531,19 @@ module ListTables = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tables_input) =
-    let input = Json_serializers.list_tables_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ListTables" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tables_input) -> [])
+      ~input_serializer:(fun (request : list_tables_input) ->
+        Json_serializers.list_tables_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListTables" ~service
       ~output_deserializer:Json_deserializers.list_tables_output_of_yojson ~error_deserializer
 
+  let request context (request : list_tables_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tables_input) =
-    let input = Json_serializers.list_tables_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DynamoDB_20120810.ListTables" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tables_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsOfResource = struct
@@ -1573,21 +1568,21 @@ module ListTagsOfResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_of_resource_input) =
-    let input = Json_serializers.list_tags_of_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.ListTagsOfResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_tags_of_resource_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ])
+      ~input_serializer:(fun (request : list_tags_of_resource_input) ->
+        Json_serializers.list_tags_of_resource_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.ListTagsOfResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_of_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_of_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_of_resource_input) =
-    let input = Json_serializers.list_tags_of_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.ListTagsOfResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_of_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutItem = struct
@@ -1641,19 +1636,20 @@ module PutItem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_item_input) =
-    let input = Json_serializers.put_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.PutItem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : put_item_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : put_item_input) ->
+        Json_serializers.put_item_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.PutItem" ~service
       ~output_deserializer:Json_deserializers.put_item_output_of_yojson ~error_deserializer
 
+  let request context (request : put_item_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_item_input) =
-    let input = Json_serializers.put_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.PutItem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutResourcePolicy = struct
@@ -1688,21 +1684,21 @@ module PutResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.PutResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : put_resource_policy_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ])
+      ~input_serializer:(fun (request : put_resource_policy_input) ->
+        Json_serializers.put_resource_policy_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.PutResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.put_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.PutResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Query = struct
@@ -1738,19 +1734,19 @@ module Query = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : query_input) =
-    let input = Json_serializers.query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.Query" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : query_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : query_input) ->
+        Json_serializers.query_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.Query" ~service
       ~output_deserializer:Json_deserializers.query_output_of_yojson ~error_deserializer
 
+  let request context (request : query_input) = Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : query_input) =
-    let input = Json_serializers.query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.Query" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.query_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreTableFromBackup = struct
@@ -1788,21 +1784,21 @@ module RestoreTableFromBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_table_from_backup_input) =
-    let input = Json_serializers.restore_table_from_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.target_table_name) ]
-      ~shape_name:"DynamoDB_20120810.RestoreTableFromBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : restore_table_from_backup_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.target_table_name) ])
+      ~input_serializer:(fun (request : restore_table_from_backup_input) ->
+        Json_serializers.restore_table_from_backup_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.RestoreTableFromBackup" ~service
       ~output_deserializer:Json_deserializers.restore_table_from_backup_output_of_yojson
       ~error_deserializer
 
+  let request context (request : restore_table_from_backup_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_table_from_backup_input) =
-    let input = Json_serializers.restore_table_from_backup_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.target_table_name) ]
-      ~shape_name:"DynamoDB_20120810.RestoreTableFromBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_table_from_backup_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreTableToPointInTime = struct
@@ -1845,21 +1841,21 @@ module RestoreTableToPointInTime = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_table_to_point_in_time_input) =
-    let input = Json_serializers.restore_table_to_point_in_time_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.target_table_name) ]
-      ~shape_name:"DynamoDB_20120810.RestoreTableToPointInTime" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : restore_table_to_point_in_time_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.target_table_name) ])
+      ~input_serializer:(fun (request : restore_table_to_point_in_time_input) ->
+        Json_serializers.restore_table_to_point_in_time_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.RestoreTableToPointInTime" ~service
       ~output_deserializer:Json_deserializers.restore_table_to_point_in_time_output_of_yojson
       ~error_deserializer
 
+  let request context (request : restore_table_to_point_in_time_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_table_to_point_in_time_input) =
-    let input = Json_serializers.restore_table_to_point_in_time_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.target_table_name) ]
-      ~shape_name:"DynamoDB_20120810.RestoreTableToPointInTime" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_table_to_point_in_time_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Scan = struct
@@ -1895,19 +1891,19 @@ module Scan = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : scan_input) =
-    let input = Json_serializers.scan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.Scan" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : scan_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : scan_input) ->
+        Json_serializers.scan_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.Scan" ~service
       ~output_deserializer:Json_deserializers.scan_output_of_yojson ~error_deserializer
 
+  let request context (request : scan_input) = Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : scan_input) =
-    let input = Json_serializers.scan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.Scan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.scan_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1938,21 +1934,21 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : tag_resource_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ])
+      ~input_serializer:(fun (request : tag_resource_input) ->
+        Json_serializers.tag_resource_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.TagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TransactGetItems = struct
@@ -1992,35 +1988,27 @@ module TransactGetItems = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : transact_get_items_input) =
-    let input = Json_serializers.transact_get_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : transact_get_items_input) ->
         [
           ( "ResourceArnList",
             Smaws_Lib.Endpoints.String_array
               (List.map
                  (fun (p__1 : transact_get_item) -> p__1.get.table_name)
                  request.transact_items) );
-        ]
-      ~shape_name:"DynamoDB_20120810.TransactGetItems" ~service ~context ~input
+        ])
+      ~input_serializer:(fun (request : transact_get_items_input) ->
+        Json_serializers.transact_get_items_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.TransactGetItems" ~service
       ~output_deserializer:Json_deserializers.transact_get_items_output_of_yojson
       ~error_deserializer
 
+  let request context (request : transact_get_items_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : transact_get_items_input) =
-    let input = Json_serializers.transact_get_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        [
-          ( "ResourceArnList",
-            Smaws_Lib.Endpoints.String_array
-              (List.map
-                 (fun (p__1 : transact_get_item) -> p__1.get.table_name)
-                 request.transact_items) );
-        ]
-      ~shape_name:"DynamoDB_20120810.TransactGetItems" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.transact_get_items_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TransactWriteItems = struct
@@ -2069,10 +2057,9 @@ module TransactWriteItems = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : transact_write_items_input) =
-    let input = Json_serializers.transact_write_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : transact_write_items_input) ->
         [
           ( "ResourceArnList",
             Smaws_Lib.Endpoints.String_array
@@ -2088,34 +2075,18 @@ module TransactWriteItems = struct
                         Option.map (fun (p__6 : update) -> p__6.table_name) p__2.update;
                       ])
                     request.transact_items)) );
-        ]
-      ~shape_name:"DynamoDB_20120810.TransactWriteItems" ~service ~context ~input
+        ])
+      ~input_serializer:(fun (request : transact_write_items_input) ->
+        Json_serializers.transact_write_items_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.TransactWriteItems" ~service
       ~output_deserializer:Json_deserializers.transact_write_items_output_of_yojson
       ~error_deserializer
 
+  let request context (request : transact_write_items_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : transact_write_items_input) =
-    let input = Json_serializers.transact_write_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        [
-          ( "ResourceArnList",
-            Smaws_Lib.Endpoints.String_array
-              (List.concat_map (List.filter_map Fun.id)
-                 (List.map
-                    (fun (p__2 : transact_write_item) ->
-                      [
-                        Option.map
-                          (fun (p__3 : condition_check) -> p__3.table_name)
-                          p__2.condition_check;
-                        Option.map (fun (p__4 : put) -> p__4.table_name) p__2.put;
-                        Option.map (fun (p__5 : delete) -> p__5.table_name) p__2.delete;
-                        Option.map (fun (p__6 : update) -> p__6.table_name) p__2.update;
-                      ])
-                    request.transact_items)) );
-        ]
-      ~shape_name:"DynamoDB_20120810.TransactWriteItems" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.transact_write_items_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2146,21 +2117,21 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : untag_resource_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ])
+      ~input_serializer:(fun (request : untag_resource_input) ->
+        Json_serializers.untag_resource_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.resource_arn) ]
-      ~shape_name:"DynamoDB_20120810.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateContinuousBackups = struct
@@ -2189,21 +2160,21 @@ module UpdateContinuousBackups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_continuous_backups_input) =
-    let input = Json_serializers.update_continuous_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateContinuousBackups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_continuous_backups_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_continuous_backups_input) ->
+        Json_serializers.update_continuous_backups_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateContinuousBackups" ~service
       ~output_deserializer:Json_deserializers.update_continuous_backups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_continuous_backups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_continuous_backups_input) =
-    let input = Json_serializers.update_continuous_backups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateContinuousBackups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_continuous_backups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateContributorInsights = struct
@@ -2224,21 +2195,21 @@ module UpdateContributorInsights = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_contributor_insights_input) =
-    let input = Json_serializers.update_contributor_insights_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateContributorInsights" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_contributor_insights_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_contributor_insights_input) ->
+        Json_serializers.update_contributor_insights_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateContributorInsights" ~service
       ~output_deserializer:Json_deserializers.update_contributor_insights_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_contributor_insights_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_contributor_insights_input) =
-    let input = Json_serializers.update_contributor_insights_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateContributorInsights" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_contributor_insights_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateGlobalTable = struct
@@ -2274,21 +2245,21 @@ module UpdateGlobalTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_global_table_input) =
-    let input = Json_serializers.update_global_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateGlobalTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_global_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ])
+      ~input_serializer:(fun (request : update_global_table_input) ->
+        Json_serializers.update_global_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateGlobalTable" ~service
       ~output_deserializer:Json_deserializers.update_global_table_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_global_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_global_table_input) =
-    let input = Json_serializers.update_global_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateGlobalTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_global_table_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateGlobalTableSettings = struct
@@ -2326,21 +2297,21 @@ module UpdateGlobalTableSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_global_table_settings_input) =
-    let input = Json_serializers.update_global_table_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateGlobalTableSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_global_table_settings_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ])
+      ~input_serializer:(fun (request : update_global_table_settings_input) ->
+        Json_serializers.update_global_table_settings_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateGlobalTableSettings" ~service
       ~output_deserializer:Json_deserializers.update_global_table_settings_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_global_table_settings_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_global_table_settings_input) =
-    let input = Json_serializers.update_global_table_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.global_table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateGlobalTableSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_global_table_settings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateItem = struct
@@ -2394,19 +2365,20 @@ module UpdateItem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_item_input) =
-    let input = Json_serializers.update_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateItem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_item_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_item_input) ->
+        Json_serializers.update_item_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateItem" ~service
       ~output_deserializer:Json_deserializers.update_item_output_of_yojson ~error_deserializer
 
+  let request context (request : update_item_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_item_input) =
-    let input = Json_serializers.update_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateItem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateKinesisStreamingDestination = struct
@@ -2437,21 +2409,21 @@ module UpdateKinesisStreamingDestination = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_kinesis_streaming_destination_input) =
-    let input = Json_serializers.update_kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateKinesisStreamingDestination" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_kinesis_streaming_destination_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_kinesis_streaming_destination_input) ->
+        Json_serializers.update_kinesis_streaming_destination_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateKinesisStreamingDestination" ~service
       ~output_deserializer:Json_deserializers.update_kinesis_streaming_destination_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_kinesis_streaming_destination_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_kinesis_streaming_destination_input) =
-    let input = Json_serializers.update_kinesis_streaming_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateKinesisStreamingDestination" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_kinesis_streaming_destination_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTable = struct
@@ -2482,19 +2454,20 @@ module UpdateTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_table_input) =
-    let input = Json_serializers.update_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_table_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_table_input) ->
+        Json_serializers.update_table_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateTable" ~service
       ~output_deserializer:Json_deserializers.update_table_output_of_yojson ~error_deserializer
 
+  let request context (request : update_table_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_table_input) =
-    let input = Json_serializers.update_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_table_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTableReplicaAutoScaling = struct
@@ -2521,21 +2494,21 @@ module UpdateTableReplicaAutoScaling = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_table_replica_auto_scaling_input) =
-    let input = Json_serializers.update_table_replica_auto_scaling_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateTableReplicaAutoScaling" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_table_replica_auto_scaling_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_table_replica_auto_scaling_input) ->
+        Json_serializers.update_table_replica_auto_scaling_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateTableReplicaAutoScaling" ~service
       ~output_deserializer:Json_deserializers.update_table_replica_auto_scaling_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_table_replica_auto_scaling_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_table_replica_auto_scaling_input) =
-    let input = Json_serializers.update_table_replica_auto_scaling_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateTableReplicaAutoScaling" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_table_replica_auto_scaling_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTimeToLive = struct
@@ -2566,19 +2539,19 @@ module UpdateTimeToLive = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_time_to_live_input) =
-    let input = Json_serializers.update_time_to_live_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateTimeToLive" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_time_to_live_input) ->
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+      ~input_serializer:(fun (request : update_time_to_live_input) ->
+        Json_serializers.update_time_to_live_input_to_yojson request)
+      ~shape_name:"DynamoDB_20120810.UpdateTimeToLive" ~service
       ~output_deserializer:Json_deserializers.update_time_to_live_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_time_to_live_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_time_to_live_input) =
-    let input = Json_serializers.update_time_to_live_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ]
-      ~shape_name:"DynamoDB_20120810.UpdateTimeToLive" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_time_to_live_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

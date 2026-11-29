@@ -332,6 +332,16 @@ module CreatePerformanceAnalysisReport : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( create_performance_analysis_report_request,
+      create_performance_analysis_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_performance_analysis_report_request ->
@@ -364,6 +374,16 @@ module DeletePerformanceAnalysisReport : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( delete_performance_analysis_report_request,
+      delete_performance_analysis_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_performance_analysis_report_request ->
@@ -394,6 +414,16 @@ module DescribeDimensionKeys : sig
     | `InvalidArgumentException of invalid_argument_exception
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
+
+  val operation :
+    ( describe_dimension_keys_request,
+      describe_dimension_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -428,6 +458,16 @@ module GetDimensionKeyDetails : sig
     | `InvalidArgumentException of invalid_argument_exception
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
+
+  val operation :
+    ( get_dimension_key_details_request,
+      get_dimension_key_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -465,6 +505,16 @@ module GetPerformanceAnalysisReport : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( get_performance_analysis_report_request,
+      get_performance_analysis_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_performance_analysis_report_request ->
@@ -499,6 +549,16 @@ module GetResourceMetadata : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( get_resource_metadata_request,
+      get_resource_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_metadata_request ->
@@ -531,6 +591,16 @@ module GetResourceMetrics : sig
     | `InvalidArgumentException of invalid_argument_exception
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
+
+  val operation :
+    ( get_resource_metrics_request,
+      get_resource_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -568,6 +638,16 @@ module ListAvailableResourceDimensions : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( list_available_resource_dimensions_request,
+      list_available_resource_dimensions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_available_resource_dimensions_request ->
@@ -601,6 +681,16 @@ module ListAvailableResourceMetrics : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( list_available_resource_metrics_request,
+      list_available_resource_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_available_resource_metrics_request ->
@@ -633,6 +723,16 @@ module ListPerformanceAnalysisReportRecommendations : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( list_performance_analysis_report_recommendations_request,
+      list_performance_analysis_report_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_performance_analysis_report_recommendations_request ->
@@ -663,6 +763,16 @@ module ListPerformanceAnalysisReports : sig
     | `InvalidArgumentException of invalid_argument_exception
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
+
+  val operation :
+    ( list_performance_analysis_reports_request,
+      list_performance_analysis_reports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -697,6 +807,16 @@ module ListTagsForResource : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -729,6 +849,16 @@ module TagResource : sig
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -760,6 +890,16 @@ module UntagResource : sig
     | `InvalidArgumentException of invalid_argument_exception
     | `NotAuthorizedException of not_authorized_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

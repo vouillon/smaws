@@ -43,17 +43,19 @@ module AddPermission = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : add_permission_input) =
-    let fields = add_permission_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AddPermission"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_permission_input) -> [])
+      ~input_serializer:(fun (request : add_permission_input) ->
+        add_permission_input_to_query [] request)
+      ~action:"AddPermission" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : add_permission_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_permission_input) =
-    let fields = add_permission_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"AddPermission"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CheckIfPhoneNumberIsOptedOut = struct
@@ -96,18 +98,20 @@ module CheckIfPhoneNumberIsOptedOut = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : check_if_phone_number_is_opted_out_input) =
-    let fields = check_if_phone_number_is_opted_out_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CheckIfPhoneNumberIsOptedOut"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : check_if_phone_number_is_opted_out_input) -> [])
+      ~input_serializer:(fun (request : check_if_phone_number_is_opted_out_input) ->
+        check_if_phone_number_is_opted_out_input_to_query [] request)
+      ~action:"CheckIfPhoneNumberIsOptedOut"
+      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:check_if_phone_number_is_opted_out_response_of_xml ~error_deserializer
 
+  let request context (request : check_if_phone_number_is_opted_out_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : check_if_phone_number_is_opted_out_input) =
-    let fields = check_if_phone_number_is_opted_out_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CheckIfPhoneNumberIsOptedOut"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:check_if_phone_number_is_opted_out_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ConfirmSubscription = struct
@@ -176,18 +180,19 @@ module ConfirmSubscription = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : confirm_subscription_input) -> [])
+      ~input_serializer:(fun (request : confirm_subscription_input) ->
+        confirm_subscription_input_to_query [] request)
+      ~action:"ConfirmSubscription" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:confirm_subscription_response_of_xml ~error_deserializer
+
   let request context (request : confirm_subscription_input) =
-    let fields = confirm_subscription_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ConfirmSubscription"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:confirm_subscription_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : confirm_subscription_input) =
-    let fields = confirm_subscription_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ConfirmSubscription" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:confirm_subscription_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePlatformApplication = struct
@@ -222,18 +227,19 @@ module CreatePlatformApplication = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_platform_application_input) -> [])
+      ~input_serializer:(fun (request : create_platform_application_input) ->
+        create_platform_application_input_to_query [] request)
+      ~action:"CreatePlatformApplication" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:create_platform_application_response_of_xml ~error_deserializer
+
   let request context (request : create_platform_application_input) =
-    let fields = create_platform_application_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreatePlatformApplication"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:create_platform_application_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_platform_application_input) =
-    let fields = create_platform_application_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreatePlatformApplication" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:create_platform_application_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePlatformEndpoint = struct
@@ -276,18 +282,19 @@ module CreatePlatformEndpoint = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_platform_endpoint_input) -> [])
+      ~input_serializer:(fun (request : create_platform_endpoint_input) ->
+        create_platform_endpoint_input_to_query [] request)
+      ~action:"CreatePlatformEndpoint" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:create_endpoint_response_of_xml ~error_deserializer
+
   let request context (request : create_platform_endpoint_input) =
-    let fields = create_platform_endpoint_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreatePlatformEndpoint"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:create_endpoint_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_platform_endpoint_input) =
-    let fields = create_platform_endpoint_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreatePlatformEndpoint" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:create_endpoint_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSMSSandboxPhoneNumber = struct
@@ -346,18 +353,20 @@ module CreateSMSSandboxPhoneNumber = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_sms_sandbox_phone_number_input) -> [])
+      ~input_serializer:(fun (request : create_sms_sandbox_phone_number_input) ->
+        create_sms_sandbox_phone_number_input_to_query [] request)
+      ~action:"CreateSMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:create_sms_sandbox_phone_number_result_of_xml
+      ~error_deserializer
+
   let request context (request : create_sms_sandbox_phone_number_input) =
-    let fields = create_sms_sandbox_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateSMSSandboxPhoneNumber"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:create_sms_sandbox_phone_number_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_sms_sandbox_phone_number_input) =
-    let fields = create_sms_sandbox_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateSMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:create_sms_sandbox_phone_number_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTopic = struct
@@ -440,17 +449,19 @@ module CreateTopic = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_topic_input) =
-    let fields = create_topic_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateTopic"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_topic_input) -> [])
+      ~input_serializer:(fun (request : create_topic_input) ->
+        create_topic_input_to_query [] request)
+      ~action:"CreateTopic" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:create_topic_response_of_xml ~error_deserializer
 
+  let request context (request : create_topic_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_topic_input) =
-    let fields = create_topic_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateTopic"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:create_topic_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEndpoint = struct
@@ -485,17 +496,19 @@ module DeleteEndpoint = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_endpoint_input) =
-    let fields = delete_endpoint_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteEndpoint"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_endpoint_input) -> [])
+      ~input_serializer:(fun (request : delete_endpoint_input) ->
+        delete_endpoint_input_to_query [] request)
+      ~action:"DeleteEndpoint" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_endpoint_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_endpoint_input) =
-    let fields = delete_endpoint_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteEndpoint"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePlatformApplication = struct
@@ -530,18 +543,20 @@ module DeletePlatformApplication = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_platform_application_input) -> [])
+      ~input_serializer:(fun (request : delete_platform_application_input) ->
+        delete_platform_application_input_to_query [] request)
+      ~action:"DeletePlatformApplication" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : delete_platform_application_input) =
-    let fields = delete_platform_application_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeletePlatformApplication"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_platform_application_input) =
-    let fields = delete_platform_application_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeletePlatformApplication" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSMSSandboxPhoneNumber = struct
@@ -600,18 +615,20 @@ module DeleteSMSSandboxPhoneNumber = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_sms_sandbox_phone_number_input) -> [])
+      ~input_serializer:(fun (request : delete_sms_sandbox_phone_number_input) ->
+        delete_sms_sandbox_phone_number_input_to_query [] request)
+      ~action:"DeleteSMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:delete_sms_sandbox_phone_number_result_of_xml
+      ~error_deserializer
+
   let request context (request : delete_sms_sandbox_phone_number_input) =
-    let fields = delete_sms_sandbox_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteSMSSandboxPhoneNumber"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:delete_sms_sandbox_phone_number_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_sms_sandbox_phone_number_input) =
-    let fields = delete_sms_sandbox_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteSMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:delete_sms_sandbox_phone_number_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTopic = struct
@@ -686,17 +703,19 @@ module DeleteTopic = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_topic_input) =
-    let fields = delete_topic_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteTopic"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_topic_input) -> [])
+      ~input_serializer:(fun (request : delete_topic_input) ->
+        delete_topic_input_to_query [] request)
+      ~action:"DeleteTopic" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_topic_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_topic_input) =
-    let fields = delete_topic_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteTopic"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDataProtectionPolicy = struct
@@ -747,18 +766,19 @@ module GetDataProtectionPolicy = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_data_protection_policy_input) -> [])
+      ~input_serializer:(fun (request : get_data_protection_policy_input) ->
+        get_data_protection_policy_input_to_query [] request)
+      ~action:"GetDataProtectionPolicy" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:get_data_protection_policy_response_of_xml ~error_deserializer
+
   let request context (request : get_data_protection_policy_input) =
-    let fields = get_data_protection_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetDataProtectionPolicy"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:get_data_protection_policy_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_data_protection_policy_input) =
-    let fields = get_data_protection_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetDataProtectionPolicy" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:get_data_protection_policy_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetEndpointAttributes = struct
@@ -801,18 +821,19 @@ module GetEndpointAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_endpoint_attributes_input) -> [])
+      ~input_serializer:(fun (request : get_endpoint_attributes_input) ->
+        get_endpoint_attributes_input_to_query [] request)
+      ~action:"GetEndpointAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:get_endpoint_attributes_response_of_xml ~error_deserializer
+
   let request context (request : get_endpoint_attributes_input) =
-    let fields = get_endpoint_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetEndpointAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:get_endpoint_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_endpoint_attributes_input) =
-    let fields = get_endpoint_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetEndpointAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:get_endpoint_attributes_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPlatformApplicationAttributes = struct
@@ -855,19 +876,20 @@ module GetPlatformApplicationAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_platform_application_attributes_input) =
-    let fields = get_platform_application_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_platform_application_attributes_input) -> [])
+      ~input_serializer:(fun (request : get_platform_application_attributes_input) ->
+        get_platform_application_attributes_input_to_query [] request)
       ~action:"GetPlatformApplicationAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:get_platform_application_attributes_response_of_xml ~error_deserializer
 
+  let request context (request : get_platform_application_attributes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_platform_application_attributes_input) =
-    let fields = get_platform_application_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetPlatformApplicationAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:get_platform_application_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSMSAttributes = struct
@@ -910,17 +932,19 @@ module GetSMSAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_sms_attributes_input) =
-    let fields = get_sms_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetSMSAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_sms_attributes_input) -> [])
+      ~input_serializer:(fun (request : get_sms_attributes_input) ->
+        get_sms_attributes_input_to_query [] request)
+      ~action:"GetSMSAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:get_sms_attributes_response_of_xml ~error_deserializer
 
+  let request context (request : get_sms_attributes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_sms_attributes_input) =
-    let fields = get_sms_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetSMSAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:get_sms_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSMSSandboxAccountStatus = struct
@@ -955,18 +979,19 @@ module GetSMSSandboxAccountStatus = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_sms_sandbox_account_status_input) -> [])
+      ~input_serializer:(fun (request : get_sms_sandbox_account_status_input) ->
+        get_sms_sandbox_account_status_input_to_query [] request)
+      ~action:"GetSMSSandboxAccountStatus" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:get_sms_sandbox_account_status_result_of_xml ~error_deserializer
+
   let request context (request : get_sms_sandbox_account_status_input) =
-    let fields = get_sms_sandbox_account_status_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetSMSSandboxAccountStatus"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:get_sms_sandbox_account_status_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_sms_sandbox_account_status_input) =
-    let fields = get_sms_sandbox_account_status_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetSMSSandboxAccountStatus" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:get_sms_sandbox_account_status_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSubscriptionAttributes = struct
@@ -1009,18 +1034,19 @@ module GetSubscriptionAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_subscription_attributes_input) -> [])
+      ~input_serializer:(fun (request : get_subscription_attributes_input) ->
+        get_subscription_attributes_input_to_query [] request)
+      ~action:"GetSubscriptionAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:get_subscription_attributes_response_of_xml ~error_deserializer
+
   let request context (request : get_subscription_attributes_input) =
-    let fields = get_subscription_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetSubscriptionAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:get_subscription_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_subscription_attributes_input) =
-    let fields = get_subscription_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetSubscriptionAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:get_subscription_attributes_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTopicAttributes = struct
@@ -1071,17 +1097,19 @@ module GetTopicAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_topic_attributes_input) =
-    let fields = get_topic_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetTopicAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_topic_attributes_input) -> [])
+      ~input_serializer:(fun (request : get_topic_attributes_input) ->
+        get_topic_attributes_input_to_query [] request)
+      ~action:"GetTopicAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:get_topic_attributes_response_of_xml ~error_deserializer
 
+  let request context (request : get_topic_attributes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_topic_attributes_input) =
-    let fields = get_topic_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetTopicAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:get_topic_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEndpointsByPlatformApplication = struct
@@ -1124,21 +1152,21 @@ module ListEndpointsByPlatformApplication = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_endpoints_by_platform_application_input) =
-    let fields = list_endpoints_by_platform_application_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_endpoints_by_platform_application_input) -> [])
+      ~input_serializer:(fun (request : list_endpoints_by_platform_application_input) ->
+        list_endpoints_by_platform_application_input_to_query [] request)
       ~action:"ListEndpointsByPlatformApplication"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:list_endpoints_by_platform_application_response_of_xml
       ~error_deserializer
 
+  let request context (request : list_endpoints_by_platform_application_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_endpoints_by_platform_application_input) =
-    let fields = list_endpoints_by_platform_application_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListEndpointsByPlatformApplication"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_endpoints_by_platform_application_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOriginationNumbers = struct
@@ -1189,18 +1217,19 @@ module ListOriginationNumbers = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_origination_numbers_request) -> [])
+      ~input_serializer:(fun (request : list_origination_numbers_request) ->
+        list_origination_numbers_request_to_query [] request)
+      ~action:"ListOriginationNumbers" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:list_origination_numbers_result_of_xml ~error_deserializer
+
   let request context (request : list_origination_numbers_request) =
-    let fields = list_origination_numbers_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListOriginationNumbers"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_origination_numbers_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_origination_numbers_request) =
-    let fields = list_origination_numbers_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListOriginationNumbers" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:list_origination_numbers_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPhoneNumbersOptedOut = struct
@@ -1243,18 +1272,19 @@ module ListPhoneNumbersOptedOut = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_phone_numbers_opted_out_input) -> [])
+      ~input_serializer:(fun (request : list_phone_numbers_opted_out_input) ->
+        list_phone_numbers_opted_out_input_to_query [] request)
+      ~action:"ListPhoneNumbersOptedOut" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:list_phone_numbers_opted_out_response_of_xml ~error_deserializer
+
   let request context (request : list_phone_numbers_opted_out_input) =
-    let fields = list_phone_numbers_opted_out_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListPhoneNumbersOptedOut"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_phone_numbers_opted_out_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_phone_numbers_opted_out_input) =
-    let fields = list_phone_numbers_opted_out_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListPhoneNumbersOptedOut" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:list_phone_numbers_opted_out_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPlatformApplications = struct
@@ -1289,18 +1319,19 @@ module ListPlatformApplications = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_platform_applications_input) -> [])
+      ~input_serializer:(fun (request : list_platform_applications_input) ->
+        list_platform_applications_input_to_query [] request)
+      ~action:"ListPlatformApplications" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:list_platform_applications_response_of_xml ~error_deserializer
+
   let request context (request : list_platform_applications_input) =
-    let fields = list_platform_applications_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListPlatformApplications"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_platform_applications_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_platform_applications_input) =
-    let fields = list_platform_applications_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListPlatformApplications" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:list_platform_applications_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSMSSandboxPhoneNumbers = struct
@@ -1351,18 +1382,19 @@ module ListSMSSandboxPhoneNumbers = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_sms_sandbox_phone_numbers_input) -> [])
+      ~input_serializer:(fun (request : list_sms_sandbox_phone_numbers_input) ->
+        list_sms_sandbox_phone_numbers_input_to_query [] request)
+      ~action:"ListSMSSandboxPhoneNumbers" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:list_sms_sandbox_phone_numbers_result_of_xml ~error_deserializer
+
   let request context (request : list_sms_sandbox_phone_numbers_input) =
-    let fields = list_sms_sandbox_phone_numbers_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListSMSSandboxPhoneNumbers"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_sms_sandbox_phone_numbers_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_sms_sandbox_phone_numbers_input) =
-    let fields = list_sms_sandbox_phone_numbers_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListSMSSandboxPhoneNumbers" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:list_sms_sandbox_phone_numbers_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSubscriptions = struct
@@ -1397,17 +1429,19 @@ module ListSubscriptions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_subscriptions_input) =
-    let fields = list_subscriptions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListSubscriptions"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_subscriptions_input) -> [])
+      ~input_serializer:(fun (request : list_subscriptions_input) ->
+        list_subscriptions_input_to_query [] request)
+      ~action:"ListSubscriptions" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:list_subscriptions_response_of_xml ~error_deserializer
 
+  let request context (request : list_subscriptions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_subscriptions_input) =
-    let fields = list_subscriptions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListSubscriptions" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:list_subscriptions_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSubscriptionsByTopic = struct
@@ -1450,18 +1484,19 @@ module ListSubscriptionsByTopic = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_subscriptions_by_topic_input) -> [])
+      ~input_serializer:(fun (request : list_subscriptions_by_topic_input) ->
+        list_subscriptions_by_topic_input_to_query [] request)
+      ~action:"ListSubscriptionsByTopic" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:list_subscriptions_by_topic_response_of_xml ~error_deserializer
+
   let request context (request : list_subscriptions_by_topic_input) =
-    let fields = list_subscriptions_by_topic_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListSubscriptionsByTopic"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_subscriptions_by_topic_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_subscriptions_by_topic_input) =
-    let fields = list_subscriptions_by_topic_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListSubscriptionsByTopic" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:list_subscriptions_by_topic_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1512,18 +1547,19 @@ module ListTagsForResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        list_tags_for_resource_request_to_query [] request)
+      ~action:"ListTagsForResource" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:list_tags_for_resource_response_of_xml ~error_deserializer
+
   let request context (request : list_tags_for_resource_request) =
-    let fields = list_tags_for_resource_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTagsForResource"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_tags_for_resource_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let fields = list_tags_for_resource_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListTagsForResource" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:list_tags_for_resource_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTopics = struct
@@ -1558,17 +1594,18 @@ module ListTopics = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_topics_input) =
-    let fields = list_topics_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTopics"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_topics_input) -> [])
+      ~input_serializer:(fun (request : list_topics_input) -> list_topics_input_to_query [] request)
+      ~action:"ListTopics" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:list_topics_response_of_xml ~error_deserializer
 
+  let request context (request : list_topics_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_topics_input) =
-    let fields = list_topics_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListTopics"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:list_topics_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module OptInPhoneNumber = struct
@@ -1611,17 +1648,19 @@ module OptInPhoneNumber = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : opt_in_phone_number_input) =
-    let fields = opt_in_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"OptInPhoneNumber"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : opt_in_phone_number_input) -> [])
+      ~input_serializer:(fun (request : opt_in_phone_number_input) ->
+        opt_in_phone_number_input_to_query [] request)
+      ~action:"OptInPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:opt_in_phone_number_response_of_xml ~error_deserializer
 
+  let request context (request : opt_in_phone_number_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : opt_in_phone_number_input) =
-    let fields = opt_in_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"OptInPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:opt_in_phone_number_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Publish = struct
@@ -1753,17 +1792,17 @@ module Publish = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : publish_input) =
-    let fields = publish_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"Publish"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : publish_input) -> [])
+      ~input_serializer:(fun (request : publish_input) -> publish_input_to_query [] request)
+      ~action:"Publish" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:publish_response_of_xml ~error_deserializer
 
+  let request context (request : publish_input) = Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : publish_input) =
-    let fields = publish_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"Publish"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:publish_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PublishBatch = struct
@@ -1936,17 +1975,19 @@ module PublishBatch = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : publish_batch_input) =
-    let fields = publish_batch_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PublishBatch"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : publish_batch_input) -> [])
+      ~input_serializer:(fun (request : publish_batch_input) ->
+        publish_batch_input_to_query [] request)
+      ~action:"PublishBatch" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:publish_batch_response_of_xml ~error_deserializer
 
+  let request context (request : publish_batch_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : publish_batch_input) =
-    let fields = publish_batch_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PublishBatch"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:publish_batch_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutDataProtectionPolicy = struct
@@ -1997,18 +2038,20 @@ module PutDataProtectionPolicy = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : put_data_protection_policy_input) -> [])
+      ~input_serializer:(fun (request : put_data_protection_policy_input) ->
+        put_data_protection_policy_input_to_query [] request)
+      ~action:"PutDataProtectionPolicy" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : put_data_protection_policy_input) =
-    let fields = put_data_protection_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutDataProtectionPolicy"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : put_data_protection_policy_input) =
-    let fields = put_data_protection_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"PutDataProtectionPolicy" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemovePermission = struct
@@ -2051,18 +2094,19 @@ module RemovePermission = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : remove_permission_input) =
-    let fields = remove_permission_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RemovePermission"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : remove_permission_input) -> [])
+      ~input_serializer:(fun (request : remove_permission_input) ->
+        remove_permission_input_to_query [] request)
+      ~action:"RemovePermission" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : remove_permission_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_permission_input) =
-    let fields = remove_permission_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RemovePermission" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetEndpointAttributes = struct
@@ -2105,18 +2149,20 @@ module SetEndpointAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_endpoint_attributes_input) -> [])
+      ~input_serializer:(fun (request : set_endpoint_attributes_input) ->
+        set_endpoint_attributes_input_to_query [] request)
+      ~action:"SetEndpointAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : set_endpoint_attributes_input) =
-    let fields = set_endpoint_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetEndpointAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : set_endpoint_attributes_input) =
-    let fields = set_endpoint_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetEndpointAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetPlatformApplicationAttributes = struct
@@ -2159,19 +2205,20 @@ module SetPlatformApplicationAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : set_platform_application_attributes_input) =
-    let fields = set_platform_application_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_platform_application_attributes_input) -> [])
+      ~input_serializer:(fun (request : set_platform_application_attributes_input) ->
+        set_platform_application_attributes_input_to_query [] request)
       ~action:"SetPlatformApplicationAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : set_platform_application_attributes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_platform_application_attributes_input) =
-    let fields = set_platform_application_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetPlatformApplicationAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetSMSAttributes = struct
@@ -2214,17 +2261,19 @@ module SetSMSAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : set_sms_attributes_input) =
-    let fields = set_sms_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetSMSAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_sms_attributes_input) -> [])
+      ~input_serializer:(fun (request : set_sms_attributes_input) ->
+        set_sms_attributes_input_to_query [] request)
+      ~action:"SetSMSAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:set_sms_attributes_response_of_xml ~error_deserializer
 
+  let request context (request : set_sms_attributes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_sms_attributes_input) =
-    let fields = set_sms_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetSMSAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:set_sms_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetSubscriptionAttributes = struct
@@ -2284,18 +2333,20 @@ module SetSubscriptionAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_subscription_attributes_input) -> [])
+      ~input_serializer:(fun (request : set_subscription_attributes_input) ->
+        set_subscription_attributes_input_to_query [] request)
+      ~action:"SetSubscriptionAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : set_subscription_attributes_input) =
-    let fields = set_subscription_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetSubscriptionAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : set_subscription_attributes_input) =
-    let fields = set_subscription_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetSubscriptionAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetTopicAttributes = struct
@@ -2346,18 +2397,19 @@ module SetTopicAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : set_topic_attributes_input) =
-    let fields = set_topic_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetTopicAttributes"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_topic_attributes_input) -> [])
+      ~input_serializer:(fun (request : set_topic_attributes_input) ->
+        set_topic_attributes_input_to_query [] request)
+      ~action:"SetTopicAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : set_topic_attributes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_topic_attributes_input) =
-    let fields = set_topic_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetTopicAttributes" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~context ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Subscribe = struct
@@ -2434,17 +2486,18 @@ module Subscribe = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : subscribe_input) =
-    let fields = subscribe_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"Subscribe"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : subscribe_input) -> [])
+      ~input_serializer:(fun (request : subscribe_input) -> subscribe_input_to_query [] request)
+      ~action:"Subscribe" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:subscribe_response_of_xml ~error_deserializer
 
+  let request context (request : subscribe_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : subscribe_input) =
-    let fields = subscribe_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"Subscribe"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:subscribe_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2511,17 +2564,19 @@ module TagResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : tag_resource_request) =
-    let fields = tag_resource_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TagResource"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        tag_resource_request_to_query [] request)
+      ~action:"TagResource" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:tag_resource_response_of_xml ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let fields = tag_resource_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TagResource"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:tag_resource_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Unsubscribe = struct
@@ -2572,17 +2627,18 @@ module Unsubscribe = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : unsubscribe_input) =
-    let fields = unsubscribe_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"Unsubscribe"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : unsubscribe_input) -> [])
+      ~input_serializer:(fun (request : unsubscribe_input) -> unsubscribe_input_to_query [] request)
+      ~action:"Unsubscribe" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : unsubscribe_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : unsubscribe_input) =
-    let fields = unsubscribe_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"Unsubscribe"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2649,17 +2705,19 @@ module UntagResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : untag_resource_request) =
-    let fields = untag_resource_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UntagResource"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        untag_resource_request_to_query [] request)
+      ~action:"UntagResource" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
       ~output_deserializer:untag_resource_response_of_xml ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let fields = untag_resource_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"UntagResource"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:untag_resource_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifySMSSandboxPhoneNumber = struct
@@ -2718,16 +2776,18 @@ module VerifySMSSandboxPhoneNumber = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : verify_sms_sandbox_phone_number_input) -> [])
+      ~input_serializer:(fun (request : verify_sms_sandbox_phone_number_input) ->
+        verify_sms_sandbox_phone_number_input_to_query [] request)
+      ~action:"VerifySMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:verify_sms_sandbox_phone_number_result_of_xml
+      ~error_deserializer
+
   let request context (request : verify_sms_sandbox_phone_number_input) =
-    let fields = verify_sms_sandbox_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"VerifySMSSandboxPhoneNumber"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service ~context ~fields
-      ~output_deserializer:verify_sms_sandbox_phone_number_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : verify_sms_sandbox_phone_number_input) =
-    let fields = verify_sms_sandbox_phone_number_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"VerifySMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~context ~fields ~output_deserializer:verify_sms_sandbox_phone_number_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

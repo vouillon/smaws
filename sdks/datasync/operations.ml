@@ -19,19 +19,20 @@ module CancelTaskExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_task_execution_request) =
-    let input = Json_serializers.cancel_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CancelTaskExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_task_execution_request) -> [])
+      ~input_serializer:(fun (request : cancel_task_execution_request) ->
+        Json_serializers.cancel_task_execution_request_to_yojson request)
+      ~shape_name:"FmrsService.CancelTaskExecution" ~service
       ~output_deserializer:Json_deserializers.cancel_task_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_task_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_task_execution_request) =
-    let input = Json_serializers.cancel_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CancelTaskExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_task_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAgent = struct
@@ -52,17 +53,19 @@ module CreateAgent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_agent_request) =
-    let input = Json_serializers.create_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.CreateAgent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_agent_request) -> [])
+      ~input_serializer:(fun (request : create_agent_request) ->
+        Json_serializers.create_agent_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateAgent" ~service
       ~output_deserializer:Json_deserializers.create_agent_response_of_yojson ~error_deserializer
 
+  let request context (request : create_agent_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_agent_request) =
-    let input = Json_serializers.create_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateAgent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_agent_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationAzureBlob = struct
@@ -83,19 +86,20 @@ module CreateLocationAzureBlob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_azure_blob_request) =
-    let input = Json_serializers.create_location_azure_blob_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationAzureBlob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_azure_blob_request) -> [])
+      ~input_serializer:(fun (request : create_location_azure_blob_request) ->
+        Json_serializers.create_location_azure_blob_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationAzureBlob" ~service
       ~output_deserializer:Json_deserializers.create_location_azure_blob_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_azure_blob_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_azure_blob_request) =
-    let input = Json_serializers.create_location_azure_blob_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationAzureBlob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_azure_blob_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationEfs = struct
@@ -116,19 +120,20 @@ module CreateLocationEfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_efs_request) =
-    let input = Json_serializers.create_location_efs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationEfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_efs_request) -> [])
+      ~input_serializer:(fun (request : create_location_efs_request) ->
+        Json_serializers.create_location_efs_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationEfs" ~service
       ~output_deserializer:Json_deserializers.create_location_efs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_efs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_efs_request) =
-    let input = Json_serializers.create_location_efs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationEfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_efs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationFsxLustre = struct
@@ -149,19 +154,20 @@ module CreateLocationFsxLustre = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_fsx_lustre_request) =
-    let input = Json_serializers.create_location_fsx_lustre_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxLustre" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_fsx_lustre_request) -> [])
+      ~input_serializer:(fun (request : create_location_fsx_lustre_request) ->
+        Json_serializers.create_location_fsx_lustre_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationFsxLustre" ~service
       ~output_deserializer:Json_deserializers.create_location_fsx_lustre_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_fsx_lustre_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_fsx_lustre_request) =
-    let input = Json_serializers.create_location_fsx_lustre_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxLustre" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_fsx_lustre_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationFsxOntap = struct
@@ -182,19 +188,20 @@ module CreateLocationFsxOntap = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_fsx_ontap_request) =
-    let input = Json_serializers.create_location_fsx_ontap_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxOntap" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_fsx_ontap_request) -> [])
+      ~input_serializer:(fun (request : create_location_fsx_ontap_request) ->
+        Json_serializers.create_location_fsx_ontap_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationFsxOntap" ~service
       ~output_deserializer:Json_deserializers.create_location_fsx_ontap_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_fsx_ontap_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_fsx_ontap_request) =
-    let input = Json_serializers.create_location_fsx_ontap_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxOntap" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_fsx_ontap_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationFsxOpenZfs = struct
@@ -215,19 +222,20 @@ module CreateLocationFsxOpenZfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_fsx_open_zfs_request) =
-    let input = Json_serializers.create_location_fsx_open_zfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxOpenZfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_fsx_open_zfs_request) -> [])
+      ~input_serializer:(fun (request : create_location_fsx_open_zfs_request) ->
+        Json_serializers.create_location_fsx_open_zfs_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationFsxOpenZfs" ~service
       ~output_deserializer:Json_deserializers.create_location_fsx_open_zfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_fsx_open_zfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_fsx_open_zfs_request) =
-    let input = Json_serializers.create_location_fsx_open_zfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxOpenZfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_fsx_open_zfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationFsxWindows = struct
@@ -248,19 +256,20 @@ module CreateLocationFsxWindows = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_fsx_windows_request) =
-    let input = Json_serializers.create_location_fsx_windows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxWindows" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_fsx_windows_request) -> [])
+      ~input_serializer:(fun (request : create_location_fsx_windows_request) ->
+        Json_serializers.create_location_fsx_windows_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationFsxWindows" ~service
       ~output_deserializer:Json_deserializers.create_location_fsx_windows_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_fsx_windows_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_fsx_windows_request) =
-    let input = Json_serializers.create_location_fsx_windows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationFsxWindows" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_fsx_windows_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationHdfs = struct
@@ -281,19 +290,20 @@ module CreateLocationHdfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_hdfs_request) =
-    let input = Json_serializers.create_location_hdfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationHdfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_hdfs_request) -> [])
+      ~input_serializer:(fun (request : create_location_hdfs_request) ->
+        Json_serializers.create_location_hdfs_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationHdfs" ~service
       ~output_deserializer:Json_deserializers.create_location_hdfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_hdfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_hdfs_request) =
-    let input = Json_serializers.create_location_hdfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationHdfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_hdfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationNfs = struct
@@ -314,19 +324,20 @@ module CreateLocationNfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_nfs_request) =
-    let input = Json_serializers.create_location_nfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationNfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_nfs_request) -> [])
+      ~input_serializer:(fun (request : create_location_nfs_request) ->
+        Json_serializers.create_location_nfs_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationNfs" ~service
       ~output_deserializer:Json_deserializers.create_location_nfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_nfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_nfs_request) =
-    let input = Json_serializers.create_location_nfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationNfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_nfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationObjectStorage = struct
@@ -347,19 +358,20 @@ module CreateLocationObjectStorage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_object_storage_request) =
-    let input = Json_serializers.create_location_object_storage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationObjectStorage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_object_storage_request) -> [])
+      ~input_serializer:(fun (request : create_location_object_storage_request) ->
+        Json_serializers.create_location_object_storage_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationObjectStorage" ~service
       ~output_deserializer:Json_deserializers.create_location_object_storage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_object_storage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_object_storage_request) =
-    let input = Json_serializers.create_location_object_storage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationObjectStorage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_object_storage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationS3 = struct
@@ -380,19 +392,20 @@ module CreateLocationS3 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_s3_request) =
-    let input = Json_serializers.create_location_s3_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationS3" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_s3_request) -> [])
+      ~input_serializer:(fun (request : create_location_s3_request) ->
+        Json_serializers.create_location_s3_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationS3" ~service
       ~output_deserializer:Json_deserializers.create_location_s3_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_s3_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_s3_request) =
-    let input = Json_serializers.create_location_s3_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationS3" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_s3_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateLocationSmb = struct
@@ -413,19 +426,20 @@ module CreateLocationSmb = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_location_smb_request) =
-    let input = Json_serializers.create_location_smb_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationSmb" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_location_smb_request) -> [])
+      ~input_serializer:(fun (request : create_location_smb_request) ->
+        Json_serializers.create_location_smb_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateLocationSmb" ~service
       ~output_deserializer:Json_deserializers.create_location_smb_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_location_smb_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_location_smb_request) =
-    let input = Json_serializers.create_location_smb_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateLocationSmb" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_location_smb_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTask = struct
@@ -446,17 +460,19 @@ module CreateTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_task_request) =
-    let input = Json_serializers.create_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.CreateTask"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_task_request) -> [])
+      ~input_serializer:(fun (request : create_task_request) ->
+        Json_serializers.create_task_request_to_yojson request)
+      ~shape_name:"FmrsService.CreateTask" ~service
       ~output_deserializer:Json_deserializers.create_task_response_of_yojson ~error_deserializer
 
+  let request context (request : create_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_task_request) =
-    let input = Json_serializers.create_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.CreateTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_task_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAgent = struct
@@ -477,17 +493,19 @@ module DeleteAgent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_agent_request) =
-    let input = Json_serializers.delete_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.DeleteAgent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_agent_request) -> [])
+      ~input_serializer:(fun (request : delete_agent_request) ->
+        Json_serializers.delete_agent_request_to_yojson request)
+      ~shape_name:"FmrsService.DeleteAgent" ~service
       ~output_deserializer:Json_deserializers.delete_agent_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_agent_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_agent_request) =
-    let input = Json_serializers.delete_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DeleteAgent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_agent_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteLocation = struct
@@ -508,17 +526,19 @@ module DeleteLocation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_location_request) =
-    let input = Json_serializers.delete_location_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.DeleteLocation"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_location_request) -> [])
+      ~input_serializer:(fun (request : delete_location_request) ->
+        Json_serializers.delete_location_request_to_yojson request)
+      ~shape_name:"FmrsService.DeleteLocation" ~service
       ~output_deserializer:Json_deserializers.delete_location_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_location_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_location_request) =
-    let input = Json_serializers.delete_location_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DeleteLocation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_location_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTask = struct
@@ -539,17 +559,19 @@ module DeleteTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_task_request) =
-    let input = Json_serializers.delete_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.DeleteTask"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_task_request) -> [])
+      ~input_serializer:(fun (request : delete_task_request) ->
+        Json_serializers.delete_task_request_to_yojson request)
+      ~shape_name:"FmrsService.DeleteTask" ~service
       ~output_deserializer:Json_deserializers.delete_task_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_task_request) =
-    let input = Json_serializers.delete_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DeleteTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_task_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAgent = struct
@@ -570,17 +592,19 @@ module DescribeAgent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_agent_request) =
-    let input = Json_serializers.describe_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.DescribeAgent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_agent_request) -> [])
+      ~input_serializer:(fun (request : describe_agent_request) ->
+        Json_serializers.describe_agent_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeAgent" ~service
       ~output_deserializer:Json_deserializers.describe_agent_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_agent_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_agent_request) =
-    let input = Json_serializers.describe_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeAgent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_agent_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationAzureBlob = struct
@@ -601,19 +625,20 @@ module DescribeLocationAzureBlob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_azure_blob_request) =
-    let input = Json_serializers.describe_location_azure_blob_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationAzureBlob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_azure_blob_request) -> [])
+      ~input_serializer:(fun (request : describe_location_azure_blob_request) ->
+        Json_serializers.describe_location_azure_blob_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationAzureBlob" ~service
       ~output_deserializer:Json_deserializers.describe_location_azure_blob_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_azure_blob_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_azure_blob_request) =
-    let input = Json_serializers.describe_location_azure_blob_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationAzureBlob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_azure_blob_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationEfs = struct
@@ -634,19 +659,20 @@ module DescribeLocationEfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_efs_request) =
-    let input = Json_serializers.describe_location_efs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationEfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_efs_request) -> [])
+      ~input_serializer:(fun (request : describe_location_efs_request) ->
+        Json_serializers.describe_location_efs_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationEfs" ~service
       ~output_deserializer:Json_deserializers.describe_location_efs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_efs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_efs_request) =
-    let input = Json_serializers.describe_location_efs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationEfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_efs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationFsxLustre = struct
@@ -667,19 +693,20 @@ module DescribeLocationFsxLustre = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_fsx_lustre_request) =
-    let input = Json_serializers.describe_location_fsx_lustre_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxLustre" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_fsx_lustre_request) -> [])
+      ~input_serializer:(fun (request : describe_location_fsx_lustre_request) ->
+        Json_serializers.describe_location_fsx_lustre_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationFsxLustre" ~service
       ~output_deserializer:Json_deserializers.describe_location_fsx_lustre_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_fsx_lustre_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_fsx_lustre_request) =
-    let input = Json_serializers.describe_location_fsx_lustre_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxLustre" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_fsx_lustre_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationFsxOntap = struct
@@ -700,19 +727,20 @@ module DescribeLocationFsxOntap = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_fsx_ontap_request) =
-    let input = Json_serializers.describe_location_fsx_ontap_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxOntap" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_fsx_ontap_request) -> [])
+      ~input_serializer:(fun (request : describe_location_fsx_ontap_request) ->
+        Json_serializers.describe_location_fsx_ontap_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationFsxOntap" ~service
       ~output_deserializer:Json_deserializers.describe_location_fsx_ontap_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_fsx_ontap_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_fsx_ontap_request) =
-    let input = Json_serializers.describe_location_fsx_ontap_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxOntap" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_fsx_ontap_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationFsxOpenZfs = struct
@@ -733,19 +761,20 @@ module DescribeLocationFsxOpenZfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_fsx_open_zfs_request) =
-    let input = Json_serializers.describe_location_fsx_open_zfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxOpenZfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_fsx_open_zfs_request) -> [])
+      ~input_serializer:(fun (request : describe_location_fsx_open_zfs_request) ->
+        Json_serializers.describe_location_fsx_open_zfs_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationFsxOpenZfs" ~service
       ~output_deserializer:Json_deserializers.describe_location_fsx_open_zfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_fsx_open_zfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_fsx_open_zfs_request) =
-    let input = Json_serializers.describe_location_fsx_open_zfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxOpenZfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_fsx_open_zfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationFsxWindows = struct
@@ -766,19 +795,20 @@ module DescribeLocationFsxWindows = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_fsx_windows_request) =
-    let input = Json_serializers.describe_location_fsx_windows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxWindows" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_fsx_windows_request) -> [])
+      ~input_serializer:(fun (request : describe_location_fsx_windows_request) ->
+        Json_serializers.describe_location_fsx_windows_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationFsxWindows" ~service
       ~output_deserializer:Json_deserializers.describe_location_fsx_windows_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_fsx_windows_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_fsx_windows_request) =
-    let input = Json_serializers.describe_location_fsx_windows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationFsxWindows" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_fsx_windows_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationHdfs = struct
@@ -799,19 +829,20 @@ module DescribeLocationHdfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_hdfs_request) =
-    let input = Json_serializers.describe_location_hdfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationHdfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_hdfs_request) -> [])
+      ~input_serializer:(fun (request : describe_location_hdfs_request) ->
+        Json_serializers.describe_location_hdfs_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationHdfs" ~service
       ~output_deserializer:Json_deserializers.describe_location_hdfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_hdfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_hdfs_request) =
-    let input = Json_serializers.describe_location_hdfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationHdfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_hdfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationNfs = struct
@@ -832,19 +863,20 @@ module DescribeLocationNfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_nfs_request) =
-    let input = Json_serializers.describe_location_nfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationNfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_nfs_request) -> [])
+      ~input_serializer:(fun (request : describe_location_nfs_request) ->
+        Json_serializers.describe_location_nfs_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationNfs" ~service
       ~output_deserializer:Json_deserializers.describe_location_nfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_nfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_nfs_request) =
-    let input = Json_serializers.describe_location_nfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationNfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_nfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationObjectStorage = struct
@@ -865,19 +897,20 @@ module DescribeLocationObjectStorage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_object_storage_request) =
-    let input = Json_serializers.describe_location_object_storage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationObjectStorage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_object_storage_request) -> [])
+      ~input_serializer:(fun (request : describe_location_object_storage_request) ->
+        Json_serializers.describe_location_object_storage_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationObjectStorage" ~service
       ~output_deserializer:Json_deserializers.describe_location_object_storage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_object_storage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_object_storage_request) =
-    let input = Json_serializers.describe_location_object_storage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationObjectStorage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_object_storage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationS3 = struct
@@ -898,19 +931,20 @@ module DescribeLocationS3 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_s3_request) =
-    let input = Json_serializers.describe_location_s3_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationS3" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_s3_request) -> [])
+      ~input_serializer:(fun (request : describe_location_s3_request) ->
+        Json_serializers.describe_location_s3_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationS3" ~service
       ~output_deserializer:Json_deserializers.describe_location_s3_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_s3_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_s3_request) =
-    let input = Json_serializers.describe_location_s3_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationS3" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_s3_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLocationSmb = struct
@@ -931,19 +965,20 @@ module DescribeLocationSmb = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_location_smb_request) =
-    let input = Json_serializers.describe_location_smb_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationSmb" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_location_smb_request) -> [])
+      ~input_serializer:(fun (request : describe_location_smb_request) ->
+        Json_serializers.describe_location_smb_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeLocationSmb" ~service
       ~output_deserializer:Json_deserializers.describe_location_smb_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_location_smb_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_location_smb_request) =
-    let input = Json_serializers.describe_location_smb_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeLocationSmb" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_location_smb_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTask = struct
@@ -964,17 +999,19 @@ module DescribeTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_task_request) =
-    let input = Json_serializers.describe_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.DescribeTask"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_task_request) -> [])
+      ~input_serializer:(fun (request : describe_task_request) ->
+        Json_serializers.describe_task_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeTask" ~service
       ~output_deserializer:Json_deserializers.describe_task_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_task_request) =
-    let input = Json_serializers.describe_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_task_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTaskExecution = struct
@@ -995,19 +1032,20 @@ module DescribeTaskExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_task_execution_request) =
-    let input = Json_serializers.describe_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeTaskExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_task_execution_request) -> [])
+      ~input_serializer:(fun (request : describe_task_execution_request) ->
+        Json_serializers.describe_task_execution_request_to_yojson request)
+      ~shape_name:"FmrsService.DescribeTaskExecution" ~service
       ~output_deserializer:Json_deserializers.describe_task_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_task_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_task_execution_request) =
-    let input = Json_serializers.describe_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.DescribeTaskExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_task_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAgents = struct
@@ -1028,17 +1066,19 @@ module ListAgents = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_agents_request) =
-    let input = Json_serializers.list_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.ListAgents"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_agents_request) -> [])
+      ~input_serializer:(fun (request : list_agents_request) ->
+        Json_serializers.list_agents_request_to_yojson request)
+      ~shape_name:"FmrsService.ListAgents" ~service
       ~output_deserializer:Json_deserializers.list_agents_response_of_yojson ~error_deserializer
 
+  let request context (request : list_agents_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_agents_request) =
-    let input = Json_serializers.list_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListAgents" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_agents_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListLocations = struct
@@ -1059,17 +1099,19 @@ module ListLocations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_locations_request) =
-    let input = Json_serializers.list_locations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.ListLocations"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_locations_request) -> [])
+      ~input_serializer:(fun (request : list_locations_request) ->
+        Json_serializers.list_locations_request_to_yojson request)
+      ~shape_name:"FmrsService.ListLocations" ~service
       ~output_deserializer:Json_deserializers.list_locations_response_of_yojson ~error_deserializer
 
+  let request context (request : list_locations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_locations_request) =
-    let input = Json_serializers.list_locations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListLocations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_locations_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1090,19 +1132,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"FmrsService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTaskExecutions = struct
@@ -1123,19 +1166,20 @@ module ListTaskExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_task_executions_request) =
-    let input = Json_serializers.list_task_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListTaskExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_task_executions_request) -> [])
+      ~input_serializer:(fun (request : list_task_executions_request) ->
+        Json_serializers.list_task_executions_request_to_yojson request)
+      ~shape_name:"FmrsService.ListTaskExecutions" ~service
       ~output_deserializer:Json_deserializers.list_task_executions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_task_executions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_task_executions_request) =
-    let input = Json_serializers.list_task_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListTaskExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_task_executions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTasks = struct
@@ -1156,17 +1200,19 @@ module ListTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_tasks_request) ->
+        Json_serializers.list_tasks_request_to_yojson request)
+      ~shape_name:"FmrsService.ListTasks" ~service
+      ~output_deserializer:Json_deserializers.list_tasks_response_of_yojson ~error_deserializer
+
   let request context (request : list_tasks_request) =
-    let input = Json_serializers.list_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.ListTasks"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_tasks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tasks_request) =
-    let input = Json_serializers.list_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.ListTasks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tasks_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartTaskExecution = struct
@@ -1187,19 +1233,20 @@ module StartTaskExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_task_execution_request) =
-    let input = Json_serializers.start_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.StartTaskExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_task_execution_request) -> [])
+      ~input_serializer:(fun (request : start_task_execution_request) ->
+        Json_serializers.start_task_execution_request_to_yojson request)
+      ~shape_name:"FmrsService.StartTaskExecution" ~service
       ~output_deserializer:Json_deserializers.start_task_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_task_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_task_execution_request) =
-    let input = Json_serializers.start_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.StartTaskExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_task_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1220,17 +1267,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"FmrsService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1251,17 +1300,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"FmrsService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAgent = struct
@@ -1282,17 +1333,19 @@ module UpdateAgent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_agent_request) =
-    let input = Json_serializers.update_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.UpdateAgent"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_agent_request) -> [])
+      ~input_serializer:(fun (request : update_agent_request) ->
+        Json_serializers.update_agent_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateAgent" ~service
       ~output_deserializer:Json_deserializers.update_agent_response_of_yojson ~error_deserializer
 
+  let request context (request : update_agent_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_agent_request) =
-    let input = Json_serializers.update_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateAgent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_agent_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationAzureBlob = struct
@@ -1313,19 +1366,20 @@ module UpdateLocationAzureBlob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_azure_blob_request) =
-    let input = Json_serializers.update_location_azure_blob_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationAzureBlob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_azure_blob_request) -> [])
+      ~input_serializer:(fun (request : update_location_azure_blob_request) ->
+        Json_serializers.update_location_azure_blob_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationAzureBlob" ~service
       ~output_deserializer:Json_deserializers.update_location_azure_blob_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_azure_blob_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_azure_blob_request) =
-    let input = Json_serializers.update_location_azure_blob_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationAzureBlob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_azure_blob_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationEfs = struct
@@ -1346,19 +1400,20 @@ module UpdateLocationEfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_efs_request) =
-    let input = Json_serializers.update_location_efs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationEfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_efs_request) -> [])
+      ~input_serializer:(fun (request : update_location_efs_request) ->
+        Json_serializers.update_location_efs_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationEfs" ~service
       ~output_deserializer:Json_deserializers.update_location_efs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_efs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_efs_request) =
-    let input = Json_serializers.update_location_efs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationEfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_efs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationFsxLustre = struct
@@ -1379,19 +1434,20 @@ module UpdateLocationFsxLustre = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_fsx_lustre_request) =
-    let input = Json_serializers.update_location_fsx_lustre_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxLustre" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_fsx_lustre_request) -> [])
+      ~input_serializer:(fun (request : update_location_fsx_lustre_request) ->
+        Json_serializers.update_location_fsx_lustre_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationFsxLustre" ~service
       ~output_deserializer:Json_deserializers.update_location_fsx_lustre_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_fsx_lustre_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_fsx_lustre_request) =
-    let input = Json_serializers.update_location_fsx_lustre_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxLustre" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_fsx_lustre_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationFsxOntap = struct
@@ -1412,19 +1468,20 @@ module UpdateLocationFsxOntap = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_fsx_ontap_request) =
-    let input = Json_serializers.update_location_fsx_ontap_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxOntap" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_fsx_ontap_request) -> [])
+      ~input_serializer:(fun (request : update_location_fsx_ontap_request) ->
+        Json_serializers.update_location_fsx_ontap_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationFsxOntap" ~service
       ~output_deserializer:Json_deserializers.update_location_fsx_ontap_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_fsx_ontap_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_fsx_ontap_request) =
-    let input = Json_serializers.update_location_fsx_ontap_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxOntap" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_fsx_ontap_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationFsxOpenZfs = struct
@@ -1445,19 +1502,20 @@ module UpdateLocationFsxOpenZfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_fsx_open_zfs_request) =
-    let input = Json_serializers.update_location_fsx_open_zfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxOpenZfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_fsx_open_zfs_request) -> [])
+      ~input_serializer:(fun (request : update_location_fsx_open_zfs_request) ->
+        Json_serializers.update_location_fsx_open_zfs_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationFsxOpenZfs" ~service
       ~output_deserializer:Json_deserializers.update_location_fsx_open_zfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_fsx_open_zfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_fsx_open_zfs_request) =
-    let input = Json_serializers.update_location_fsx_open_zfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxOpenZfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_fsx_open_zfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationFsxWindows = struct
@@ -1478,19 +1536,20 @@ module UpdateLocationFsxWindows = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_fsx_windows_request) =
-    let input = Json_serializers.update_location_fsx_windows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxWindows" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_fsx_windows_request) -> [])
+      ~input_serializer:(fun (request : update_location_fsx_windows_request) ->
+        Json_serializers.update_location_fsx_windows_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationFsxWindows" ~service
       ~output_deserializer:Json_deserializers.update_location_fsx_windows_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_fsx_windows_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_fsx_windows_request) =
-    let input = Json_serializers.update_location_fsx_windows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationFsxWindows" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_fsx_windows_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationHdfs = struct
@@ -1511,19 +1570,20 @@ module UpdateLocationHdfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_hdfs_request) =
-    let input = Json_serializers.update_location_hdfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationHdfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_hdfs_request) -> [])
+      ~input_serializer:(fun (request : update_location_hdfs_request) ->
+        Json_serializers.update_location_hdfs_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationHdfs" ~service
       ~output_deserializer:Json_deserializers.update_location_hdfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_hdfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_hdfs_request) =
-    let input = Json_serializers.update_location_hdfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationHdfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_hdfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationNfs = struct
@@ -1544,19 +1604,20 @@ module UpdateLocationNfs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_nfs_request) =
-    let input = Json_serializers.update_location_nfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationNfs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_nfs_request) -> [])
+      ~input_serializer:(fun (request : update_location_nfs_request) ->
+        Json_serializers.update_location_nfs_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationNfs" ~service
       ~output_deserializer:Json_deserializers.update_location_nfs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_nfs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_nfs_request) =
-    let input = Json_serializers.update_location_nfs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationNfs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_nfs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationObjectStorage = struct
@@ -1577,19 +1638,20 @@ module UpdateLocationObjectStorage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_object_storage_request) =
-    let input = Json_serializers.update_location_object_storage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationObjectStorage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_object_storage_request) -> [])
+      ~input_serializer:(fun (request : update_location_object_storage_request) ->
+        Json_serializers.update_location_object_storage_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationObjectStorage" ~service
       ~output_deserializer:Json_deserializers.update_location_object_storage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_object_storage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_object_storage_request) =
-    let input = Json_serializers.update_location_object_storage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationObjectStorage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_object_storage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationS3 = struct
@@ -1610,19 +1672,20 @@ module UpdateLocationS3 = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_s3_request) =
-    let input = Json_serializers.update_location_s3_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationS3" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_s3_request) -> [])
+      ~input_serializer:(fun (request : update_location_s3_request) ->
+        Json_serializers.update_location_s3_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationS3" ~service
       ~output_deserializer:Json_deserializers.update_location_s3_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_s3_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_s3_request) =
-    let input = Json_serializers.update_location_s3_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationS3" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_s3_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLocationSmb = struct
@@ -1643,19 +1706,20 @@ module UpdateLocationSmb = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_location_smb_request) =
-    let input = Json_serializers.update_location_smb_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationSmb" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_location_smb_request) -> [])
+      ~input_serializer:(fun (request : update_location_smb_request) ->
+        Json_serializers.update_location_smb_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateLocationSmb" ~service
       ~output_deserializer:Json_deserializers.update_location_smb_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_location_smb_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_location_smb_request) =
-    let input = Json_serializers.update_location_smb_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateLocationSmb" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_location_smb_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTask = struct
@@ -1676,17 +1740,19 @@ module UpdateTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_task_request) =
-    let input = Json_serializers.update_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"FmrsService.UpdateTask"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_task_request) -> [])
+      ~input_serializer:(fun (request : update_task_request) ->
+        Json_serializers.update_task_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateTask" ~service
       ~output_deserializer:Json_deserializers.update_task_response_of_yojson ~error_deserializer
 
+  let request context (request : update_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_task_request) =
-    let input = Json_serializers.update_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_task_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTaskExecution = struct
@@ -1707,17 +1773,18 @@ module UpdateTaskExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_task_execution_request) =
-    let input = Json_serializers.update_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateTaskExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_task_execution_request) -> [])
+      ~input_serializer:(fun (request : update_task_execution_request) ->
+        Json_serializers.update_task_execution_request_to_yojson request)
+      ~shape_name:"FmrsService.UpdateTaskExecution" ~service
       ~output_deserializer:Json_deserializers.update_task_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_task_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_task_execution_request) =
-    let input = Json_serializers.update_task_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"FmrsService.UpdateTaskExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_task_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

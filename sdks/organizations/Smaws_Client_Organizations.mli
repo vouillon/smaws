@@ -706,6 +706,26 @@ module AcceptHandshake : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( accept_handshake_request,
+      accept_handshake_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+      | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+      | `HandshakeNotFoundException of handshake_not_found_exception
+      | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+      | `InvalidInputException of invalid_input_exception
+      | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_handshake_request ->
@@ -792,6 +812,26 @@ module AttachPolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( attach_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `DuplicatePolicyAttachmentException of duplicate_policy_attachment_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `PolicyTypeNotEnabledException of policy_type_not_enabled_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -882,6 +922,21 @@ module CancelHandshake : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( cancel_handshake_request,
+      cancel_handshake_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+      | `HandshakeNotFoundException of handshake_not_found_exception
+      | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_handshake_request ->
@@ -935,6 +990,24 @@ module CloseAccount : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( close_account_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountAlreadyClosedException of account_already_closed_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConflictException of conflict_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1030,6 +1103,22 @@ module CreateAccount : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( create_account_request,
+      create_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `FinalizingOrganizationException of finalizing_organization_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1136,6 +1225,22 @@ module CreateGovCloudAccount : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( create_gov_cloud_account_request,
+      create_gov_cloud_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `FinalizingOrganizationException of finalizing_organization_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1276,6 +1381,21 @@ module CreateOrganization : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_organization_request,
+      create_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+      | `AlreadyInOrganizationException of already_in_organization_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_organization_request ->
@@ -1338,6 +1458,22 @@ module CreateOrganizationalUnit : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_organizational_unit_request,
+      create_organizational_unit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `DuplicateOrganizationalUnitException of duplicate_organizational_unit_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_organizational_unit_request ->
@@ -1399,6 +1535,25 @@ module CreatePolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( create_policy_request,
+      create_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `DuplicatePolicyException of duplicate_policy_exception
+      | `InvalidInputException of invalid_input_exception
+      | `MalformedPolicyDocumentException of malformed_policy_document_exception
+      | `PolicyTypeNotAvailableForOrganizationException of
+        policy_type_not_available_for_organization_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1463,6 +1618,21 @@ module DeclineHandshake : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( decline_handshake_request,
+      decline_handshake_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+      | `HandshakeNotFoundException of handshake_not_found_exception
+      | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     decline_handshake_request ->
@@ -1513,6 +1683,21 @@ module DeleteOrganization : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OrganizationNotEmptyException of organization_not_empty_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1565,6 +1750,21 @@ module DeleteOrganizationalUnit : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_organizational_unit_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OrganizationalUnitNotEmptyException of organizational_unit_not_empty_exception
+      | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_organizational_unit_request ->
@@ -1614,6 +1814,22 @@ module DeletePolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( delete_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyInUseException of policy_in_use_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1667,6 +1883,21 @@ module DeleteResourcePolicy : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -1716,6 +1947,23 @@ module DeregisterDelegatedAdministrator : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( deregister_delegated_administrator_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AccountNotRegisteredException of account_not_registered_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1777,6 +2025,19 @@ module DescribeAccount : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_account_request,
+      describe_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_account_request ->
@@ -1820,6 +2081,20 @@ module DescribeCreateAccountStatus : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( describe_create_account_status_request,
+      describe_create_account_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `CreateAccountStatusNotFoundException of create_account_status_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1868,6 +2143,22 @@ module DescribeEffectivePolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( describe_effective_policy_request,
+      describe_effective_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1924,6 +2215,19 @@ module DescribeHandshake : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_handshake_request,
+      describe_handshake_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `HandshakeNotFoundException of handshake_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_handshake_request ->
@@ -1968,6 +2272,18 @@ module DescribeOrganization : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      describe_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -2010,6 +2326,19 @@ module DescribeOrganizationalUnit : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_organizational_unit_request,
+      describe_organizational_unit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2054,6 +2383,20 @@ module DescribePolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( describe_policy_request,
+      describe_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2101,6 +2444,20 @@ module DescribeResourcePolicy : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      describe_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -2146,6 +2503,20 @@ module DescribeResponsibilityTransfer : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( describe_responsibility_transfer_request,
+      describe_responsibility_transfer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2197,6 +2568,25 @@ module DetachPolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( detach_policy_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+      | `PolicyNotAttachedException of policy_not_attached_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2267,6 +2657,21 @@ module DisableAWSServiceAccess : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( disable_aws_service_access_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2360,6 +2765,24 @@ module DisablePolicyType : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( disable_policy_type_request,
+      disable_policy_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+      | `PolicyTypeNotEnabledException of policy_type_not_enabled_exception
+      | `RootNotFoundException of root_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_policy_type_request ->
@@ -2426,6 +2849,21 @@ module EnableAWSServiceAccess : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( enable_aws_service_access_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_aws_service_access_request ->
@@ -2489,6 +2927,21 @@ module EnableAllFeatures : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( enable_all_features_request,
+      enable_all_features_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2564,6 +3017,26 @@ module EnablePolicyType : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( enable_policy_type_request,
+      enable_policy_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+      | `PolicyTypeAlreadyEnabledException of policy_type_already_enabled_exception
+      | `PolicyTypeNotAvailableForOrganizationException of
+        policy_type_not_available_for_organization_exception
+      | `RootNotFoundException of root_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_policy_type_request ->
@@ -2634,6 +3107,24 @@ module InviteAccountToOrganization : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( invite_account_to_organization_request,
+      invite_account_to_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountOwnerNotVerifiedException of account_owner_not_verified_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `DuplicateHandshakeException of duplicate_handshake_exception
+      | `FinalizingOrganizationException of finalizing_organization_exception
+      | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     invite_account_to_organization_request ->
@@ -2700,6 +3191,23 @@ module InviteOrganizationToTransferResponsibility : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( invite_organization_to_transfer_responsibility_request,
+      invite_organization_to_transfer_responsibility_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `DuplicateHandshakeException of duplicate_handshake_exception
+      | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     invite_organization_to_transfer_responsibility_request ->
@@ -2755,6 +3263,22 @@ module LeaveOrganization : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2839,6 +3363,20 @@ module ListAWSServiceAccessForOrganization : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_aws_service_access_for_organization_request,
+      list_aws_service_access_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_aws_service_access_for_organization_request ->
@@ -2889,6 +3427,18 @@ module ListAccounts : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_accounts_request,
+      list_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_accounts_request ->
@@ -2937,6 +3487,19 @@ module ListAccountsForParent : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_accounts_for_parent_request,
+      list_accounts_for_parent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2994,6 +3557,21 @@ module ListAccountsWithInvalidEffectivePolicy : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_accounts_with_invalid_effective_policy_request,
+      list_accounts_with_invalid_effective_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_accounts_with_invalid_effective_policy_request ->
@@ -3044,6 +3622,19 @@ module ListChildren : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_children_request,
+      list_children_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3097,6 +3688,19 @@ module ListCreateAccountStatus : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_create_account_status_request,
+      list_create_account_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_create_account_status_request ->
@@ -3149,6 +3753,20 @@ module ListDelegatedAdministrators : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_delegated_administrators_request,
+      list_delegated_administrators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_delegated_administrators_request ->
@@ -3197,6 +3815,22 @@ module ListDelegatedServicesForAccount : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( list_delegated_services_for_account_request,
+      list_delegated_services_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AccountNotRegisteredException of account_not_registered_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3251,6 +3885,22 @@ module ListEffectivePolicyValidationErrors : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_effective_policy_validation_errors_request,
+      list_effective_policy_validation_errors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_effective_policy_validation_errors_request ->
@@ -3301,6 +3951,18 @@ module ListHandshakesForAccount : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_handshakes_for_account_request,
+      list_handshakes_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_handshakes_for_account_request ->
@@ -3349,6 +4011,19 @@ module ListHandshakesForOrganization : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_handshakes_for_organization_request,
+      list_handshakes_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3404,6 +4079,21 @@ module ListInboundResponsibilityTransfers : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_inbound_responsibility_transfers_request,
+      list_inbound_responsibility_transfers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_inbound_responsibility_transfers_request ->
@@ -3457,6 +4147,19 @@ module ListOrganizationalUnitsForParent : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_organizational_units_for_parent_request,
+      list_organizational_units_for_parent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_organizational_units_for_parent_request ->
@@ -3507,6 +4210,20 @@ module ListOutboundResponsibilityTransfers : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( list_outbound_responsibility_transfers_request,
+      list_outbound_responsibility_transfers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3560,6 +4277,19 @@ module ListParents : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_parents_request,
+      list_parents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ChildNotFoundException of child_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_parents_request ->
@@ -3612,6 +4342,19 @@ module ListPolicies : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( list_policies_request,
+      list_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
@@ -3662,6 +4405,20 @@ module ListPoliciesForTarget : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( list_policies_for_target_request,
+      list_policies_for_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3716,6 +4473,18 @@ module ListRoots : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_roots_request,
+      list_roots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_roots_request ->
@@ -3768,6 +4537,19 @@ module ListTagsForResource : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -3815,6 +4597,20 @@ module ListTargetsForPolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( list_targets_for_policy_request,
+      list_targets_for_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3873,6 +4669,23 @@ module MoveAccount : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( move_account_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `DestinationParentNotFoundException of destination_parent_not_found_exception
+      | `DuplicateAccountException of duplicate_account_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `SourceParentNotFoundException of source_parent_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     move_account_request ->
@@ -3926,6 +4739,21 @@ module PutResourcePolicy : sig
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
 
+  val operation :
+    ( put_resource_policy_request,
+      put_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
@@ -3975,6 +4803,23 @@ module RegisterDelegatedAdministrator : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( register_delegated_administrator_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountAlreadyRegisteredException of account_already_registered_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4037,6 +4882,22 @@ module RemoveAccountFromOrganization : sig
     | `ServiceException of service_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( remove_account_from_organization_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4109,6 +4970,21 @@ module TagResource : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -4166,6 +5042,26 @@ module TerminateResponsibilityTransfer : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( terminate_responsibility_transfer_request,
+      terminate_responsibility_transfer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidResponsibilityTransferTransitionException of
+        invalid_responsibility_transfer_transition_exception
+      | `ResponsibilityTransferAlreadyInStatusException of
+        responsibility_transfer_already_in_status_exception
+      | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4225,6 +5121,21 @@ module UntagResource : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -4278,6 +5189,21 @@ module UpdateOrganizationalUnit : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( update_organizational_unit_request,
+      update_organizational_unit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `DuplicateOrganizationalUnitException of duplicate_organizational_unit_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_organizational_unit_request ->
@@ -4330,6 +5256,25 @@ module UpdatePolicy : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( update_policy_request,
+      update_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `DuplicatePolicyException of duplicate_policy_exception
+      | `InvalidInputException of invalid_input_exception
+      | `MalformedPolicyDocumentException of malformed_policy_document_exception
+      | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4389,6 +5334,21 @@ module UpdateResponsibilityTransfer : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] ->
     string
+
+  val operation :
+    ( update_responsibility_transfer_request,
+      update_responsibility_transfer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

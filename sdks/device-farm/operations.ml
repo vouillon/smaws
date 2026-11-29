@@ -25,19 +25,20 @@ module CreateDevicePool = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_device_pool_request) =
-    let input = Json_serializers.create_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateDevicePool" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_device_pool_request) -> [])
+      ~input_serializer:(fun (request : create_device_pool_request) ->
+        Json_serializers.create_device_pool_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateDevicePool" ~service
       ~output_deserializer:Json_deserializers.create_device_pool_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_device_pool_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_device_pool_request) =
-    let input = Json_serializers.create_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateDevicePool" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_device_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInstanceProfile = struct
@@ -64,19 +65,20 @@ module CreateInstanceProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_instance_profile_request) =
-    let input = Json_serializers.create_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateInstanceProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : create_instance_profile_request) ->
+        Json_serializers.create_instance_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateInstanceProfile" ~service
       ~output_deserializer:Json_deserializers.create_instance_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_instance_profile_request) =
-    let input = Json_serializers.create_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateInstanceProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_instance_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateNetworkProfile = struct
@@ -103,19 +105,20 @@ module CreateNetworkProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_network_profile_request) =
-    let input = Json_serializers.create_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateNetworkProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_network_profile_request) -> [])
+      ~input_serializer:(fun (request : create_network_profile_request) ->
+        Json_serializers.create_network_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateNetworkProfile" ~service
       ~output_deserializer:Json_deserializers.create_network_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_network_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_network_profile_request) =
-    let input = Json_serializers.create_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateNetworkProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_network_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProject = struct
@@ -145,17 +148,19 @@ module CreateProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_project_request) =
-    let input = Json_serializers.create_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_project_request) -> [])
+      ~input_serializer:(fun (request : create_project_request) ->
+        Json_serializers.create_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateProject" ~service
       ~output_deserializer:Json_deserializers.create_project_result_of_yojson ~error_deserializer
 
+  let request context (request : create_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_project_request) =
-    let input = Json_serializers.create_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_project_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRemoteAccessSession = struct
@@ -182,19 +187,20 @@ module CreateRemoteAccessSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_remote_access_session_request) =
-    let input = Json_serializers.create_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateRemoteAccessSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_remote_access_session_request) -> [])
+      ~input_serializer:(fun (request : create_remote_access_session_request) ->
+        Json_serializers.create_remote_access_session_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateRemoteAccessSession" ~service
       ~output_deserializer:Json_deserializers.create_remote_access_session_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_remote_access_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_remote_access_session_request) =
-    let input = Json_serializers.create_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateRemoteAccessSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_remote_access_session_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTestGridProject = struct
@@ -218,19 +224,20 @@ module CreateTestGridProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_test_grid_project_request) =
-    let input = Json_serializers.create_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateTestGridProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_test_grid_project_request) -> [])
+      ~input_serializer:(fun (request : create_test_grid_project_request) ->
+        Json_serializers.create_test_grid_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateTestGridProject" ~service
       ~output_deserializer:Json_deserializers.create_test_grid_project_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_test_grid_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_test_grid_project_request) =
-    let input = Json_serializers.create_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateTestGridProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_test_grid_project_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTestGridUrl = struct
@@ -254,19 +261,20 @@ module CreateTestGridUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_test_grid_url_request) =
-    let input = Json_serializers.create_test_grid_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateTestGridUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_test_grid_url_request) -> [])
+      ~input_serializer:(fun (request : create_test_grid_url_request) ->
+        Json_serializers.create_test_grid_url_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateTestGridUrl" ~service
       ~output_deserializer:Json_deserializers.create_test_grid_url_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_test_grid_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_test_grid_url_request) =
-    let input = Json_serializers.create_test_grid_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateTestGridUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_test_grid_url_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateUpload = struct
@@ -293,17 +301,19 @@ module CreateUpload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_upload_request) =
-    let input = Json_serializers.create_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateUpload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_upload_request) -> [])
+      ~input_serializer:(fun (request : create_upload_request) ->
+        Json_serializers.create_upload_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateUpload" ~service
       ~output_deserializer:Json_deserializers.create_upload_result_of_yojson ~error_deserializer
 
+  let request context (request : create_upload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_upload_request) =
-    let input = Json_serializers.create_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateUpload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_upload_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVPCEConfiguration = struct
@@ -327,19 +337,20 @@ module CreateVPCEConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_vpce_configuration_request) =
-    let input = Json_serializers.create_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateVPCEConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_vpce_configuration_request) -> [])
+      ~input_serializer:(fun (request : create_vpce_configuration_request) ->
+        Json_serializers.create_vpce_configuration_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.CreateVPCEConfiguration" ~service
       ~output_deserializer:Json_deserializers.create_vpce_configuration_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_vpce_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_vpce_configuration_request) =
-    let input = Json_serializers.create_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.CreateVPCEConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_vpce_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDevicePool = struct
@@ -366,19 +377,20 @@ module DeleteDevicePool = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_device_pool_request) =
-    let input = Json_serializers.delete_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteDevicePool" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_device_pool_request) -> [])
+      ~input_serializer:(fun (request : delete_device_pool_request) ->
+        Json_serializers.delete_device_pool_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteDevicePool" ~service
       ~output_deserializer:Json_deserializers.delete_device_pool_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_device_pool_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_device_pool_request) =
-    let input = Json_serializers.delete_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteDevicePool" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_device_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInstanceProfile = struct
@@ -405,19 +417,20 @@ module DeleteInstanceProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_instance_profile_request) =
-    let input = Json_serializers.delete_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteInstanceProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_instance_profile_request) ->
+        Json_serializers.delete_instance_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteInstanceProfile" ~service
       ~output_deserializer:Json_deserializers.delete_instance_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_instance_profile_request) =
-    let input = Json_serializers.delete_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteInstanceProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_instance_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNetworkProfile = struct
@@ -444,19 +457,20 @@ module DeleteNetworkProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_network_profile_request) =
-    let input = Json_serializers.delete_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteNetworkProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_network_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_network_profile_request) ->
+        Json_serializers.delete_network_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteNetworkProfile" ~service
       ~output_deserializer:Json_deserializers.delete_network_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_network_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_network_profile_request) =
-    let input = Json_serializers.delete_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteNetworkProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_network_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProject = struct
@@ -483,17 +497,19 @@ module DeleteProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_project_request) =
-    let input = Json_serializers.delete_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_project_request) -> [])
+      ~input_serializer:(fun (request : delete_project_request) ->
+        Json_serializers.delete_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteProject" ~service
       ~output_deserializer:Json_deserializers.delete_project_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_project_request) =
-    let input = Json_serializers.delete_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_project_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRemoteAccessSession = struct
@@ -520,19 +536,20 @@ module DeleteRemoteAccessSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_remote_access_session_request) =
-    let input = Json_serializers.delete_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteRemoteAccessSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_remote_access_session_request) -> [])
+      ~input_serializer:(fun (request : delete_remote_access_session_request) ->
+        Json_serializers.delete_remote_access_session_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteRemoteAccessSession" ~service
       ~output_deserializer:Json_deserializers.delete_remote_access_session_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_remote_access_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_remote_access_session_request) =
-    let input = Json_serializers.delete_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteRemoteAccessSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_remote_access_session_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRun = struct
@@ -559,17 +576,19 @@ module DeleteRun = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_run_request) =
-    let input = Json_serializers.delete_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteRun" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_run_request) -> [])
+      ~input_serializer:(fun (request : delete_run_request) ->
+        Json_serializers.delete_run_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteRun" ~service
       ~output_deserializer:Json_deserializers.delete_run_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_run_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_run_request) =
-    let input = Json_serializers.delete_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteRun" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_run_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTestGridProject = struct
@@ -596,19 +615,20 @@ module DeleteTestGridProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_test_grid_project_request) =
-    let input = Json_serializers.delete_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteTestGridProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_test_grid_project_request) -> [])
+      ~input_serializer:(fun (request : delete_test_grid_project_request) ->
+        Json_serializers.delete_test_grid_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteTestGridProject" ~service
       ~output_deserializer:Json_deserializers.delete_test_grid_project_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_test_grid_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_test_grid_project_request) =
-    let input = Json_serializers.delete_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteTestGridProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_test_grid_project_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteUpload = struct
@@ -635,17 +655,19 @@ module DeleteUpload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_upload_request) =
-    let input = Json_serializers.delete_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteUpload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_upload_request) -> [])
+      ~input_serializer:(fun (request : delete_upload_request) ->
+        Json_serializers.delete_upload_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteUpload" ~service
       ~output_deserializer:Json_deserializers.delete_upload_result_of_yojson ~error_deserializer
 
+  let request context (request : delete_upload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_upload_request) =
-    let input = Json_serializers.delete_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteUpload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_upload_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVPCEConfiguration = struct
@@ -673,19 +695,20 @@ module DeleteVPCEConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_vpce_configuration_request) =
-    let input = Json_serializers.delete_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteVPCEConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_vpce_configuration_request) -> [])
+      ~input_serializer:(fun (request : delete_vpce_configuration_request) ->
+        Json_serializers.delete_vpce_configuration_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.DeleteVPCEConfiguration" ~service
       ~output_deserializer:Json_deserializers.delete_vpce_configuration_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_vpce_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_vpce_configuration_request) =
-    let input = Json_serializers.delete_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.DeleteVPCEConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_vpce_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccountSettings = struct
@@ -712,19 +735,20 @@ module GetAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_account_settings_request) =
-    let input = Json_serializers.get_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_account_settings_request) -> [])
+      ~input_serializer:(fun (request : get_account_settings_request) ->
+        Json_serializers.get_account_settings_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetAccountSettings" ~service
       ~output_deserializer:Json_deserializers.get_account_settings_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_account_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_account_settings_request) =
-    let input = Json_serializers.get_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_account_settings_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDevice = struct
@@ -751,17 +775,19 @@ module GetDevice = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_device_request) =
-    let input = Json_serializers.get_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDevice" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_device_request) -> [])
+      ~input_serializer:(fun (request : get_device_request) ->
+        Json_serializers.get_device_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetDevice" ~service
       ~output_deserializer:Json_deserializers.get_device_result_of_yojson ~error_deserializer
 
+  let request context (request : get_device_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_device_request) =
-    let input = Json_serializers.get_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDevice" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_device_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDeviceInstance = struct
@@ -788,19 +814,20 @@ module GetDeviceInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_device_instance_request) =
-    let input = Json_serializers.get_device_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDeviceInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_device_instance_request) -> [])
+      ~input_serializer:(fun (request : get_device_instance_request) ->
+        Json_serializers.get_device_instance_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetDeviceInstance" ~service
       ~output_deserializer:Json_deserializers.get_device_instance_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_device_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_device_instance_request) =
-    let input = Json_serializers.get_device_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDeviceInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_device_instance_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDevicePool = struct
@@ -827,17 +854,19 @@ module GetDevicePool = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_device_pool_request) =
-    let input = Json_serializers.get_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDevicePool" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_device_pool_request) -> [])
+      ~input_serializer:(fun (request : get_device_pool_request) ->
+        Json_serializers.get_device_pool_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetDevicePool" ~service
       ~output_deserializer:Json_deserializers.get_device_pool_result_of_yojson ~error_deserializer
 
+  let request context (request : get_device_pool_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_device_pool_request) =
-    let input = Json_serializers.get_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDevicePool" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_device_pool_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDevicePoolCompatibility = struct
@@ -864,19 +893,20 @@ module GetDevicePoolCompatibility = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_device_pool_compatibility_request) =
-    let input = Json_serializers.get_device_pool_compatibility_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDevicePoolCompatibility" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_device_pool_compatibility_request) -> [])
+      ~input_serializer:(fun (request : get_device_pool_compatibility_request) ->
+        Json_serializers.get_device_pool_compatibility_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetDevicePoolCompatibility" ~service
       ~output_deserializer:Json_deserializers.get_device_pool_compatibility_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_device_pool_compatibility_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_device_pool_compatibility_request) =
-    let input = Json_serializers.get_device_pool_compatibility_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetDevicePoolCompatibility" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_device_pool_compatibility_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInstanceProfile = struct
@@ -903,19 +933,20 @@ module GetInstanceProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_instance_profile_request) =
-    let input = Json_serializers.get_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetInstanceProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : get_instance_profile_request) ->
+        Json_serializers.get_instance_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetInstanceProfile" ~service
       ~output_deserializer:Json_deserializers.get_instance_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_instance_profile_request) =
-    let input = Json_serializers.get_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetInstanceProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_instance_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetJob = struct
@@ -942,17 +973,19 @@ module GetJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_job_request) -> [])
+      ~input_serializer:(fun (request : get_job_request) ->
+        Json_serializers.get_job_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetJob" ~service
+      ~output_deserializer:Json_deserializers.get_job_result_of_yojson ~error_deserializer
+
   let request context (request : get_job_request) =
-    let input = Json_serializers.get_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DeviceFarm_20150623.GetJob"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_job_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_job_request) =
-    let input = Json_serializers.get_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_job_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetNetworkProfile = struct
@@ -979,19 +1012,20 @@ module GetNetworkProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_network_profile_request) =
-    let input = Json_serializers.get_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetNetworkProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_network_profile_request) -> [])
+      ~input_serializer:(fun (request : get_network_profile_request) ->
+        Json_serializers.get_network_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetNetworkProfile" ~service
       ~output_deserializer:Json_deserializers.get_network_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_network_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_network_profile_request) =
-    let input = Json_serializers.get_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetNetworkProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_network_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOfferingStatus = struct
@@ -1021,19 +1055,20 @@ module GetOfferingStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_offering_status_request) =
-    let input = Json_serializers.get_offering_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetOfferingStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_offering_status_request) -> [])
+      ~input_serializer:(fun (request : get_offering_status_request) ->
+        Json_serializers.get_offering_status_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetOfferingStatus" ~service
       ~output_deserializer:Json_deserializers.get_offering_status_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_offering_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_offering_status_request) =
-    let input = Json_serializers.get_offering_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetOfferingStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_offering_status_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetProject = struct
@@ -1060,17 +1095,19 @@ module GetProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_project_request) =
-    let input = Json_serializers.get_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_project_request) -> [])
+      ~input_serializer:(fun (request : get_project_request) ->
+        Json_serializers.get_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetProject" ~service
       ~output_deserializer:Json_deserializers.get_project_result_of_yojson ~error_deserializer
 
+  let request context (request : get_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_project_request) =
-    let input = Json_serializers.get_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_project_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRemoteAccessSession = struct
@@ -1097,19 +1134,20 @@ module GetRemoteAccessSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_remote_access_session_request) =
-    let input = Json_serializers.get_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetRemoteAccessSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_remote_access_session_request) -> [])
+      ~input_serializer:(fun (request : get_remote_access_session_request) ->
+        Json_serializers.get_remote_access_session_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetRemoteAccessSession" ~service
       ~output_deserializer:Json_deserializers.get_remote_access_session_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_remote_access_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_remote_access_session_request) =
-    let input = Json_serializers.get_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetRemoteAccessSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_remote_access_session_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRun = struct
@@ -1136,17 +1174,19 @@ module GetRun = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_run_request) -> [])
+      ~input_serializer:(fun (request : get_run_request) ->
+        Json_serializers.get_run_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetRun" ~service
+      ~output_deserializer:Json_deserializers.get_run_result_of_yojson ~error_deserializer
+
   let request context (request : get_run_request) =
-    let input = Json_serializers.get_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DeviceFarm_20150623.GetRun"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_run_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_run_request) =
-    let input = Json_serializers.get_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetRun" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_run_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSuite = struct
@@ -1173,17 +1213,19 @@ module GetSuite = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_suite_request) =
-    let input = Json_serializers.get_suite_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetSuite" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_suite_request) -> [])
+      ~input_serializer:(fun (request : get_suite_request) ->
+        Json_serializers.get_suite_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetSuite" ~service
       ~output_deserializer:Json_deserializers.get_suite_result_of_yojson ~error_deserializer
 
+  let request context (request : get_suite_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_suite_request) =
-    let input = Json_serializers.get_suite_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetSuite" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_suite_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTest = struct
@@ -1210,17 +1252,19 @@ module GetTest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_test_request) =
-    let input = Json_serializers.get_test_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetTest" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_test_request) -> [])
+      ~input_serializer:(fun (request : get_test_request) ->
+        Json_serializers.get_test_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetTest" ~service
       ~output_deserializer:Json_deserializers.get_test_result_of_yojson ~error_deserializer
 
+  let request context (request : get_test_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_test_request) =
-    let input = Json_serializers.get_test_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetTest" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_test_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTestGridProject = struct
@@ -1244,19 +1288,20 @@ module GetTestGridProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_test_grid_project_request) =
-    let input = Json_serializers.get_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetTestGridProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_test_grid_project_request) -> [])
+      ~input_serializer:(fun (request : get_test_grid_project_request) ->
+        Json_serializers.get_test_grid_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetTestGridProject" ~service
       ~output_deserializer:Json_deserializers.get_test_grid_project_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_test_grid_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_test_grid_project_request) =
-    let input = Json_serializers.get_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetTestGridProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_test_grid_project_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTestGridSession = struct
@@ -1280,19 +1325,20 @@ module GetTestGridSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_test_grid_session_request) =
-    let input = Json_serializers.get_test_grid_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetTestGridSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_test_grid_session_request) -> [])
+      ~input_serializer:(fun (request : get_test_grid_session_request) ->
+        Json_serializers.get_test_grid_session_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetTestGridSession" ~service
       ~output_deserializer:Json_deserializers.get_test_grid_session_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_test_grid_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_test_grid_session_request) =
-    let input = Json_serializers.get_test_grid_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetTestGridSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_test_grid_session_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetUpload = struct
@@ -1319,17 +1365,19 @@ module GetUpload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_upload_request) =
-    let input = Json_serializers.get_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetUpload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_upload_request) -> [])
+      ~input_serializer:(fun (request : get_upload_request) ->
+        Json_serializers.get_upload_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetUpload" ~service
       ~output_deserializer:Json_deserializers.get_upload_result_of_yojson ~error_deserializer
 
+  let request context (request : get_upload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_upload_request) =
-    let input = Json_serializers.get_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetUpload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_upload_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetVPCEConfiguration = struct
@@ -1353,19 +1401,20 @@ module GetVPCEConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_vpce_configuration_request) =
-    let input = Json_serializers.get_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetVPCEConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_vpce_configuration_request) -> [])
+      ~input_serializer:(fun (request : get_vpce_configuration_request) ->
+        Json_serializers.get_vpce_configuration_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.GetVPCEConfiguration" ~service
       ~output_deserializer:Json_deserializers.get_vpce_configuration_result_of_yojson
       ~error_deserializer
 
+  let request context (request : get_vpce_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_vpce_configuration_request) =
-    let input = Json_serializers.get_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.GetVPCEConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_vpce_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module InstallToRemoteAccessSession = struct
@@ -1392,19 +1441,20 @@ module InstallToRemoteAccessSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : install_to_remote_access_session_request) =
-    let input = Json_serializers.install_to_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.InstallToRemoteAccessSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : install_to_remote_access_session_request) -> [])
+      ~input_serializer:(fun (request : install_to_remote_access_session_request) ->
+        Json_serializers.install_to_remote_access_session_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.InstallToRemoteAccessSession" ~service
       ~output_deserializer:Json_deserializers.install_to_remote_access_session_result_of_yojson
       ~error_deserializer
 
+  let request context (request : install_to_remote_access_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : install_to_remote_access_session_request) =
-    let input = Json_serializers.install_to_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.InstallToRemoteAccessSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.install_to_remote_access_session_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListArtifacts = struct
@@ -1431,17 +1481,19 @@ module ListArtifacts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_artifacts_request) =
-    let input = Json_serializers.list_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListArtifacts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_artifacts_request) -> [])
+      ~input_serializer:(fun (request : list_artifacts_request) ->
+        Json_serializers.list_artifacts_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListArtifacts" ~service
       ~output_deserializer:Json_deserializers.list_artifacts_result_of_yojson ~error_deserializer
 
+  let request context (request : list_artifacts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_artifacts_request) =
-    let input = Json_serializers.list_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListArtifacts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_artifacts_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDeviceInstances = struct
@@ -1468,19 +1520,20 @@ module ListDeviceInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_device_instances_request) =
-    let input = Json_serializers.list_device_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListDeviceInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_device_instances_request) -> [])
+      ~input_serializer:(fun (request : list_device_instances_request) ->
+        Json_serializers.list_device_instances_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListDeviceInstances" ~service
       ~output_deserializer:Json_deserializers.list_device_instances_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_device_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_device_instances_request) =
-    let input = Json_serializers.list_device_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListDeviceInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_device_instances_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDevicePools = struct
@@ -1507,17 +1560,19 @@ module ListDevicePools = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_device_pools_request) =
-    let input = Json_serializers.list_device_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListDevicePools" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_device_pools_request) -> [])
+      ~input_serializer:(fun (request : list_device_pools_request) ->
+        Json_serializers.list_device_pools_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListDevicePools" ~service
       ~output_deserializer:Json_deserializers.list_device_pools_result_of_yojson ~error_deserializer
 
+  let request context (request : list_device_pools_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_device_pools_request) =
-    let input = Json_serializers.list_device_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListDevicePools" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_device_pools_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDevices = struct
@@ -1544,17 +1599,19 @@ module ListDevices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_devices_request) =
-    let input = Json_serializers.list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListDevices" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_devices_request) -> [])
+      ~input_serializer:(fun (request : list_devices_request) ->
+        Json_serializers.list_devices_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListDevices" ~service
       ~output_deserializer:Json_deserializers.list_devices_result_of_yojson ~error_deserializer
 
+  let request context (request : list_devices_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_devices_request) =
-    let input = Json_serializers.list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListDevices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_devices_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInstanceProfiles = struct
@@ -1581,19 +1638,20 @@ module ListInstanceProfiles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_instance_profiles_request) =
-    let input = Json_serializers.list_instance_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListInstanceProfiles" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_instance_profiles_request) -> [])
+      ~input_serializer:(fun (request : list_instance_profiles_request) ->
+        Json_serializers.list_instance_profiles_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListInstanceProfiles" ~service
       ~output_deserializer:Json_deserializers.list_instance_profiles_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_instance_profiles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_instance_profiles_request) =
-    let input = Json_serializers.list_instance_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListInstanceProfiles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_instance_profiles_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListJobs = struct
@@ -1620,17 +1678,19 @@ module ListJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_jobs_request) =
-    let input = Json_serializers.list_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_jobs_request) ->
+        Json_serializers.list_jobs_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListJobs" ~service
       ~output_deserializer:Json_deserializers.list_jobs_result_of_yojson ~error_deserializer
 
+  let request context (request : list_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_jobs_request) =
-    let input = Json_serializers.list_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_jobs_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNetworkProfiles = struct
@@ -1657,19 +1717,20 @@ module ListNetworkProfiles = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_network_profiles_request) =
-    let input = Json_serializers.list_network_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListNetworkProfiles" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_network_profiles_request) -> [])
+      ~input_serializer:(fun (request : list_network_profiles_request) ->
+        Json_serializers.list_network_profiles_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListNetworkProfiles" ~service
       ~output_deserializer:Json_deserializers.list_network_profiles_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_network_profiles_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_network_profiles_request) =
-    let input = Json_serializers.list_network_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListNetworkProfiles" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_network_profiles_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOfferingPromotions = struct
@@ -1699,19 +1760,20 @@ module ListOfferingPromotions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_offering_promotions_request) =
-    let input = Json_serializers.list_offering_promotions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListOfferingPromotions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_offering_promotions_request) -> [])
+      ~input_serializer:(fun (request : list_offering_promotions_request) ->
+        Json_serializers.list_offering_promotions_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListOfferingPromotions" ~service
       ~output_deserializer:Json_deserializers.list_offering_promotions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_offering_promotions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_offering_promotions_request) =
-    let input = Json_serializers.list_offering_promotions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListOfferingPromotions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_offering_promotions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOfferingTransactions = struct
@@ -1741,19 +1803,20 @@ module ListOfferingTransactions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_offering_transactions_request) =
-    let input = Json_serializers.list_offering_transactions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListOfferingTransactions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_offering_transactions_request) -> [])
+      ~input_serializer:(fun (request : list_offering_transactions_request) ->
+        Json_serializers.list_offering_transactions_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListOfferingTransactions" ~service
       ~output_deserializer:Json_deserializers.list_offering_transactions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_offering_transactions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_offering_transactions_request) =
-    let input = Json_serializers.list_offering_transactions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListOfferingTransactions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_offering_transactions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOfferings = struct
@@ -1783,17 +1846,19 @@ module ListOfferings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_offerings_request) =
-    let input = Json_serializers.list_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListOfferings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_offerings_request) -> [])
+      ~input_serializer:(fun (request : list_offerings_request) ->
+        Json_serializers.list_offerings_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListOfferings" ~service
       ~output_deserializer:Json_deserializers.list_offerings_result_of_yojson ~error_deserializer
 
+  let request context (request : list_offerings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_offerings_request) =
-    let input = Json_serializers.list_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListOfferings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_offerings_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProjects = struct
@@ -1820,17 +1885,19 @@ module ListProjects = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_projects_request) =
-    let input = Json_serializers.list_projects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListProjects" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_projects_request) -> [])
+      ~input_serializer:(fun (request : list_projects_request) ->
+        Json_serializers.list_projects_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListProjects" ~service
       ~output_deserializer:Json_deserializers.list_projects_result_of_yojson ~error_deserializer
 
+  let request context (request : list_projects_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_projects_request) =
-    let input = Json_serializers.list_projects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListProjects" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_projects_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRemoteAccessSessions = struct
@@ -1857,19 +1924,20 @@ module ListRemoteAccessSessions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_remote_access_sessions_request) =
-    let input = Json_serializers.list_remote_access_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListRemoteAccessSessions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_remote_access_sessions_request) -> [])
+      ~input_serializer:(fun (request : list_remote_access_sessions_request) ->
+        Json_serializers.list_remote_access_sessions_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListRemoteAccessSessions" ~service
       ~output_deserializer:Json_deserializers.list_remote_access_sessions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_remote_access_sessions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_remote_access_sessions_request) =
-    let input = Json_serializers.list_remote_access_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListRemoteAccessSessions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_remote_access_sessions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRuns = struct
@@ -1896,17 +1964,19 @@ module ListRuns = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_runs_request) =
-    let input = Json_serializers.list_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListRuns" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_runs_request) -> [])
+      ~input_serializer:(fun (request : list_runs_request) ->
+        Json_serializers.list_runs_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListRuns" ~service
       ~output_deserializer:Json_deserializers.list_runs_result_of_yojson ~error_deserializer
 
+  let request context (request : list_runs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_runs_request) =
-    let input = Json_serializers.list_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListRuns" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_runs_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSamples = struct
@@ -1933,17 +2003,19 @@ module ListSamples = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_samples_request) =
-    let input = Json_serializers.list_samples_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListSamples" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_samples_request) -> [])
+      ~input_serializer:(fun (request : list_samples_request) ->
+        Json_serializers.list_samples_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListSamples" ~service
       ~output_deserializer:Json_deserializers.list_samples_result_of_yojson ~error_deserializer
 
+  let request context (request : list_samples_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_samples_request) =
-    let input = Json_serializers.list_samples_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListSamples" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_samples_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSuites = struct
@@ -1970,17 +2042,19 @@ module ListSuites = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_suites_request) =
-    let input = Json_serializers.list_suites_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListSuites" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_suites_request) -> [])
+      ~input_serializer:(fun (request : list_suites_request) ->
+        Json_serializers.list_suites_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListSuites" ~service
       ~output_deserializer:Json_deserializers.list_suites_result_of_yojson ~error_deserializer
 
+  let request context (request : list_suites_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_suites_request) =
-    let input = Json_serializers.list_suites_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListSuites" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_suites_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -2003,19 +2077,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTestGridProjects = struct
@@ -2036,19 +2111,20 @@ module ListTestGridProjects = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_test_grid_projects_request) =
-    let input = Json_serializers.list_test_grid_projects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridProjects" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_test_grid_projects_request) -> [])
+      ~input_serializer:(fun (request : list_test_grid_projects_request) ->
+        Json_serializers.list_test_grid_projects_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListTestGridProjects" ~service
       ~output_deserializer:Json_deserializers.list_test_grid_projects_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_test_grid_projects_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_test_grid_projects_request) =
-    let input = Json_serializers.list_test_grid_projects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridProjects" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_test_grid_projects_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTestGridSessionActions = struct
@@ -2072,19 +2148,20 @@ module ListTestGridSessionActions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_test_grid_session_actions_request) =
-    let input = Json_serializers.list_test_grid_session_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridSessionActions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_test_grid_session_actions_request) -> [])
+      ~input_serializer:(fun (request : list_test_grid_session_actions_request) ->
+        Json_serializers.list_test_grid_session_actions_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListTestGridSessionActions" ~service
       ~output_deserializer:Json_deserializers.list_test_grid_session_actions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_test_grid_session_actions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_test_grid_session_actions_request) =
-    let input = Json_serializers.list_test_grid_session_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridSessionActions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_test_grid_session_actions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTestGridSessionArtifacts = struct
@@ -2108,19 +2185,20 @@ module ListTestGridSessionArtifacts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_test_grid_session_artifacts_request) =
-    let input = Json_serializers.list_test_grid_session_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridSessionArtifacts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_test_grid_session_artifacts_request) -> [])
+      ~input_serializer:(fun (request : list_test_grid_session_artifacts_request) ->
+        Json_serializers.list_test_grid_session_artifacts_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListTestGridSessionArtifacts" ~service
       ~output_deserializer:Json_deserializers.list_test_grid_session_artifacts_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_test_grid_session_artifacts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_test_grid_session_artifacts_request) =
-    let input = Json_serializers.list_test_grid_session_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridSessionArtifacts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_test_grid_session_artifacts_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTestGridSessions = struct
@@ -2144,19 +2222,20 @@ module ListTestGridSessions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_test_grid_sessions_request) =
-    let input = Json_serializers.list_test_grid_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridSessions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_test_grid_sessions_request) -> [])
+      ~input_serializer:(fun (request : list_test_grid_sessions_request) ->
+        Json_serializers.list_test_grid_sessions_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListTestGridSessions" ~service
       ~output_deserializer:Json_deserializers.list_test_grid_sessions_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_test_grid_sessions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_test_grid_sessions_request) =
-    let input = Json_serializers.list_test_grid_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTestGridSessions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_test_grid_sessions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTests = struct
@@ -2183,17 +2262,19 @@ module ListTests = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tests_request) =
-    let input = Json_serializers.list_tests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTests" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tests_request) -> [])
+      ~input_serializer:(fun (request : list_tests_request) ->
+        Json_serializers.list_tests_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListTests" ~service
       ~output_deserializer:Json_deserializers.list_tests_result_of_yojson ~error_deserializer
 
+  let request context (request : list_tests_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tests_request) =
-    let input = Json_serializers.list_tests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListTests" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tests_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListUniqueProblems = struct
@@ -2220,19 +2301,20 @@ module ListUniqueProblems = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_unique_problems_request) =
-    let input = Json_serializers.list_unique_problems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListUniqueProblems" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_unique_problems_request) -> [])
+      ~input_serializer:(fun (request : list_unique_problems_request) ->
+        Json_serializers.list_unique_problems_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListUniqueProblems" ~service
       ~output_deserializer:Json_deserializers.list_unique_problems_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_unique_problems_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_unique_problems_request) =
-    let input = Json_serializers.list_unique_problems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListUniqueProblems" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_unique_problems_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListUploads = struct
@@ -2259,17 +2341,19 @@ module ListUploads = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_uploads_request) =
-    let input = Json_serializers.list_uploads_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListUploads" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_uploads_request) -> [])
+      ~input_serializer:(fun (request : list_uploads_request) ->
+        Json_serializers.list_uploads_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListUploads" ~service
       ~output_deserializer:Json_deserializers.list_uploads_result_of_yojson ~error_deserializer
 
+  let request context (request : list_uploads_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_uploads_request) =
-    let input = Json_serializers.list_uploads_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListUploads" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_uploads_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVPCEConfigurations = struct
@@ -2290,19 +2374,20 @@ module ListVPCEConfigurations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_vpce_configurations_request) =
-    let input = Json_serializers.list_vpce_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListVPCEConfigurations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vpce_configurations_request) -> [])
+      ~input_serializer:(fun (request : list_vpce_configurations_request) ->
+        Json_serializers.list_vpce_configurations_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ListVPCEConfigurations" ~service
       ~output_deserializer:Json_deserializers.list_vpce_configurations_result_of_yojson
       ~error_deserializer
 
+  let request context (request : list_vpce_configurations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_vpce_configurations_request) =
-    let input = Json_serializers.list_vpce_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ListVPCEConfigurations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_vpce_configurations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PurchaseOffering = struct
@@ -2332,17 +2417,19 @@ module PurchaseOffering = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : purchase_offering_request) =
-    let input = Json_serializers.purchase_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.PurchaseOffering" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : purchase_offering_request) -> [])
+      ~input_serializer:(fun (request : purchase_offering_request) ->
+        Json_serializers.purchase_offering_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.PurchaseOffering" ~service
       ~output_deserializer:Json_deserializers.purchase_offering_result_of_yojson ~error_deserializer
 
+  let request context (request : purchase_offering_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : purchase_offering_request) =
-    let input = Json_serializers.purchase_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.PurchaseOffering" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.purchase_offering_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RenewOffering = struct
@@ -2372,17 +2459,19 @@ module RenewOffering = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : renew_offering_request) =
-    let input = Json_serializers.renew_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.RenewOffering" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : renew_offering_request) -> [])
+      ~input_serializer:(fun (request : renew_offering_request) ->
+        Json_serializers.renew_offering_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.RenewOffering" ~service
       ~output_deserializer:Json_deserializers.renew_offering_result_of_yojson ~error_deserializer
 
+  let request context (request : renew_offering_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : renew_offering_request) =
-    let input = Json_serializers.renew_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.RenewOffering" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.renew_offering_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ScheduleRun = struct
@@ -2412,17 +2501,19 @@ module ScheduleRun = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : schedule_run_request) =
-    let input = Json_serializers.schedule_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ScheduleRun" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : schedule_run_request) -> [])
+      ~input_serializer:(fun (request : schedule_run_request) ->
+        Json_serializers.schedule_run_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.ScheduleRun" ~service
       ~output_deserializer:Json_deserializers.schedule_run_result_of_yojson ~error_deserializer
 
+  let request context (request : schedule_run_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : schedule_run_request) =
-    let input = Json_serializers.schedule_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.ScheduleRun" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.schedule_run_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopJob = struct
@@ -2449,17 +2540,19 @@ module StopJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_job_request) =
-    let input = Json_serializers.stop_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.StopJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_job_request) -> [])
+      ~input_serializer:(fun (request : stop_job_request) ->
+        Json_serializers.stop_job_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.StopJob" ~service
       ~output_deserializer:Json_deserializers.stop_job_result_of_yojson ~error_deserializer
 
+  let request context (request : stop_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_job_request) =
-    let input = Json_serializers.stop_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.StopJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_job_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopRemoteAccessSession = struct
@@ -2486,19 +2579,20 @@ module StopRemoteAccessSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_remote_access_session_request) =
-    let input = Json_serializers.stop_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.StopRemoteAccessSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_remote_access_session_request) -> [])
+      ~input_serializer:(fun (request : stop_remote_access_session_request) ->
+        Json_serializers.stop_remote_access_session_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.StopRemoteAccessSession" ~service
       ~output_deserializer:Json_deserializers.stop_remote_access_session_result_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_remote_access_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_remote_access_session_request) =
-    let input = Json_serializers.stop_remote_access_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.StopRemoteAccessSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_remote_access_session_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopRun = struct
@@ -2525,17 +2619,19 @@ module StopRun = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_run_request) =
-    let input = Json_serializers.stop_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.StopRun" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_run_request) -> [])
+      ~input_serializer:(fun (request : stop_run_request) ->
+        Json_serializers.stop_run_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.StopRun" ~service
       ~output_deserializer:Json_deserializers.stop_run_result_of_yojson ~error_deserializer
 
+  let request context (request : stop_run_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_run_request) =
-    let input = Json_serializers.stop_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.StopRun" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_run_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2564,17 +2660,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2597,17 +2695,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDeviceInstance = struct
@@ -2634,19 +2734,20 @@ module UpdateDeviceInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_device_instance_request) =
-    let input = Json_serializers.update_device_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateDeviceInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_device_instance_request) -> [])
+      ~input_serializer:(fun (request : update_device_instance_request) ->
+        Json_serializers.update_device_instance_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateDeviceInstance" ~service
       ~output_deserializer:Json_deserializers.update_device_instance_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_device_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_device_instance_request) =
-    let input = Json_serializers.update_device_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateDeviceInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_device_instance_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDevicePool = struct
@@ -2673,19 +2774,20 @@ module UpdateDevicePool = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_device_pool_request) =
-    let input = Json_serializers.update_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateDevicePool" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_device_pool_request) -> [])
+      ~input_serializer:(fun (request : update_device_pool_request) ->
+        Json_serializers.update_device_pool_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateDevicePool" ~service
       ~output_deserializer:Json_deserializers.update_device_pool_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_device_pool_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_device_pool_request) =
-    let input = Json_serializers.update_device_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateDevicePool" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_device_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInstanceProfile = struct
@@ -2712,19 +2814,20 @@ module UpdateInstanceProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_instance_profile_request) =
-    let input = Json_serializers.update_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateInstanceProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : update_instance_profile_request) ->
+        Json_serializers.update_instance_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateInstanceProfile" ~service
       ~output_deserializer:Json_deserializers.update_instance_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_instance_profile_request) =
-    let input = Json_serializers.update_instance_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateInstanceProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_instance_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNetworkProfile = struct
@@ -2751,19 +2854,20 @@ module UpdateNetworkProfile = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_network_profile_request) =
-    let input = Json_serializers.update_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateNetworkProfile" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_network_profile_request) -> [])
+      ~input_serializer:(fun (request : update_network_profile_request) ->
+        Json_serializers.update_network_profile_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateNetworkProfile" ~service
       ~output_deserializer:Json_deserializers.update_network_profile_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_network_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_network_profile_request) =
-    let input = Json_serializers.update_network_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateNetworkProfile" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_network_profile_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProject = struct
@@ -2790,17 +2894,19 @@ module UpdateProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_project_request) =
-    let input = Json_serializers.update_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_project_request) -> [])
+      ~input_serializer:(fun (request : update_project_request) ->
+        Json_serializers.update_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateProject" ~service
       ~output_deserializer:Json_deserializers.update_project_result_of_yojson ~error_deserializer
 
+  let request context (request : update_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_project_request) =
-    let input = Json_serializers.update_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_project_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTestGridProject = struct
@@ -2827,19 +2933,20 @@ module UpdateTestGridProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_test_grid_project_request) =
-    let input = Json_serializers.update_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateTestGridProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_test_grid_project_request) -> [])
+      ~input_serializer:(fun (request : update_test_grid_project_request) ->
+        Json_serializers.update_test_grid_project_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateTestGridProject" ~service
       ~output_deserializer:Json_deserializers.update_test_grid_project_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_test_grid_project_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_test_grid_project_request) =
-    let input = Json_serializers.update_test_grid_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateTestGridProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_test_grid_project_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateUpload = struct
@@ -2866,17 +2973,19 @@ module UpdateUpload = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_upload_request) =
-    let input = Json_serializers.update_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateUpload" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_upload_request) -> [])
+      ~input_serializer:(fun (request : update_upload_request) ->
+        Json_serializers.update_upload_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateUpload" ~service
       ~output_deserializer:Json_deserializers.update_upload_result_of_yojson ~error_deserializer
 
+  let request context (request : update_upload_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_upload_request) =
-    let input = Json_serializers.update_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateUpload" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_upload_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateVPCEConfiguration = struct
@@ -2904,17 +3013,18 @@ module UpdateVPCEConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_vpce_configuration_request) =
-    let input = Json_serializers.update_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateVPCEConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_vpce_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_vpce_configuration_request) ->
+        Json_serializers.update_vpce_configuration_request_to_yojson request)
+      ~shape_name:"DeviceFarm_20150623.UpdateVPCEConfiguration" ~service
       ~output_deserializer:Json_deserializers.update_vpce_configuration_result_of_yojson
       ~error_deserializer
 
+  let request context (request : update_vpce_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_vpce_configuration_request) =
-    let input = Json_serializers.update_vpce_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"DeviceFarm_20150623.UpdateVPCEConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_vpce_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

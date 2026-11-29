@@ -30,19 +30,20 @@ module CreateDashboard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_dashboard_request) =
-    let input = Json_serializers.create_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.CreateDashboard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_dashboard_request) -> [])
+      ~input_serializer:(fun (request : create_dashboard_request) ->
+        Json_serializers.create_dashboard_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.CreateDashboard" ~service
       ~output_deserializer:Json_deserializers.create_dashboard_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_dashboard_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_dashboard_request) =
-    let input = Json_serializers.create_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.CreateDashboard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_dashboard_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateScheduledReport = struct
@@ -77,19 +78,20 @@ module CreateScheduledReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_scheduled_report_request) =
-    let input = Json_serializers.create_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.CreateScheduledReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_scheduled_report_request) -> [])
+      ~input_serializer:(fun (request : create_scheduled_report_request) ->
+        Json_serializers.create_scheduled_report_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.CreateScheduledReport" ~service
       ~output_deserializer:Json_deserializers.create_scheduled_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_scheduled_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_scheduled_report_request) =
-    let input = Json_serializers.create_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.CreateScheduledReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_scheduled_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDashboard = struct
@@ -116,19 +118,20 @@ module DeleteDashboard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_dashboard_request) =
-    let input = Json_serializers.delete_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.DeleteDashboard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_dashboard_request) -> [])
+      ~input_serializer:(fun (request : delete_dashboard_request) ->
+        Json_serializers.delete_dashboard_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.DeleteDashboard" ~service
       ~output_deserializer:Json_deserializers.delete_dashboard_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_dashboard_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_dashboard_request) =
-    let input = Json_serializers.delete_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.DeleteDashboard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_dashboard_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteScheduledReport = struct
@@ -159,19 +162,20 @@ module DeleteScheduledReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_scheduled_report_request) =
-    let input = Json_serializers.delete_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.DeleteScheduledReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_scheduled_report_request) -> [])
+      ~input_serializer:(fun (request : delete_scheduled_report_request) ->
+        Json_serializers.delete_scheduled_report_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.DeleteScheduledReport" ~service
       ~output_deserializer:Json_deserializers.delete_scheduled_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_scheduled_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_scheduled_report_request) =
-    let input = Json_serializers.delete_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.DeleteScheduledReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_scheduled_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExecuteScheduledReport = struct
@@ -205,19 +209,20 @@ module ExecuteScheduledReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : execute_scheduled_report_request) =
-    let input = Json_serializers.execute_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ExecuteScheduledReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : execute_scheduled_report_request) -> [])
+      ~input_serializer:(fun (request : execute_scheduled_report_request) ->
+        Json_serializers.execute_scheduled_report_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.ExecuteScheduledReport" ~service
       ~output_deserializer:Json_deserializers.execute_scheduled_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : execute_scheduled_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : execute_scheduled_report_request) =
-    let input = Json_serializers.execute_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ExecuteScheduledReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.execute_scheduled_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDashboard = struct
@@ -248,17 +253,19 @@ module GetDashboard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_dashboard_request) =
-    let input = Json_serializers.get_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.GetDashboard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_dashboard_request) -> [])
+      ~input_serializer:(fun (request : get_dashboard_request) ->
+        Json_serializers.get_dashboard_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.GetDashboard" ~service
       ~output_deserializer:Json_deserializers.get_dashboard_response_of_yojson ~error_deserializer
 
+  let request context (request : get_dashboard_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_dashboard_request) =
-    let input = Json_serializers.get_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.GetDashboard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_dashboard_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourcePolicy = struct
@@ -289,19 +296,20 @@ module GetResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_policy_request) =
-    let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.GetResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_policy_request) -> [])
+      ~input_serializer:(fun (request : get_resource_policy_request) ->
+        Json_serializers.get_resource_policy_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.GetResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_policy_request) =
-    let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.GetResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetScheduledReport = struct
@@ -332,19 +340,20 @@ module GetScheduledReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_scheduled_report_request) =
-    let input = Json_serializers.get_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.GetScheduledReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_scheduled_report_request) -> [])
+      ~input_serializer:(fun (request : get_scheduled_report_request) ->
+        Json_serializers.get_scheduled_report_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.GetScheduledReport" ~service
       ~output_deserializer:Json_deserializers.get_scheduled_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_scheduled_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_scheduled_report_request) =
-    let input = Json_serializers.get_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.GetScheduledReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_scheduled_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDashboards = struct
@@ -371,17 +380,19 @@ module ListDashboards = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_dashboards_request) =
-    let input = Json_serializers.list_dashboards_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ListDashboards" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_dashboards_request) -> [])
+      ~input_serializer:(fun (request : list_dashboards_request) ->
+        Json_serializers.list_dashboards_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.ListDashboards" ~service
       ~output_deserializer:Json_deserializers.list_dashboards_response_of_yojson ~error_deserializer
 
+  let request context (request : list_dashboards_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_dashboards_request) =
-    let input = Json_serializers.list_dashboards_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ListDashboards" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_dashboards_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListScheduledReports = struct
@@ -408,19 +419,20 @@ module ListScheduledReports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_scheduled_reports_request) =
-    let input = Json_serializers.list_scheduled_reports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ListScheduledReports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_scheduled_reports_request) -> [])
+      ~input_serializer:(fun (request : list_scheduled_reports_request) ->
+        Json_serializers.list_scheduled_reports_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.ListScheduledReports" ~service
       ~output_deserializer:Json_deserializers.list_scheduled_reports_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_scheduled_reports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_scheduled_reports_request) =
-    let input = Json_serializers.list_scheduled_reports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ListScheduledReports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_scheduled_reports_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -448,19 +460,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -488,17 +501,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -526,17 +541,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDashboard = struct
@@ -567,19 +584,20 @@ module UpdateDashboard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_dashboard_request) =
-    let input = Json_serializers.update_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.UpdateDashboard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_dashboard_request) -> [])
+      ~input_serializer:(fun (request : update_dashboard_request) ->
+        Json_serializers.update_dashboard_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.UpdateDashboard" ~service
       ~output_deserializer:Json_deserializers.update_dashboard_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_dashboard_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_dashboard_request) =
-    let input = Json_serializers.update_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.UpdateDashboard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_dashboard_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateScheduledReport = struct
@@ -613,17 +631,18 @@ module UpdateScheduledReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_scheduled_report_request) =
-    let input = Json_serializers.update_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.UpdateScheduledReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_scheduled_report_request) -> [])
+      ~input_serializer:(fun (request : update_scheduled_report_request) ->
+        Json_serializers.update_scheduled_report_request_to_yojson request)
+      ~shape_name:"AWSBCMDashboardsService.UpdateScheduledReport" ~service
       ~output_deserializer:Json_deserializers.update_scheduled_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_scheduled_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_scheduled_report_request) =
-    let input = Json_serializers.update_scheduled_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBCMDashboardsService.UpdateScheduledReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_scheduled_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

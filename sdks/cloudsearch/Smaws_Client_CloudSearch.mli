@@ -431,6 +431,17 @@ module BuildSuggesters : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( build_suggesters_request,
+      build_suggesters_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     build_suggesters_request ->
@@ -468,6 +479,18 @@ module CreateDomain : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_domain_request,
+      create_domain_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -509,6 +532,19 @@ module DefineAnalysisScheme : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( define_analysis_scheme_request,
+      define_analysis_scheme_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -554,6 +590,19 @@ module DefineExpression : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( define_expression_request,
+      define_expression_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     define_expression_request ->
@@ -598,6 +647,19 @@ module DefineIndexField : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( define_index_field_request,
+      define_index_field_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -647,6 +709,19 @@ module DefineSuggester : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( define_suggester_request,
+      define_suggester_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     define_suggester_request ->
@@ -692,6 +767,18 @@ module DeleteAnalysisScheme : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_analysis_scheme_request,
+      delete_analysis_scheme_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_analysis_scheme_request ->
@@ -729,6 +816,15 @@ module DeleteDomain : sig
     | `InternalException of internal_exception ] ->
     string
 
+  val operation :
+    ( delete_domain_request,
+      delete_domain_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_request ->
@@ -763,6 +859,18 @@ module DeleteExpression : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_expression_request,
+      delete_expression_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -805,6 +913,18 @@ module DeleteIndexField : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_index_field_request,
+      delete_index_field_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_index_field_request ->
@@ -846,6 +966,18 @@ module DeleteSuggester : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_suggester_request,
+      delete_suggester_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_suggester_request ->
@@ -883,6 +1015,16 @@ module DescribeAnalysisSchemes : sig
     | `InternalException of internal_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_analysis_schemes_request,
+      describe_analysis_schemes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -925,6 +1067,19 @@ module DescribeAvailabilityOptions : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_availability_options_request,
+      describe_availability_options_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `DisabledOperationException of disabled_operation_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -971,6 +1126,18 @@ module DescribeDomainEndpointOptions : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_domain_endpoint_options_request,
+      describe_domain_endpoint_options_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `DisabledOperationException of disabled_operation_exception
+      | `InternalException of internal_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_endpoint_options_request ->
@@ -1009,6 +1176,15 @@ module DescribeDomains : sig
     | `InternalException of internal_exception ] ->
     string
 
+  val operation :
+    ( describe_domains_request,
+      describe_domains_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_domains_request ->
@@ -1043,6 +1219,16 @@ module DescribeExpressions : sig
     | `InternalException of internal_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_expressions_request,
+      describe_expressions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1081,6 +1267,16 @@ module DescribeIndexFields : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_index_fields_request,
+      describe_index_fields_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_index_fields_request ->
@@ -1118,6 +1314,16 @@ module DescribeScalingParameters : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_scaling_parameters_request,
+      describe_scaling_parameters_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_parameters_request ->
@@ -1152,6 +1358,16 @@ module DescribeServiceAccessPolicies : sig
     | `InternalException of internal_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_service_access_policies_request,
+      describe_service_access_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1189,6 +1405,16 @@ module DescribeSuggesters : sig
     | `InternalException of internal_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_suggesters_request,
+      describe_suggesters_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1229,6 +1455,17 @@ module IndexDocuments : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( index_documents_request,
+      index_documents_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     index_documents_request ->
@@ -1261,6 +1498,13 @@ module ListDomainNames : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ] -> string
 
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      list_domain_names_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
@@ -1289,6 +1533,20 @@ module UpdateAvailabilityOptions : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_availability_options_request,
+      update_availability_options_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `DisabledOperationException of disabled_operation_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1339,6 +1597,20 @@ module UpdateDomainEndpointOptions : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_domain_endpoint_options_request,
+      update_domain_endpoint_options_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `DisabledOperationException of disabled_operation_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_domain_endpoint_options_request ->
@@ -1384,6 +1656,19 @@ module UpdateScalingParameters : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_scaling_parameters_request,
+      update_scaling_parameters_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1432,6 +1717,19 @@ module UpdateServiceAccessPolicies : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_service_access_policies_request,
+      update_service_access_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BaseException of base_exception
+      | `InternalException of internal_exception
+      | `InvalidTypeException of invalid_type_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

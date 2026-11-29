@@ -44,19 +44,20 @@ module AssociateDRTLogBucket = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_drt_log_bucket_request) =
-    let input = Json_serializers.associate_drt_log_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateDRTLogBucket" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_drt_log_bucket_request) -> [])
+      ~input_serializer:(fun (request : associate_drt_log_bucket_request) ->
+        Json_serializers.associate_drt_log_bucket_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.AssociateDRTLogBucket" ~service
       ~output_deserializer:Json_deserializers.associate_drt_log_bucket_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_drt_log_bucket_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_drt_log_bucket_request) =
-    let input = Json_serializers.associate_drt_log_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateDRTLogBucket" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_drt_log_bucket_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateDRTRole = struct
@@ -94,19 +95,20 @@ module AssociateDRTRole = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_drt_role_request) =
-    let input = Json_serializers.associate_drt_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateDRTRole" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_drt_role_request) -> [])
+      ~input_serializer:(fun (request : associate_drt_role_request) ->
+        Json_serializers.associate_drt_role_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.AssociateDRTRole" ~service
       ~output_deserializer:Json_deserializers.associate_drt_role_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_drt_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_drt_role_request) =
-    let input = Json_serializers.associate_drt_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateDRTRole" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_drt_role_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateHealthCheck = struct
@@ -143,19 +145,20 @@ module AssociateHealthCheck = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_health_check_request) =
-    let input = Json_serializers.associate_health_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateHealthCheck" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_health_check_request) -> [])
+      ~input_serializer:(fun (request : associate_health_check_request) ->
+        Json_serializers.associate_health_check_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.AssociateHealthCheck" ~service
       ~output_deserializer:Json_deserializers.associate_health_check_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_health_check_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_health_check_request) =
-    let input = Json_serializers.associate_health_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateHealthCheck" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_health_check_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateProactiveEngagementDetails = struct
@@ -188,21 +191,21 @@ module AssociateProactiveEngagementDetails = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_proactive_engagement_details_request) =
-    let input = Json_serializers.associate_proactive_engagement_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateProactiveEngagementDetails" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_proactive_engagement_details_request) -> [])
+      ~input_serializer:(fun (request : associate_proactive_engagement_details_request) ->
+        Json_serializers.associate_proactive_engagement_details_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.AssociateProactiveEngagementDetails" ~service
       ~output_deserializer:
         Json_deserializers.associate_proactive_engagement_details_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_proactive_engagement_details_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_proactive_engagement_details_request) =
-    let input = Json_serializers.associate_proactive_engagement_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.AssociateProactiveEngagementDetails" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.associate_proactive_engagement_details_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProtection = struct
@@ -247,19 +250,20 @@ module CreateProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_protection_request) =
-    let input = Json_serializers.create_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.CreateProtection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_protection_request) -> [])
+      ~input_serializer:(fun (request : create_protection_request) ->
+        Json_serializers.create_protection_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.CreateProtection" ~service
       ~output_deserializer:Json_deserializers.create_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_protection_request) =
-    let input = Json_serializers.create_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.CreateProtection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProtectionGroup = struct
@@ -296,19 +300,20 @@ module CreateProtectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_protection_group_request) =
-    let input = Json_serializers.create_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.CreateProtectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_protection_group_request) -> [])
+      ~input_serializer:(fun (request : create_protection_group_request) ->
+        Json_serializers.create_protection_group_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.CreateProtectionGroup" ~service
       ~output_deserializer:Json_deserializers.create_protection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_protection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_protection_group_request) =
-    let input = Json_serializers.create_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.CreateProtectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_protection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSubscription = struct
@@ -329,19 +334,20 @@ module CreateSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_subscription_request) =
-    let input = Json_serializers.create_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.CreateSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_subscription_request) -> [])
+      ~input_serializer:(fun (request : create_subscription_request) ->
+        Json_serializers.create_subscription_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.CreateSubscription" ~service
       ~output_deserializer:Json_deserializers.create_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_subscription_request) =
-    let input = Json_serializers.create_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.CreateSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProtection = struct
@@ -366,19 +372,20 @@ module DeleteProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_protection_request) =
-    let input = Json_serializers.delete_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DeleteProtection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_protection_request) -> [])
+      ~input_serializer:(fun (request : delete_protection_request) ->
+        Json_serializers.delete_protection_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DeleteProtection" ~service
       ~output_deserializer:Json_deserializers.delete_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_protection_request) =
-    let input = Json_serializers.delete_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DeleteProtection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProtectionGroup = struct
@@ -403,19 +410,20 @@ module DeleteProtectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_protection_group_request) =
-    let input = Json_serializers.delete_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DeleteProtectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_protection_group_request) -> [])
+      ~input_serializer:(fun (request : delete_protection_group_request) ->
+        Json_serializers.delete_protection_group_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DeleteProtectionGroup" ~service
       ~output_deserializer:Json_deserializers.delete_protection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_protection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_protection_group_request) =
-    let input = Json_serializers.delete_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DeleteProtectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_protection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSubscription = struct
@@ -440,19 +448,20 @@ module DeleteSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_subscription_request) =
-    let input = Json_serializers.delete_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DeleteSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_subscription_request) -> [])
+      ~input_serializer:(fun (request : delete_subscription_request) ->
+        Json_serializers.delete_subscription_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DeleteSubscription" ~service
       ~output_deserializer:Json_deserializers.delete_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_subscription_request) =
-    let input = Json_serializers.delete_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DeleteSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAttack = struct
@@ -472,17 +481,19 @@ module DescribeAttack = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_attack_request) =
-    let input = Json_serializers.describe_attack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeAttack" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_attack_request) -> [])
+      ~input_serializer:(fun (request : describe_attack_request) ->
+        Json_serializers.describe_attack_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeAttack" ~service
       ~output_deserializer:Json_deserializers.describe_attack_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_attack_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_attack_request) =
-    let input = Json_serializers.describe_attack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeAttack" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_attack_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAttackStatistics = struct
@@ -499,19 +510,20 @@ module DescribeAttackStatistics = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_attack_statistics_request) =
-    let input = Json_serializers.describe_attack_statistics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeAttackStatistics" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_attack_statistics_request) -> [])
+      ~input_serializer:(fun (request : describe_attack_statistics_request) ->
+        Json_serializers.describe_attack_statistics_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeAttackStatistics" ~service
       ~output_deserializer:Json_deserializers.describe_attack_statistics_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_attack_statistics_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_attack_statistics_request) =
-    let input = Json_serializers.describe_attack_statistics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeAttackStatistics" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_attack_statistics_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDRTAccess = struct
@@ -532,19 +544,20 @@ module DescribeDRTAccess = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_drt_access_request) =
-    let input = Json_serializers.describe_drt_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeDRTAccess" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_drt_access_request) -> [])
+      ~input_serializer:(fun (request : describe_drt_access_request) ->
+        Json_serializers.describe_drt_access_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeDRTAccess" ~service
       ~output_deserializer:Json_deserializers.describe_drt_access_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_drt_access_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_drt_access_request) =
-    let input = Json_serializers.describe_drt_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeDRTAccess" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_drt_access_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEmergencyContactSettings = struct
@@ -565,19 +578,20 @@ module DescribeEmergencyContactSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_emergency_contact_settings_request) =
-    let input = Json_serializers.describe_emergency_contact_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeEmergencyContactSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_emergency_contact_settings_request) -> [])
+      ~input_serializer:(fun (request : describe_emergency_contact_settings_request) ->
+        Json_serializers.describe_emergency_contact_settings_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeEmergencyContactSettings" ~service
       ~output_deserializer:Json_deserializers.describe_emergency_contact_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_emergency_contact_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_emergency_contact_settings_request) =
-    let input = Json_serializers.describe_emergency_contact_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeEmergencyContactSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_emergency_contact_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProtection = struct
@@ -602,19 +616,20 @@ module DescribeProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_protection_request) =
-    let input = Json_serializers.describe_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeProtection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_protection_request) -> [])
+      ~input_serializer:(fun (request : describe_protection_request) ->
+        Json_serializers.describe_protection_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeProtection" ~service
       ~output_deserializer:Json_deserializers.describe_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_protection_request) =
-    let input = Json_serializers.describe_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeProtection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProtectionGroup = struct
@@ -635,19 +650,20 @@ module DescribeProtectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_protection_group_request) =
-    let input = Json_serializers.describe_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeProtectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_protection_group_request) -> [])
+      ~input_serializer:(fun (request : describe_protection_group_request) ->
+        Json_serializers.describe_protection_group_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeProtectionGroup" ~service
       ~output_deserializer:Json_deserializers.describe_protection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_protection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_protection_group_request) =
-    let input = Json_serializers.describe_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeProtectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_protection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSubscription = struct
@@ -668,19 +684,20 @@ module DescribeSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_subscription_request) =
-    let input = Json_serializers.describe_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_subscription_request) -> [])
+      ~input_serializer:(fun (request : describe_subscription_request) ->
+        Json_serializers.describe_subscription_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DescribeSubscription" ~service
       ~output_deserializer:Json_deserializers.describe_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_subscription_request) =
-    let input = Json_serializers.describe_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DescribeSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableApplicationLayerAutomaticResponse = struct
@@ -713,28 +730,22 @@ module DisableApplicationLayerAutomaticResponse = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_application_layer_automatic_response_request) =
-    let input =
-      Json_serializers.disable_application_layer_automatic_response_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisableApplicationLayerAutomaticResponse" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_application_layer_automatic_response_request) -> [])
+      ~input_serializer:(fun (request : disable_application_layer_automatic_response_request) ->
+        Json_serializers.disable_application_layer_automatic_response_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DisableApplicationLayerAutomaticResponse" ~service
       ~output_deserializer:
         Json_deserializers.disable_application_layer_automatic_response_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_application_layer_automatic_response_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_application_layer_automatic_response_request)
       =
-    let input =
-      Json_serializers.disable_application_layer_automatic_response_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisableApplicationLayerAutomaticResponse" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.disable_application_layer_automatic_response_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableProactiveEngagement = struct
@@ -767,19 +778,20 @@ module DisableProactiveEngagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_proactive_engagement_request) =
-    let input = Json_serializers.disable_proactive_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisableProactiveEngagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_proactive_engagement_request) -> [])
+      ~input_serializer:(fun (request : disable_proactive_engagement_request) ->
+        Json_serializers.disable_proactive_engagement_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DisableProactiveEngagement" ~service
       ~output_deserializer:Json_deserializers.disable_proactive_engagement_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_proactive_engagement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_proactive_engagement_request) =
-    let input = Json_serializers.disable_proactive_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisableProactiveEngagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disable_proactive_engagement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateDRTLogBucket = struct
@@ -817,19 +829,20 @@ module DisassociateDRTLogBucket = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_drt_log_bucket_request) =
-    let input = Json_serializers.disassociate_drt_log_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisassociateDRTLogBucket" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_drt_log_bucket_request) -> [])
+      ~input_serializer:(fun (request : disassociate_drt_log_bucket_request) ->
+        Json_serializers.disassociate_drt_log_bucket_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DisassociateDRTLogBucket" ~service
       ~output_deserializer:Json_deserializers.disassociate_drt_log_bucket_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_drt_log_bucket_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_drt_log_bucket_request) =
-    let input = Json_serializers.disassociate_drt_log_bucket_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisassociateDRTLogBucket" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_drt_log_bucket_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateDRTRole = struct
@@ -858,19 +871,20 @@ module DisassociateDRTRole = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_drt_role_request) =
-    let input = Json_serializers.disassociate_drt_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisassociateDRTRole" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_drt_role_request) -> [])
+      ~input_serializer:(fun (request : disassociate_drt_role_request) ->
+        Json_serializers.disassociate_drt_role_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DisassociateDRTRole" ~service
       ~output_deserializer:Json_deserializers.disassociate_drt_role_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_drt_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_drt_role_request) =
-    let input = Json_serializers.disassociate_drt_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisassociateDRTRole" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_drt_role_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateHealthCheck = struct
@@ -903,19 +917,20 @@ module DisassociateHealthCheck = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_health_check_request) =
-    let input = Json_serializers.disassociate_health_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisassociateHealthCheck" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_health_check_request) -> [])
+      ~input_serializer:(fun (request : disassociate_health_check_request) ->
+        Json_serializers.disassociate_health_check_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.DisassociateHealthCheck" ~service
       ~output_deserializer:Json_deserializers.disassociate_health_check_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_health_check_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_health_check_request) =
-    let input = Json_serializers.disassociate_health_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.DisassociateHealthCheck" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_health_check_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableApplicationLayerAutomaticResponse = struct
@@ -952,28 +967,22 @@ module EnableApplicationLayerAutomaticResponse = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_application_layer_automatic_response_request) =
-    let input =
-      Json_serializers.enable_application_layer_automatic_response_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.EnableApplicationLayerAutomaticResponse" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_application_layer_automatic_response_request) -> [])
+      ~input_serializer:(fun (request : enable_application_layer_automatic_response_request) ->
+        Json_serializers.enable_application_layer_automatic_response_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.EnableApplicationLayerAutomaticResponse" ~service
       ~output_deserializer:
         Json_deserializers.enable_application_layer_automatic_response_response_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_application_layer_automatic_response_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_application_layer_automatic_response_request)
       =
-    let input =
-      Json_serializers.enable_application_layer_automatic_response_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.EnableApplicationLayerAutomaticResponse" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.enable_application_layer_automatic_response_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableProactiveEngagement = struct
@@ -1006,19 +1015,20 @@ module EnableProactiveEngagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_proactive_engagement_request) =
-    let input = Json_serializers.enable_proactive_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.EnableProactiveEngagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_proactive_engagement_request) -> [])
+      ~input_serializer:(fun (request : enable_proactive_engagement_request) ->
+        Json_serializers.enable_proactive_engagement_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.EnableProactiveEngagement" ~service
       ~output_deserializer:Json_deserializers.enable_proactive_engagement_response_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_proactive_engagement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_proactive_engagement_request) =
-    let input = Json_serializers.enable_proactive_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.EnableProactiveEngagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enable_proactive_engagement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSubscriptionState = struct
@@ -1035,19 +1045,20 @@ module GetSubscriptionState = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_subscription_state_request) =
-    let input = Json_serializers.get_subscription_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.GetSubscriptionState" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_subscription_state_request) -> [])
+      ~input_serializer:(fun (request : get_subscription_state_request) ->
+        Json_serializers.get_subscription_state_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.GetSubscriptionState" ~service
       ~output_deserializer:Json_deserializers.get_subscription_state_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_subscription_state_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_subscription_state_request) =
-    let input = Json_serializers.get_subscription_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.GetSubscriptionState" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_subscription_state_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAttacks = struct
@@ -1072,17 +1083,19 @@ module ListAttacks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_attacks_request) =
-    let input = Json_serializers.list_attacks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListAttacks" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_attacks_request) -> [])
+      ~input_serializer:(fun (request : list_attacks_request) ->
+        Json_serializers.list_attacks_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.ListAttacks" ~service
       ~output_deserializer:Json_deserializers.list_attacks_response_of_yojson ~error_deserializer
 
+  let request context (request : list_attacks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_attacks_request) =
-    let input = Json_serializers.list_attacks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListAttacks" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_attacks_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProtectionGroups = struct
@@ -1107,19 +1120,20 @@ module ListProtectionGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_protection_groups_request) =
-    let input = Json_serializers.list_protection_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListProtectionGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_protection_groups_request) -> [])
+      ~input_serializer:(fun (request : list_protection_groups_request) ->
+        Json_serializers.list_protection_groups_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.ListProtectionGroups" ~service
       ~output_deserializer:Json_deserializers.list_protection_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_protection_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_protection_groups_request) =
-    let input = Json_serializers.list_protection_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListProtectionGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_protection_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProtections = struct
@@ -1144,19 +1158,20 @@ module ListProtections = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_protections_request) =
-    let input = Json_serializers.list_protections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListProtections" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_protections_request) -> [])
+      ~input_serializer:(fun (request : list_protections_request) ->
+        Json_serializers.list_protections_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.ListProtections" ~service
       ~output_deserializer:Json_deserializers.list_protections_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_protections_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_protections_request) =
-    let input = Json_serializers.list_protections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListProtections" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_protections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResourcesInProtectionGroup = struct
@@ -1181,19 +1196,20 @@ module ListResourcesInProtectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resources_in_protection_group_request) =
-    let input = Json_serializers.list_resources_in_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListResourcesInProtectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resources_in_protection_group_request) -> [])
+      ~input_serializer:(fun (request : list_resources_in_protection_group_request) ->
+        Json_serializers.list_resources_in_protection_group_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.ListResourcesInProtectionGroup" ~service
       ~output_deserializer:Json_deserializers.list_resources_in_protection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_resources_in_protection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resources_in_protection_group_request) =
-    let input = Json_serializers.list_resources_in_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListResourcesInProtectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resources_in_protection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1218,19 +1234,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1259,17 +1276,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1298,17 +1317,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateApplicationLayerAutomaticResponse = struct
@@ -1341,28 +1362,22 @@ module UpdateApplicationLayerAutomaticResponse = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_application_layer_automatic_response_request) =
-    let input =
-      Json_serializers.update_application_layer_automatic_response_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateApplicationLayerAutomaticResponse" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_application_layer_automatic_response_request) -> [])
+      ~input_serializer:(fun (request : update_application_layer_automatic_response_request) ->
+        Json_serializers.update_application_layer_automatic_response_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.UpdateApplicationLayerAutomaticResponse" ~service
       ~output_deserializer:
         Json_deserializers.update_application_layer_automatic_response_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_application_layer_automatic_response_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_application_layer_automatic_response_request)
       =
-    let input =
-      Json_serializers.update_application_layer_automatic_response_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateApplicationLayerAutomaticResponse" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.update_application_layer_automatic_response_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEmergencyContactSettings = struct
@@ -1391,19 +1406,20 @@ module UpdateEmergencyContactSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_emergency_contact_settings_request) =
-    let input = Json_serializers.update_emergency_contact_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateEmergencyContactSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_emergency_contact_settings_request) -> [])
+      ~input_serializer:(fun (request : update_emergency_contact_settings_request) ->
+        Json_serializers.update_emergency_contact_settings_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.UpdateEmergencyContactSettings" ~service
       ~output_deserializer:Json_deserializers.update_emergency_contact_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_emergency_contact_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_emergency_contact_settings_request) =
-    let input = Json_serializers.update_emergency_contact_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateEmergencyContactSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_emergency_contact_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProtectionGroup = struct
@@ -1432,19 +1448,20 @@ module UpdateProtectionGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_protection_group_request) =
-    let input = Json_serializers.update_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateProtectionGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_protection_group_request) -> [])
+      ~input_serializer:(fun (request : update_protection_group_request) ->
+        Json_serializers.update_protection_group_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.UpdateProtectionGroup" ~service
       ~output_deserializer:Json_deserializers.update_protection_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_protection_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_protection_group_request) =
-    let input = Json_serializers.update_protection_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateProtectionGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_protection_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSubscription = struct
@@ -1477,17 +1494,18 @@ module UpdateSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_subscription_request) =
-    let input = Json_serializers.update_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_subscription_request) -> [])
+      ~input_serializer:(fun (request : update_subscription_request) ->
+        Json_serializers.update_subscription_request_to_yojson request)
+      ~shape_name:"AWSShield_20160616.UpdateSubscription" ~service
       ~output_deserializer:Json_deserializers.update_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_subscription_request) =
-    let input = Json_serializers.update_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSShield_20160616.UpdateSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -32,19 +32,20 @@ module CreateHomeRegionControl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_home_region_control_request) =
-    let input = Json_serializers.create_home_region_control_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.CreateHomeRegionControl" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_home_region_control_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_home_region_control_request) -> [])
+      ~input_serializer:(fun (request : create_home_region_control_request) ->
+        Json_serializers.create_home_region_control_request_to_yojson request)
+      ~shape_name:"AWSMigrationHubMultiAccountService.CreateHomeRegionControl" ~service
+      ~output_deserializer:Json_deserializers.create_home_region_control_result_of_yojson
       ~error_deserializer
 
+  let request context (request : create_home_region_control_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_home_region_control_request) =
-    let input = Json_serializers.create_home_region_control_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.CreateHomeRegionControl" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_home_region_control_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteHomeRegionControl = struct
@@ -75,19 +76,20 @@ module DeleteHomeRegionControl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_home_region_control_request) =
-    let input = Json_serializers.delete_home_region_control_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.DeleteHomeRegionControl" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_home_region_control_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_home_region_control_request) -> [])
+      ~input_serializer:(fun (request : delete_home_region_control_request) ->
+        Json_serializers.delete_home_region_control_request_to_yojson request)
+      ~shape_name:"AWSMigrationHubMultiAccountService.DeleteHomeRegionControl" ~service
+      ~output_deserializer:Json_deserializers.delete_home_region_control_result_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_home_region_control_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_home_region_control_request) =
-    let input = Json_serializers.delete_home_region_control_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.DeleteHomeRegionControl" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_home_region_control_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeHomeRegionControls = struct
@@ -118,19 +120,20 @@ module DescribeHomeRegionControls = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_home_region_controls_request) =
-    let input = Json_serializers.describe_home_region_controls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.DescribeHomeRegionControls" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_home_region_controls_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_home_region_controls_request) -> [])
+      ~input_serializer:(fun (request : describe_home_region_controls_request) ->
+        Json_serializers.describe_home_region_controls_request_to_yojson request)
+      ~shape_name:"AWSMigrationHubMultiAccountService.DescribeHomeRegionControls" ~service
+      ~output_deserializer:Json_deserializers.describe_home_region_controls_result_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_home_region_controls_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_home_region_controls_request) =
-    let input = Json_serializers.describe_home_region_controls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.DescribeHomeRegionControls" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_home_region_controls_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetHomeRegion = struct
@@ -161,15 +164,17 @@ module GetHomeRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_home_region_request) =
-    let input = Json_serializers.get_home_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.GetHomeRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_home_region_request) -> [])
+      ~input_serializer:(fun (request : get_home_region_request) ->
+        Json_serializers.get_home_region_request_to_yojson request)
+      ~shape_name:"AWSMigrationHubMultiAccountService.GetHomeRegion" ~service
       ~output_deserializer:Json_deserializers.get_home_region_result_of_yojson ~error_deserializer
 
+  let request context (request : get_home_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_home_region_request) =
-    let input = Json_serializers.get_home_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMigrationHubMultiAccountService.GetHomeRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_home_region_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

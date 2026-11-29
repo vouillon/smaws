@@ -1946,6 +1946,15 @@ module ActivateOrganizationsAccess : sig
     | `OperationNotFoundException of operation_not_found_exception ] ->
     string
 
+  val operation :
+    ( activate_organizations_access_input,
+      activate_organizations_access_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationNotFoundException of operation_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     activate_organizations_access_input ->
@@ -1976,6 +1985,15 @@ module ActivateType : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( activate_type_input,
+      activate_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2023,6 +2041,15 @@ module BatchDescribeTypeConfigurations : sig
     | `TypeConfigurationNotFoundException of type_configuration_not_found_exception ] ->
     string
 
+  val operation :
+    ( batch_describe_type_configurations_input,
+      batch_describe_type_configurations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeConfigurationNotFoundException of type_configuration_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_describe_type_configurations_input ->
@@ -2055,6 +2082,14 @@ module CancelUpdateStack : sig
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
 
+  val operation :
+    ( cancel_update_stack_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_update_stack_input ->
@@ -2082,6 +2117,14 @@ module ContinueUpdateRollback : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
+
+  val operation :
+    ( continue_update_rollback_input,
+      continue_update_rollback_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2124,6 +2167,16 @@ module CreateChangeSet : sig
     | `InsufficientCapabilitiesException of insufficient_capabilities_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( create_change_set_input,
+      create_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AlreadyExistsException of already_exists_exception
+      | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2178,6 +2231,16 @@ module CreateGeneratedTemplate : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_generated_template_input,
+      create_generated_template_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AlreadyExistsException of already_exists_exception
+      | `ConcurrentResourcesLimitExceededException of concurrent_resources_limit_exceeded_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_generated_template_input ->
@@ -2212,6 +2275,17 @@ module CreateStack : sig
     | `LimitExceededException of limit_exceeded_exception
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
+
+  val operation :
+    ( create_stack_input,
+      create_stack_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AlreadyExistsException of already_exists_exception
+      | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2255,6 +2329,19 @@ module CreateStackInstances : sig
     | `StackSetNotFoundException of stack_set_not_found_exception
     | `StaleRequestException of stale_request_exception ] ->
     string
+
+  val operation :
+    ( create_stack_instances_input,
+      create_stack_instances_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception
+      | `StaleRequestException of stale_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2300,6 +2387,13 @@ end
 module CreateStackRefactor : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( create_stack_refactor_input,
+      create_stack_refactor_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_stack_refactor_input ->
@@ -2323,6 +2417,16 @@ module CreateStackSet : sig
     | `LimitExceededException of limit_exceeded_exception
     | `NameAlreadyExistsException of name_already_exists_exception ] ->
     string
+
+  val operation :
+    ( create_stack_set_input,
+      create_stack_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CreatedButModifiedException of created_but_modified_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NameAlreadyExistsException of name_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2354,6 +2458,15 @@ module DeactivateOrganizationsAccess : sig
     | `OperationNotFoundException of operation_not_found_exception ] ->
     string
 
+  val operation :
+    ( deactivate_organizations_access_input,
+      deactivate_organizations_access_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationNotFoundException of operation_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deactivate_organizations_access_input ->
@@ -2384,6 +2497,15 @@ module DeactivateType : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( deactivate_type_input,
+      deactivate_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2425,6 +2547,14 @@ module DeleteChangeSet : sig
     | `InvalidChangeSetStatusException of invalid_change_set_status_exception ] ->
     string
 
+  val operation :
+    ( delete_change_set_input,
+      delete_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidChangeSetStatusException of invalid_change_set_status_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_change_set_input ->
@@ -2458,6 +2588,15 @@ module DeleteGeneratedTemplate : sig
     | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_generated_template_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConcurrentResourcesLimitExceededException of concurrent_resources_limit_exceeded_exception
+      | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_generated_template_input ->
@@ -2484,6 +2623,14 @@ module DeleteStack : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
+
+  val operation :
+    ( delete_stack_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2519,6 +2666,18 @@ module DeleteStackInstances : sig
     | `StackSetNotFoundException of stack_set_not_found_exception
     | `StaleRequestException of stale_request_exception ] ->
     string
+
+  val operation :
+    ( delete_stack_instances_input,
+      delete_stack_instances_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception
+      | `StaleRequestException of stale_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2563,6 +2722,15 @@ module DeleteStackSet : sig
     | `StackSetNotEmptyException of stack_set_not_empty_exception ] ->
     string
 
+  val operation :
+    ( delete_stack_set_input,
+      delete_stack_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackSetNotEmptyException of stack_set_not_empty_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_stack_set_input ->
@@ -2592,6 +2760,15 @@ module DeregisterType : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( deregister_type_input,
+      deregister_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2632,6 +2809,13 @@ end
 module DescribeAccountLimits : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_account_limits_input,
+      describe_account_limits_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_account_limits_input ->
@@ -2655,6 +2839,14 @@ module DescribeChangeSet : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ChangeSetNotFoundException of change_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_change_set_input,
+      describe_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2685,6 +2877,14 @@ module DescribeChangeSetHooks : sig
     | `ChangeSetNotFoundException of change_set_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_change_set_hooks_input,
+      describe_change_set_hooks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_change_set_hooks_input ->
@@ -2708,6 +2908,13 @@ end
 
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_events_input,
+      describe_events_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2744,6 +2951,14 @@ module DescribeGeneratedTemplate : sig
     | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_generated_template_input,
+      describe_generated_template_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_generated_template_input ->
@@ -2772,6 +2987,15 @@ module DescribeOrganizationsAccess : sig
     | `InvalidOperationException of invalid_operation_exception
     | `OperationNotFoundException of operation_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_organizations_access_input,
+      describe_organizations_access_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationNotFoundException of operation_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2803,6 +3027,13 @@ module DescribePublisher : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
+
+  val operation :
+    ( describe_publisher_input,
+      describe_publisher_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2839,6 +3070,14 @@ module DescribeResourceScan : sig
     | `ResourceScanNotFoundException of resource_scan_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_resource_scan_input,
+      describe_resource_scan_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_resource_scan_input ->
@@ -2860,6 +3099,13 @@ end
 
 module DescribeStackDriftDetectionStatus : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_stack_drift_detection_status_input,
+      describe_stack_drift_detection_status_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2891,6 +3137,13 @@ end
 module DescribeStackEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_stack_events_input,
+      describe_stack_events_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stack_events_input ->
@@ -2917,6 +3170,15 @@ module DescribeStackInstance : sig
     | `StackInstanceNotFoundException of stack_instance_not_found_exception
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_stack_instance_input,
+      describe_stack_instance_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackInstanceNotFoundException of stack_instance_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2949,6 +3211,14 @@ module DescribeStackRefactor : sig
     | `StackRefactorNotFoundException of stack_refactor_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_stack_refactor_input,
+      describe_stack_refactor_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackRefactorNotFoundException of stack_refactor_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stack_refactor_input ->
@@ -2971,6 +3241,13 @@ end
 module DescribeStackResource : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_stack_resource_input,
+      describe_stack_resource_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stack_resource_input ->
@@ -2990,6 +3267,13 @@ end
 
 module DescribeStackResourceDrifts : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_stack_resource_drifts_input,
+      describe_stack_resource_drifts_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3018,6 +3302,13 @@ end
 
 module DescribeStackResources : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_stack_resources_input,
+      describe_stack_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3058,6 +3349,14 @@ module DescribeStackSet : sig
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_stack_set_input,
+      describe_stack_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stack_set_input ->
@@ -3087,6 +3386,15 @@ module DescribeStackSetOperation : sig
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_stack_set_operation_input,
+      describe_stack_set_operation_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OperationNotFoundException of operation_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stack_set_operation_input ->
@@ -3114,6 +3422,13 @@ end
 module DescribeStacks : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_stacks_input ->
@@ -3140,6 +3455,15 @@ module DescribeType : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_type_input,
+      describe_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3175,6 +3499,13 @@ module DescribeTypeRegistration : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
 
+  val operation :
+    ( describe_type_registration_input,
+      describe_type_registration_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_type_registration_input ->
@@ -3200,6 +3531,13 @@ end
 
 module DetectStackDrift : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( detect_stack_drift_input,
+      detect_stack_drift_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3240,6 +3578,13 @@ end
 module DetectStackResourceDrift : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( detect_stack_resource_drift_input,
+      detect_stack_resource_drift_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     detect_stack_resource_drift_input ->
@@ -3276,6 +3621,16 @@ module DetectStackSetDrift : sig
     | `OperationInProgressException of operation_in_progress_exception
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( detect_stack_set_drift_input,
+      detect_stack_set_drift_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3325,6 +3680,13 @@ end
 module EstimateTemplateCost : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( estimate_template_cost_input,
+      estimate_template_cost_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     estimate_template_cost_input ->
@@ -3350,6 +3712,17 @@ module ExecuteChangeSet : sig
     | `InvalidChangeSetStatusException of invalid_change_set_status_exception
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
+
+  val operation :
+    ( execute_change_set_input,
+      execute_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception
+      | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+      | `InvalidChangeSetStatusException of invalid_change_set_status_exception
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3388,6 +3761,13 @@ end
 module ExecuteStackRefactor : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( execute_stack_refactor_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_stack_refactor_input ->
@@ -3407,6 +3787,14 @@ module GetGeneratedTemplate : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_generated_template_input,
+      get_generated_template_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3437,6 +3825,14 @@ module GetHookResult : sig
     | `HookResultNotFoundException of hook_result_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_hook_result_input,
+      get_hook_result_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HookResultNotFoundException of hook_result_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_hook_result_input ->
@@ -3465,6 +3861,13 @@ end
 module GetStackPolicy : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( get_stack_policy_input,
+      get_stack_policy_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_stack_policy_input ->
@@ -3486,6 +3889,14 @@ module GetTemplate : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ChangeSetNotFoundException of change_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_template_input,
+      get_template_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3516,6 +3927,14 @@ module GetTemplateSummary : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_template_summary_input,
+      get_template_summary_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3556,6 +3975,20 @@ module ImportStacksToStackSet : sig
     | `StaleRequestException of stale_request_exception ] ->
     string
 
+  val operation :
+    ( import_stacks_to_stack_set_input,
+      import_stacks_to_stack_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackNotFoundException of stack_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception
+      | `StaleRequestException of stale_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_stacks_to_stack_set_input ->
@@ -3593,6 +4026,13 @@ end
 module ListChangeSets : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_change_sets_input,
+      list_change_sets_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_change_sets_input ->
@@ -3611,6 +4051,13 @@ end
 
 module ListExports : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( list_exports_input,
+      list_exports_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3637,6 +4084,13 @@ end
 module ListGeneratedTemplates : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_generated_templates_input,
+      list_generated_templates_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_generated_templates_input ->
@@ -3656,6 +4110,14 @@ module ListHookResults : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `HookResultNotFoundException of hook_result_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_hook_results_input,
+      list_hook_results_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HookResultNotFoundException of hook_result_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3692,6 +4154,13 @@ end
 module ListImports : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_imports_input,
+      list_imports_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_imports_input ->
@@ -3718,6 +4187,15 @@ module ListResourceScanRelatedResources : sig
     | `ResourceScanInProgressException of resource_scan_in_progress_exception
     | `ResourceScanNotFoundException of resource_scan_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_resource_scan_related_resources_input,
+      list_resource_scan_related_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3749,6 +4227,15 @@ module ListResourceScanResources : sig
     | `ResourceScanNotFoundException of resource_scan_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_resource_scan_resources_input,
+      list_resource_scan_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_scan_resources_input ->
@@ -3777,6 +4264,13 @@ end
 module ListResourceScans : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_resource_scans_input,
+      list_resource_scans_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_scans_input ->
@@ -3800,6 +4294,16 @@ module ListStackInstanceResourceDrifts : sig
     | `StackInstanceNotFoundException of stack_instance_not_found_exception
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_stack_instance_resource_drifts_input,
+      list_stack_instance_resource_drifts_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OperationNotFoundException of operation_not_found_exception
+      | `StackInstanceNotFoundException of stack_instance_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3833,6 +4337,14 @@ module ListStackInstances : sig
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_stack_instances_input,
+      list_stack_instances_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_stack_instances_input ->
@@ -3858,6 +4370,13 @@ end
 module ListStackRefactorActions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_stack_refactor_actions_input,
+      list_stack_refactor_actions_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_stack_refactor_actions_input ->
@@ -3877,6 +4396,13 @@ end
 module ListStackRefactors : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_stack_refactors_input,
+      list_stack_refactors_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_stack_refactors_input ->
@@ -3893,6 +4419,13 @@ end
 
 module ListStackResources : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( list_stack_resources_input,
+      list_stack_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3916,6 +4449,14 @@ module ListStackSetAutoDeploymentTargets : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_stack_set_auto_deployment_targets_input,
+      list_stack_set_auto_deployment_targets_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3942,6 +4483,15 @@ module ListStackSetOperationResults : sig
     | `OperationNotFoundException of operation_not_found_exception
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_stack_set_operation_results_input,
+      list_stack_set_operation_results_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OperationNotFoundException of operation_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3973,6 +4523,14 @@ module ListStackSetOperations : sig
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_stack_set_operations_input,
+      list_stack_set_operations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_stack_set_operations_input ->
@@ -3997,6 +4555,13 @@ end
 
 module ListStackSets : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( list_stack_sets_input,
+      list_stack_sets_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4029,6 +4594,13 @@ end
 module ListStacks : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( list_stacks_input,
+      list_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_stacks_input ->
@@ -4053,6 +4625,13 @@ module ListTypeRegistrations : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
 
+  val operation :
+    ( list_type_registrations_input,
+      list_type_registrations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_type_registrations_input ->
@@ -4075,6 +4654,13 @@ module ListTypeVersions : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
 
+  val operation :
+    ( list_type_versions_input,
+      list_type_versions_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_type_versions_input ->
@@ -4096,6 +4682,13 @@ module ListTypes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
+
+  val operation :
+    ( list_types_input,
+      list_types_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4123,6 +4716,15 @@ module PublishType : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( publish_type_input,
+      publish_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4162,6 +4764,15 @@ module RecordHandlerProgress : sig
     | `OperationStatusCheckFailedException of operation_status_check_failed_exception ] ->
     string
 
+  val operation :
+    ( record_handler_progress_input,
+      record_handler_progress_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidStateTransitionException of invalid_state_transition_exception
+      | `OperationStatusCheckFailedException of operation_status_check_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     record_handler_progress_input ->
@@ -4192,6 +4803,13 @@ module RegisterPublisher : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
 
+  val operation :
+    ( register_publisher_input,
+      register_publisher_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_publisher_input ->
@@ -4220,6 +4838,13 @@ module RegisterType : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] ->
     string
+
+  val operation :
+    ( register_type_input,
+      register_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4266,6 +4891,14 @@ module RollbackStack : sig
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
 
+  val operation :
+    ( rollback_stack_input,
+      rollback_stack_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     rollback_stack_input ->
@@ -4299,6 +4932,13 @@ end
 module SetStackPolicy : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( set_stack_policy_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_stack_policy_input ->
@@ -4319,6 +4959,15 @@ module SetTypeConfiguration : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( set_type_configuration_input,
+      set_type_configuration_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4369,6 +5018,15 @@ module SetTypeDefaultVersion : sig
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
 
+  val operation :
+    ( set_type_default_version_input,
+      set_type_default_version_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_type_default_version_input ->
@@ -4394,6 +5052,13 @@ end
 
 module SignalResource : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( signal_resource_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4421,6 +5086,15 @@ module StartResourceScan : sig
     | `ResourceScanInProgressException of resource_scan_in_progress_exception
     | `ResourceScanLimitExceededException of resource_scan_limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( start_resource_scan_input,
+      start_resource_scan_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanLimitExceededException of resource_scan_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4452,6 +5126,16 @@ module StopStackSetOperation : sig
     | `OperationNotFoundException of operation_not_found_exception
     | `StackSetNotFoundException of stack_set_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_stack_set_operation_input,
+      stop_stack_set_operation_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationNotFoundException of operation_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4485,6 +5169,15 @@ module TestType : sig
     | `CFNRegistryException of cfn_registry_exception
     | `TypeNotFoundException of type_not_found_exception ] ->
     string
+
+  val operation :
+    ( test_type_input,
+      test_type_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CFNRegistryException of cfn_registry_exception
+      | `TypeNotFoundException of type_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4540,6 +5233,16 @@ module UpdateGeneratedTemplate : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( update_generated_template_input,
+      update_generated_template_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AlreadyExistsException of already_exists_exception
+      | `GeneratedTemplateNotFoundException of generated_template_not_found_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_generated_template_input ->
@@ -4573,6 +5276,15 @@ module UpdateStack : sig
     | `InsufficientCapabilitiesException of insufficient_capabilities_exception
     | `TokenAlreadyExistsException of token_already_exists_exception ] ->
     string
+
+  val operation :
+    ( update_stack_input,
+      update_stack_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+      | `TokenAlreadyExistsException of token_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4614,6 +5326,19 @@ module UpdateStackInstances : sig
     | `StackSetNotFoundException of stack_set_not_found_exception
     | `StaleRequestException of stale_request_exception ] ->
     string
+
+  val operation :
+    ( update_stack_instances_input,
+      update_stack_instances_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackInstanceNotFoundException of stack_instance_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception
+      | `StaleRequestException of stale_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4680,6 +5405,19 @@ module UpdateStackSet : sig
     | `StaleRequestException of stale_request_exception ] ->
     string
 
+  val operation :
+    ( update_stack_set_input,
+      update_stack_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOperationException of invalid_operation_exception
+      | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+      | `OperationInProgressException of operation_in_progress_exception
+      | `StackInstanceNotFoundException of stack_instance_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception
+      | `StaleRequestException of stale_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_stack_set_input ->
@@ -4725,6 +5463,13 @@ end
 module UpdateTerminationProtection : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( update_termination_protection_input,
+      update_termination_protection_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_termination_protection_input ->
@@ -4751,6 +5496,13 @@ end
 (** {1:service Service metadata and endpoint resolution} *)
 module ValidateTemplate : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( validate_template_input,
+      validate_template_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

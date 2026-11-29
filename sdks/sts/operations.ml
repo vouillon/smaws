@@ -43,17 +43,19 @@ module AssumeRole = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : assume_role_request) =
-    let fields = assume_role_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AssumeRole"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : assume_role_request) -> [])
+      ~input_serializer:(fun (request : assume_role_request) ->
+        assume_role_request_to_query [] request)
+      ~action:"AssumeRole" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
       ~output_deserializer:assume_role_response_of_xml ~error_deserializer
 
+  let request context (request : assume_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : assume_role_request) =
-    let fields = assume_role_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"AssumeRole"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:assume_role_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssumeRoleWithSAML = struct
@@ -112,18 +114,19 @@ module AssumeRoleWithSAML = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : assume_role_with_saml_request) -> [])
+      ~input_serializer:(fun (request : assume_role_with_saml_request) ->
+        assume_role_with_saml_request_to_query [] request)
+      ~action:"AssumeRoleWithSAML" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
+      ~service ~output_deserializer:assume_role_with_saml_response_of_xml ~error_deserializer
+
   let request context (request : assume_role_with_saml_request) =
-    let fields = assume_role_with_saml_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AssumeRoleWithSAML"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:assume_role_with_saml_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : assume_role_with_saml_request) =
-    let fields = assume_role_with_saml_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"AssumeRoleWithSAML" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
-      ~service ~context ~fields ~output_deserializer:assume_role_with_saml_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssumeRoleWithWebIdentity = struct
@@ -190,18 +193,20 @@ module AssumeRoleWithWebIdentity = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : assume_role_with_web_identity_request) -> [])
+      ~input_serializer:(fun (request : assume_role_with_web_identity_request) ->
+        assume_role_with_web_identity_request_to_query [] request)
+      ~action:"AssumeRoleWithWebIdentity" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
+      ~service ~output_deserializer:assume_role_with_web_identity_response_of_xml
+      ~error_deserializer
+
   let request context (request : assume_role_with_web_identity_request) =
-    let fields = assume_role_with_web_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AssumeRoleWithWebIdentity"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:assume_role_with_web_identity_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : assume_role_with_web_identity_request) =
-    let fields = assume_role_with_web_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"AssumeRoleWithWebIdentity" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
-      ~service ~context ~fields ~output_deserializer:assume_role_with_web_identity_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssumeRoot = struct
@@ -228,17 +233,19 @@ module AssumeRoot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : assume_root_request) =
-    let fields = assume_root_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AssumeRoot"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : assume_root_request) -> [])
+      ~input_serializer:(fun (request : assume_root_request) ->
+        assume_root_request_to_query [] request)
+      ~action:"AssumeRoot" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
       ~output_deserializer:assume_root_response_of_xml ~error_deserializer
 
+  let request context (request : assume_root_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : assume_root_request) =
-    let fields = assume_root_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"AssumeRoot"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:assume_root_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DecodeAuthorizationMessage = struct
@@ -258,18 +265,19 @@ module DecodeAuthorizationMessage = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : decode_authorization_message_request) -> [])
+      ~input_serializer:(fun (request : decode_authorization_message_request) ->
+        decode_authorization_message_request_to_query [] request)
+      ~action:"DecodeAuthorizationMessage" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
+      ~service ~output_deserializer:decode_authorization_message_response_of_xml ~error_deserializer
+
   let request context (request : decode_authorization_message_request) =
-    let fields = decode_authorization_message_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DecodeAuthorizationMessage"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:decode_authorization_message_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : decode_authorization_message_request) =
-    let fields = decode_authorization_message_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DecodeAuthorizationMessage" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
-      ~service ~context ~fields ~output_deserializer:decode_authorization_message_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccessKeyInfo = struct
@@ -278,17 +286,19 @@ module GetAccessKeyInfo = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_access_key_info_request) =
-    let fields = get_access_key_info_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetAccessKeyInfo"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_access_key_info_request) -> [])
+      ~input_serializer:(fun (request : get_access_key_info_request) ->
+        get_access_key_info_request_to_query [] request)
+      ~action:"GetAccessKeyInfo" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
       ~output_deserializer:get_access_key_info_response_of_xml ~error_deserializer
 
+  let request context (request : get_access_key_info_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_access_key_info_request) =
-    let fields = get_access_key_info_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetAccessKeyInfo" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
-      ~context ~fields ~output_deserializer:get_access_key_info_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCallerIdentity = struct
@@ -297,17 +307,19 @@ module GetCallerIdentity = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_caller_identity_request) =
-    let fields = get_caller_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetCallerIdentity"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_caller_identity_request) -> [])
+      ~input_serializer:(fun (request : get_caller_identity_request) ->
+        get_caller_identity_request_to_query [] request)
+      ~action:"GetCallerIdentity" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
       ~output_deserializer:get_caller_identity_response_of_xml ~error_deserializer
 
+  let request context (request : get_caller_identity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_caller_identity_request) =
-    let fields = get_caller_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetCallerIdentity" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
-      ~context ~fields ~output_deserializer:get_caller_identity_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDelegatedAccessToken = struct
@@ -342,18 +354,19 @@ module GetDelegatedAccessToken = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_delegated_access_token_request) -> [])
+      ~input_serializer:(fun (request : get_delegated_access_token_request) ->
+        get_delegated_access_token_request_to_query [] request)
+      ~action:"GetDelegatedAccessToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
+      ~service ~output_deserializer:get_delegated_access_token_response_of_xml ~error_deserializer
+
   let request context (request : get_delegated_access_token_request) =
-    let fields = get_delegated_access_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetDelegatedAccessToken"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:get_delegated_access_token_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_delegated_access_token_request) =
-    let fields = get_delegated_access_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetDelegatedAccessToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
-      ~service ~context ~fields ~output_deserializer:get_delegated_access_token_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetFederationToken = struct
@@ -388,18 +401,19 @@ module GetFederationToken = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_federation_token_request) -> [])
+      ~input_serializer:(fun (request : get_federation_token_request) ->
+        get_federation_token_request_to_query [] request)
+      ~action:"GetFederationToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
+      ~service ~output_deserializer:get_federation_token_response_of_xml ~error_deserializer
+
   let request context (request : get_federation_token_request) =
-    let fields = get_federation_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetFederationToken"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:get_federation_token_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_federation_token_request) =
-    let fields = get_federation_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetFederationToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
-      ~service ~context ~fields ~output_deserializer:get_federation_token_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSessionToken = struct
@@ -418,17 +432,19 @@ module GetSessionToken = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_session_token_request) =
-    let fields = get_session_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetSessionToken"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_session_token_request) -> [])
+      ~input_serializer:(fun (request : get_session_token_request) ->
+        get_session_token_request_to_query [] request)
+      ~action:"GetSessionToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service
       ~output_deserializer:get_session_token_response_of_xml ~error_deserializer
 
+  let request context (request : get_session_token_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_session_token_request) =
-    let fields = get_session_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetSessionToken"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:get_session_token_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetWebIdentityToken = struct
@@ -465,16 +481,17 @@ module GetWebIdentityToken = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_web_identity_token_request) -> [])
+      ~input_serializer:(fun (request : get_web_identity_token_request) ->
+        get_web_identity_token_request_to_query [] request)
+      ~action:"GetWebIdentityToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
+      ~service ~output_deserializer:get_web_identity_token_response_of_xml ~error_deserializer
+
   let request context (request : get_web_identity_token_request) =
-    let fields = get_web_identity_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetWebIdentityToken"
-      ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/" ~service ~context ~fields
-      ~output_deserializer:get_web_identity_token_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_web_identity_token_request) =
-    let fields = get_web_identity_token_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetWebIdentityToken" ~xmlNamespace:"https://sts.amazonaws.com/doc/2011-06-15/"
-      ~service ~context ~fields ~output_deserializer:get_web_identity_token_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -3501,6 +3501,17 @@ module AddRoleToDBCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( add_role_to_db_cluster_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterRoleAlreadyExistsFault of db_cluster_role_already_exists_fault
+      | `DBClusterRoleQuotaExceededFault of db_cluster_role_quota_exceeded_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_role_to_db_cluster_message ->
@@ -3534,6 +3545,17 @@ module AddRoleToDBInstance : sig
     | `DBInstanceRoleQuotaExceededFault of db_instance_role_quota_exceeded_fault
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
+
+  val operation :
+    ( add_role_to_db_instance_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceRoleAlreadyExistsFault of db_instance_role_already_exists_fault
+      | `DBInstanceRoleQuotaExceededFault of db_instance_role_quota_exceeded_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3569,6 +3591,15 @@ module AddSourceIdentifierToSubscription : sig
     | `SourceNotFoundFault of source_not_found_fault
     | `SubscriptionNotFoundFault of subscription_not_found_fault ] ->
     string
+
+  val operation :
+    ( add_source_identifier_to_subscription_message,
+      add_source_identifier_to_subscription_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `SourceNotFoundFault of source_not_found_fault
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3609,6 +3640,27 @@ module AddTagsToResource : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
     | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] ->
     string
+
+  val operation :
+    ( add_tags_to_resource_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `DBSnapshotTenantDatabaseNotFoundFault of db_snapshot_tenant_database_not_found_fault
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `InvalidDBClusterEndpointStateFault of invalid_db_cluster_endpoint_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3671,6 +3723,16 @@ module ApplyPendingMaintenanceAction : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( apply_pending_maintenance_action_message,
+      apply_pending_maintenance_action_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     apply_pending_maintenance_action_message ->
@@ -3702,6 +3764,17 @@ module AuthorizeDBSecurityGroupIngress : sig
     | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
     | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault ] ->
     string
+
+  val operation :
+    ( authorize_db_security_group_ingress_message,
+      authorize_db_security_group_ingress_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationAlreadyExistsFault of authorization_already_exists_fault
+      | `AuthorizationQuotaExceededFault of authorization_quota_exceeded_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3754,6 +3827,15 @@ module BacktrackDBCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( backtrack_db_cluster_message,
+      db_cluster_backtrack,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     backtrack_db_cluster_message ->
@@ -3787,6 +3869,15 @@ module CancelExportTask : sig
     | `InvalidExportTaskStateFault of invalid_export_task_state_fault ] ->
     string
 
+  val operation :
+    ( cancel_export_task_message,
+      export_task,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ExportTaskNotFoundFault of export_task_not_found_fault
+      | `InvalidExportTaskStateFault of invalid_export_task_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_export_task_message ->
@@ -3817,6 +3908,16 @@ module CopyDBClusterParameterGroup : sig
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
     | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( copy_db_cluster_parameter_group_message,
+      copy_db_cluster_parameter_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3855,6 +3956,19 @@ module CopyDBClusterSnapshot : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( copy_db_cluster_snapshot_message,
+      copy_db_cluster_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3928,6 +4042,16 @@ module CopyDBParameterGroup : sig
     | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( copy_db_parameter_group_message,
+      copy_db_parameter_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_db_parameter_group_message ->
@@ -3964,6 +4088,19 @@ module CopyDBSnapshot : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( copy_db_snapshot_message,
+      copy_db_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CustomAvailabilityZoneNotFoundFault of custom_availability_zone_not_found_fault
+      | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4010,6 +4147,16 @@ module CopyOptionGroup : sig
     | `OptionGroupQuotaExceededFault of option_group_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( copy_option_group_message,
+      copy_option_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OptionGroupAlreadyExistsFault of option_group_already_exists_fault
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `OptionGroupQuotaExceededFault of option_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_option_group_message ->
@@ -4049,6 +4196,25 @@ module CreateBlueGreenDeployment : sig
     | `SourceDatabaseNotSupportedFault of source_database_not_supported_fault
     | `StorageQuotaExceededFault of storage_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_blue_green_deployment_request,
+      create_blue_green_deployment_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentAlreadyExistsFault of blue_green_deployment_already_exists_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+      | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `SourceClusterNotSupportedFault of source_cluster_not_supported_fault
+      | `SourceDatabaseNotSupportedFault of source_database_not_supported_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4120,6 +4286,20 @@ module CreateCustomDBEngineVersion : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] ->
     string
 
+  val operation :
+    ( create_custom_db_engine_version_message,
+      db_engine_version,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CreateCustomDBEngineVersionFault of create_custom_db_engine_version_fault
+      | `CustomDBEngineVersionAlreadyExistsFault of custom_db_engine_version_already_exists_fault
+      | `CustomDBEngineVersionNotFoundFault of custom_db_engine_version_not_found_fault
+      | `CustomDBEngineVersionQuotaExceededFault of custom_db_engine_version_quota_exceeded_fault
+      | `Ec2ImagePropertiesNotSupportedFault of ec2_image_properties_not_supported_fault
+      | `InvalidCustomDBEngineVersionStateFault of invalid_custom_db_engine_version_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_db_engine_version_message ->
@@ -4179,6 +4359,37 @@ module CreateDBCluster : sig
     | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( create_db_cluster_message,
+      create_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+      | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBSubnetGroupFault of invalid_db_subnet_group_fault
+      | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4276,6 +4487,19 @@ module CreateDBClusterEndpoint : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
 
+  val operation :
+    ( create_db_cluster_endpoint_message,
+      db_cluster_endpoint,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterEndpointAlreadyExistsFault of db_cluster_endpoint_already_exists_fault
+      | `DBClusterEndpointQuotaExceededFault of db_cluster_endpoint_quota_exceeded_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_db_cluster_endpoint_message ->
@@ -4313,6 +4537,15 @@ module CreateDBClusterParameterGroup : sig
     | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
     | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_db_cluster_parameter_group_message,
+      create_db_cluster_parameter_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+      | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4373,6 +4606,18 @@ module CreateDBClusterSnapshot : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_db_cluster_snapshot_message,
+      create_db_cluster_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4435,6 +4680,36 @@ module CreateDBInstance : sig
     | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( create_db_instance_message,
+      create_db_instance_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `BackupPolicyNotFoundFault of backup_policy_not_found_fault
+      | `CertificateNotFoundFault of certificate_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `ProvisionedIopsNotAvailableInAZFault of provisioned_iops_not_available_in_az_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4539,6 +4814,38 @@ module CreateDBInstanceReadReplica : sig
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
 
+  val operation :
+    ( create_db_instance_read_replica_message,
+      create_db_instance_read_replica_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CertificateNotFoundFault of certificate_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotAllowedFault of db_subnet_group_not_allowed_fault
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBSubnetGroupFault of invalid_db_subnet_group_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `ProvisionedIopsNotAvailableInAZFault of provisioned_iops_not_available_in_az_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_db_instance_read_replica_message ->
@@ -4628,6 +4935,15 @@ module CreateDBParameterGroup : sig
     | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_db_parameter_group_message,
+      create_db_parameter_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+      | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_db_parameter_group_message ->
@@ -4666,6 +4982,16 @@ module CreateDBProxy : sig
     | `InvalidSubnet of invalid_subnet ] ->
     string
 
+  val operation :
+    ( create_db_proxy_request,
+      create_db_proxy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyAlreadyExistsFault of db_proxy_already_exists_fault
+      | `DBProxyQuotaExceededFault of db_proxy_quota_exceeded_fault
+      | `InvalidSubnet of invalid_subnet ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_db_proxy_request ->
@@ -4698,6 +5024,18 @@ module CreateDBProxyEndpoint : sig
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault
     | `InvalidSubnet of invalid_subnet ] ->
     string
+
+  val operation :
+    ( create_db_proxy_endpoint_request,
+      create_db_proxy_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyEndpointAlreadyExistsFault of db_proxy_endpoint_already_exists_fault
+      | `DBProxyEndpointQuotaExceededFault of db_proxy_endpoint_quota_exceeded_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault
+      | `InvalidSubnet of invalid_subnet ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4737,6 +5075,16 @@ module CreateDBSecurityGroup : sig
     | `DBSecurityGroupNotSupportedFault of db_security_group_not_supported_fault
     | `DBSecurityGroupQuotaExceededFault of db_security_group_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_db_security_group_message,
+      create_db_security_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSecurityGroupAlreadyExistsFault of db_security_group_already_exists_fault
+      | `DBSecurityGroupNotSupportedFault of db_security_group_not_supported_fault
+      | `DBSecurityGroupQuotaExceededFault of db_security_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4783,6 +5131,20 @@ module CreateDBShardGroup : sig
     | `UnsupportedDBEngineVersionFault of unsupported_db_engine_version_fault ] ->
     string
 
+  val operation :
+    ( create_db_shard_group_message,
+      db_shard_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBShardGroupAlreadyExistsFault of db_shard_group_already_exists_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `MaxDBShardGroupLimitReached of max_db_shard_group_limit_reached
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `UnsupportedDBEngineVersionFault of unsupported_db_engine_version_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_db_shard_group_message ->
@@ -4826,6 +5188,17 @@ module CreateDBSnapshot : sig
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_db_snapshot_message,
+      create_db_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_db_snapshot_message ->
@@ -4862,6 +5235,18 @@ module CreateDBSubnetGroup : sig
     | `DBSubnetQuotaExceededFault of db_subnet_quota_exceeded_fault
     | `InvalidSubnet of invalid_subnet ] ->
     string
+
+  val operation :
+    ( create_db_subnet_group_message,
+      create_db_subnet_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSubnetGroupAlreadyExistsFault of db_subnet_group_already_exists_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupQuotaExceededFault of db_subnet_group_quota_exceeded_fault
+      | `DBSubnetQuotaExceededFault of db_subnet_quota_exceeded_fault
+      | `InvalidSubnet of invalid_subnet ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4903,6 +5288,20 @@ module CreateEventSubscription : sig
     | `SubscriptionAlreadyExistFault of subscription_already_exist_fault
     | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault ] ->
     string
+
+  val operation :
+    ( create_event_subscription_message,
+      create_event_subscription_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `EventSubscriptionQuotaExceededFault of event_subscription_quota_exceeded_fault
+      | `SNSInvalidTopicFault of sns_invalid_topic_fault
+      | `SNSNoAuthorizationFault of sns_no_authorization_fault
+      | `SNSTopicArnNotFoundFault of sns_topic_arn_not_found_fault
+      | `SourceNotFoundFault of source_not_found_fault
+      | `SubscriptionAlreadyExistFault of subscription_already_exist_fault
+      | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4976,6 +5375,19 @@ module CreateGlobalCluster : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( create_global_cluster_message,
+      create_global_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `GlobalClusterAlreadyExistsFault of global_cluster_already_exists_fault
+      | `GlobalClusterQuotaExceededFault of global_cluster_quota_exceeded_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_global_cluster_message ->
@@ -5025,6 +5437,19 @@ module CreateIntegration : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] ->
     string
 
+  val operation :
+    ( create_integration_message,
+      integration,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `IntegrationAlreadyExistsFault of integration_already_exists_fault
+      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
+      | `IntegrationQuotaExceededFault of integration_quota_exceeded_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_integration_message ->
@@ -5061,6 +5486,15 @@ module CreateOptionGroup : sig
     | `OptionGroupQuotaExceededFault of option_group_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_option_group_message,
+      create_option_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OptionGroupAlreadyExistsFault of option_group_already_exists_fault
+      | `OptionGroupQuotaExceededFault of option_group_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_option_group_message ->
@@ -5093,6 +5527,18 @@ module CreateTenantDatabase : sig
     | `TenantDatabaseAlreadyExistsFault of tenant_database_already_exists_fault
     | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( create_tenant_database_message,
+      create_tenant_database_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `TenantDatabaseAlreadyExistsFault of tenant_database_already_exists_fault
+      | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5130,6 +5576,15 @@ module DeleteBlueGreenDeployment : sig
     | `InvalidBlueGreenDeploymentStateFault of invalid_blue_green_deployment_state_fault ] ->
     string
 
+  val operation :
+    ( delete_blue_green_deployment_request,
+      delete_blue_green_deployment_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault
+      | `InvalidBlueGreenDeploymentStateFault of invalid_blue_green_deployment_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_blue_green_deployment_request ->
@@ -5164,6 +5619,16 @@ module DeleteCustomDBEngineVersion : sig
     | `CustomDBEngineVersionNotFoundFault of custom_db_engine_version_not_found_fault
     | `InvalidCustomDBEngineVersionStateFault of invalid_custom_db_engine_version_state_fault ] ->
     string
+
+  val operation :
+    ( delete_custom_db_engine_version_message,
+      db_engine_version,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CustomDBEngineVersionNotFoundFault of custom_db_engine_version_not_found_fault
+      | `InvalidCustomDBEngineVersionStateFault of invalid_custom_db_engine_version_state_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5215,6 +5680,22 @@ module DeleteDBCluster : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( delete_db_cluster_message,
+      delete_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAutomatedBackupQuotaExceededFault of
+        db_cluster_automated_backup_quota_exceeded_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5270,6 +5751,16 @@ module DeleteDBClusterAutomatedBackup : sig
     ] ->
     string
 
+  val operation :
+    ( delete_db_cluster_automated_backup_message,
+      delete_db_cluster_automated_backup_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault
+      | `InvalidDBClusterAutomatedBackupStateFault of
+        invalid_db_cluster_automated_backup_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_db_cluster_automated_backup_message ->
@@ -5304,6 +5795,16 @@ module DeleteDBClusterEndpoint : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( delete_db_cluster_endpoint_message,
+      db_cluster_endpoint,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterEndpointNotFoundFault of db_cluster_endpoint_not_found_fault
+      | `InvalidDBClusterEndpointStateFault of invalid_db_cluster_endpoint_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_db_cluster_endpoint_message ->
@@ -5335,6 +5836,15 @@ module DeleteDBClusterParameterGroup : sig
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
     | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] ->
     string
+
+  val operation :
+    ( delete_db_cluster_parameter_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5371,6 +5881,15 @@ module DeleteDBClusterSnapshot : sig
     | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
     | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault ] ->
     string
+
+  val operation :
+    ( delete_db_cluster_snapshot_message,
+      delete_db_cluster_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5414,6 +5933,21 @@ module DeleteDBInstance : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( delete_db_instance_message,
+      delete_db_instance_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceAutomatedBackupQuotaExceededFault of
+        db_instance_automated_backup_quota_exceeded_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5478,6 +6012,16 @@ module DeleteDBInstanceAutomatedBackup : sig
       invalid_db_instance_automated_backup_state_fault ] ->
     string
 
+  val operation :
+    ( delete_db_instance_automated_backup_message,
+      delete_db_instance_automated_backup_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault
+      | `InvalidDBInstanceAutomatedBackupStateFault of
+        invalid_db_instance_automated_backup_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_db_instance_automated_backup_message ->
@@ -5511,6 +6055,15 @@ module DeleteDBParameterGroup : sig
     | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] ->
     string
 
+  val operation :
+    ( delete_db_parameter_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_db_parameter_group_message ->
@@ -5541,6 +6094,15 @@ module DeleteDBProxy : sig
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
 
+  val operation :
+    ( delete_db_proxy_request,
+      delete_db_proxy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_db_proxy_request ->
@@ -5568,6 +6130,15 @@ module DeleteDBProxyEndpoint : sig
     | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
     | `InvalidDBProxyEndpointStateFault of invalid_db_proxy_endpoint_state_fault ] ->
     string
+
+  val operation :
+    ( delete_db_proxy_endpoint_request,
+      delete_db_proxy_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `InvalidDBProxyEndpointStateFault of invalid_db_proxy_endpoint_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5600,6 +6171,15 @@ module DeleteDBSecurityGroup : sig
     | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
     | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault ] ->
     string
+
+  val operation :
+    ( delete_db_security_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5640,6 +6220,16 @@ module DeleteDBShardGroup : sig
     | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault ] ->
     string
 
+  val operation :
+    ( delete_db_shard_group_message,
+      db_shard_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_db_shard_group_message ->
@@ -5669,6 +6259,15 @@ module DeleteDBSnapshot : sig
     | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
     | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault ] ->
     string
+
+  val operation :
+    ( delete_db_snapshot_message,
+      delete_db_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5700,6 +6299,16 @@ module DeleteDBSubnetGroup : sig
     | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
     | `InvalidDBSubnetStateFault of invalid_db_subnet_state_fault ] ->
     string
+
+  val operation :
+    ( delete_db_subnet_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+      | `InvalidDBSubnetStateFault of invalid_db_subnet_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5733,6 +6342,15 @@ module DeleteEventSubscription : sig
     | `SubscriptionNotFoundFault of subscription_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_event_subscription_message,
+      delete_event_subscription_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidEventSubscriptionStateFault of invalid_event_subscription_state_fault
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_event_subscription_message ->
@@ -5760,6 +6378,15 @@ module DeleteGlobalCluster : sig
     | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
     | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] ->
     string
+
+  val operation :
+    ( delete_global_cluster_message,
+      delete_global_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5793,6 +6420,16 @@ module DeleteIntegration : sig
     | `InvalidIntegrationStateFault of invalid_integration_state_fault ] ->
     string
 
+  val operation :
+    ( delete_integration_message,
+      integration,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `InvalidIntegrationStateFault of invalid_integration_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_message ->
@@ -5823,6 +6460,15 @@ module DeleteOptionGroup : sig
     | `OptionGroupNotFoundFault of option_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_option_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOptionGroupStateFault of invalid_option_group_state_fault
+      | `OptionGroupNotFoundFault of option_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_option_group_message ->
@@ -5852,6 +6498,17 @@ module DeleteTenantDatabase : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
     | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_tenant_database_message,
+      delete_tenant_database_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5890,6 +6547,17 @@ module DeregisterDBProxyTargets : sig
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
 
+  val operation :
+    ( deregister_db_proxy_targets_request,
+      deregister_db_proxy_targets_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBProxyTargetNotFoundFault of db_proxy_target_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_db_proxy_targets_request ->
@@ -5920,6 +6588,13 @@ end
 module DescribeAccountAttributes : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_account_attributes_message,
+      account_attributes_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_account_attributes_message ->
@@ -5943,6 +6618,14 @@ module DescribeBlueGreenDeployments : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_blue_green_deployments_request,
+      describe_blue_green_deployments_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5974,6 +6657,14 @@ module DescribeCertificates : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `CertificateNotFoundFault of certificate_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_certificates_message,
+      certificate_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CertificateNotFoundFault of certificate_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6007,6 +6698,14 @@ module DescribeDBClusterAutomatedBackups : sig
     | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_cluster_automated_backups_message,
+      db_cluster_automated_backup_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_cluster_automated_backups_message ->
@@ -6037,6 +6736,15 @@ module DescribeDBClusterBacktracks : sig
     | `DBClusterBacktrackNotFoundFault of db_cluster_backtrack_not_found_fault
     | `DBClusterNotFoundFault of db_cluster_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_cluster_backtracks_message,
+      db_cluster_backtrack_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterBacktrackNotFoundFault of db_cluster_backtrack_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6069,6 +6777,14 @@ module DescribeDBClusterEndpoints : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_cluster_endpoints_message,
+      db_cluster_endpoint_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_cluster_endpoints_message ->
@@ -6094,6 +6810,14 @@ module DescribeDBClusterParameterGroups : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_cluster_parameter_groups_message,
+      db_cluster_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6130,6 +6854,14 @@ module DescribeDBClusterParameters : sig
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_cluster_parameters_message,
+      db_cluster_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_cluster_parameters_message ->
@@ -6161,6 +6893,14 @@ module DescribeDBClusterSnapshotAttributes : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_cluster_snapshot_attributes_message,
+      describe_db_cluster_snapshot_attributes_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6198,6 +6938,14 @@ module DescribeDBClusterSnapshots : sig
     | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_cluster_snapshots_message,
+      db_cluster_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_cluster_snapshots_message ->
@@ -6228,6 +6976,14 @@ module DescribeDBClusters : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_clusters_message,
+      db_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6260,6 +7016,13 @@ end
 module DescribeDBEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_db_engine_versions_message,
+      db_engine_version_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_engine_versions_message ->
@@ -6279,6 +7042,15 @@ module DescribeDBInstanceAutomatedBackups : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_instance_automated_backups_message,
+      db_instance_automated_backup_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6310,6 +7082,14 @@ module DescribeDBInstances : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBInstanceNotFoundFault of db_instance_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_instances_message,
+      db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_instances_message ->
@@ -6339,6 +7119,15 @@ module DescribeDBLogFiles : sig
     | `DBInstanceNotReadyFault of db_instance_not_ready_fault ] ->
     string
 
+  val operation :
+    ( describe_db_log_files_message,
+      describe_db_log_files_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceNotReadyFault of db_instance_not_ready_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_log_files_message ->
@@ -6365,6 +7154,13 @@ end
 module DescribeDBMajorEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_db_major_engine_versions_request,
+      describe_db_major_engine_versions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_major_engine_versions_request ->
@@ -6384,6 +7180,14 @@ module DescribeDBParameterGroups : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_parameter_groups_message,
+      db_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6413,6 +7217,14 @@ module DescribeDBParameters : sig
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_parameters_message,
+      db_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_parameters_message ->
@@ -6436,6 +7248,14 @@ module DescribeDBProxies : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBProxyNotFoundFault of db_proxy_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_proxies_request,
+      describe_db_proxies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBProxyNotFoundFault of db_proxy_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6461,6 +7281,15 @@ module DescribeDBProxyEndpoints : sig
     | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
     | `DBProxyNotFoundFault of db_proxy_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_proxy_endpoints_request,
+      describe_db_proxy_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6490,6 +7319,16 @@ module DescribeDBProxyTargetGroups : sig
     | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
+
+  val operation :
+    ( describe_db_proxy_target_groups_request,
+      describe_db_proxy_target_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6525,6 +7364,17 @@ module DescribeDBProxyTargets : sig
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
 
+  val operation :
+    ( describe_db_proxy_targets_request,
+      describe_db_proxy_targets_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBProxyTargetNotFoundFault of db_proxy_target_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_proxy_targets_request ->
@@ -6554,6 +7404,13 @@ end
 module DescribeDBRecommendations : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_db_recommendations_message,
+      db_recommendations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_recommendations_message ->
@@ -6575,6 +7432,14 @@ module DescribeDBSecurityGroups : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_security_groups_message,
+      db_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6613,6 +7478,15 @@ module DescribeDBShardGroups : sig
     | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_shard_groups_message,
+      describe_db_shard_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_shard_groups_message ->
@@ -6638,6 +7512,14 @@ module DescribeDBSnapshotAttributes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_snapshot_attributes_message,
+      describe_db_snapshot_attributes_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6672,6 +7554,14 @@ module DescribeDBSnapshotTenantDatabases : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_snapshot_tenant_databases_message,
+      db_snapshot_tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_snapshot_tenant_databases_message ->
@@ -6702,6 +7592,14 @@ module DescribeDBSnapshots : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_db_snapshots_message,
+      db_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_db_snapshots_message ->
@@ -6726,6 +7624,14 @@ module DescribeDBSubnetGroups : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_db_subnet_groups_message,
+      db_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6753,6 +7659,13 @@ end
 module DescribeEngineDefaultClusterParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_engine_default_cluster_parameters_message,
+      describe_engine_default_cluster_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_engine_default_cluster_parameters_message ->
@@ -6776,6 +7689,13 @@ end
 module DescribeEngineDefaultParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_engine_default_parameters_message,
+      describe_engine_default_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_engine_default_parameters_message ->
@@ -6793,6 +7713,13 @@ end
 
 module DescribeEventCategories : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_event_categories_message,
+      event_categories_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6821,6 +7748,14 @@ module DescribeEventSubscriptions : sig
     | `SubscriptionNotFoundFault of subscription_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_event_subscriptions_message,
+      event_subscriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_event_subscriptions_message ->
@@ -6848,6 +7783,13 @@ end
 
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_events_message,
+      events_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6878,6 +7820,14 @@ module DescribeExportTasks : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `ExportTaskNotFoundFault of export_task_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_export_tasks_message,
+      export_tasks_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ExportTaskNotFoundFault of export_task_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_export_tasks_message ->
@@ -6904,6 +7854,14 @@ module DescribeGlobalClusters : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `GlobalClusterNotFoundFault of global_cluster_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_global_clusters_message,
+      global_clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6934,6 +7892,14 @@ module DescribeIntegrations : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `IntegrationNotFoundFault of integration_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_integrations_message,
+      describe_integrations_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_integrations_message ->
@@ -6956,6 +7922,13 @@ end
 module DescribeOptionGroupOptions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_option_group_options_message,
+      option_group_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_option_group_options_message ->
@@ -6975,6 +7948,14 @@ module DescribeOptionGroups : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `OptionGroupNotFoundFault of option_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_option_groups_message,
+      option_groups,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OptionGroupNotFoundFault of option_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6998,6 +7979,13 @@ end
 module DescribeOrderableDBInstanceOptions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_orderable_db_instance_options_message,
+      orderable_db_instance_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_orderable_db_instance_options_message ->
@@ -7016,6 +8004,14 @@ module DescribePendingMaintenanceActions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_pending_maintenance_actions_message,
+      pending_maintenance_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7048,6 +8044,14 @@ module DescribeReservedDBInstances : sig
     | `ReservedDBInstanceNotFoundFault of reserved_db_instance_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_reserved_db_instances_message,
+      reserved_db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstanceNotFoundFault of reserved_db_instance_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_reserved_db_instances_message ->
@@ -7076,6 +8080,15 @@ module DescribeReservedDBInstancesOfferings : sig
     ] ->
     string
 
+  val operation :
+    ( describe_reserved_db_instances_offerings_message,
+      reserved_db_instances_offering_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstancesOfferingNotFoundFault of reserved_db_instances_offering_not_found_fault
+      ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_reserved_db_instances_offerings_message ->
@@ -7100,6 +8113,13 @@ end
 module DescribeServerlessV2PlatformVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_serverless_v2_platform_versions_message,
+      serverless_v2_platform_versions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_serverless_v2_platform_versions_message ->
@@ -7116,6 +8136,13 @@ end
 
 module DescribeSourceRegions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_source_regions_message,
+      source_region_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7145,6 +8172,14 @@ module DescribeTenantDatabases : sig
     [ Smaws_Lib.Protocols.AwsQuery.error | `DBInstanceNotFoundFault of db_instance_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_tenant_databases_message,
+      tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tenant_databases_message ->
@@ -7172,6 +8207,15 @@ module DescribeValidDBInstanceModifications : sig
     | `DBInstanceNotFoundFault of db_instance_not_found_fault
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
+
+  val operation :
+    ( describe_valid_db_instance_modifications_message,
+      describe_valid_db_instance_modifications_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7204,6 +8248,15 @@ module DisableHttpEndpoint : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( disable_http_endpoint_request,
+      disable_http_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7242,6 +8295,16 @@ module DownloadDBLogFilePortion : sig
     | `DBLogFileNotFoundFault of db_log_file_not_found_fault ] ->
     string
 
+  val operation :
+    ( download_db_log_file_portion_message,
+      download_db_log_file_portion_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceNotReadyFault of db_instance_not_ready_fault
+      | `DBLogFileNotFoundFault of db_log_file_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     download_db_log_file_portion_message ->
@@ -7278,6 +8341,15 @@ module EnableHttpEndpoint : sig
     | `InvalidResourceStateFault of invalid_resource_state_fault
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
+
+  val operation :
+    ( enable_http_endpoint_request,
+      enable_http_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7317,6 +8389,16 @@ module FailoverDBCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
+
+  val operation :
+    ( failover_db_cluster_message,
+      failover_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7369,6 +8451,17 @@ module FailoverGlobalCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
     | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] ->
     string
+
+  val operation :
+    ( failover_global_cluster_message,
+      failover_global_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7444,6 +8537,24 @@ module ListTagsForResource : sig
     | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_message,
+      tag_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `DBSnapshotTenantDatabaseNotFoundFault of db_snapshot_tenant_database_not_found_fault
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_message ->
@@ -7497,6 +8608,16 @@ module ModifyActivityStream : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_activity_stream_request,
+      modify_activity_stream_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_activity_stream_request ->
@@ -7531,6 +8652,14 @@ module ModifyCertificates : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `CertificateNotFoundFault of certificate_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_certificates_message,
+      modify_certificates_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CertificateNotFoundFault of certificate_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7579,6 +8708,16 @@ module ModifyCurrentDBClusterCapacity : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( modify_current_db_cluster_capacity_message,
+      db_cluster_capacity_info,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterCapacityFault of invalid_db_cluster_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_current_db_cluster_capacity_message ->
@@ -7626,6 +8765,16 @@ module ModifyCustomDBEngineVersion : sig
     | `CustomDBEngineVersionNotFoundFault of custom_db_engine_version_not_found_fault
     | `InvalidCustomDBEngineVersionStateFault of invalid_custom_db_engine_version_state_fault ] ->
     string
+
+  val operation :
+    ( modify_custom_db_engine_version_message,
+      db_engine_version,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CustomDBEngineVersionNotFoundFault of custom_db_engine_version_not_found_fault
+      | `InvalidCustomDBEngineVersionStateFault of invalid_custom_db_engine_version_state_fault ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7684,6 +8833,34 @@ module ModifyDBCluster : sig
     | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( modify_db_cluster_message,
+      modify_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault
+      | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotAvailableFault of storage_type_not_available_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7762,6 +8939,18 @@ module ModifyDBClusterEndpoint : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
 
+  val operation :
+    ( modify_db_cluster_endpoint_message,
+      db_cluster_endpoint,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterEndpointNotFoundFault of db_cluster_endpoint_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBClusterEndpointStateFault of invalid_db_cluster_endpoint_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_db_cluster_endpoint_message ->
@@ -7797,6 +8986,15 @@ module ModifyDBClusterParameterGroup : sig
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
     | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] ->
     string
+
+  val operation :
+    ( modify_db_cluster_parameter_group_message,
+      db_cluster_parameter_group_name_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7842,6 +9040,16 @@ module ModifyDBClusterSnapshotAttribute : sig
     | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
     | `SharedSnapshotQuotaExceededFault of shared_snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( modify_db_cluster_snapshot_attribute_message,
+      modify_db_cluster_snapshot_attribute_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+      | `SharedSnapshotQuotaExceededFault of shared_snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7910,6 +9118,35 @@ module ModifyDBInstance : sig
     | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( modify_db_instance_message,
+      modify_db_instance_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `BackupPolicyNotFoundFault of backup_policy_not_found_fault
+      | `CertificateNotFoundFault of certificate_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `DBUpgradeDependencyFailureFault of db_upgrade_dependency_failure_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `ProvisionedIopsNotAvailableInAZFault of provisioned_iops_not_available_in_az_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7983,6 +9220,15 @@ module ModifyDBParameterGroup : sig
     | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] ->
     string
 
+  val operation :
+    ( modify_db_parameter_group_message,
+      db_parameter_group_name_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_db_parameter_group_message ->
@@ -8024,6 +9270,16 @@ module ModifyDBProxy : sig
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
 
+  val operation :
+    ( modify_db_proxy_request,
+      modify_db_proxy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyAlreadyExistsFault of db_proxy_already_exists_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_db_proxy_request ->
@@ -8055,6 +9311,17 @@ module ModifyDBProxyEndpoint : sig
     | `InvalidDBProxyEndpointStateFault of invalid_db_proxy_endpoint_state_fault
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
+
+  val operation :
+    ( modify_db_proxy_endpoint_request,
+      modify_db_proxy_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyEndpointAlreadyExistsFault of db_proxy_endpoint_already_exists_fault
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `InvalidDBProxyEndpointStateFault of invalid_db_proxy_endpoint_state_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8089,6 +9356,16 @@ module ModifyDBProxyTargetGroup : sig
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
 
+  val operation :
+    ( modify_db_proxy_target_group_request,
+      modify_db_proxy_target_group_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_db_proxy_target_group_request ->
@@ -8117,6 +9394,13 @@ end
 module ModifyDBRecommendation : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( modify_db_recommendation_message,
+      db_recommendation_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_db_recommendation_message ->
@@ -8140,6 +9424,16 @@ module ModifyDBShardGroup : sig
     | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
+
+  val operation :
+    ( modify_db_shard_group_message,
+      db_shard_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBShardGroupAlreadyExistsFault of db_shard_group_already_exists_fault
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8173,6 +9467,16 @@ module ModifyDBSnapshot : sig
     | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] ->
     string
+
+  val operation :
+    ( modify_db_snapshot_message,
+      modify_db_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8208,6 +9512,16 @@ module ModifyDBSnapshotAttribute : sig
     | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
     | `SharedSnapshotQuotaExceededFault of shared_snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( modify_db_snapshot_attribute_message,
+      modify_db_snapshot_attribute_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+      | `SharedSnapshotQuotaExceededFault of shared_snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8260,6 +9574,19 @@ module ModifyDBSubnetGroup : sig
     | `SubnetAlreadyInUse of subnet_already_in_use ] ->
     string
 
+  val operation :
+    ( modify_db_subnet_group_message,
+      modify_db_subnet_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DBSubnetQuotaExceededFault of db_subnet_quota_exceeded_fault
+      | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `SubnetAlreadyInUse of subnet_already_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_db_subnet_group_message ->
@@ -8301,6 +9628,19 @@ module ModifyEventSubscription : sig
     | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault
     | `SubscriptionNotFoundFault of subscription_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_event_subscription_message,
+      modify_event_subscription_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `EventSubscriptionQuotaExceededFault of event_subscription_quota_exceeded_fault
+      | `SNSInvalidTopicFault of sns_invalid_topic_fault
+      | `SNSNoAuthorizationFault of sns_no_authorization_fault
+      | `SNSTopicArnNotFoundFault of sns_topic_arn_not_found_fault
+      | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8349,6 +9689,18 @@ module ModifyGlobalCluster : sig
     | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( modify_global_cluster_message,
+      modify_global_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalClusterAlreadyExistsFault of global_cluster_already_exists_fault
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_global_cluster_message ->
@@ -8390,6 +9742,16 @@ module ModifyIntegration : sig
     | `InvalidIntegrationStateFault of invalid_integration_state_fault ] ->
     string
 
+  val operation :
+    ( modify_integration_message,
+      integration,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `InvalidIntegrationStateFault of invalid_integration_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_integration_message ->
@@ -8419,6 +9781,15 @@ module ModifyOptionGroup : sig
     | `InvalidOptionGroupStateFault of invalid_option_group_state_fault
     | `OptionGroupNotFoundFault of option_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_option_group_message,
+      modify_option_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidOptionGroupStateFault of invalid_option_group_state_fault
+      | `OptionGroupNotFoundFault of option_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8450,6 +9821,18 @@ module ModifyTenantDatabase : sig
     | `TenantDatabaseAlreadyExistsFault of tenant_database_already_exists_fault
     | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_tenant_database_message,
+      modify_tenant_database_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `TenantDatabaseAlreadyExistsFault of tenant_database_already_exists_fault
+      | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8488,6 +9871,15 @@ module PromoteReadReplica : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
 
+  val operation :
+    ( promote_read_replica_message,
+      promote_read_replica_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     promote_read_replica_message ->
@@ -8525,6 +9917,15 @@ module PromoteReadReplicaDBCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( promote_read_replica_db_cluster_message,
+      promote_read_replica_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     promote_read_replica_db_cluster_message ->
@@ -8554,6 +9955,17 @@ module PurchaseReservedDBInstancesOffering : sig
     | `ReservedDBInstancesOfferingNotFoundFault of reserved_db_instances_offering_not_found_fault
     ] ->
     string
+
+  val operation :
+    ( purchase_reserved_db_instances_offering_message,
+      purchase_reserved_db_instances_offering_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstanceAlreadyExistsFault of reserved_db_instance_already_exists_fault
+      | `ReservedDBInstanceQuotaExceededFault of reserved_db_instance_quota_exceeded_fault
+      | `ReservedDBInstancesOfferingNotFoundFault of reserved_db_instances_offering_not_found_fault
+      ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8587,6 +9999,16 @@ module RebootDBCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
+
+  val operation :
+    ( reboot_db_cluster_message,
+      reboot_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8627,6 +10049,16 @@ module RebootDBInstance : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] ->
     string
+
+  val operation :
+    ( reboot_db_instance_message,
+      reboot_db_instance_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8669,6 +10101,15 @@ module RebootDBShardGroup : sig
     | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault ] ->
     string
 
+  val operation :
+    ( reboot_db_shard_group_message,
+      db_shard_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
+      | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reboot_db_shard_group_message ->
@@ -8706,6 +10147,22 @@ module RegisterDBProxyTargets : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
     | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] ->
     string
+
+  val operation :
+    ( register_db_proxy_targets_request,
+      register_db_proxy_targets_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetAlreadyRegisteredFault of db_proxy_target_already_registered_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `InsufficientAvailableIPsInSubnetFault of insufficient_available_i_ps_in_subnet_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8753,6 +10210,17 @@ module RemoveFromGlobalCluster : sig
     | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] ->
     string
 
+  val operation :
+    ( remove_from_global_cluster_message,
+      remove_from_global_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_from_global_cluster_message ->
@@ -8789,6 +10257,16 @@ module RemoveRoleFromDBCluster : sig
     | `DBClusterRoleNotFoundFault of db_cluster_role_not_found_fault
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] ->
     string
+
+  val operation :
+    ( remove_role_from_db_cluster_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterRoleNotFoundFault of db_cluster_role_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8829,6 +10307,16 @@ module RemoveRoleFromDBInstance : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
 
+  val operation :
+    ( remove_role_from_db_instance_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceRoleNotFoundFault of db_instance_role_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_role_from_db_instance_message ->
@@ -8860,6 +10348,15 @@ module RemoveSourceIdentifierFromSubscription : sig
     | `SourceNotFoundFault of source_not_found_fault
     | `SubscriptionNotFoundFault of subscription_not_found_fault ] ->
     string
+
+  val operation :
+    ( remove_source_identifier_from_subscription_message,
+      remove_source_identifier_from_subscription_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `SourceNotFoundFault of source_not_found_fault
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8900,6 +10397,27 @@ module RemoveTagsFromResource : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
     | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] ->
     string
+
+  val operation :
+    ( remove_tags_from_resource_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBShardGroupNotFoundFault of db_shard_group_not_found_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `DBSnapshotTenantDatabaseNotFoundFault of db_snapshot_tenant_database_not_found_fault
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `InvalidDBClusterEndpointStateFault of invalid_db_cluster_endpoint_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `TenantDatabaseNotFoundFault of tenant_database_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8959,6 +10477,15 @@ module ResetDBClusterParameterGroup : sig
     | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] ->
     string
 
+  val operation :
+    ( reset_db_cluster_parameter_group_message,
+      db_cluster_parameter_group_name_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_db_cluster_parameter_group_message ->
@@ -9001,6 +10528,15 @@ module ResetDBParameterGroup : sig
     | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
     | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] ->
     string
+
+  val operation :
+    ( reset_db_parameter_group_message,
+      db_parameter_group_name_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9051,6 +10587,29 @@ module RestoreDBClusterFromS3 : sig
     | `StorageQuotaExceededFault of storage_quota_exceeded_fault
     | `StorageTypeNotSupportedFault of storage_type_not_supported_fault ] ->
     string
+
+  val operation :
+    ( restore_db_cluster_from_s3_message,
+      restore_db_cluster_from_s3_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+      | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+      | `InvalidS3BucketFault of invalid_s3_bucket_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9143,6 +10702,36 @@ module RestoreDBClusterFromSnapshot : sig
     | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( restore_db_cluster_from_snapshot_message,
+      restore_db_cluster_from_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+      | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+      | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InsufficientDBClusterCapacityFault of insufficient_db_cluster_capacity_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+      | `InvalidRestoreFault of invalid_restore_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9262,6 +10851,36 @@ module RestoreDBClusterToPointInTime : sig
     | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( restore_db_cluster_to_point_in_time_message,
+      restore_db_cluster_to_point_in_time_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+      | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+      | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InsufficientDBClusterCapacityFault of insufficient_db_cluster_capacity_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+      | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+      | `InvalidRestoreFault of invalid_restore_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9390,6 +11009,38 @@ module RestoreDBInstanceFromDBSnapshot : sig
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
 
+  val operation :
+    ( restore_db_instance_from_db_snapshot_message,
+      restore_db_instance_from_db_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `BackupPolicyNotFoundFault of backup_policy_not_found_fault
+      | `CertificateNotFoundFault of certificate_not_found_fault
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+      | `InvalidRestoreFault of invalid_restore_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `ProvisionedIopsNotAvailableInAZFault of provisioned_iops_not_available_in_az_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_db_instance_from_db_snapshot_message ->
@@ -9509,6 +11160,33 @@ module RestoreDBInstanceFromS3 : sig
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
 
+  val operation :
+    ( restore_db_instance_from_s3_message,
+      restore_db_instance_from_s3_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `BackupPolicyNotFoundFault of backup_policy_not_found_fault
+      | `CertificateNotFoundFault of certificate_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidS3BucketFault of invalid_s3_bucket_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `ProvisionedIopsNotAvailableInAZFault of provisioned_iops_not_available_in_az_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_db_instance_from_s3_message ->
@@ -9605,6 +11283,39 @@ module RestoreDBInstanceToPointInTime : sig
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
 
+  val operation :
+    ( restore_db_instance_to_point_in_time_message,
+      restore_db_instance_to_point_in_time_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `BackupPolicyNotFoundFault of backup_policy_not_found_fault
+      | `CertificateNotFoundFault of certificate_not_found_fault
+      | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+      | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `DomainNotFoundFault of domain_not_found_fault
+      | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidRestoreFault of invalid_restore_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `NetworkTypeNotSupported of network_type_not_supported
+      | `OptionGroupNotFoundFault of option_group_not_found_fault
+      | `PointInTimeRestoreNotEnabledFault of point_in_time_restore_not_enabled_fault
+      | `ProvisionedIopsNotAvailableInAZFault of provisioned_iops_not_available_in_az_fault
+      | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+      | `TenantDatabaseQuotaExceededFault of tenant_database_quota_exceeded_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_db_instance_to_point_in_time_message ->
@@ -9694,6 +11405,16 @@ module RevokeDBSecurityGroupIngress : sig
     | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault ] ->
     string
 
+  val operation :
+    ( revoke_db_security_group_ingress_message,
+      revoke_db_security_group_ingress_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+      | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     revoke_db_security_group_ingress_message ->
@@ -9739,6 +11460,19 @@ module StartActivityStream : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( start_activity_stream_request,
+      start_activity_stream_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_activity_stream_request ->
@@ -9783,6 +11517,19 @@ module StartDBCluster : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( start_db_cluster_message,
+      start_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9835,6 +11582,25 @@ module StartDBInstance : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] ->
     string
+
+  val operation :
+    ( start_db_instance_message,
+      start_db_instance_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+      | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidSubnet of invalid_subnet
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `VpcEncryptionControlViolationException of vpc_encryption_control_violation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9897,6 +11663,21 @@ module StartDBInstanceAutomatedBackupsReplication : sig
     | `StorageTypeNotSupportedFault of storage_type_not_supported_fault ] ->
     string
 
+  val operation :
+    ( start_db_instance_automated_backups_replication_message,
+      start_db_instance_automated_backups_replication_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceAutomatedBackupQuotaExceededFault of
+        db_instance_automated_backup_quota_exceeded_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceAutomatedBackupStateFault of
+        invalid_db_instance_automated_backup_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+      | `StorageTypeNotSupportedFault of storage_type_not_supported_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_db_instance_automated_backups_replication_message ->
@@ -9949,6 +11730,23 @@ module StartExportTask : sig
     | `InvalidS3BucketFault of invalid_s3_bucket_fault
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] ->
     string
+
+  val operation :
+    ( start_export_task_message,
+      export_task,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+      | `ExportTaskAlreadyExistsFault of export_task_already_exists_fault
+      | `IamRoleMissingPermissionsFault of iam_role_missing_permissions_fault
+      | `IamRoleNotFoundFault of iam_role_not_found_fault
+      | `InvalidExportOnlyFault of invalid_export_only_fault
+      | `InvalidExportSourceStateFault of invalid_export_source_state_fault
+      | `InvalidS3BucketFault of invalid_s3_bucket_fault
+      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10010,6 +11808,18 @@ module StopActivityStream : sig
     | `ResourceNotFoundFault of resource_not_found_fault ] ->
     string
 
+  val operation :
+    ( stop_activity_stream_request,
+      stop_activity_stream_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_activity_stream_request ->
@@ -10053,6 +11863,17 @@ module StopDBCluster : sig
     | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault ] ->
     string
 
+  val operation :
+    ( stop_db_cluster_message,
+      stop_db_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `InvalidDBShardGroupStateFault of invalid_db_shard_group_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_db_cluster_message ->
@@ -10094,6 +11915,18 @@ module StopDBInstance : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( stop_db_instance_message,
+      stop_db_instance_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10138,6 +11971,15 @@ module StopDBInstanceAutomatedBackupsReplication : sig
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
 
+  val operation :
+    ( stop_db_instance_automated_backups_replication_message,
+      stop_db_instance_automated_backups_replication_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_db_instance_automated_backups_replication_message ->
@@ -10170,6 +12012,15 @@ module SwitchoverBlueGreenDeployment : sig
     | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault
     | `InvalidBlueGreenDeploymentStateFault of invalid_blue_green_deployment_state_fault ] ->
     string
+
+  val operation :
+    ( switchover_blue_green_deployment_request,
+      switchover_blue_green_deployment_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault
+      | `InvalidBlueGreenDeploymentStateFault of invalid_blue_green_deployment_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10209,6 +12060,17 @@ module SwitchoverGlobalCluster : sig
     | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
     | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] ->
     string
+
+  val operation :
+    ( switchover_global_cluster_message,
+      switchover_global_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+      | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+      | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10256,6 +12118,15 @@ module SwitchoverReadReplica : sig
     | `DBInstanceNotFoundFault of db_instance_not_found_fault
     | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] ->
     string
+
+  val operation :
+    ( switchover_read_replica_message,
+      switchover_read_replica_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -1065,6 +1065,18 @@ module CreateAutoPredictor : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_auto_predictor_request,
+      create_auto_predictor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_auto_predictor_request ->
@@ -1124,6 +1136,16 @@ module CreateDataset : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
 
+  val operation :
+    ( create_dataset_request,
+      create_dataset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_request ->
@@ -1180,6 +1202,18 @@ module CreateDatasetGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_dataset_group_request,
+      create_dataset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_group_request ->
@@ -1231,6 +1265,18 @@ module CreateDatasetImportJob : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_dataset_import_job_request,
+      create_dataset_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1287,6 +1333,18 @@ module CreateExplainability : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_explainability_request,
+      create_explainability_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1379,6 +1437,18 @@ module CreateExplainabilityExport : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_explainability_export_request,
+      create_explainability_export_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_explainability_export_request ->
@@ -1423,6 +1493,18 @@ module CreateForecast : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_forecast_request,
+      create_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1480,6 +1562,18 @@ module CreateForecastExportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_forecast_export_job_request,
+      create_forecast_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_forecast_export_job_request ->
@@ -1531,6 +1625,18 @@ module CreateMonitor : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_monitor_request,
+      create_monitor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_monitor_request ->
@@ -1571,6 +1677,18 @@ module CreatePredictor : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_predictor_request,
+      create_predictor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1646,6 +1764,18 @@ module CreatePredictorBacktestExportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_predictor_backtest_export_job_request,
+      create_predictor_backtest_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_predictor_backtest_export_job_request ->
@@ -1694,6 +1824,18 @@ module CreateWhatIfAnalysis : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_what_if_analysis_request,
+      create_what_if_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1751,6 +1893,18 @@ module CreateWhatIfForecast : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_what_if_forecast_request,
+      create_what_if_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_what_if_forecast_request ->
@@ -1790,6 +1944,18 @@ module CreateWhatIfForecastExport : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_what_if_forecast_export_request,
+      create_what_if_forecast_export_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1840,6 +2006,16 @@ module DeleteDataset : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_dataset_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_request ->
@@ -1881,6 +2057,16 @@ module DeleteDatasetGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_dataset_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_group_request ->
@@ -1919,6 +2105,16 @@ module DeleteDatasetImportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_dataset_import_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_import_job_request ->
@@ -1956,6 +2152,16 @@ module DeleteExplainability : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_explainability_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_explainability_request ->
@@ -1990,6 +2196,16 @@ module DeleteExplainabilityExport : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_explainability_export_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_explainability_export_request ->
@@ -2020,6 +2236,16 @@ module DeleteForecast : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_forecast_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2057,6 +2283,16 @@ module DeleteForecastExportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_forecast_export_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_forecast_export_job_request ->
@@ -2091,6 +2327,16 @@ module DeleteMonitor : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_monitor_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_monitor_request ->
@@ -2123,6 +2369,16 @@ module DeletePredictor : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_predictor_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2158,6 +2414,16 @@ module DeletePredictorBacktestExportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_predictor_backtest_export_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_predictor_backtest_export_job_request ->
@@ -2188,6 +2454,16 @@ module DeleteResourceTree : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_resource_tree_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2232,6 +2508,16 @@ module DeleteWhatIfAnalysis : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_what_if_analysis_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_what_if_analysis_request ->
@@ -2266,6 +2552,16 @@ module DeleteWhatIfForecast : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_what_if_forecast_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2303,6 +2599,16 @@ module DeleteWhatIfForecastExport : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_what_if_forecast_export_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_what_if_forecast_export_request ->
@@ -2336,6 +2642,15 @@ module DescribeAutoPredictor : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_auto_predictor_request,
+      describe_auto_predictor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_auto_predictor_request ->
@@ -2363,6 +2678,15 @@ module DescribeDataset : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_dataset_request,
+      describe_dataset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2401,6 +2725,15 @@ module DescribeDatasetGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_dataset_group_request,
+      describe_dataset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_group_request ->
@@ -2438,6 +2771,15 @@ module DescribeDatasetImportJob : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_dataset_import_job_request,
+      describe_dataset_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2480,6 +2822,15 @@ module DescribeExplainability : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_explainability_request,
+      describe_explainability_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_explainability_request ->
@@ -2508,6 +2859,15 @@ module DescribeExplainabilityExport : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_explainability_export_request,
+      describe_explainability_export_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2538,6 +2898,15 @@ module DescribeForecast : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_forecast_request,
+      describe_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2577,6 +2946,15 @@ module DescribeForecastExportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_forecast_export_job_request,
+      describe_forecast_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_forecast_export_job_request ->
@@ -2613,6 +2991,15 @@ module DescribeMonitor : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_monitor_request,
+      describe_monitor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2651,6 +3038,15 @@ module DescribePredictor : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_predictor_request,
+      describe_predictor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2694,6 +3090,15 @@ module DescribePredictorBacktestExportJob : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_predictor_backtest_export_job_request,
+      describe_predictor_backtest_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_predictor_backtest_export_job_request ->
@@ -2732,6 +3137,15 @@ module DescribeWhatIfAnalysis : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_what_if_analysis_request,
+      describe_what_if_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_what_if_analysis_request ->
@@ -2768,6 +3182,15 @@ module DescribeWhatIfForecast : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_what_if_forecast_request,
+      describe_what_if_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_what_if_forecast_request ->
@@ -2803,6 +3226,15 @@ module DescribeWhatIfForecastExport : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_what_if_forecast_export_request,
+      describe_what_if_forecast_export_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2842,6 +3274,16 @@ module GetAccuracyMetrics : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_accuracy_metrics_request,
+      get_accuracy_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2888,6 +3330,14 @@ module ListDatasetGroups : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_dataset_groups_request,
+      list_dataset_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_groups_request ->
@@ -2920,6 +3370,15 @@ module ListDatasetImportJobs : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_dataset_import_jobs_request,
+      list_dataset_import_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2956,6 +3415,14 @@ module ListDatasets : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_datasets_request,
+      list_datasets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_datasets_request ->
@@ -2987,6 +3454,15 @@ module ListExplainabilities : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_explainabilities_request,
+      list_explainabilities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3021,6 +3497,15 @@ module ListExplainabilityExports : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_explainability_exports_request,
+      list_explainability_exports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_explainability_exports_request ->
@@ -3053,6 +3538,15 @@ module ListForecastExportJobs : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_forecast_export_jobs_request,
+      list_forecast_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3087,6 +3581,15 @@ module ListForecasts : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_forecasts_request,
+      list_forecasts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_forecasts_request ->
@@ -3120,6 +3623,16 @@ module ListMonitorEvaluations : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_monitor_evaluations_request,
+      list_monitor_evaluations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3157,6 +3670,15 @@ module ListMonitors : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_monitors_request,
+      list_monitors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_monitors_request ->
@@ -3190,6 +3712,15 @@ module ListPredictorBacktestExportJobs : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_predictor_backtest_export_jobs_request,
+      list_predictor_backtest_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_predictor_backtest_export_jobs_request ->
@@ -3222,6 +3753,15 @@ module ListPredictors : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_predictors_request,
+      list_predictors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3257,6 +3797,15 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -3284,6 +3833,15 @@ module ListWhatIfAnalyses : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_what_if_analyses_request,
+      list_what_if_analyses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3317,6 +3875,15 @@ module ListWhatIfForecastExports : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_what_if_forecast_exports_request,
+      list_what_if_forecast_exports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_what_if_forecast_exports_request ->
@@ -3349,6 +3916,15 @@ module ListWhatIfForecasts : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_what_if_forecasts_request,
+      list_what_if_forecasts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3384,6 +3960,17 @@ module ResumeResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( resume_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     resume_resource_request ->
@@ -3416,6 +4003,16 @@ module StopResource : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_resource_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3456,6 +4053,16 @@ module TagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -3489,6 +4096,15 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -3518,6 +4134,16 @@ module UpdateDatasetGroup : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_dataset_group_request,
+      update_dataset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

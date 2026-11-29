@@ -536,6 +536,18 @@ module AddTags : sig
     | `TagLimitExceededException of tag_limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( add_tags_input,
+      add_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidTagException of invalid_tag_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagLimitExceededException of tag_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_input ->
@@ -573,6 +585,16 @@ module CreateBatchPrediction : sig
     | `InternalServerException of internal_server_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( create_batch_prediction_input,
+      create_batch_prediction_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -617,6 +639,16 @@ module CreateDataSourceFromRDS : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( create_data_source_from_rds_input,
+      create_data_source_from_rds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_data_source_from_rds_input ->
@@ -660,6 +692,16 @@ module CreateDataSourceFromRedshift : sig
     | `InternalServerException of internal_server_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( create_data_source_from_redshift_input,
+      create_data_source_from_redshift_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -722,6 +764,16 @@ module CreateDataSourceFromS3 : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( create_data_source_from_s3_input,
+      create_data_source_from_s3_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_data_source_from_s3_input ->
@@ -779,6 +831,16 @@ module CreateEvaluation : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( create_evaluation_input,
+      create_evaluation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_evaluation_input ->
@@ -824,6 +886,16 @@ module CreateMLModel : sig
     | `InternalServerException of internal_server_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( create_ml_model_input,
+      create_ml_model_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -871,6 +943,16 @@ module CreateRealtimeEndpoint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_realtime_endpoint_input,
+      create_realtime_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_realtime_endpoint_input ->
@@ -904,6 +986,16 @@ module DeleteBatchPrediction : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_batch_prediction_input,
+      delete_batch_prediction_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -941,6 +1033,16 @@ module DeleteDataSource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_data_source_input,
+      delete_data_source_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_source_input ->
@@ -975,6 +1077,16 @@ module DeleteEvaluation : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_evaluation_input,
+      delete_evaluation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1012,6 +1124,16 @@ module DeleteMLModel : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_ml_model_input,
+      delete_ml_model_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_ml_model_input ->
@@ -1047,6 +1169,16 @@ module DeleteRealtimeEndpoint : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_realtime_endpoint_input,
+      delete_realtime_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_realtime_endpoint_input ->
@@ -1078,6 +1210,17 @@ module DeleteTags : sig
     | `InvalidTagException of invalid_tag_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_tags_input,
+      delete_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidTagException of invalid_tag_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1114,6 +1257,15 @@ module DescribeBatchPredictions : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_batch_predictions_input,
+      describe_batch_predictions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_batch_predictions_input ->
@@ -1144,6 +1296,15 @@ module DescribeDataSources : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_data_sources_input,
+      describe_data_sources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_data_sources_input ->
@@ -1173,6 +1334,15 @@ module DescribeEvaluations : sig
     | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_evaluations_input,
+      describe_evaluations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_evaluations_input ->
@@ -1201,6 +1371,15 @@ module DescribeMLModels : sig
     | `InternalServerException of internal_server_exception
     | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( describe_ml_models_input,
+      describe_ml_models_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1232,6 +1411,16 @@ module DescribeTags : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_tags_input,
+      describe_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_input ->
@@ -1262,6 +1451,16 @@ module GetBatchPrediction : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_batch_prediction_input,
+      get_batch_prediction_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1295,6 +1494,16 @@ module GetDataSource : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_data_source_input,
+      get_data_source_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1331,6 +1540,16 @@ module GetEvaluation : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_evaluation_input,
+      get_evaluation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_evaluation_input ->
@@ -1363,6 +1582,16 @@ module GetMLModel : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_ml_model_input,
+      get_ml_model_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1399,6 +1628,18 @@ module Predict : sig
     | `PredictorNotMountedException of predictor_not_mounted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( predict_input,
+      predict_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `PredictorNotMountedException of predictor_not_mounted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1438,6 +1679,16 @@ module UpdateBatchPrediction : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_batch_prediction_input,
+      update_batch_prediction_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_batch_prediction_input ->
@@ -1472,6 +1723,16 @@ module UpdateDataSource : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_data_source_input,
+      update_data_source_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1508,6 +1769,16 @@ module UpdateEvaluation : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_evaluation_input,
+      update_evaluation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_evaluation_input ->
@@ -1543,6 +1814,16 @@ module UpdateMLModel : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_ml_model_input,
+      update_ml_model_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

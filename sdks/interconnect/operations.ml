@@ -9,19 +9,20 @@ module CreateConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_connection_request) =
-    let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.CreateConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_connection_request) -> [])
+      ~input_serializer:(fun (request : create_connection_request) ->
+        Json_serializers.create_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.CreateConnection" ~service
       ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_connection_request) =
-    let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.CreateConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteConnection = struct
@@ -32,19 +33,20 @@ module DeleteConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_connection_request) =
-    let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.DeleteConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_connection_request) -> [])
+      ~input_serializer:(fun (request : delete_connection_request) ->
+        Json_serializers.delete_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.DeleteConnection" ~service
       ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_connection_request) =
-    let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.DeleteConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetConnection = struct
@@ -55,17 +57,19 @@ module GetConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_connection_request) =
-    let input = Json_serializers.get_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Interconnect.GetConnection"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_connection_request) -> [])
+      ~input_serializer:(fun (request : get_connection_request) ->
+        Json_serializers.get_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.GetConnection" ~service
       ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
 
+  let request context (request : get_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_connection_request) =
-    let input = Json_serializers.get_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.GetConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetEnvironment = struct
@@ -76,17 +80,19 @@ module GetEnvironment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_environment_request) =
-    let input = Json_serializers.get_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.GetEnvironment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_environment_request) -> [])
+      ~input_serializer:(fun (request : get_environment_request) ->
+        Json_serializers.get_environment_request_to_yojson request)
+      ~shape_name:"Interconnect.GetEnvironment" ~service
       ~output_deserializer:Json_deserializers.get_environment_response_of_yojson ~error_deserializer
 
+  let request context (request : get_environment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_environment_request) =
-    let input = Json_serializers.get_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.GetEnvironment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_environment_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AcceptConnectionProposal = struct
@@ -97,19 +103,20 @@ module AcceptConnectionProposal = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_connection_proposal_request) =
-    let input = Json_serializers.accept_connection_proposal_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.AcceptConnectionProposal" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_connection_proposal_request) -> [])
+      ~input_serializer:(fun (request : accept_connection_proposal_request) ->
+        Json_serializers.accept_connection_proposal_request_to_yojson request)
+      ~shape_name:"Interconnect.AcceptConnectionProposal" ~service
       ~output_deserializer:Json_deserializers.accept_connection_proposal_response_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_connection_proposal_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_connection_proposal_request) =
-    let input = Json_serializers.accept_connection_proposal_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.AcceptConnectionProposal" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.accept_connection_proposal_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeConnectionProposal = struct
@@ -120,19 +127,20 @@ module DescribeConnectionProposal = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_connection_proposal_request) =
-    let input = Json_serializers.describe_connection_proposal_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.DescribeConnectionProposal" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_connection_proposal_request) -> [])
+      ~input_serializer:(fun (request : describe_connection_proposal_request) ->
+        Json_serializers.describe_connection_proposal_request_to_yojson request)
+      ~shape_name:"Interconnect.DescribeConnectionProposal" ~service
       ~output_deserializer:Json_deserializers.describe_connection_proposal_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_connection_proposal_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_connection_proposal_request) =
-    let input = Json_serializers.describe_connection_proposal_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.DescribeConnectionProposal" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_connection_proposal_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAttachPoints = struct
@@ -143,19 +151,20 @@ module ListAttachPoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_attach_points_request) =
-    let input = Json_serializers.list_attach_points_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListAttachPoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_attach_points_request) -> [])
+      ~input_serializer:(fun (request : list_attach_points_request) ->
+        Json_serializers.list_attach_points_request_to_yojson request)
+      ~shape_name:"Interconnect.ListAttachPoints" ~service
       ~output_deserializer:Json_deserializers.list_attach_points_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_attach_points_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_attach_points_request) =
-    let input = Json_serializers.list_attach_points_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListAttachPoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_attach_points_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListConnections = struct
@@ -166,19 +175,20 @@ module ListConnections = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_connections_request) =
-    let input = Json_serializers.list_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListConnections" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_connections_request) -> [])
+      ~input_serializer:(fun (request : list_connections_request) ->
+        Json_serializers.list_connections_request_to_yojson request)
+      ~shape_name:"Interconnect.ListConnections" ~service
       ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_connections_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_connections_request) =
-    let input = Json_serializers.list_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListConnections" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEnvironments = struct
@@ -189,19 +199,20 @@ module ListEnvironments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_environments_request) =
-    let input = Json_serializers.list_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListEnvironments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_environments_request) -> [])
+      ~input_serializer:(fun (request : list_environments_request) ->
+        Json_serializers.list_environments_request_to_yojson request)
+      ~shape_name:"Interconnect.ListEnvironments" ~service
       ~output_deserializer:Json_deserializers.list_environments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_environments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_environments_request) =
-    let input = Json_serializers.list_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListEnvironments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_environments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -212,19 +223,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"Interconnect.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -235,17 +247,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Interconnect.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"Interconnect.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -256,17 +270,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Interconnect.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"Interconnect.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateConnection = struct
@@ -277,17 +293,18 @@ module UpdateConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_connection_request) =
-    let input = Json_serializers.update_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Interconnect.UpdateConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_connection_request) -> [])
+      ~input_serializer:(fun (request : update_connection_request) ->
+        Json_serializers.update_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.UpdateConnection" ~service
       ~output_deserializer:Json_deserializers.update_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_connection_request) =
-    let input = Json_serializers.update_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Interconnect.UpdateConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -478,6 +478,18 @@ module CreateHttpNamespace : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( create_http_namespace_request,
+      create_http_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceAlreadyExists of namespace_already_exists
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_http_namespace_request ->
@@ -520,6 +532,18 @@ module CreatePrivateDnsNamespace : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( create_private_dns_namespace_request,
+      create_private_dns_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceAlreadyExists of namespace_already_exists
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -565,6 +589,18 @@ module CreatePublicDnsNamespace : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( create_public_dns_namespace_request,
+      create_public_dns_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceAlreadyExists of namespace_already_exists
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -612,6 +648,18 @@ module CreateService : sig
     | `ServiceAlreadyExists of service_already_exists
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( create_service_request,
+      create_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ServiceAlreadyExists of service_already_exists
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -662,6 +710,17 @@ module DeleteNamespace : sig
     | `ResourceInUse of resource_in_use ] ->
     string
 
+  val operation :
+    ( delete_namespace_request,
+      delete_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_namespace_request ->
@@ -697,6 +756,16 @@ module DeleteService : sig
     | `ServiceNotFound of service_not_found ] ->
     string
 
+  val operation :
+    ( delete_service_request,
+      delete_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ResourceInUse of resource_in_use
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_request ->
@@ -729,6 +798,15 @@ module DeleteServiceAttributes : sig
     | `ServiceNotFound of service_not_found ] ->
     string
 
+  val operation :
+    ( delete_service_attributes_request,
+      delete_service_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_attributes_request ->
@@ -759,6 +837,18 @@ module DeregisterInstance : sig
     | `ResourceInUse of resource_in_use
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( deregister_instance_request,
+      deregister_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InstanceNotFound of instance_not_found
+      | `InvalidInput of invalid_input
+      | `ResourceInUse of resource_in_use
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -797,6 +887,17 @@ module DiscoverInstances : sig
     | `RequestLimitExceeded of request_limit_exceeded
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( discover_instances_request,
+      discover_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `RequestLimitExceeded of request_limit_exceeded
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -837,6 +938,17 @@ module DiscoverInstancesRevision : sig
     | `ServiceNotFound of service_not_found ] ->
     string
 
+  val operation :
+    ( discover_instances_revision_request,
+      discover_instances_revision_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `RequestLimitExceeded of request_limit_exceeded
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     discover_instances_revision_request ->
@@ -870,6 +982,16 @@ module GetInstance : sig
     | `ServiceNotFound of service_not_found ] ->
     string
 
+  val operation :
+    ( get_instance_request,
+      get_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InstanceNotFound of instance_not_found
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_request ->
@@ -900,6 +1022,16 @@ module GetInstancesHealthStatus : sig
     | `InvalidInput of invalid_input
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( get_instances_health_status_request,
+      get_instances_health_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InstanceNotFound of instance_not_found
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -935,6 +1067,15 @@ module GetNamespace : sig
     | `NamespaceNotFound of namespace_not_found ] ->
     string
 
+  val operation :
+    ( get_namespace_request,
+      get_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_namespace_request ->
@@ -962,6 +1103,15 @@ module GetOperation : sig
     | `InvalidInput of invalid_input
     | `OperationNotFound of operation_not_found ] ->
     string
+
+  val operation :
+    ( get_operation_request,
+      get_operation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationNotFound of operation_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -995,6 +1145,15 @@ module GetService : sig
     | `ServiceNotFound of service_not_found ] ->
     string
 
+  val operation :
+    ( get_service_request,
+      get_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_request ->
@@ -1022,6 +1181,15 @@ module GetServiceAttributes : sig
     | `InvalidInput of invalid_input
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( get_service_attributes_request,
+      get_service_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1051,6 +1219,15 @@ module ListInstances : sig
     | `ServiceNotFound of service_not_found ] ->
     string
 
+  val operation :
+    ( list_instances_request,
+      list_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_instances_request ->
@@ -1077,6 +1254,13 @@ module ListNamespaces : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
 
+  val operation :
+    ( list_namespaces_request,
+      list_namespaces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_namespaces_request ->
@@ -1100,6 +1284,13 @@ module ListOperations : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
 
+  val operation :
+    ( list_operations_request,
+      list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_operations_request ->
@@ -1120,6 +1311,13 @@ end
 module ListServices : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
+
+  val operation :
+    ( list_services_request,
+      list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1145,6 +1343,15 @@ module ListTagsForResource : sig
     | `InvalidInput of invalid_input
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1176,6 +1383,18 @@ module RegisterInstance : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( register_instance_request,
+      register_instance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1236,6 +1455,16 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -1266,6 +1495,15 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -1295,6 +1533,17 @@ module UpdateHttpNamespace : sig
     | `NamespaceNotFound of namespace_not_found
     | `ResourceInUse of resource_in_use ] ->
     string
+
+  val operation :
+    ( update_http_namespace_request,
+      update_http_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1329,6 +1578,17 @@ module UpdateInstanceCustomHealthStatus : sig
     | `InvalidInput of invalid_input
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( update_instance_custom_health_status_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CustomHealthNotFound of custom_health_not_found
+      | `InstanceNotFound of instance_not_found
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1372,6 +1632,17 @@ module UpdatePrivateDnsNamespace : sig
     | `ResourceInUse of resource_in_use ] ->
     string
 
+  val operation :
+    ( update_private_dns_namespace_request,
+      update_private_dns_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_private_dns_namespace_request ->
@@ -1406,6 +1677,17 @@ module UpdatePublicDnsNamespace : sig
     | `ResourceInUse of resource_in_use ] ->
     string
 
+  val operation :
+    ( update_public_dns_namespace_request,
+      update_public_dns_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `NamespaceNotFound of namespace_not_found
+      | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_public_dns_namespace_request ->
@@ -1438,6 +1720,16 @@ module UpdateService : sig
     | `InvalidInput of invalid_input
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( update_service_request,
+      update_service_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1488,6 +1780,16 @@ module UpdateServiceAttributes : sig
     | `ServiceAttributesLimitExceededException of service_attributes_limit_exceeded_exception
     | `ServiceNotFound of service_not_found ] ->
     string
+
+  val operation :
+    ( update_service_attributes_request,
+      update_service_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceAttributesLimitExceededException of service_attributes_limit_exceeded_exception
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

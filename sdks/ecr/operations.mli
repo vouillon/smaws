@@ -8,6 +8,16 @@ module BatchCheckLayerAvailability : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( batch_check_layer_availability_request,
+      batch_check_layer_availability_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_check_layer_availability_request ->
@@ -44,6 +54,16 @@ module BatchDeleteImage : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( batch_delete_image_request,
+      batch_delete_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -84,6 +104,18 @@ module BatchGetImage : sig
     | `UnableToGetUpstreamImageException of unable_to_get_upstream_image_exception ] ->
     string
 
+  val operation :
+    ( batch_get_image_request,
+      batch_get_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `UnableToGetUpstreamImageException of unable_to_get_upstream_image_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_image_request ->
@@ -123,6 +155,17 @@ module BatchGetRepositoryScanningConfiguration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( batch_get_repository_scanning_configuration_request,
+      batch_get_repository_scanning_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_repository_scanning_configuration_request ->
@@ -161,6 +204,22 @@ module CompleteLayerUpload : sig
     | `ServerException of server_exception
     | `UploadNotFoundException of upload_not_found_exception ] ->
     string
+
+  val operation :
+    ( complete_layer_upload_request,
+      complete_layer_upload_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EmptyUploadException of empty_upload_exception
+      | `InvalidLayerException of invalid_layer_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `KmsException of kms_exception
+      | `LayerAlreadyExistsException of layer_already_exists_exception
+      | `LayerPartTooSmallException of layer_part_too_small_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `UploadNotFoundException of upload_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -220,6 +279,23 @@ module CreatePullThroughCacheRule : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_pull_through_cache_rule_request,
+      create_pull_through_cache_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `PullThroughCacheRuleAlreadyExistsException of
+        pull_through_cache_rule_already_exists_exception
+      | `SecretNotFoundException of secret_not_found_exception
+      | `ServerException of server_exception
+      | `UnableToAccessSecretException of unable_to_access_secret_exception
+      | `UnableToDecryptSecretValueException of unable_to_decrypt_secret_value_exception
+      | `UnsupportedUpstreamRegistryException of unsupported_upstream_registry_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_pull_through_cache_rule_request ->
@@ -273,6 +349,20 @@ module CreateRepository : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( create_repository_request,
+      create_repository_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `KmsException of kms_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RepositoryAlreadyExistsException of repository_already_exists_exception
+      | `ServerException of server_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_repository_request ->
@@ -317,6 +407,18 @@ module CreateRepositoryCreationTemplate : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_repository_creation_template_request,
+      create_repository_creation_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `TemplateAlreadyExistsException of template_already_exists_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_repository_creation_template_request ->
@@ -360,6 +462,18 @@ module DeleteLifecyclePolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_lifecycle_policy_request,
+      delete_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyNotFoundException of lifecycle_policy_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_lifecycle_policy_request ->
@@ -396,6 +510,17 @@ module DeletePullThroughCacheRule : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_pull_through_cache_rule_request,
+      delete_pull_through_cache_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PullThroughCacheRuleNotFoundException of pull_through_cache_rule_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_pull_through_cache_rule_request ->
@@ -429,6 +554,17 @@ module DeleteRegistryPolicy : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_registry_policy_request,
+      delete_registry_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RegistryPolicyNotFoundException of registry_policy_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -464,6 +600,18 @@ module DeleteRepository : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( delete_repository_request,
+      delete_repository_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `KmsException of kms_exception
+      | `RepositoryNotEmptyException of repository_not_empty_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -504,6 +652,17 @@ module DeleteRepositoryCreationTemplate : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_repository_creation_template_request,
+      delete_repository_creation_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `TemplateNotFoundException of template_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_creation_template_request ->
@@ -538,6 +697,17 @@ module DeleteRepositoryPolicy : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( delete_repository_policy_request,
+      delete_repository_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_policy_request ->
@@ -570,6 +740,16 @@ module DeleteSigningConfiguration : sig
     | `SigningConfigurationNotFoundException of signing_configuration_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_signing_configuration_request,
+      delete_signing_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ServerException of server_exception
+      | `SigningConfigurationNotFoundException of signing_configuration_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -610,6 +790,18 @@ module DeregisterPullTimeUpdateExclusion : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( deregister_pull_time_update_exclusion_request,
+      deregister_pull_time_update_exclusion_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExclusionNotFoundException of exclusion_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_pull_time_update_exclusion_request ->
@@ -649,6 +841,18 @@ module DescribeImageReplicationStatus : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_image_replication_status_request,
+      describe_image_replication_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_image_replication_status_request ->
@@ -686,6 +890,19 @@ module DescribeImageScanFindings : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_image_scan_findings_request,
+      describe_image_scan_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ScanNotFoundException of scan_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -725,6 +942,18 @@ module DescribeImageSigningStatus : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_image_signing_status_request,
+      describe_image_signing_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -766,6 +995,17 @@ module DescribeImages : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( describe_images_request,
+      describe_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -812,6 +1052,17 @@ module DescribePullThroughCacheRules : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_pull_through_cache_rules_request,
+      describe_pull_through_cache_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PullThroughCacheRuleNotFoundException of pull_through_cache_rule_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_pull_through_cache_rules_request ->
@@ -844,6 +1095,16 @@ module DescribeRegistry : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_registry_request,
+      describe_registry_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -878,6 +1139,16 @@ module DescribeRepositories : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( describe_repositories_request,
+      describe_repositories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_repositories_request ->
@@ -908,6 +1179,16 @@ module DescribeRepositoryCreationTemplates : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_repository_creation_templates_request,
+      describe_repository_creation_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -943,6 +1224,16 @@ module GetAccountSetting : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_account_setting_request,
+      get_account_setting_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_account_setting_request ->
@@ -972,6 +1263,15 @@ module GetAuthorizationToken : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( get_authorization_token_request,
+      get_authorization_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1012,6 +1312,19 @@ module GetDownloadUrlForLayer : sig
     | `ServerException of server_exception
     | `UnableToGetUpstreamLayerException of unable_to_get_upstream_layer_exception ] ->
     string
+
+  val operation :
+    ( get_download_url_for_layer_request,
+      get_download_url_for_layer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LayerInaccessibleException of layer_inaccessible_exception
+      | `LayersNotFoundException of layers_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `UnableToGetUpstreamLayerException of unable_to_get_upstream_layer_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1059,6 +1372,18 @@ module GetLifecyclePolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_lifecycle_policy_request,
+      get_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyNotFoundException of lifecycle_policy_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_lifecycle_policy_request ->
@@ -1095,6 +1420,18 @@ module GetLifecyclePolicyPreview : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_lifecycle_policy_preview_request,
+      get_lifecycle_policy_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyPreviewNotFoundException of lifecycle_policy_preview_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1133,6 +1470,17 @@ module GetRegistryPolicy : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_registry_policy_request,
+      get_registry_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RegistryPolicyNotFoundException of registry_policy_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_registry_policy_request ->
@@ -1166,6 +1514,16 @@ module GetRegistryScanningConfiguration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_registry_scanning_configuration_request,
+      get_registry_scanning_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_registry_scanning_configuration_request ->
@@ -1197,6 +1555,17 @@ module GetRepositoryPolicy : sig
     | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( get_repository_policy_request,
+      get_repository_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1231,6 +1600,17 @@ module GetSigningConfiguration : sig
     | `SigningConfigurationNotFoundException of signing_configuration_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_signing_configuration_request,
+      get_signing_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `SigningConfigurationNotFoundException of signing_configuration_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1270,6 +1650,17 @@ module InitiateLayerUpload : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( initiate_layer_upload_request,
+      initiate_layer_upload_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `KmsException of kms_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1314,6 +1705,19 @@ module ListImageReferrers : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_image_referrers_request,
+      list_image_referrers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `UnableToListUpstreamImageReferrersException of
+        unable_to_list_upstream_image_referrers_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_image_referrers_request ->
@@ -1353,6 +1757,16 @@ module ListImages : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_images_request,
+      list_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_images_request ->
@@ -1391,6 +1805,17 @@ module ListPullTimeUpdateExclusions : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_pull_time_update_exclusions_request,
+      list_pull_time_update_exclusions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pull_time_update_exclusions_request ->
@@ -1425,6 +1850,16 @@ module ListTagsForResource : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -1456,6 +1891,17 @@ module PutAccountSetting : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_account_setting_request,
+      put_account_setting_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1496,6 +1942,23 @@ module PutImage : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( put_image_request,
+      put_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageAlreadyExistsException of image_already_exists_exception
+      | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
+      | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `KmsException of kms_exception
+      | `LayersNotFoundException of layers_not_found_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1549,6 +2012,17 @@ module PutImageScanningConfiguration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_image_scanning_configuration_request,
+      put_image_scanning_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_image_scanning_configuration_request ->
@@ -1586,6 +2060,16 @@ module PutImageTagMutability : sig
     | `ServerException of server_exception ] ->
     string
 
+  val operation :
+    ( put_image_tag_mutability_request,
+      put_image_tag_mutability_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_image_tag_mutability_request ->
@@ -1620,6 +2104,17 @@ module PutLifecyclePolicy : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_lifecycle_policy_request,
+      put_lifecycle_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1656,6 +2151,16 @@ module PutRegistryPolicy : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_registry_policy_request,
+      put_registry_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1694,6 +2199,17 @@ module PutRegistryScanningConfiguration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_registry_scanning_configuration_request,
+      put_registry_scanning_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BlockedByOrganizationPolicyException of blocked_by_organization_policy_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_registry_scanning_configuration_request ->
@@ -1726,6 +2242,16 @@ module PutReplicationConfiguration : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( put_replication_configuration_request,
+      put_replication_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1770,6 +2296,16 @@ module PutSigningConfiguration : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( put_signing_configuration_request,
+      put_signing_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_signing_configuration_request ->
@@ -1811,6 +2347,18 @@ module RegisterPullTimeUpdateExclusion : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( register_pull_time_update_exclusion_request,
+      register_pull_time_update_exclusion_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExclusionAlreadyExistsException of exclusion_already_exists_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_pull_time_update_exclusion_request ->
@@ -1847,6 +2395,16 @@ module SetRepositoryPolicy : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception ] ->
     string
+
+  val operation :
+    ( set_repository_policy_request,
+      set_repository_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1887,6 +2445,21 @@ module StartImageScan : sig
     | `UnsupportedImageTypeException of unsupported_image_type_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( start_image_scan_request,
+      start_image_scan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageArchivedException of image_archived_exception
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `UnsupportedImageTypeException of unsupported_image_type_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1939,6 +2512,19 @@ module StartLifecyclePolicyPreview : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( start_lifecycle_policy_preview_request,
+      start_lifecycle_policy_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyNotFoundException of lifecycle_policy_not_found_exception
+      | `LifecyclePolicyPreviewInProgressException of lifecycle_policy_preview_in_progress_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_lifecycle_policy_preview_request ->
@@ -1980,6 +2566,18 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -2019,6 +2617,18 @@ module UntagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTagParameterException of invalid_tag_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -2057,6 +2667,20 @@ module UpdateImageStorageClass : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_image_storage_class_request,
+      update_image_storage_class_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `ImageStorageClassUpdateNotSupportedException of
+        image_storage_class_update_not_supported_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2104,6 +2728,20 @@ module UpdatePullThroughCacheRule : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_pull_through_cache_rule_request,
+      update_pull_through_cache_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PullThroughCacheRuleNotFoundException of pull_through_cache_rule_not_found_exception
+      | `SecretNotFoundException of secret_not_found_exception
+      | `ServerException of server_exception
+      | `UnableToAccessSecretException of unable_to_access_secret_exception
+      | `UnableToDecryptSecretValueException of unable_to_decrypt_secret_value_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pull_through_cache_rule_request ->
@@ -2144,6 +2782,17 @@ module UpdateRepositoryCreationTemplate : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_repository_creation_template_request,
+      update_repository_creation_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `TemplateNotFoundException of template_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_repository_creation_template_request ->
@@ -2180,6 +2829,20 @@ module UploadLayerPart : sig
     | `ServerException of server_exception
     | `UploadNotFoundException of upload_not_found_exception ] ->
     string
+
+  val operation :
+    ( upload_layer_part_request,
+      upload_layer_part_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLayerPartException of invalid_layer_part_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `KmsException of kms_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `UploadNotFoundException of upload_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2227,6 +2890,17 @@ module ValidatePullThroughCacheRule : sig
     | `ServerException of server_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( validate_pull_through_cache_rule_request,
+      validate_pull_through_cache_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PullThroughCacheRuleNotFoundException of pull_through_cache_rule_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

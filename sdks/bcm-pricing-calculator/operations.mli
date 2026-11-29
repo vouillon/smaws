@@ -5,6 +5,14 @@ module GetPreferences : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
     string
 
+  val operation :
+    ( get_preferences_request,
+      get_preferences_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_preferences_request ->
@@ -29,6 +37,14 @@ module ListTagsForResource : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -55,6 +71,15 @@ module TagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -83,6 +108,14 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -108,6 +141,15 @@ module UpdatePreferences : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( update_preferences_request,
+      update_preferences_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -139,6 +181,16 @@ module CreateBillEstimate : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_bill_estimate_request,
+      create_bill_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -177,6 +229,15 @@ module DeleteBillEstimate : sig
     | `DataUnavailableException of data_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_bill_estimate_request,
+      delete_bill_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bill_estimate_request ->
@@ -205,6 +266,15 @@ module GetBillEstimate : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_bill_estimate_request,
+      get_bill_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bill_estimate_request ->
@@ -230,6 +300,14 @@ module ListBillEstimates : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
     string
+
+  val operation :
+    ( list_bill_estimates_request,
+      list_bill_estimates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -257,6 +335,16 @@ module UpdateBillEstimate : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_bill_estimate_request,
+      update_bill_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -290,6 +378,15 @@ module ListBillEstimateCommitments : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_bill_estimate_commitments_request,
+      list_bill_estimate_commitments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_commitments_request ->
@@ -321,6 +418,15 @@ module ListBillEstimateInputCommitmentModifications : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_bill_estimate_input_commitment_modifications_request,
+      list_bill_estimate_input_commitment_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_commitment_modifications_request ->
@@ -351,6 +457,15 @@ module ListBillEstimateInputUsageModifications : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_bill_estimate_input_usage_modifications_request,
+      list_bill_estimate_input_usage_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_usage_modifications_request ->
@@ -380,6 +495,15 @@ module ListBillEstimateLineItems : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_bill_estimate_line_items_request,
+      list_bill_estimate_line_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -412,6 +536,16 @@ module CreateBillScenario : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_bill_scenario_request,
+      create_bill_scenario_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bill_scenario_request ->
@@ -443,6 +577,15 @@ module DeleteBillScenario : sig
     | `DataUnavailableException of data_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_bill_scenario_request,
+      delete_bill_scenario_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bill_scenario_request ->
@@ -471,6 +614,15 @@ module GetBillScenario : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_bill_scenario_request,
+      get_bill_scenario_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bill_scenario_request ->
@@ -496,6 +648,14 @@ module ListBillScenarios : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
     string
+
+  val operation :
+    ( list_bill_scenarios_request,
+      list_bill_scenarios_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -523,6 +683,16 @@ module UpdateBillScenario : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_bill_scenario_request,
+      update_bill_scenario_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -556,6 +726,16 @@ module BatchCreateBillScenarioCommitmentModification : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( batch_create_bill_scenario_commitment_modification_request,
+      batch_create_bill_scenario_commitment_modification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -592,6 +772,16 @@ module BatchDeleteBillScenarioCommitmentModification : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( batch_delete_bill_scenario_commitment_modification_request,
+      batch_delete_bill_scenario_commitment_modification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -634,6 +824,16 @@ module BatchUpdateBillScenarioCommitmentModification : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( batch_update_bill_scenario_commitment_modification_request,
+      batch_update_bill_scenario_commitment_modification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_bill_scenario_commitment_modification_request ->
@@ -669,6 +869,15 @@ module ListBillScenarioCommitmentModifications : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_bill_scenario_commitment_modifications_request,
+      list_bill_scenario_commitment_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_commitment_modifications_request ->
@@ -700,6 +909,17 @@ module BatchCreateBillScenarioUsageModification : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( batch_create_bill_scenario_usage_modification_request,
+      batch_create_bill_scenario_usage_modification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -738,6 +958,17 @@ module BatchDeleteBillScenarioUsageModification : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( batch_delete_bill_scenario_usage_modification_request,
+      batch_delete_bill_scenario_usage_modification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -781,6 +1012,17 @@ module BatchUpdateBillScenarioUsageModification : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
 
+  val operation :
+    ( batch_update_bill_scenario_usage_modification_request,
+      batch_update_bill_scenario_usage_modification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_bill_scenario_usage_modification_request ->
@@ -818,6 +1060,15 @@ module ListBillScenarioUsageModifications : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_bill_scenario_usage_modifications_request,
+      list_bill_scenario_usage_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_usage_modifications_request ->
@@ -849,6 +1100,16 @@ module CreateWorkloadEstimate : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_workload_estimate_request,
+      create_workload_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_workload_estimate_request ->
@@ -877,6 +1138,14 @@ module DeleteWorkloadEstimate : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
     string
 
+  val operation :
+    ( delete_workload_estimate_request,
+      delete_workload_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_workload_estimate_request ->
@@ -902,6 +1171,15 @@ module GetWorkloadEstimate : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_workload_estimate_request,
+      get_workload_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -929,6 +1207,14 @@ module ListWorkloadEstimates : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
     string
 
+  val operation :
+    ( list_workload_estimates_request,
+      list_workload_estimates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimates_request ->
@@ -955,6 +1241,16 @@ module UpdateWorkloadEstimate : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_workload_estimate_request,
+      update_workload_estimate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -989,6 +1285,17 @@ module BatchCreateWorkloadEstimateUsage : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( batch_create_workload_estimate_usage_request,
+      batch_create_workload_estimate_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1026,6 +1333,16 @@ module BatchDeleteWorkloadEstimateUsage : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( batch_delete_workload_estimate_usage_request,
+      batch_delete_workload_estimate_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1066,6 +1383,16 @@ module BatchUpdateWorkloadEstimateUsage : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
 
+  val operation :
+    ( batch_update_workload_estimate_usage_request,
+      batch_update_workload_estimate_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_workload_estimate_usage_request ->
@@ -1100,6 +1427,15 @@ module ListWorkloadEstimateUsage : sig
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_workload_estimate_usage_request,
+      list_workload_estimate_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -23,19 +23,20 @@ module AssociateCustomDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_custom_domain_request) =
-    let input = Json_serializers.associate_custom_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.AssociateCustomDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_custom_domain_request) -> [])
+      ~input_serializer:(fun (request : associate_custom_domain_request) ->
+        Json_serializers.associate_custom_domain_request_to_yojson request)
+      ~shape_name:"AppRunner.AssociateCustomDomain" ~service
       ~output_deserializer:Json_deserializers.associate_custom_domain_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_custom_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_custom_domain_request) =
-    let input = Json_serializers.associate_custom_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.AssociateCustomDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_custom_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAutoScalingConfiguration = struct
@@ -61,19 +62,20 @@ module CreateAutoScalingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_auto_scaling_configuration_request) =
-    let input = Json_serializers.create_auto_scaling_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateAutoScalingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_auto_scaling_configuration_request) -> [])
+      ~input_serializer:(fun (request : create_auto_scaling_configuration_request) ->
+        Json_serializers.create_auto_scaling_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.CreateAutoScalingConfiguration" ~service
       ~output_deserializer:Json_deserializers.create_auto_scaling_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_auto_scaling_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_auto_scaling_configuration_request) =
-    let input = Json_serializers.create_auto_scaling_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateAutoScalingConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_auto_scaling_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateConnection = struct
@@ -99,19 +101,20 @@ module CreateConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_connection_request) =
-    let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.CreateConnection"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_connection_request) -> [])
+      ~input_serializer:(fun (request : create_connection_request) ->
+        Json_serializers.create_connection_request_to_yojson request)
+      ~shape_name:"AppRunner.CreateConnection" ~service
       ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_connection_request) =
-    let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateObservabilityConfiguration = struct
@@ -137,19 +140,20 @@ module CreateObservabilityConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_observability_configuration_request) =
-    let input = Json_serializers.create_observability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateObservabilityConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_observability_configuration_request) -> [])
+      ~input_serializer:(fun (request : create_observability_configuration_request) ->
+        Json_serializers.create_observability_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.CreateObservabilityConfiguration" ~service
       ~output_deserializer:Json_deserializers.create_observability_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_observability_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_observability_configuration_request) =
-    let input = Json_serializers.create_observability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateObservabilityConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_observability_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateService = struct
@@ -175,17 +179,19 @@ module CreateService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_service_request) =
-    let input = Json_serializers.create_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.CreateService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_service_request) -> [])
+      ~input_serializer:(fun (request : create_service_request) ->
+        Json_serializers.create_service_request_to_yojson request)
+      ~shape_name:"AppRunner.CreateService" ~service
       ~output_deserializer:Json_deserializers.create_service_response_of_yojson ~error_deserializer
 
+  let request context (request : create_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_service_request) =
-    let input = Json_serializers.create_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVpcConnector = struct
@@ -211,19 +217,20 @@ module CreateVpcConnector = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_vpc_connector_request) =
-    let input = Json_serializers.create_vpc_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateVpcConnector" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_vpc_connector_request) -> [])
+      ~input_serializer:(fun (request : create_vpc_connector_request) ->
+        Json_serializers.create_vpc_connector_request_to_yojson request)
+      ~shape_name:"AppRunner.CreateVpcConnector" ~service
       ~output_deserializer:Json_deserializers.create_vpc_connector_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_vpc_connector_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_vpc_connector_request) =
-    let input = Json_serializers.create_vpc_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateVpcConnector" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_vpc_connector_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVpcIngressConnection = struct
@@ -252,19 +259,20 @@ module CreateVpcIngressConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_vpc_ingress_connection_request) =
-    let input = Json_serializers.create_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateVpcIngressConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_vpc_ingress_connection_request) -> [])
+      ~input_serializer:(fun (request : create_vpc_ingress_connection_request) ->
+        Json_serializers.create_vpc_ingress_connection_request_to_yojson request)
+      ~shape_name:"AppRunner.CreateVpcIngressConnection" ~service
       ~output_deserializer:Json_deserializers.create_vpc_ingress_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_vpc_ingress_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_vpc_ingress_connection_request) =
-    let input = Json_serializers.create_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.CreateVpcIngressConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_vpc_ingress_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAutoScalingConfiguration = struct
@@ -290,19 +298,20 @@ module DeleteAutoScalingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_auto_scaling_configuration_request) =
-    let input = Json_serializers.delete_auto_scaling_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteAutoScalingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_auto_scaling_configuration_request) -> [])
+      ~input_serializer:(fun (request : delete_auto_scaling_configuration_request) ->
+        Json_serializers.delete_auto_scaling_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.DeleteAutoScalingConfiguration" ~service
       ~output_deserializer:Json_deserializers.delete_auto_scaling_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_auto_scaling_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_auto_scaling_configuration_request) =
-    let input = Json_serializers.delete_auto_scaling_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteAutoScalingConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_auto_scaling_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteConnection = struct
@@ -328,19 +337,20 @@ module DeleteConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_connection_request) =
-    let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.DeleteConnection"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_connection_request) -> [])
+      ~input_serializer:(fun (request : delete_connection_request) ->
+        Json_serializers.delete_connection_request_to_yojson request)
+      ~shape_name:"AppRunner.DeleteConnection" ~service
       ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_connection_request) =
-    let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteObservabilityConfiguration = struct
@@ -366,19 +376,20 @@ module DeleteObservabilityConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_observability_configuration_request) =
-    let input = Json_serializers.delete_observability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteObservabilityConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_observability_configuration_request) -> [])
+      ~input_serializer:(fun (request : delete_observability_configuration_request) ->
+        Json_serializers.delete_observability_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.DeleteObservabilityConfiguration" ~service
       ~output_deserializer:Json_deserializers.delete_observability_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_observability_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_observability_configuration_request) =
-    let input = Json_serializers.delete_observability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteObservabilityConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_observability_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteService = struct
@@ -407,17 +418,19 @@ module DeleteService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_service_request) =
-    let input = Json_serializers.delete_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.DeleteService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_service_request) -> [])
+      ~input_serializer:(fun (request : delete_service_request) ->
+        Json_serializers.delete_service_request_to_yojson request)
+      ~shape_name:"AppRunner.DeleteService" ~service
       ~output_deserializer:Json_deserializers.delete_service_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_service_request) =
-    let input = Json_serializers.delete_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVpcConnector = struct
@@ -443,19 +456,20 @@ module DeleteVpcConnector = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_vpc_connector_request) =
-    let input = Json_serializers.delete_vpc_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteVpcConnector" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_vpc_connector_request) -> [])
+      ~input_serializer:(fun (request : delete_vpc_connector_request) ->
+        Json_serializers.delete_vpc_connector_request_to_yojson request)
+      ~shape_name:"AppRunner.DeleteVpcConnector" ~service
       ~output_deserializer:Json_deserializers.delete_vpc_connector_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_vpc_connector_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_vpc_connector_request) =
-    let input = Json_serializers.delete_vpc_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteVpcConnector" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_vpc_connector_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVpcIngressConnection = struct
@@ -484,19 +498,20 @@ module DeleteVpcIngressConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_vpc_ingress_connection_request) =
-    let input = Json_serializers.delete_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteVpcIngressConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_vpc_ingress_connection_request) -> [])
+      ~input_serializer:(fun (request : delete_vpc_ingress_connection_request) ->
+        Json_serializers.delete_vpc_ingress_connection_request_to_yojson request)
+      ~shape_name:"AppRunner.DeleteVpcIngressConnection" ~service
       ~output_deserializer:Json_deserializers.delete_vpc_ingress_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_vpc_ingress_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_vpc_ingress_connection_request) =
-    let input = Json_serializers.delete_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DeleteVpcIngressConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_vpc_ingress_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAutoScalingConfiguration = struct
@@ -522,19 +537,20 @@ module DescribeAutoScalingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_auto_scaling_configuration_request) =
-    let input = Json_serializers.describe_auto_scaling_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeAutoScalingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_auto_scaling_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_auto_scaling_configuration_request) ->
+        Json_serializers.describe_auto_scaling_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.DescribeAutoScalingConfiguration" ~service
       ~output_deserializer:Json_deserializers.describe_auto_scaling_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_auto_scaling_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_auto_scaling_configuration_request) =
-    let input = Json_serializers.describe_auto_scaling_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeAutoScalingConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_auto_scaling_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCustomDomains = struct
@@ -560,19 +576,20 @@ module DescribeCustomDomains = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_custom_domains_request) =
-    let input = Json_serializers.describe_custom_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeCustomDomains" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_custom_domains_request) -> [])
+      ~input_serializer:(fun (request : describe_custom_domains_request) ->
+        Json_serializers.describe_custom_domains_request_to_yojson request)
+      ~shape_name:"AppRunner.DescribeCustomDomains" ~service
       ~output_deserializer:Json_deserializers.describe_custom_domains_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_custom_domains_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_custom_domains_request) =
-    let input = Json_serializers.describe_custom_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeCustomDomains" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_custom_domains_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeObservabilityConfiguration = struct
@@ -598,21 +615,21 @@ module DescribeObservabilityConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_observability_configuration_request) =
-    let input = Json_serializers.describe_observability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeObservabilityConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_observability_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_observability_configuration_request) ->
+        Json_serializers.describe_observability_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.DescribeObservabilityConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.describe_observability_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_observability_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_observability_configuration_request) =
-    let input = Json_serializers.describe_observability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeObservabilityConfiguration" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_observability_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeService = struct
@@ -638,19 +655,20 @@ module DescribeService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_service_request) =
-    let input = Json_serializers.describe_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.DescribeService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_service_request) -> [])
+      ~input_serializer:(fun (request : describe_service_request) ->
+        Json_serializers.describe_service_request_to_yojson request)
+      ~shape_name:"AppRunner.DescribeService" ~service
       ~output_deserializer:Json_deserializers.describe_service_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_service_request) =
-    let input = Json_serializers.describe_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_service_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeVpcConnector = struct
@@ -676,19 +694,20 @@ module DescribeVpcConnector = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_vpc_connector_request) =
-    let input = Json_serializers.describe_vpc_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeVpcConnector" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_vpc_connector_request) -> [])
+      ~input_serializer:(fun (request : describe_vpc_connector_request) ->
+        Json_serializers.describe_vpc_connector_request_to_yojson request)
+      ~shape_name:"AppRunner.DescribeVpcConnector" ~service
       ~output_deserializer:Json_deserializers.describe_vpc_connector_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_vpc_connector_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_vpc_connector_request) =
-    let input = Json_serializers.describe_vpc_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeVpcConnector" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_vpc_connector_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeVpcIngressConnection = struct
@@ -714,19 +733,20 @@ module DescribeVpcIngressConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_vpc_ingress_connection_request) =
-    let input = Json_serializers.describe_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeVpcIngressConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_vpc_ingress_connection_request) -> [])
+      ~input_serializer:(fun (request : describe_vpc_ingress_connection_request) ->
+        Json_serializers.describe_vpc_ingress_connection_request_to_yojson request)
+      ~shape_name:"AppRunner.DescribeVpcIngressConnection" ~service
       ~output_deserializer:Json_deserializers.describe_vpc_ingress_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_vpc_ingress_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_vpc_ingress_connection_request) =
-    let input = Json_serializers.describe_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DescribeVpcIngressConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_vpc_ingress_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateCustomDomain = struct
@@ -755,19 +775,20 @@ module DisassociateCustomDomain = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_custom_domain_request) =
-    let input = Json_serializers.disassociate_custom_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.DisassociateCustomDomain" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_custom_domain_request) -> [])
+      ~input_serializer:(fun (request : disassociate_custom_domain_request) ->
+        Json_serializers.disassociate_custom_domain_request_to_yojson request)
+      ~shape_name:"AppRunner.DisassociateCustomDomain" ~service
       ~output_deserializer:Json_deserializers.disassociate_custom_domain_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_custom_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_custom_domain_request) =
-    let input = Json_serializers.disassociate_custom_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.DisassociateCustomDomain" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_custom_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAutoScalingConfigurations = struct
@@ -789,19 +810,20 @@ module ListAutoScalingConfigurations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_auto_scaling_configurations_request) =
-    let input = Json_serializers.list_auto_scaling_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListAutoScalingConfigurations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_auto_scaling_configurations_request) -> [])
+      ~input_serializer:(fun (request : list_auto_scaling_configurations_request) ->
+        Json_serializers.list_auto_scaling_configurations_request_to_yojson request)
+      ~shape_name:"AppRunner.ListAutoScalingConfigurations" ~service
       ~output_deserializer:Json_deserializers.list_auto_scaling_configurations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_auto_scaling_configurations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_auto_scaling_configurations_request) =
-    let input = Json_serializers.list_auto_scaling_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListAutoScalingConfigurations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_auto_scaling_configurations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListConnections = struct
@@ -823,19 +845,20 @@ module ListConnections = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_connections_request) =
-    let input = Json_serializers.list_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.ListConnections"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_connections_request) -> [])
+      ~input_serializer:(fun (request : list_connections_request) ->
+        Json_serializers.list_connections_request_to_yojson request)
+      ~shape_name:"AppRunner.ListConnections" ~service
       ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_connections_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_connections_request) =
-    let input = Json_serializers.list_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListConnections" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListObservabilityConfigurations = struct
@@ -857,19 +880,20 @@ module ListObservabilityConfigurations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_observability_configurations_request) =
-    let input = Json_serializers.list_observability_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListObservabilityConfigurations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_observability_configurations_request) -> [])
+      ~input_serializer:(fun (request : list_observability_configurations_request) ->
+        Json_serializers.list_observability_configurations_request_to_yojson request)
+      ~shape_name:"AppRunner.ListObservabilityConfigurations" ~service
       ~output_deserializer:Json_deserializers.list_observability_configurations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_observability_configurations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_observability_configurations_request) =
-    let input = Json_serializers.list_observability_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListObservabilityConfigurations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_observability_configurations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOperations = struct
@@ -895,17 +919,19 @@ module ListOperations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_operations_request) =
-    let input = Json_serializers.list_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.ListOperations"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_operations_request) -> [])
+      ~input_serializer:(fun (request : list_operations_request) ->
+        Json_serializers.list_operations_request_to_yojson request)
+      ~shape_name:"AppRunner.ListOperations" ~service
       ~output_deserializer:Json_deserializers.list_operations_response_of_yojson ~error_deserializer
 
+  let request context (request : list_operations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_operations_request) =
-    let input = Json_serializers.list_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListOperations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_operations_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListServices = struct
@@ -927,17 +953,19 @@ module ListServices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_services_request) =
-    let input = Json_serializers.list_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.ListServices"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_services_request) -> [])
+      ~input_serializer:(fun (request : list_services_request) ->
+        Json_serializers.list_services_request_to_yojson request)
+      ~shape_name:"AppRunner.ListServices" ~service
       ~output_deserializer:Json_deserializers.list_services_response_of_yojson ~error_deserializer
 
+  let request context (request : list_services_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_services_request) =
-    let input = Json_serializers.list_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListServices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_services_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListServicesForAutoScalingConfiguration = struct
@@ -963,26 +991,22 @@ module ListServicesForAutoScalingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_services_for_auto_scaling_configuration_request) =
-    let input =
-      Json_serializers.list_services_for_auto_scaling_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListServicesForAutoScalingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_services_for_auto_scaling_configuration_request) -> [])
+      ~input_serializer:(fun (request : list_services_for_auto_scaling_configuration_request) ->
+        Json_serializers.list_services_for_auto_scaling_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.ListServicesForAutoScalingConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.list_services_for_auto_scaling_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_services_for_auto_scaling_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_services_for_auto_scaling_configuration_request)
       =
-    let input =
-      Json_serializers.list_services_for_auto_scaling_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListServicesForAutoScalingConfiguration" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_services_for_auto_scaling_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1011,19 +1035,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AppRunner.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVpcConnectors = struct
@@ -1045,19 +1070,20 @@ module ListVpcConnectors = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_vpc_connectors_request) =
-    let input = Json_serializers.list_vpc_connectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListVpcConnectors" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vpc_connectors_request) -> [])
+      ~input_serializer:(fun (request : list_vpc_connectors_request) ->
+        Json_serializers.list_vpc_connectors_request_to_yojson request)
+      ~shape_name:"AppRunner.ListVpcConnectors" ~service
       ~output_deserializer:Json_deserializers.list_vpc_connectors_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_vpc_connectors_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_vpc_connectors_request) =
-    let input = Json_serializers.list_vpc_connectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListVpcConnectors" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_vpc_connectors_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVpcIngressConnections = struct
@@ -1079,19 +1105,20 @@ module ListVpcIngressConnections = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_vpc_ingress_connections_request) =
-    let input = Json_serializers.list_vpc_ingress_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListVpcIngressConnections" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vpc_ingress_connections_request) -> [])
+      ~input_serializer:(fun (request : list_vpc_ingress_connections_request) ->
+        Json_serializers.list_vpc_ingress_connections_request_to_yojson request)
+      ~shape_name:"AppRunner.ListVpcIngressConnections" ~service
       ~output_deserializer:Json_deserializers.list_vpc_ingress_connections_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_vpc_ingress_connections_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_vpc_ingress_connections_request) =
-    let input = Json_serializers.list_vpc_ingress_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ListVpcIngressConnections" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_vpc_ingress_connections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PauseService = struct
@@ -1120,17 +1147,19 @@ module PauseService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : pause_service_request) =
-    let input = Json_serializers.pause_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.PauseService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : pause_service_request) -> [])
+      ~input_serializer:(fun (request : pause_service_request) ->
+        Json_serializers.pause_service_request_to_yojson request)
+      ~shape_name:"AppRunner.PauseService" ~service
       ~output_deserializer:Json_deserializers.pause_service_response_of_yojson ~error_deserializer
 
+  let request context (request : pause_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : pause_service_request) =
-    let input = Json_serializers.pause_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.PauseService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.pause_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResumeService = struct
@@ -1159,17 +1188,19 @@ module ResumeService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : resume_service_request) =
-    let input = Json_serializers.resume_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.ResumeService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : resume_service_request) -> [])
+      ~input_serializer:(fun (request : resume_service_request) ->
+        Json_serializers.resume_service_request_to_yojson request)
+      ~shape_name:"AppRunner.ResumeService" ~service
       ~output_deserializer:Json_deserializers.resume_service_response_of_yojson ~error_deserializer
 
+  let request context (request : resume_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : resume_service_request) =
-    let input = Json_serializers.resume_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.ResumeService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.resume_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartDeployment = struct
@@ -1195,19 +1226,20 @@ module StartDeployment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_deployment_request) =
-    let input = Json_serializers.start_deployment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.StartDeployment"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_deployment_request) -> [])
+      ~input_serializer:(fun (request : start_deployment_request) ->
+        Json_serializers.start_deployment_request_to_yojson request)
+      ~shape_name:"AppRunner.StartDeployment" ~service
       ~output_deserializer:Json_deserializers.start_deployment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_deployment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_deployment_request) =
-    let input = Json_serializers.start_deployment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.StartDeployment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_deployment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1236,17 +1268,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AppRunner.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1275,17 +1309,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AppRunner.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDefaultAutoScalingConfiguration = struct
@@ -1311,25 +1347,21 @@ module UpdateDefaultAutoScalingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_default_auto_scaling_configuration_request) =
-    let input =
-      Json_serializers.update_default_auto_scaling_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.UpdateDefaultAutoScalingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_default_auto_scaling_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_default_auto_scaling_configuration_request) ->
+        Json_serializers.update_default_auto_scaling_configuration_request_to_yojson request)
+      ~shape_name:"AppRunner.UpdateDefaultAutoScalingConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.update_default_auto_scaling_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_default_auto_scaling_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_default_auto_scaling_configuration_request) =
-    let input =
-      Json_serializers.update_default_auto_scaling_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.UpdateDefaultAutoScalingConfiguration" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_default_auto_scaling_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateService = struct
@@ -1358,17 +1390,19 @@ module UpdateService = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_service_request) =
-    let input = Json_serializers.update_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AppRunner.UpdateService"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_service_request) -> [])
+      ~input_serializer:(fun (request : update_service_request) ->
+        Json_serializers.update_service_request_to_yojson request)
+      ~shape_name:"AppRunner.UpdateService" ~service
       ~output_deserializer:Json_deserializers.update_service_response_of_yojson ~error_deserializer
 
+  let request context (request : update_service_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_service_request) =
-    let input = Json_serializers.update_service_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.UpdateService" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_service_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateVpcIngressConnection = struct
@@ -1397,17 +1431,18 @@ module UpdateVpcIngressConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_vpc_ingress_connection_request) =
-    let input = Json_serializers.update_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AppRunner.UpdateVpcIngressConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_vpc_ingress_connection_request) -> [])
+      ~input_serializer:(fun (request : update_vpc_ingress_connection_request) ->
+        Json_serializers.update_vpc_ingress_connection_request_to_yojson request)
+      ~shape_name:"AppRunner.UpdateVpcIngressConnection" ~service
       ~output_deserializer:Json_deserializers.update_vpc_ingress_connection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_vpc_ingress_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_vpc_ingress_connection_request) =
-    let input = Json_serializers.update_vpc_ingress_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AppRunner.UpdateVpcIngressConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_vpc_ingress_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

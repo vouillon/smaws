@@ -33,19 +33,20 @@ module AcceptEngagementInvitation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_engagement_invitation_request) =
-    let input = Json_serializers.accept_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.AcceptEngagementInvitation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_engagement_invitation_request) -> [])
+      ~input_serializer:(fun (request : accept_engagement_invitation_request) ->
+        Json_serializers.accept_engagement_invitation_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.AcceptEngagementInvitation" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : accept_engagement_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_engagement_invitation_request) =
-    let input = Json_serializers.accept_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.AcceptEngagementInvitation" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssignOpportunity = struct
@@ -77,19 +78,20 @@ module AssignOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : assign_opportunity_request) =
-    let input = Json_serializers.assign_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.AssignOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : assign_opportunity_request) -> [])
+      ~input_serializer:(fun (request : assign_opportunity_request) ->
+        Json_serializers.assign_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.AssignOpportunity" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : assign_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : assign_opportunity_request) =
-    let input = Json_serializers.assign_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.AssignOpportunity" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateOpportunity = struct
@@ -121,19 +123,20 @@ module AssociateOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_opportunity_request) =
-    let input = Json_serializers.associate_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.AssociateOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_opportunity_request) -> [])
+      ~input_serializer:(fun (request : associate_opportunity_request) ->
+        Json_serializers.associate_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.AssociateOpportunity" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : associate_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_opportunity_request) =
-    let input = Json_serializers.associate_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.AssociateOpportunity" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEngagement = struct
@@ -173,19 +176,20 @@ module CreateEngagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_engagement_request) =
-    let input = Json_serializers.create_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_engagement_request) -> [])
+      ~input_serializer:(fun (request : create_engagement_request) ->
+        Json_serializers.create_engagement_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateEngagement" ~service
       ~output_deserializer:Json_deserializers.create_engagement_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_engagement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_engagement_request) =
-    let input = Json_serializers.create_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_engagement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEngagementContext = struct
@@ -225,19 +229,20 @@ module CreateEngagementContext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_engagement_context_request) =
-    let input = Json_serializers.create_engagement_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementContext" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_engagement_context_request) -> [])
+      ~input_serializer:(fun (request : create_engagement_context_request) ->
+        Json_serializers.create_engagement_context_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementContext" ~service
       ~output_deserializer:Json_deserializers.create_engagement_context_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_engagement_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_engagement_context_request) =
-    let input = Json_serializers.create_engagement_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementContext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_engagement_context_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEngagementInvitation = struct
@@ -277,19 +282,20 @@ module CreateEngagementInvitation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_engagement_invitation_request) =
-    let input = Json_serializers.create_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementInvitation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_engagement_invitation_request) -> [])
+      ~input_serializer:(fun (request : create_engagement_invitation_request) ->
+        Json_serializers.create_engagement_invitation_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementInvitation" ~service
       ~output_deserializer:Json_deserializers.create_engagement_invitation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_engagement_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_engagement_invitation_request) =
-    let input = Json_serializers.create_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementInvitation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_engagement_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateOpportunity = struct
@@ -324,19 +330,20 @@ module CreateOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_opportunity_request) =
-    let input = Json_serializers.create_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_opportunity_request) -> [])
+      ~input_serializer:(fun (request : create_opportunity_request) ->
+        Json_serializers.create_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateOpportunity" ~service
       ~output_deserializer:Json_deserializers.create_opportunity_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_opportunity_request) =
-    let input = Json_serializers.create_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateOpportunity" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_opportunity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateResourceSnapshot = struct
@@ -376,19 +383,20 @@ module CreateResourceSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_resource_snapshot_request) =
-    let input = Json_serializers.create_resource_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_resource_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_resource_snapshot_request) ->
+        Json_serializers.create_resource_snapshot_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_resource_snapshot_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_resource_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_resource_snapshot_request) =
-    let input = Json_serializers.create_resource_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_resource_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateResourceSnapshotJob = struct
@@ -428,19 +436,20 @@ module CreateResourceSnapshotJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_resource_snapshot_job_request) =
-    let input = Json_serializers.create_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshotJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : create_resource_snapshot_job_request) ->
+        Json_serializers.create_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshotJob" ~service
       ~output_deserializer:Json_deserializers.create_resource_snapshot_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_resource_snapshot_job_request) =
-    let input = Json_serializers.create_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshotJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_resource_snapshot_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourceSnapshotJob = struct
@@ -475,19 +484,20 @@ module DeleteResourceSnapshotJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_snapshot_job_request) =
-    let input = Json_serializers.delete_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.DeleteResourceSnapshotJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : delete_resource_snapshot_job_request) ->
+        Json_serializers.delete_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.DeleteResourceSnapshotJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_snapshot_job_request) =
-    let input = Json_serializers.delete_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.DeleteResourceSnapshotJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateOpportunity = struct
@@ -519,19 +529,20 @@ module DisassociateOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_opportunity_request) =
-    let input = Json_serializers.disassociate_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.DisassociateOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_opportunity_request) -> [])
+      ~input_serializer:(fun (request : disassociate_opportunity_request) ->
+        Json_serializers.disassociate_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.DisassociateOpportunity" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_opportunity_request) =
-    let input = Json_serializers.disassociate_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.DisassociateOpportunity" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAwsOpportunitySummary = struct
@@ -563,19 +574,20 @@ module GetAwsOpportunitySummary = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_aws_opportunity_summary_request) =
-    let input = Json_serializers.get_aws_opportunity_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetAwsOpportunitySummary" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_aws_opportunity_summary_request) -> [])
+      ~input_serializer:(fun (request : get_aws_opportunity_summary_request) ->
+        Json_serializers.get_aws_opportunity_summary_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetAwsOpportunitySummary" ~service
       ~output_deserializer:Json_deserializers.get_aws_opportunity_summary_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_aws_opportunity_summary_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_aws_opportunity_summary_request) =
-    let input = Json_serializers.get_aws_opportunity_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetAwsOpportunitySummary" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_aws_opportunity_summary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetEngagement = struct
@@ -607,17 +619,19 @@ module GetEngagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_engagement_request) =
-    let input = Json_serializers.get_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetEngagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_engagement_request) -> [])
+      ~input_serializer:(fun (request : get_engagement_request) ->
+        Json_serializers.get_engagement_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetEngagement" ~service
       ~output_deserializer:Json_deserializers.get_engagement_response_of_yojson ~error_deserializer
 
+  let request context (request : get_engagement_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_engagement_request) =
-    let input = Json_serializers.get_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetEngagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_engagement_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetEngagementInvitation = struct
@@ -649,19 +663,20 @@ module GetEngagementInvitation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_engagement_invitation_request) =
-    let input = Json_serializers.get_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetEngagementInvitation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_engagement_invitation_request) -> [])
+      ~input_serializer:(fun (request : get_engagement_invitation_request) ->
+        Json_serializers.get_engagement_invitation_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetEngagementInvitation" ~service
       ~output_deserializer:Json_deserializers.get_engagement_invitation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_engagement_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_engagement_invitation_request) =
-    let input = Json_serializers.get_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetEngagementInvitation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_engagement_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetOpportunity = struct
@@ -693,17 +708,19 @@ module GetOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_opportunity_request) =
-    let input = Json_serializers.get_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_opportunity_request) -> [])
+      ~input_serializer:(fun (request : get_opportunity_request) ->
+        Json_serializers.get_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetOpportunity" ~service
       ~output_deserializer:Json_deserializers.get_opportunity_response_of_yojson ~error_deserializer
 
+  let request context (request : get_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_opportunity_request) =
-    let input = Json_serializers.get_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetOpportunity" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_opportunity_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetProspectingFromEngagementTask = struct
@@ -735,23 +752,21 @@ module GetProspectingFromEngagementTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_prospecting_from_engagement_task_request) =
-    let input = Json_serializers.get_prospecting_from_engagement_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetProspectingFromEngagementTask" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_prospecting_from_engagement_task_request) -> [])
+      ~input_serializer:(fun (request : get_prospecting_from_engagement_task_request) ->
+        Json_serializers.get_prospecting_from_engagement_task_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetProspectingFromEngagementTask" ~service
       ~output_deserializer:
         Json_deserializers.get_prospecting_from_engagement_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_prospecting_from_engagement_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_prospecting_from_engagement_task_request) =
-    let input = Json_serializers.get_prospecting_from_engagement_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetProspectingFromEngagementTask" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_prospecting_from_engagement_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourceSnapshot = struct
@@ -783,19 +798,20 @@ module GetResourceSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_snapshot_request) =
-    let input = Json_serializers.get_resource_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_snapshot_request) -> [])
+      ~input_serializer:(fun (request : get_resource_snapshot_request) ->
+        Json_serializers.get_resource_snapshot_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshot" ~service
       ~output_deserializer:Json_deserializers.get_resource_snapshot_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_snapshot_request) =
-    let input = Json_serializers.get_resource_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourceSnapshotJob = struct
@@ -827,19 +843,20 @@ module GetResourceSnapshotJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_snapshot_job_request) =
-    let input = Json_serializers.get_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshotJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : get_resource_snapshot_job_request) ->
+        Json_serializers.get_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshotJob" ~service
       ~output_deserializer:Json_deserializers.get_resource_snapshot_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_snapshot_job_request) =
-    let input = Json_serializers.get_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshotJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_snapshot_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSellingSystemSettings = struct
@@ -871,19 +888,20 @@ module GetSellingSystemSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_selling_system_settings_request) =
-    let input = Json_serializers.get_selling_system_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetSellingSystemSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_selling_system_settings_request) -> [])
+      ~input_serializer:(fun (request : get_selling_system_settings_request) ->
+        Json_serializers.get_selling_system_settings_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetSellingSystemSettings" ~service
       ~output_deserializer:Json_deserializers.get_selling_system_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_selling_system_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_selling_system_settings_request) =
-    let input = Json_serializers.get_selling_system_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.GetSellingSystemSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_selling_system_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngagementByAcceptingInvitationTasks = struct
@@ -915,28 +933,22 @@ module ListEngagementByAcceptingInvitationTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engagement_by_accepting_invitation_tasks_request) =
-    let input =
-      Json_serializers.list_engagement_by_accepting_invitation_tasks_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagement_by_accepting_invitation_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_engagement_by_accepting_invitation_tasks_request) ->
+        Json_serializers.list_engagement_by_accepting_invitation_tasks_request_to_yojson request)
       ~shape_name:"AWSPartnerCentralSelling.ListEngagementByAcceptingInvitationTasks" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.list_engagement_by_accepting_invitation_tasks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engagement_by_accepting_invitation_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_engagement_by_accepting_invitation_tasks_request) =
-    let input =
-      Json_serializers.list_engagement_by_accepting_invitation_tasks_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementByAcceptingInvitationTasks" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_engagement_by_accepting_invitation_tasks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngagementFromOpportunityTasks = struct
@@ -968,23 +980,21 @@ module ListEngagementFromOpportunityTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engagement_from_opportunity_tasks_request) =
-    let input = Json_serializers.list_engagement_from_opportunity_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementFromOpportunityTasks" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagement_from_opportunity_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_engagement_from_opportunity_tasks_request) ->
+        Json_serializers.list_engagement_from_opportunity_tasks_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListEngagementFromOpportunityTasks" ~service
       ~output_deserializer:
         Json_deserializers.list_engagement_from_opportunity_tasks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engagement_from_opportunity_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_engagement_from_opportunity_tasks_request) =
-    let input = Json_serializers.list_engagement_from_opportunity_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementFromOpportunityTasks" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_engagement_from_opportunity_tasks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngagementInvitations = struct
@@ -1016,19 +1026,20 @@ module ListEngagementInvitations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engagement_invitations_request) =
-    let input = Json_serializers.list_engagement_invitations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementInvitations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagement_invitations_request) -> [])
+      ~input_serializer:(fun (request : list_engagement_invitations_request) ->
+        Json_serializers.list_engagement_invitations_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListEngagementInvitations" ~service
       ~output_deserializer:Json_deserializers.list_engagement_invitations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engagement_invitations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_engagement_invitations_request) =
-    let input = Json_serializers.list_engagement_invitations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementInvitations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_engagement_invitations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngagementMembers = struct
@@ -1060,19 +1071,20 @@ module ListEngagementMembers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engagement_members_request) =
-    let input = Json_serializers.list_engagement_members_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementMembers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagement_members_request) -> [])
+      ~input_serializer:(fun (request : list_engagement_members_request) ->
+        Json_serializers.list_engagement_members_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListEngagementMembers" ~service
       ~output_deserializer:Json_deserializers.list_engagement_members_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engagement_members_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_engagement_members_request) =
-    let input = Json_serializers.list_engagement_members_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementMembers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_engagement_members_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngagementResourceAssociations = struct
@@ -1104,23 +1116,21 @@ module ListEngagementResourceAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engagement_resource_associations_request) =
-    let input = Json_serializers.list_engagement_resource_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementResourceAssociations" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagement_resource_associations_request) -> [])
+      ~input_serializer:(fun (request : list_engagement_resource_associations_request) ->
+        Json_serializers.list_engagement_resource_associations_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListEngagementResourceAssociations" ~service
       ~output_deserializer:
         Json_deserializers.list_engagement_resource_associations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engagement_resource_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_engagement_resource_associations_request) =
-    let input = Json_serializers.list_engagement_resource_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementResourceAssociations" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_engagement_resource_associations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngagements = struct
@@ -1152,19 +1162,20 @@ module ListEngagements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engagements_request) =
-    let input = Json_serializers.list_engagements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagements_request) -> [])
+      ~input_serializer:(fun (request : list_engagements_request) ->
+        Json_serializers.list_engagements_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListEngagements" ~service
       ~output_deserializer:Json_deserializers.list_engagements_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engagements_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_engagements_request) =
-    let input = Json_serializers.list_engagements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_engagements_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOpportunities = struct
@@ -1196,19 +1207,20 @@ module ListOpportunities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_opportunities_request) =
-    let input = Json_serializers.list_opportunities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListOpportunities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_opportunities_request) -> [])
+      ~input_serializer:(fun (request : list_opportunities_request) ->
+        Json_serializers.list_opportunities_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListOpportunities" ~service
       ~output_deserializer:Json_deserializers.list_opportunities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_opportunities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_opportunities_request) =
-    let input = Json_serializers.list_opportunities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListOpportunities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_opportunities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOpportunityFromEngagementTasks = struct
@@ -1240,23 +1252,21 @@ module ListOpportunityFromEngagementTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_opportunity_from_engagement_tasks_request) =
-    let input = Json_serializers.list_opportunity_from_engagement_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListOpportunityFromEngagementTasks" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_opportunity_from_engagement_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_opportunity_from_engagement_tasks_request) ->
+        Json_serializers.list_opportunity_from_engagement_tasks_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListOpportunityFromEngagementTasks" ~service
       ~output_deserializer:
         Json_deserializers.list_opportunity_from_engagement_tasks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_opportunity_from_engagement_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_opportunity_from_engagement_tasks_request) =
-    let input = Json_serializers.list_opportunity_from_engagement_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListOpportunityFromEngagementTasks" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_opportunity_from_engagement_tasks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProspectingFromEngagementTasks = struct
@@ -1283,23 +1293,21 @@ module ListProspectingFromEngagementTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_prospecting_from_engagement_tasks_request) =
-    let input = Json_serializers.list_prospecting_from_engagement_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListProspectingFromEngagementTasks" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_prospecting_from_engagement_tasks_request) -> [])
+      ~input_serializer:(fun (request : list_prospecting_from_engagement_tasks_request) ->
+        Json_serializers.list_prospecting_from_engagement_tasks_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListProspectingFromEngagementTasks" ~service
       ~output_deserializer:
         Json_deserializers.list_prospecting_from_engagement_tasks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_prospecting_from_engagement_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_prospecting_from_engagement_tasks_request) =
-    let input = Json_serializers.list_prospecting_from_engagement_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListProspectingFromEngagementTasks" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_prospecting_from_engagement_tasks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResourceSnapshotJobs = struct
@@ -1331,19 +1339,20 @@ module ListResourceSnapshotJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resource_snapshot_jobs_request) =
-    let input = Json_serializers.list_resource_snapshot_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshotJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_snapshot_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_resource_snapshot_jobs_request) ->
+        Json_serializers.list_resource_snapshot_jobs_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshotJobs" ~service
       ~output_deserializer:Json_deserializers.list_resource_snapshot_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_resource_snapshot_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resource_snapshot_jobs_request) =
-    let input = Json_serializers.list_resource_snapshot_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshotJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resource_snapshot_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResourceSnapshots = struct
@@ -1375,19 +1384,20 @@ module ListResourceSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resource_snapshots_request) =
-    let input = Json_serializers.list_resource_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_snapshots_request) -> [])
+      ~input_serializer:(fun (request : list_resource_snapshots_request) ->
+        Json_serializers.list_resource_snapshots_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshots" ~service
       ~output_deserializer:Json_deserializers.list_resource_snapshots_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_resource_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resource_snapshots_request) =
-    let input = Json_serializers.list_resource_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resource_snapshots_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSolutions = struct
@@ -1419,17 +1429,19 @@ module ListSolutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_solutions_request) =
-    let input = Json_serializers.list_solutions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListSolutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_solutions_request) -> [])
+      ~input_serializer:(fun (request : list_solutions_request) ->
+        Json_serializers.list_solutions_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListSolutions" ~service
       ~output_deserializer:Json_deserializers.list_solutions_response_of_yojson ~error_deserializer
 
+  let request context (request : list_solutions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_solutions_request) =
-    let input = Json_serializers.list_solutions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListSolutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_solutions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1461,19 +1473,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutSellingSystemSettings = struct
@@ -1505,19 +1518,20 @@ module PutSellingSystemSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_selling_system_settings_request) =
-    let input = Json_serializers.put_selling_system_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.PutSellingSystemSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_selling_system_settings_request) -> [])
+      ~input_serializer:(fun (request : put_selling_system_settings_request) ->
+        Json_serializers.put_selling_system_settings_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.PutSellingSystemSettings" ~service
       ~output_deserializer:Json_deserializers.put_selling_system_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_selling_system_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_selling_system_settings_request) =
-    let input = Json_serializers.put_selling_system_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.PutSellingSystemSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_selling_system_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectEngagementInvitation = struct
@@ -1552,19 +1566,20 @@ module RejectEngagementInvitation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_engagement_invitation_request) =
-    let input = Json_serializers.reject_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.RejectEngagementInvitation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_engagement_invitation_request) -> [])
+      ~input_serializer:(fun (request : reject_engagement_invitation_request) ->
+        Json_serializers.reject_engagement_invitation_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.RejectEngagementInvitation" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : reject_engagement_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reject_engagement_invitation_request) =
-    let input = Json_serializers.reject_engagement_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.RejectEngagementInvitation" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartEngagementByAcceptingInvitationTask = struct
@@ -1604,28 +1619,22 @@ module StartEngagementByAcceptingInvitationTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_engagement_by_accepting_invitation_task_request) =
-    let input =
-      Json_serializers.start_engagement_by_accepting_invitation_task_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_engagement_by_accepting_invitation_task_request) -> [])
+      ~input_serializer:(fun (request : start_engagement_by_accepting_invitation_task_request) ->
+        Json_serializers.start_engagement_by_accepting_invitation_task_request_to_yojson request)
       ~shape_name:"AWSPartnerCentralSelling.StartEngagementByAcceptingInvitationTask" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.start_engagement_by_accepting_invitation_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_engagement_by_accepting_invitation_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : start_engagement_by_accepting_invitation_task_request) =
-    let input =
-      Json_serializers.start_engagement_by_accepting_invitation_task_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartEngagementByAcceptingInvitationTask" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.start_engagement_by_accepting_invitation_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartEngagementFromOpportunityTask = struct
@@ -1665,23 +1674,21 @@ module StartEngagementFromOpportunityTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_engagement_from_opportunity_task_request) =
-    let input = Json_serializers.start_engagement_from_opportunity_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartEngagementFromOpportunityTask" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_engagement_from_opportunity_task_request) -> [])
+      ~input_serializer:(fun (request : start_engagement_from_opportunity_task_request) ->
+        Json_serializers.start_engagement_from_opportunity_task_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.StartEngagementFromOpportunityTask" ~service
       ~output_deserializer:
         Json_deserializers.start_engagement_from_opportunity_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_engagement_from_opportunity_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_engagement_from_opportunity_task_request) =
-    let input = Json_serializers.start_engagement_from_opportunity_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartEngagementFromOpportunityTask" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.start_engagement_from_opportunity_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartOpportunityFromEngagementTask = struct
@@ -1721,23 +1728,21 @@ module StartOpportunityFromEngagementTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_opportunity_from_engagement_task_request) =
-    let input = Json_serializers.start_opportunity_from_engagement_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartOpportunityFromEngagementTask" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_opportunity_from_engagement_task_request) -> [])
+      ~input_serializer:(fun (request : start_opportunity_from_engagement_task_request) ->
+        Json_serializers.start_opportunity_from_engagement_task_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.StartOpportunityFromEngagementTask" ~service
       ~output_deserializer:
         Json_deserializers.start_opportunity_from_engagement_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_opportunity_from_engagement_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_opportunity_from_engagement_task_request) =
-    let input = Json_serializers.start_opportunity_from_engagement_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartOpportunityFromEngagementTask" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.start_opportunity_from_engagement_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartProspectingFromEngagementTask = struct
@@ -1772,23 +1777,21 @@ module StartProspectingFromEngagementTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_prospecting_from_engagement_task_request) =
-    let input = Json_serializers.start_prospecting_from_engagement_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartProspectingFromEngagementTask" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_prospecting_from_engagement_task_request) -> [])
+      ~input_serializer:(fun (request : start_prospecting_from_engagement_task_request) ->
+        Json_serializers.start_prospecting_from_engagement_task_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.StartProspectingFromEngagementTask" ~service
       ~output_deserializer:
         Json_deserializers.start_prospecting_from_engagement_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_prospecting_from_engagement_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_prospecting_from_engagement_task_request) =
-    let input = Json_serializers.start_prospecting_from_engagement_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartProspectingFromEngagementTask" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.start_prospecting_from_engagement_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartResourceSnapshotJob = struct
@@ -1820,19 +1823,20 @@ module StartResourceSnapshotJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_resource_snapshot_job_request) =
-    let input = Json_serializers.start_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartResourceSnapshotJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : start_resource_snapshot_job_request) ->
+        Json_serializers.start_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.StartResourceSnapshotJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : start_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_resource_snapshot_job_request) =
-    let input = Json_serializers.start_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StartResourceSnapshotJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopResourceSnapshotJob = struct
@@ -1864,19 +1868,20 @@ module StopResourceSnapshotJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_resource_snapshot_job_request) =
-    let input = Json_serializers.stop_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StopResourceSnapshotJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : stop_resource_snapshot_job_request) ->
+        Json_serializers.stop_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.StopResourceSnapshotJob" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_resource_snapshot_job_request) =
-    let input = Json_serializers.stop_resource_snapshot_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.StopResourceSnapshotJob" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SubmitOpportunity = struct
@@ -1908,19 +1913,20 @@ module SubmitOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : submit_opportunity_request) =
-    let input = Json_serializers.submit_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.SubmitOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : submit_opportunity_request) -> [])
+      ~input_serializer:(fun (request : submit_opportunity_request) ->
+        Json_serializers.submit_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.SubmitOpportunity" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : submit_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : submit_opportunity_request) =
-    let input = Json_serializers.submit_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.SubmitOpportunity" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1955,17 +1961,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2000,17 +2008,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateEngagementContext = struct
@@ -2050,19 +2060,20 @@ module UpdateEngagementContext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_engagement_context_request) =
-    let input = Json_serializers.update_engagement_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.UpdateEngagementContext" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_engagement_context_request) -> [])
+      ~input_serializer:(fun (request : update_engagement_context_request) ->
+        Json_serializers.update_engagement_context_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.UpdateEngagementContext" ~service
       ~output_deserializer:Json_deserializers.update_engagement_context_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_engagement_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_engagement_context_request) =
-    let input = Json_serializers.update_engagement_context_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.UpdateEngagementContext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_engagement_context_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateOpportunity = struct
@@ -2097,17 +2108,18 @@ module UpdateOpportunity = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_opportunity_request) =
-    let input = Json_serializers.update_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.UpdateOpportunity" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_opportunity_request) -> [])
+      ~input_serializer:(fun (request : update_opportunity_request) ->
+        Json_serializers.update_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.UpdateOpportunity" ~service
       ~output_deserializer:Json_deserializers.update_opportunity_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_opportunity_request) =
-    let input = Json_serializers.update_opportunity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSPartnerCentralSelling.UpdateOpportunity" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_opportunity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

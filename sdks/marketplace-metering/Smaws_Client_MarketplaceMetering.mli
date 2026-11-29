@@ -129,6 +129,23 @@ module BatchMeterUsage : sig
     | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] ->
     string
 
+  val operation :
+    ( batch_meter_usage_request,
+      batch_meter_usage_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DisabledApiException of disabled_api_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidCustomerIdentifierException of invalid_customer_identifier_exception
+      | `InvalidLicenseException of invalid_license_exception
+      | `InvalidProductCodeException of invalid_product_code_exception
+      | `InvalidTagException of invalid_tag_exception
+      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
+      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
+      | `ThrottlingException of throttling_exception
+      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_meter_usage_request ->
@@ -210,6 +227,24 @@ module MeterUsage : sig
     | `ThrottlingException of throttling_exception
     | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] ->
     string
+
+  val operation :
+    ( meter_usage_request,
+      meter_usage_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CustomerNotEntitledException of customer_not_entitled_exception
+      | `DuplicateRequestException of duplicate_request_exception
+      | `IdempotencyConflictException of idempotency_conflict_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidEndpointRegionException of invalid_endpoint_region_exception
+      | `InvalidProductCodeException of invalid_product_code_exception
+      | `InvalidTagException of invalid_tag_exception
+      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
+      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
+      | `ThrottlingException of throttling_exception
+      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -313,6 +348,21 @@ module RegisterUsage : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( register_usage_request,
+      register_usage_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CustomerNotEntitledException of customer_not_entitled_exception
+      | `DisabledApiException of disabled_api_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidProductCodeException of invalid_product_code_exception
+      | `InvalidPublicKeyVersionException of invalid_public_key_version_exception
+      | `InvalidRegionException of invalid_region_exception
+      | `PlatformNotSupportedException of platform_not_supported_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_usage_request ->
@@ -391,6 +441,18 @@ module ResolveCustomer : sig
     | `InvalidTokenException of invalid_token_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( resolve_customer_request,
+      resolve_customer_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DisabledApiException of disabled_api_exception
+      | `ExpiredTokenException of expired_token_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

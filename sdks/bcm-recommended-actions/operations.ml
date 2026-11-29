@@ -25,19 +25,18 @@ module ListRecommendedActions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_recommended_actions_request) =
-    let input = Json_serializers.list_recommended_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_recommended_actions_request) -> [])
+      ~input_serializer:(fun (request : list_recommended_actions_request) ->
+        Json_serializers.list_recommended_actions_request_to_yojson request)
       ~shape_name:"AWSBillingAndCostManagementRecommendedActions.ListRecommendedActions" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.list_recommended_actions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_recommended_actions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_recommended_actions_request) =
-    let input = Json_serializers.list_recommended_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSBillingAndCostManagementRecommendedActions.ListRecommendedActions" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.list_recommended_actions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

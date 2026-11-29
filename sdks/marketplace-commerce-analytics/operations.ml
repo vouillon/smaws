@@ -17,17 +17,19 @@ module GenerateDataSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_data_set_request) =
-    let input = Json_serializers.generate_data_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MarketplaceCommerceAnalytics20150701.GenerateDataSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_data_set_request) -> [])
+      ~input_serializer:(fun (request : generate_data_set_request) ->
+        Json_serializers.generate_data_set_request_to_yojson request)
+      ~shape_name:"MarketplaceCommerceAnalytics20150701.GenerateDataSet" ~service
       ~output_deserializer:Json_deserializers.generate_data_set_result_of_yojson ~error_deserializer
 
+  let request context (request : generate_data_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_data_set_request) =
-    let input = Json_serializers.generate_data_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MarketplaceCommerceAnalytics20150701.GenerateDataSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_data_set_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSupportDataExport = struct
@@ -46,17 +48,18 @@ module StartSupportDataExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_support_data_export_request) =
-    let input = Json_serializers.start_support_data_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MarketplaceCommerceAnalytics20150701.StartSupportDataExport" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_support_data_export_result_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_support_data_export_request) -> [])
+      ~input_serializer:(fun (request : start_support_data_export_request) ->
+        Json_serializers.start_support_data_export_request_to_yojson request)
+      ~shape_name:"MarketplaceCommerceAnalytics20150701.StartSupportDataExport" ~service
+      ~output_deserializer:Json_deserializers.start_support_data_export_result_of_yojson
       ~error_deserializer
 
+  let request context (request : start_support_data_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_support_data_export_request) =
-    let input = Json_serializers.start_support_data_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MarketplaceCommerceAnalytics20150701.StartSupportDataExport" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_support_data_export_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

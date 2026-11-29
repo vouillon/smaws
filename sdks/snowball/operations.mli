@@ -8,6 +8,16 @@ module CancelCluster : sig
     | `KMSRequestFailedException of kms_request_failed_exception ] ->
     string
 
+  val operation :
+    ( cancel_cluster_request,
+      cancel_cluster_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `KMSRequestFailedException of kms_request_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_cluster_request ->
@@ -41,6 +51,16 @@ module CancelJob : sig
     | `KMSRequestFailedException of kms_request_failed_exception ] ->
     string
 
+  val operation :
+    ( cancel_job_request,
+      cancel_job_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `KMSRequestFailedException of kms_request_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_job_request ->
@@ -73,6 +93,15 @@ module CreateAddress : sig
     | `InvalidAddressException of invalid_address_exception
     | `UnsupportedAddressException of unsupported_address_exception ] ->
     string
+
+  val operation :
+    ( create_address_request,
+      create_address_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAddressException of invalid_address_exception
+      | `UnsupportedAddressException of unsupported_address_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -108,6 +137,17 @@ module CreateCluster : sig
     | `InvalidResourceException of invalid_resource_exception
     | `KMSRequestFailedException of kms_request_failed_exception ] ->
     string
+
+  val operation :
+    ( create_cluster_request,
+      create_cluster_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidInputCombinationException of invalid_input_combination_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `KMSRequestFailedException of kms_request_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -146,6 +186,18 @@ module CreateJob : sig
     | `InvalidResourceException of invalid_resource_exception
     | `KMSRequestFailedException of kms_request_failed_exception ] ->
     string
+
+  val operation :
+    ( create_job_request,
+      create_job_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClusterLimitExceededException of cluster_limit_exceeded_exception
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidInputCombinationException of invalid_input_combination_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `KMSRequestFailedException of kms_request_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -221,6 +273,14 @@ module CreateLongTermPricing : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( create_long_term_pricing_request,
+      create_long_term_pricing_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_long_term_pricing_request ->
@@ -253,6 +313,19 @@ module CreateReturnShippingLabel : sig
     | `ReturnShippingLabelAlreadyExistsException of return_shipping_label_already_exists_exception
     ] ->
     string
+
+  val operation :
+    ( create_return_shipping_label_request,
+      create_return_shipping_label_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InvalidInputCombinationException of invalid_input_combination_exception
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `ReturnShippingLabelAlreadyExistsException of return_shipping_label_already_exists_exception
+      ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -289,6 +362,14 @@ module DescribeAddress : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( describe_address_request,
+      describe_address_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_address_request ->
@@ -316,6 +397,15 @@ module DescribeAddresses : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( describe_addresses_request,
+      describe_addresses_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -345,6 +435,14 @@ module DescribeCluster : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( describe_cluster_request,
+      describe_cluster_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cluster_request ->
@@ -370,6 +468,14 @@ module DescribeJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( describe_job_request,
+      describe_job_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -399,6 +505,16 @@ module DescribeReturnShippingLabel : sig
     | `InvalidJobStateException of invalid_job_state_exception
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( describe_return_shipping_label_request,
+      describe_return_shipping_label_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -431,6 +547,15 @@ module GetJobManifest : sig
     | `InvalidJobStateException of invalid_job_state_exception
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( get_job_manifest_request,
+      get_job_manifest_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -475,6 +600,15 @@ module GetJobUnlockCode : sig
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( get_job_unlock_code_request,
+      get_job_unlock_code_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_job_unlock_code_request ->
@@ -512,6 +646,13 @@ end
 module GetSnowballUsage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( get_snowball_usage_request,
+      get_snowball_usage_result,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_snowball_usage_request ->
@@ -536,6 +677,15 @@ module GetSoftwareUpdates : sig
     | `InvalidJobStateException of invalid_job_state_exception
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( get_software_updates_request,
+      get_software_updates_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -567,6 +717,15 @@ module ListClusterJobs : sig
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( list_cluster_jobs_request,
+      list_cluster_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cluster_jobs_request ->
@@ -597,6 +756,14 @@ module ListClusters : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_clusters_request,
+      list_clusters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_clusters_request ->
@@ -625,6 +792,15 @@ module ListCompatibleImages : sig
     | `Ec2RequestFailedException of ec2_request_failed_exception
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
+
+  val operation :
+    ( list_compatible_images_request,
+      list_compatible_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -659,6 +835,14 @@ module ListJobs : sig
     | `InvalidNextTokenException of invalid_next_token_exception ] ->
     string
 
+  val operation :
+    ( list_jobs_request,
+      list_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_jobs_request ->
@@ -690,6 +874,15 @@ module ListLongTermPricing : sig
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( list_long_term_pricing_request,
+      list_long_term_pricing_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_long_term_pricing_request ->
@@ -716,6 +909,14 @@ module ListPickupLocations : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( list_pickup_locations_request,
+      list_pickup_locations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pickup_locations_request ->
@@ -741,6 +942,15 @@ module ListServiceVersions : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( list_service_versions_request,
+      list_service_versions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -775,6 +985,18 @@ module UpdateCluster : sig
     | `InvalidResourceException of invalid_resource_exception
     | `KMSRequestFailedException of kms_request_failed_exception ] ->
     string
+
+  val operation :
+    ( update_cluster_request,
+      update_cluster_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidInputCombinationException of invalid_input_combination_exception
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `KMSRequestFailedException of kms_request_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -818,6 +1040,19 @@ module UpdateJob : sig
     | `KMSRequestFailedException of kms_request_failed_exception ] ->
     string
 
+  val operation :
+    ( update_job_request,
+      update_job_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClusterLimitExceededException of cluster_limit_exceeded_exception
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidInputCombinationException of invalid_input_combination_exception
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception
+      | `KMSRequestFailedException of kms_request_failed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_job_request ->
@@ -857,6 +1092,15 @@ module UpdateJobShipmentState : sig
     | `InvalidResourceException of invalid_resource_exception ] ->
     string
 
+  val operation :
+    ( update_job_shipment_state_request,
+      update_job_shipment_state_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidJobStateException of invalid_job_state_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_job_shipment_state_request ->
@@ -882,6 +1126,14 @@ module UpdateLongTermPricing : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ] ->
     string
+
+  val operation :
+    ( update_long_term_pricing_request,
+      update_long_term_pricing_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -15,19 +15,20 @@ module BatchDeleteBuilds = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_delete_builds_input) =
-    let input = Json_serializers.batch_delete_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchDeleteBuilds" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_delete_builds_input) -> [])
+      ~input_serializer:(fun (request : batch_delete_builds_input) ->
+        Json_serializers.batch_delete_builds_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchDeleteBuilds" ~service
       ~output_deserializer:Json_deserializers.batch_delete_builds_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_delete_builds_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_delete_builds_input) =
-    let input = Json_serializers.batch_delete_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchDeleteBuilds" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_delete_builds_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetBuildBatches = struct
@@ -44,19 +45,20 @@ module BatchGetBuildBatches = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_build_batches_input) =
-    let input = Json_serializers.batch_get_build_batches_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetBuildBatches" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_build_batches_input) -> [])
+      ~input_serializer:(fun (request : batch_get_build_batches_input) ->
+        Json_serializers.batch_get_build_batches_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetBuildBatches" ~service
       ~output_deserializer:Json_deserializers.batch_get_build_batches_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_build_batches_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_build_batches_input) =
-    let input = Json_serializers.batch_get_build_batches_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetBuildBatches" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_build_batches_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetBuilds = struct
@@ -73,17 +75,19 @@ module BatchGetBuilds = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_builds_input) =
-    let input = Json_serializers.batch_get_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetBuilds" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_builds_input) -> [])
+      ~input_serializer:(fun (request : batch_get_builds_input) ->
+        Json_serializers.batch_get_builds_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetBuilds" ~service
       ~output_deserializer:Json_deserializers.batch_get_builds_output_of_yojson ~error_deserializer
 
+  let request context (request : batch_get_builds_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_builds_input) =
-    let input = Json_serializers.batch_get_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetBuilds" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_builds_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetCommandExecutions = struct
@@ -100,19 +104,20 @@ module BatchGetCommandExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_command_executions_input) =
-    let input = Json_serializers.batch_get_command_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetCommandExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_command_executions_input) -> [])
+      ~input_serializer:(fun (request : batch_get_command_executions_input) ->
+        Json_serializers.batch_get_command_executions_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetCommandExecutions" ~service
       ~output_deserializer:Json_deserializers.batch_get_command_executions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_command_executions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_command_executions_input) =
-    let input = Json_serializers.batch_get_command_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetCommandExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_command_executions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetFleets = struct
@@ -129,17 +134,19 @@ module BatchGetFleets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_fleets_input) =
-    let input = Json_serializers.batch_get_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetFleets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_fleets_input) -> [])
+      ~input_serializer:(fun (request : batch_get_fleets_input) ->
+        Json_serializers.batch_get_fleets_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetFleets" ~service
       ~output_deserializer:Json_deserializers.batch_get_fleets_output_of_yojson ~error_deserializer
 
+  let request context (request : batch_get_fleets_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_fleets_input) =
-    let input = Json_serializers.batch_get_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetFleets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_fleets_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetProjects = struct
@@ -156,19 +163,20 @@ module BatchGetProjects = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_projects_input) =
-    let input = Json_serializers.batch_get_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetProjects" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_projects_input) -> [])
+      ~input_serializer:(fun (request : batch_get_projects_input) ->
+        Json_serializers.batch_get_projects_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetProjects" ~service
       ~output_deserializer:Json_deserializers.batch_get_projects_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_projects_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_projects_input) =
-    let input = Json_serializers.batch_get_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetProjects" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_projects_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetReportGroups = struct
@@ -185,19 +193,20 @@ module BatchGetReportGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_report_groups_input) =
-    let input = Json_serializers.batch_get_report_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetReportGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_report_groups_input) -> [])
+      ~input_serializer:(fun (request : batch_get_report_groups_input) ->
+        Json_serializers.batch_get_report_groups_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetReportGroups" ~service
       ~output_deserializer:Json_deserializers.batch_get_report_groups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_report_groups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_report_groups_input) =
-    let input = Json_serializers.batch_get_report_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetReportGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_report_groups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetReports = struct
@@ -214,17 +223,19 @@ module BatchGetReports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_reports_input) =
-    let input = Json_serializers.batch_get_reports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetReports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_reports_input) -> [])
+      ~input_serializer:(fun (request : batch_get_reports_input) ->
+        Json_serializers.batch_get_reports_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetReports" ~service
       ~output_deserializer:Json_deserializers.batch_get_reports_output_of_yojson ~error_deserializer
 
+  let request context (request : batch_get_reports_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_reports_input) =
-    let input = Json_serializers.batch_get_reports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetReports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_reports_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetSandboxes = struct
@@ -241,19 +252,20 @@ module BatchGetSandboxes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_sandboxes_input) =
-    let input = Json_serializers.batch_get_sandboxes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetSandboxes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_sandboxes_input) -> [])
+      ~input_serializer:(fun (request : batch_get_sandboxes_input) ->
+        Json_serializers.batch_get_sandboxes_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.BatchGetSandboxes" ~service
       ~output_deserializer:Json_deserializers.batch_get_sandboxes_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_sandboxes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_sandboxes_input) =
-    let input = Json_serializers.batch_get_sandboxes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.BatchGetSandboxes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_sandboxes_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFleet = struct
@@ -278,17 +290,19 @@ module CreateFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_fleet_input) =
-    let input = Json_serializers.create_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_fleet_input) -> [])
+      ~input_serializer:(fun (request : create_fleet_input) ->
+        Json_serializers.create_fleet_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.CreateFleet" ~service
       ~output_deserializer:Json_deserializers.create_fleet_output_of_yojson ~error_deserializer
 
+  let request context (request : create_fleet_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_fleet_input) =
-    let input = Json_serializers.create_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_fleet_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProject = struct
@@ -313,17 +327,19 @@ module CreateProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_project_input) =
-    let input = Json_serializers.create_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_project_input) -> [])
+      ~input_serializer:(fun (request : create_project_input) ->
+        Json_serializers.create_project_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.CreateProject" ~service
       ~output_deserializer:Json_deserializers.create_project_output_of_yojson ~error_deserializer
 
+  let request context (request : create_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_project_input) =
-    let input = Json_serializers.create_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_project_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateReportGroup = struct
@@ -348,19 +364,20 @@ module CreateReportGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_report_group_input) =
-    let input = Json_serializers.create_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateReportGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_report_group_input) -> [])
+      ~input_serializer:(fun (request : create_report_group_input) ->
+        Json_serializers.create_report_group_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.CreateReportGroup" ~service
       ~output_deserializer:Json_deserializers.create_report_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_report_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_report_group_input) =
-    let input = Json_serializers.create_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateReportGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_report_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWebhook = struct
@@ -388,17 +405,19 @@ module CreateWebhook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_webhook_input) =
-    let input = Json_serializers.create_webhook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateWebhook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_webhook_input) -> [])
+      ~input_serializer:(fun (request : create_webhook_input) ->
+        Json_serializers.create_webhook_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.CreateWebhook" ~service
       ~output_deserializer:Json_deserializers.create_webhook_output_of_yojson ~error_deserializer
 
+  let request context (request : create_webhook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_webhook_input) =
-    let input = Json_serializers.create_webhook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.CreateWebhook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_webhook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteBuildBatch = struct
@@ -415,19 +434,20 @@ module DeleteBuildBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_build_batch_input) =
-    let input = Json_serializers.delete_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteBuildBatch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_build_batch_input) -> [])
+      ~input_serializer:(fun (request : delete_build_batch_input) ->
+        Json_serializers.delete_build_batch_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteBuildBatch" ~service
       ~output_deserializer:Json_deserializers.delete_build_batch_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_build_batch_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_build_batch_input) =
-    let input = Json_serializers.delete_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteBuildBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_build_batch_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFleet = struct
@@ -444,17 +464,19 @@ module DeleteFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_fleet_input) =
-    let input = Json_serializers.delete_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_fleet_input) -> [])
+      ~input_serializer:(fun (request : delete_fleet_input) ->
+        Json_serializers.delete_fleet_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteFleet" ~service
       ~output_deserializer:Json_deserializers.delete_fleet_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_fleet_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_fleet_input) =
-    let input = Json_serializers.delete_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_fleet_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProject = struct
@@ -471,17 +493,19 @@ module DeleteProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_project_input) =
-    let input = Json_serializers.delete_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_project_input) -> [])
+      ~input_serializer:(fun (request : delete_project_input) ->
+        Json_serializers.delete_project_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteProject" ~service
       ~output_deserializer:Json_deserializers.delete_project_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_project_input) =
-    let input = Json_serializers.delete_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_project_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteReport = struct
@@ -498,17 +522,19 @@ module DeleteReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_report_input) =
-    let input = Json_serializers.delete_report_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_report_input) -> [])
+      ~input_serializer:(fun (request : delete_report_input) ->
+        Json_serializers.delete_report_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteReport" ~service
       ~output_deserializer:Json_deserializers.delete_report_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_report_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_report_input) =
-    let input = Json_serializers.delete_report_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_report_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteReportGroup = struct
@@ -525,19 +551,20 @@ module DeleteReportGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_report_group_input) =
-    let input = Json_serializers.delete_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteReportGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_report_group_input) -> [])
+      ~input_serializer:(fun (request : delete_report_group_input) ->
+        Json_serializers.delete_report_group_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteReportGroup" ~service
       ~output_deserializer:Json_deserializers.delete_report_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_report_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_report_group_input) =
-    let input = Json_serializers.delete_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteReportGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_report_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourcePolicy = struct
@@ -554,19 +581,20 @@ module DeleteResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_policy_input) -> [])
+      ~input_serializer:(fun (request : delete_resource_policy_input) ->
+        Json_serializers.delete_resource_policy_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.delete_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSourceCredentials = struct
@@ -587,19 +615,20 @@ module DeleteSourceCredentials = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_source_credentials_input) =
-    let input = Json_serializers.delete_source_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteSourceCredentials" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_source_credentials_input) -> [])
+      ~input_serializer:(fun (request : delete_source_credentials_input) ->
+        Json_serializers.delete_source_credentials_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteSourceCredentials" ~service
       ~output_deserializer:Json_deserializers.delete_source_credentials_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_source_credentials_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_source_credentials_input) =
-    let input = Json_serializers.delete_source_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteSourceCredentials" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_source_credentials_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWebhook = struct
@@ -623,17 +652,19 @@ module DeleteWebhook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_webhook_input) =
-    let input = Json_serializers.delete_webhook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteWebhook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_webhook_input) -> [])
+      ~input_serializer:(fun (request : delete_webhook_input) ->
+        Json_serializers.delete_webhook_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DeleteWebhook" ~service
       ~output_deserializer:Json_deserializers.delete_webhook_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_webhook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_webhook_input) =
-    let input = Json_serializers.delete_webhook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DeleteWebhook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_webhook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCodeCoverages = struct
@@ -650,19 +681,20 @@ module DescribeCodeCoverages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_code_coverages_input) =
-    let input = Json_serializers.describe_code_coverages_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DescribeCodeCoverages" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_code_coverages_input) -> [])
+      ~input_serializer:(fun (request : describe_code_coverages_input) ->
+        Json_serializers.describe_code_coverages_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DescribeCodeCoverages" ~service
       ~output_deserializer:Json_deserializers.describe_code_coverages_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_code_coverages_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_code_coverages_input) =
-    let input = Json_serializers.describe_code_coverages_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DescribeCodeCoverages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_code_coverages_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTestCases = struct
@@ -683,19 +715,20 @@ module DescribeTestCases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_test_cases_input) =
-    let input = Json_serializers.describe_test_cases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DescribeTestCases" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_test_cases_input) -> [])
+      ~input_serializer:(fun (request : describe_test_cases_input) ->
+        Json_serializers.describe_test_cases_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.DescribeTestCases" ~service
       ~output_deserializer:Json_deserializers.describe_test_cases_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_test_cases_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_test_cases_input) =
-    let input = Json_serializers.describe_test_cases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.DescribeTestCases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_test_cases_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetReportGroupTrend = struct
@@ -716,19 +749,20 @@ module GetReportGroupTrend = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_report_group_trend_input) =
-    let input = Json_serializers.get_report_group_trend_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.GetReportGroupTrend" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_report_group_trend_input) -> [])
+      ~input_serializer:(fun (request : get_report_group_trend_input) ->
+        Json_serializers.get_report_group_trend_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.GetReportGroupTrend" ~service
       ~output_deserializer:Json_deserializers.get_report_group_trend_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_report_group_trend_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_report_group_trend_input) =
-    let input = Json_serializers.get_report_group_trend_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.GetReportGroupTrend" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_report_group_trend_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourcePolicy = struct
@@ -749,19 +783,20 @@ module GetResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.GetResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_policy_input) -> [])
+      ~input_serializer:(fun (request : get_resource_policy_input) ->
+        Json_serializers.get_resource_policy_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.GetResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.GetResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportSourceCredentials = struct
@@ -786,19 +821,20 @@ module ImportSourceCredentials = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_source_credentials_input) =
-    let input = Json_serializers.import_source_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ImportSourceCredentials" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_source_credentials_input) -> [])
+      ~input_serializer:(fun (request : import_source_credentials_input) ->
+        Json_serializers.import_source_credentials_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ImportSourceCredentials" ~service
       ~output_deserializer:Json_deserializers.import_source_credentials_output_of_yojson
       ~error_deserializer
 
+  let request context (request : import_source_credentials_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_source_credentials_input) =
-    let input = Json_serializers.import_source_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ImportSourceCredentials" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_source_credentials_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module InvalidateProjectCache = struct
@@ -819,19 +855,20 @@ module InvalidateProjectCache = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : invalidate_project_cache_input) =
-    let input = Json_serializers.invalidate_project_cache_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.InvalidateProjectCache" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : invalidate_project_cache_input) -> [])
+      ~input_serializer:(fun (request : invalidate_project_cache_input) ->
+        Json_serializers.invalidate_project_cache_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.InvalidateProjectCache" ~service
       ~output_deserializer:Json_deserializers.invalidate_project_cache_output_of_yojson
       ~error_deserializer
 
+  let request context (request : invalidate_project_cache_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : invalidate_project_cache_input) =
-    let input = Json_serializers.invalidate_project_cache_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.InvalidateProjectCache" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.invalidate_project_cache_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBuildBatches = struct
@@ -848,19 +885,20 @@ module ListBuildBatches = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_build_batches_input) =
-    let input = Json_serializers.list_build_batches_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuildBatches" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_build_batches_input) -> [])
+      ~input_serializer:(fun (request : list_build_batches_input) ->
+        Json_serializers.list_build_batches_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListBuildBatches" ~service
       ~output_deserializer:Json_deserializers.list_build_batches_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_build_batches_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_build_batches_input) =
-    let input = Json_serializers.list_build_batches_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuildBatches" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_build_batches_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBuildBatchesForProject = struct
@@ -881,19 +919,20 @@ module ListBuildBatchesForProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_build_batches_for_project_input) =
-    let input = Json_serializers.list_build_batches_for_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuildBatchesForProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_build_batches_for_project_input) -> [])
+      ~input_serializer:(fun (request : list_build_batches_for_project_input) ->
+        Json_serializers.list_build_batches_for_project_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListBuildBatchesForProject" ~service
       ~output_deserializer:Json_deserializers.list_build_batches_for_project_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_build_batches_for_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_build_batches_for_project_input) =
-    let input = Json_serializers.list_build_batches_for_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuildBatchesForProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_build_batches_for_project_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBuilds = struct
@@ -910,17 +949,19 @@ module ListBuilds = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_builds_input) =
-    let input = Json_serializers.list_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuilds" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_builds_input) -> [])
+      ~input_serializer:(fun (request : list_builds_input) ->
+        Json_serializers.list_builds_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListBuilds" ~service
       ~output_deserializer:Json_deserializers.list_builds_output_of_yojson ~error_deserializer
 
+  let request context (request : list_builds_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_builds_input) =
-    let input = Json_serializers.list_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuilds" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_builds_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBuildsForProject = struct
@@ -941,19 +982,20 @@ module ListBuildsForProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_builds_for_project_input) =
-    let input = Json_serializers.list_builds_for_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuildsForProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_builds_for_project_input) -> [])
+      ~input_serializer:(fun (request : list_builds_for_project_input) ->
+        Json_serializers.list_builds_for_project_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListBuildsForProject" ~service
       ~output_deserializer:Json_deserializers.list_builds_for_project_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_builds_for_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_builds_for_project_input) =
-    let input = Json_serializers.list_builds_for_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListBuildsForProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_builds_for_project_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCommandExecutionsForSandbox = struct
@@ -974,19 +1016,20 @@ module ListCommandExecutionsForSandbox = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_command_executions_for_sandbox_input) =
-    let input = Json_serializers.list_command_executions_for_sandbox_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListCommandExecutionsForSandbox" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_command_executions_for_sandbox_input) -> [])
+      ~input_serializer:(fun (request : list_command_executions_for_sandbox_input) ->
+        Json_serializers.list_command_executions_for_sandbox_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListCommandExecutionsForSandbox" ~service
       ~output_deserializer:Json_deserializers.list_command_executions_for_sandbox_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_command_executions_for_sandbox_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_command_executions_for_sandbox_input) =
-    let input = Json_serializers.list_command_executions_for_sandbox_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListCommandExecutionsForSandbox" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_command_executions_for_sandbox_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCuratedEnvironmentImages = struct
@@ -997,19 +1040,20 @@ module ListCuratedEnvironmentImages = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_curated_environment_images_input) =
-    let input = Json_serializers.list_curated_environment_images_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListCuratedEnvironmentImages" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_curated_environment_images_input) -> [])
+      ~input_serializer:(fun (request : list_curated_environment_images_input) ->
+        Json_serializers.list_curated_environment_images_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListCuratedEnvironmentImages" ~service
       ~output_deserializer:Json_deserializers.list_curated_environment_images_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_curated_environment_images_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_curated_environment_images_input) =
-    let input = Json_serializers.list_curated_environment_images_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListCuratedEnvironmentImages" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_curated_environment_images_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFleets = struct
@@ -1026,17 +1070,19 @@ module ListFleets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_fleets_input) =
-    let input = Json_serializers.list_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListFleets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_fleets_input) -> [])
+      ~input_serializer:(fun (request : list_fleets_input) ->
+        Json_serializers.list_fleets_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListFleets" ~service
       ~output_deserializer:Json_deserializers.list_fleets_output_of_yojson ~error_deserializer
 
+  let request context (request : list_fleets_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_fleets_input) =
-    let input = Json_serializers.list_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListFleets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_fleets_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProjects = struct
@@ -1053,17 +1099,19 @@ module ListProjects = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_projects_input) =
-    let input = Json_serializers.list_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListProjects" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_projects_input) -> [])
+      ~input_serializer:(fun (request : list_projects_input) ->
+        Json_serializers.list_projects_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListProjects" ~service
       ~output_deserializer:Json_deserializers.list_projects_output_of_yojson ~error_deserializer
 
+  let request context (request : list_projects_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_projects_input) =
-    let input = Json_serializers.list_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListProjects" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_projects_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReportGroups = struct
@@ -1080,19 +1128,20 @@ module ListReportGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_report_groups_input) =
-    let input = Json_serializers.list_report_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListReportGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_report_groups_input) -> [])
+      ~input_serializer:(fun (request : list_report_groups_input) ->
+        Json_serializers.list_report_groups_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListReportGroups" ~service
       ~output_deserializer:Json_deserializers.list_report_groups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_report_groups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_report_groups_input) =
-    let input = Json_serializers.list_report_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListReportGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_report_groups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReports = struct
@@ -1109,17 +1158,19 @@ module ListReports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_reports_input) =
-    let input = Json_serializers.list_reports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListReports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_reports_input) -> [])
+      ~input_serializer:(fun (request : list_reports_input) ->
+        Json_serializers.list_reports_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListReports" ~service
       ~output_deserializer:Json_deserializers.list_reports_output_of_yojson ~error_deserializer
 
+  let request context (request : list_reports_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_reports_input) =
-    let input = Json_serializers.list_reports_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListReports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_reports_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReportsForReportGroup = struct
@@ -1140,19 +1191,20 @@ module ListReportsForReportGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_reports_for_report_group_input) =
-    let input = Json_serializers.list_reports_for_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListReportsForReportGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_reports_for_report_group_input) -> [])
+      ~input_serializer:(fun (request : list_reports_for_report_group_input) ->
+        Json_serializers.list_reports_for_report_group_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListReportsForReportGroup" ~service
       ~output_deserializer:Json_deserializers.list_reports_for_report_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_reports_for_report_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_reports_for_report_group_input) =
-    let input = Json_serializers.list_reports_for_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListReportsForReportGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_reports_for_report_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSandboxes = struct
@@ -1169,17 +1221,19 @@ module ListSandboxes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_sandboxes_input) =
-    let input = Json_serializers.list_sandboxes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSandboxes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_sandboxes_input) -> [])
+      ~input_serializer:(fun (request : list_sandboxes_input) ->
+        Json_serializers.list_sandboxes_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListSandboxes" ~service
       ~output_deserializer:Json_deserializers.list_sandboxes_output_of_yojson ~error_deserializer
 
+  let request context (request : list_sandboxes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_sandboxes_input) =
-    let input = Json_serializers.list_sandboxes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSandboxes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_sandboxes_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSandboxesForProject = struct
@@ -1200,19 +1254,20 @@ module ListSandboxesForProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_sandboxes_for_project_input) =
-    let input = Json_serializers.list_sandboxes_for_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSandboxesForProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_sandboxes_for_project_input) -> [])
+      ~input_serializer:(fun (request : list_sandboxes_for_project_input) ->
+        Json_serializers.list_sandboxes_for_project_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListSandboxesForProject" ~service
       ~output_deserializer:Json_deserializers.list_sandboxes_for_project_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_sandboxes_for_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_sandboxes_for_project_input) =
-    let input = Json_serializers.list_sandboxes_for_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSandboxesForProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_sandboxes_for_project_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSharedProjects = struct
@@ -1229,19 +1284,20 @@ module ListSharedProjects = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_shared_projects_input) =
-    let input = Json_serializers.list_shared_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSharedProjects" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_shared_projects_input) -> [])
+      ~input_serializer:(fun (request : list_shared_projects_input) ->
+        Json_serializers.list_shared_projects_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListSharedProjects" ~service
       ~output_deserializer:Json_deserializers.list_shared_projects_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_shared_projects_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_shared_projects_input) =
-    let input = Json_serializers.list_shared_projects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSharedProjects" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_shared_projects_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSharedReportGroups = struct
@@ -1258,19 +1314,20 @@ module ListSharedReportGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_shared_report_groups_input) =
-    let input = Json_serializers.list_shared_report_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSharedReportGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_shared_report_groups_input) -> [])
+      ~input_serializer:(fun (request : list_shared_report_groups_input) ->
+        Json_serializers.list_shared_report_groups_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListSharedReportGroups" ~service
       ~output_deserializer:Json_deserializers.list_shared_report_groups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_shared_report_groups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_shared_report_groups_input) =
-    let input = Json_serializers.list_shared_report_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSharedReportGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_shared_report_groups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSourceCredentials = struct
@@ -1287,19 +1344,20 @@ module ListSourceCredentials = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_source_credentials_input) =
-    let input = Json_serializers.list_source_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSourceCredentials" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_source_credentials_input) -> [])
+      ~input_serializer:(fun (request : list_source_credentials_input) ->
+        Json_serializers.list_source_credentials_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.ListSourceCredentials" ~service
       ~output_deserializer:Json_deserializers.list_source_credentials_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_source_credentials_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_source_credentials_input) =
-    let input = Json_serializers.list_source_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.ListSourceCredentials" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_source_credentials_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutResourcePolicy = struct
@@ -1320,19 +1378,20 @@ module PutResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.PutResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_resource_policy_input) -> [])
+      ~input_serializer:(fun (request : put_resource_policy_input) ->
+        Json_serializers.put_resource_policy_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.PutResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.put_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.PutResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RetryBuild = struct
@@ -1357,17 +1416,19 @@ module RetryBuild = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : retry_build_input) =
-    let input = Json_serializers.retry_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.RetryBuild" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : retry_build_input) -> [])
+      ~input_serializer:(fun (request : retry_build_input) ->
+        Json_serializers.retry_build_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.RetryBuild" ~service
       ~output_deserializer:Json_deserializers.retry_build_output_of_yojson ~error_deserializer
 
+  let request context (request : retry_build_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : retry_build_input) =
-    let input = Json_serializers.retry_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.RetryBuild" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.retry_build_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RetryBuildBatch = struct
@@ -1388,17 +1449,19 @@ module RetryBuildBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : retry_build_batch_input) =
-    let input = Json_serializers.retry_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.RetryBuildBatch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : retry_build_batch_input) -> [])
+      ~input_serializer:(fun (request : retry_build_batch_input) ->
+        Json_serializers.retry_build_batch_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.RetryBuildBatch" ~service
       ~output_deserializer:Json_deserializers.retry_build_batch_output_of_yojson ~error_deserializer
 
+  let request context (request : retry_build_batch_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : retry_build_batch_input) =
-    let input = Json_serializers.retry_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.RetryBuildBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.retry_build_batch_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartBuild = struct
@@ -1423,17 +1486,19 @@ module StartBuild = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_build_input) =
-    let input = Json_serializers.start_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartBuild" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_build_input) -> [])
+      ~input_serializer:(fun (request : start_build_input) ->
+        Json_serializers.start_build_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StartBuild" ~service
       ~output_deserializer:Json_deserializers.start_build_output_of_yojson ~error_deserializer
 
+  let request context (request : start_build_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_build_input) =
-    let input = Json_serializers.start_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartBuild" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_build_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartBuildBatch = struct
@@ -1454,17 +1519,19 @@ module StartBuildBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_build_batch_input) =
-    let input = Json_serializers.start_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartBuildBatch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_build_batch_input) -> [])
+      ~input_serializer:(fun (request : start_build_batch_input) ->
+        Json_serializers.start_build_batch_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StartBuildBatch" ~service
       ~output_deserializer:Json_deserializers.start_build_batch_output_of_yojson ~error_deserializer
 
+  let request context (request : start_build_batch_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_build_batch_input) =
-    let input = Json_serializers.start_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartBuildBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_build_batch_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartCommandExecution = struct
@@ -1485,19 +1552,20 @@ module StartCommandExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_command_execution_input) =
-    let input = Json_serializers.start_command_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartCommandExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_command_execution_input) -> [])
+      ~input_serializer:(fun (request : start_command_execution_input) ->
+        Json_serializers.start_command_execution_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StartCommandExecution" ~service
       ~output_deserializer:Json_deserializers.start_command_execution_output_of_yojson
       ~error_deserializer
 
+  let request context (request : start_command_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_command_execution_input) =
-    let input = Json_serializers.start_command_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartCommandExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_command_execution_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSandbox = struct
@@ -1522,17 +1590,19 @@ module StartSandbox = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_sandbox_input) =
-    let input = Json_serializers.start_sandbox_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartSandbox" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_sandbox_input) -> [])
+      ~input_serializer:(fun (request : start_sandbox_input) ->
+        Json_serializers.start_sandbox_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StartSandbox" ~service
       ~output_deserializer:Json_deserializers.start_sandbox_output_of_yojson ~error_deserializer
 
+  let request context (request : start_sandbox_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_sandbox_input) =
-    let input = Json_serializers.start_sandbox_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartSandbox" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_sandbox_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSandboxConnection = struct
@@ -1553,19 +1623,20 @@ module StartSandboxConnection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_sandbox_connection_input) =
-    let input = Json_serializers.start_sandbox_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartSandboxConnection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_sandbox_connection_input) -> [])
+      ~input_serializer:(fun (request : start_sandbox_connection_input) ->
+        Json_serializers.start_sandbox_connection_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StartSandboxConnection" ~service
       ~output_deserializer:Json_deserializers.start_sandbox_connection_output_of_yojson
       ~error_deserializer
 
+  let request context (request : start_sandbox_connection_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_sandbox_connection_input) =
-    let input = Json_serializers.start_sandbox_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StartSandboxConnection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_sandbox_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopBuild = struct
@@ -1586,17 +1657,19 @@ module StopBuild = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_build_input) =
-    let input = Json_serializers.stop_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StopBuild" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_build_input) -> [])
+      ~input_serializer:(fun (request : stop_build_input) ->
+        Json_serializers.stop_build_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StopBuild" ~service
       ~output_deserializer:Json_deserializers.stop_build_output_of_yojson ~error_deserializer
 
+  let request context (request : stop_build_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_build_input) =
-    let input = Json_serializers.stop_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StopBuild" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_build_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopBuildBatch = struct
@@ -1617,17 +1690,19 @@ module StopBuildBatch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_build_batch_input) =
-    let input = Json_serializers.stop_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StopBuildBatch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_build_batch_input) -> [])
+      ~input_serializer:(fun (request : stop_build_batch_input) ->
+        Json_serializers.stop_build_batch_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StopBuildBatch" ~service
       ~output_deserializer:Json_deserializers.stop_build_batch_output_of_yojson ~error_deserializer
 
+  let request context (request : stop_build_batch_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_build_batch_input) =
-    let input = Json_serializers.stop_build_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StopBuildBatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_build_batch_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopSandbox = struct
@@ -1648,17 +1723,19 @@ module StopSandbox = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_sandbox_input) =
-    let input = Json_serializers.stop_sandbox_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StopSandbox" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_sandbox_input) -> [])
+      ~input_serializer:(fun (request : stop_sandbox_input) ->
+        Json_serializers.stop_sandbox_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.StopSandbox" ~service
       ~output_deserializer:Json_deserializers.stop_sandbox_output_of_yojson ~error_deserializer
 
+  let request context (request : stop_sandbox_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_sandbox_input) =
-    let input = Json_serializers.stop_sandbox_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.StopSandbox" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_sandbox_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFleet = struct
@@ -1683,17 +1760,19 @@ module UpdateFleet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_fleet_input) =
-    let input = Json_serializers.update_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateFleet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_fleet_input) -> [])
+      ~input_serializer:(fun (request : update_fleet_input) ->
+        Json_serializers.update_fleet_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.UpdateFleet" ~service
       ~output_deserializer:Json_deserializers.update_fleet_output_of_yojson ~error_deserializer
 
+  let request context (request : update_fleet_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_fleet_input) =
-    let input = Json_serializers.update_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_fleet_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProject = struct
@@ -1714,17 +1793,19 @@ module UpdateProject = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_project_input) =
-    let input = Json_serializers.update_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateProject" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_project_input) -> [])
+      ~input_serializer:(fun (request : update_project_input) ->
+        Json_serializers.update_project_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.UpdateProject" ~service
       ~output_deserializer:Json_deserializers.update_project_output_of_yojson ~error_deserializer
 
+  let request context (request : update_project_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_project_input) =
-    let input = Json_serializers.update_project_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateProject" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_project_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProjectVisibility = struct
@@ -1745,19 +1826,20 @@ module UpdateProjectVisibility = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_project_visibility_input) =
-    let input = Json_serializers.update_project_visibility_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateProjectVisibility" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_project_visibility_input) -> [])
+      ~input_serializer:(fun (request : update_project_visibility_input) ->
+        Json_serializers.update_project_visibility_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.UpdateProjectVisibility" ~service
       ~output_deserializer:Json_deserializers.update_project_visibility_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_project_visibility_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_project_visibility_input) =
-    let input = Json_serializers.update_project_visibility_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateProjectVisibility" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_project_visibility_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateReportGroup = struct
@@ -1778,19 +1860,20 @@ module UpdateReportGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_report_group_input) =
-    let input = Json_serializers.update_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateReportGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_report_group_input) -> [])
+      ~input_serializer:(fun (request : update_report_group_input) ->
+        Json_serializers.update_report_group_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.UpdateReportGroup" ~service
       ~output_deserializer:Json_deserializers.update_report_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_report_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_report_group_input) =
-    let input = Json_serializers.update_report_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateReportGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_report_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateWebhook = struct
@@ -1814,15 +1897,17 @@ module UpdateWebhook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_webhook_input) =
-    let input = Json_serializers.update_webhook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateWebhook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_webhook_input) -> [])
+      ~input_serializer:(fun (request : update_webhook_input) ->
+        Json_serializers.update_webhook_input_to_yojson request)
+      ~shape_name:"CodeBuild_20161006.UpdateWebhook" ~service
       ~output_deserializer:Json_deserializers.update_webhook_output_of_yojson ~error_deserializer
 
+  let request context (request : update_webhook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_webhook_input) =
-    let input = Json_serializers.update_webhook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"CodeBuild_20161006.UpdateWebhook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_webhook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

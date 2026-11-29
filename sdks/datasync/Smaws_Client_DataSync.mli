@@ -939,6 +939,15 @@ module CancelTaskExecution : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( cancel_task_execution_request,
+      cancel_task_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_task_execution_request ->
@@ -974,6 +983,15 @@ module CreateAgent : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_agent_request,
+      create_agent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_agent_request ->
@@ -1006,6 +1024,15 @@ module CreateLocationAzureBlob : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_location_azure_blob_request,
+      create_location_azure_blob_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1046,6 +1073,15 @@ module CreateLocationEfs : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_location_efs_request,
+      create_location_efs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_efs_request ->
@@ -1078,6 +1114,15 @@ module CreateLocationFsxLustre : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_location_fsx_lustre_request,
+      create_location_fsx_lustre_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1112,6 +1157,15 @@ module CreateLocationFsxOntap : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_location_fsx_ontap_request,
+      create_location_fsx_ontap_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_fsx_ontap_request ->
@@ -1144,6 +1198,15 @@ module CreateLocationFsxOpenZfs : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_location_fsx_open_zfs_request,
+      create_location_fsx_open_zfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1180,6 +1243,15 @@ module CreateLocationFsxWindows : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_location_fsx_windows_request,
+      create_location_fsx_windows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_fsx_windows_request ->
@@ -1212,6 +1284,15 @@ module CreateLocationHdfs : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_location_hdfs_request,
+      create_location_hdfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1246,6 +1327,15 @@ module CreateLocationNfs : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_location_nfs_request,
+      create_location_nfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_nfs_request ->
@@ -1278,6 +1368,15 @@ module CreateLocationObjectStorage : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_location_object_storage_request,
+      create_location_object_storage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1313,6 +1412,15 @@ module CreateLocationS3 : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_location_s3_request,
+      create_location_s3_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1354,6 +1462,15 @@ module CreateLocationSmb : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_location_smb_request,
+      create_location_smb_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_smb_request ->
@@ -1387,6 +1504,15 @@ module CreateTask : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_task_request,
+      create_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1423,6 +1549,15 @@ module DeleteAgent : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_agent_request,
+      delete_agent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_agent_request ->
@@ -1457,6 +1592,15 @@ module DeleteLocation : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_location_request,
+      delete_location_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_location_request ->
@@ -1485,6 +1629,15 @@ module DeleteTask : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_task_request,
+      delete_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_task_request ->
@@ -1512,6 +1665,15 @@ module DescribeAgent : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_agent_request,
+      describe_agent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1543,6 +1705,15 @@ module DescribeLocationAzureBlob : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_location_azure_blob_request,
+      describe_location_azure_blob_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_location_azure_blob_request ->
@@ -1572,6 +1743,15 @@ module DescribeLocationEfs : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_location_efs_request,
+      describe_location_efs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1603,6 +1783,15 @@ module DescribeLocationFsxLustre : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_location_fsx_lustre_request,
+      describe_location_fsx_lustre_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_location_fsx_lustre_request ->
@@ -1632,6 +1821,15 @@ module DescribeLocationFsxOntap : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_location_fsx_ontap_request,
+      describe_location_fsx_ontap_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1665,6 +1863,15 @@ module DescribeLocationFsxOpenZfs : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_location_fsx_open_zfs_request,
+      describe_location_fsx_open_zfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_location_fsx_open_zfs_request ->
@@ -1697,6 +1904,15 @@ module DescribeLocationFsxWindows : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_location_fsx_windows_request,
+      describe_location_fsx_windows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_location_fsx_windows_request ->
@@ -1726,6 +1942,15 @@ module DescribeLocationHdfs : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_location_hdfs_request,
+      describe_location_hdfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1757,6 +1982,15 @@ module DescribeLocationNfs : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_location_nfs_request,
+      describe_location_nfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_location_nfs_request ->
@@ -1786,6 +2020,15 @@ module DescribeLocationObjectStorage : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_location_object_storage_request,
+      describe_location_object_storage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1817,6 +2060,15 @@ module DescribeLocationS3 : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_location_s3_request,
+      describe_location_s3_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_location_s3_request ->
@@ -1845,6 +2097,15 @@ module DescribeLocationSmb : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_location_smb_request,
+      describe_location_smb_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1876,6 +2137,15 @@ module DescribeTask : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_task_request,
+      describe_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_task_request ->
@@ -1904,6 +2174,15 @@ module DescribeTaskExecution : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_task_execution_request,
+      describe_task_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1940,6 +2219,15 @@ module ListAgents : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( list_agents_request,
+      list_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1981,6 +2269,15 @@ module ListLocations : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_locations_request,
+      list_locations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_locations_request ->
@@ -2013,6 +2310,15 @@ module ListTagsForResource : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -2040,6 +2346,15 @@ module ListTaskExecutions : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( list_task_executions_request,
+      list_task_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2069,6 +2384,15 @@ module ListTasks : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_tasks_request,
+      list_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tasks_request ->
@@ -2096,6 +2420,15 @@ module StartTaskExecution : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( start_task_execution_request,
+      start_task_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2133,6 +2466,15 @@ module TagResource : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -2164,6 +2506,15 @@ module UntagResource : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -2192,6 +2543,15 @@ module UpdateAgent : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_agent_request,
+      update_agent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_agent_request ->
@@ -2219,6 +2579,15 @@ module UpdateLocationAzureBlob : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_location_azure_blob_request,
+      update_location_azure_blob_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2253,6 +2622,15 @@ module UpdateLocationEfs : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_location_efs_request,
+      update_location_efs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_location_efs_request ->
@@ -2285,6 +2663,15 @@ module UpdateLocationFsxLustre : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_location_fsx_lustre_request,
+      update_location_fsx_lustre_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2319,6 +2706,15 @@ module UpdateLocationFsxOntap : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_location_fsx_ontap_request,
+      update_location_fsx_ontap_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_location_fsx_ontap_request ->
@@ -2351,6 +2747,15 @@ module UpdateLocationFsxOpenZfs : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_location_fsx_open_zfs_request,
+      update_location_fsx_open_zfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2387,6 +2792,15 @@ module UpdateLocationFsxWindows : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_location_fsx_windows_request,
+      update_location_fsx_windows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_location_fsx_windows_request ->
@@ -2419,6 +2833,15 @@ module UpdateLocationHdfs : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_location_hdfs_request,
+      update_location_hdfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2453,6 +2876,15 @@ module UpdateLocationNfs : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_location_nfs_request,
+      update_location_nfs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_location_nfs_request ->
@@ -2486,6 +2918,15 @@ module UpdateLocationObjectStorage : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_location_object_storage_request,
+      update_location_object_storage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_location_object_storage_request ->
@@ -2518,6 +2959,15 @@ module UpdateLocationS3 : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_location_s3_request,
+      update_location_s3_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2556,6 +3006,15 @@ module UpdateLocationSmb : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_location_smb_request,
+      update_location_smb_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_location_smb_request ->
@@ -2589,6 +3048,15 @@ module UpdateTask : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( update_task_request,
+      update_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_task_request ->
@@ -2619,6 +3087,15 @@ module UpdateTaskExecution : sig
     | `InternalException of internal_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( update_task_execution_request,
+      update_task_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

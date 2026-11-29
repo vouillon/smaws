@@ -10,6 +10,18 @@ module AssociateConfigurationItemsToApplication : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( associate_configuration_items_to_application_request,
+      associate_configuration_items_to_application_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_configuration_items_to_application_request ->
@@ -45,6 +57,17 @@ module BatchDeleteAgents : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( batch_delete_agents_request,
+      batch_delete_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -83,6 +106,18 @@ module BatchDeleteImportData : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( batch_delete_import_data_request,
+      batch_delete_import_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -128,6 +163,18 @@ module CreateApplication : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( create_application_request,
+      create_application_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_request ->
@@ -165,6 +212,19 @@ module CreateTags : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( create_tags_request,
+      create_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -208,6 +268,18 @@ module DeleteApplications : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( delete_applications_request,
+      delete_applications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_applications_request ->
@@ -245,6 +317,19 @@ module DeleteTags : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( delete_tags_request,
+      delete_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -287,6 +372,18 @@ module DescribeAgents : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( describe_agents_request,
+      describe_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_agents_request ->
@@ -326,6 +423,17 @@ module DescribeBatchDeleteConfigurationTask : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( describe_batch_delete_configuration_task_request,
+      describe_batch_delete_configuration_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_batch_delete_configuration_task_request ->
@@ -362,6 +470,18 @@ module DescribeConfigurations : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( describe_configurations_request,
+      describe_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -413,6 +533,20 @@ module DescribeContinuousExports : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( describe_continuous_exports_request,
+      describe_continuous_exports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_continuous_exports_request ->
@@ -457,6 +591,19 @@ module DescribeExportConfigurations : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( describe_export_configurations_request,
+      describe_export_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_export_configurations_request ->
@@ -499,6 +646,18 @@ module DescribeExportTasks : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( describe_export_tasks_request,
+      describe_export_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_export_tasks_request ->
@@ -537,6 +696,18 @@ module DescribeImportTasks : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( describe_import_tasks_request,
+      describe_import_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -577,6 +748,19 @@ module DescribeTags : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( describe_tags_request,
+      describe_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -624,6 +808,18 @@ module DisassociateConfigurationItemsFromApplication : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( disassociate_configuration_items_from_application_request,
+      disassociate_configuration_items_from_application_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_configuration_items_from_application_request ->
@@ -661,6 +857,19 @@ module ExportConfigurations : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      export_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -707,6 +916,18 @@ module GetDiscoverySummary : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( get_discovery_summary_request,
+      get_discovery_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_discovery_summary_request ->
@@ -747,6 +968,19 @@ module ListConfigurations : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( list_configurations_request,
+      list_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -790,6 +1024,18 @@ module ListServerNeighbors : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( list_server_neighbors_request,
+      list_server_neighbors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_server_neighbors_request ->
@@ -828,6 +1074,20 @@ module StartBatchDeleteConfigurationTask : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( start_batch_delete_configuration_task_request,
+      start_batch_delete_configuration_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -875,6 +1135,21 @@ module StartContinuousExport : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( start_continuous_export_request,
+      start_continuous_export_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `ConflictErrorException of conflict_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_continuous_export_request ->
@@ -918,6 +1193,18 @@ module StartDataCollectionByAgentIds : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( start_data_collection_by_agent_ids_request,
+      start_data_collection_by_agent_ids_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_data_collection_by_agent_ids_request ->
@@ -955,6 +1242,19 @@ module StartExportTask : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( start_export_task_request,
+      start_export_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1016,6 +1316,19 @@ module StartImportTask : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( start_import_task_request,
+      start_import_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1085,6 +1398,21 @@ module StopContinuousExport : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( stop_continuous_export_request,
+      stop_continuous_export_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_continuous_export_request ->
@@ -1128,6 +1456,18 @@ module StopDataCollectionByAgentIds : sig
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
 
+  val operation :
+    ( stop_data_collection_by_agent_ids_request,
+      stop_data_collection_by_agent_ids_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_data_collection_by_agent_ids_request ->
@@ -1164,6 +1504,18 @@ module UpdateApplication : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ServerInternalErrorException of server_internal_error_exception ] ->
     string
+
+  val operation :
+    ( update_application_request,
+      update_application_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

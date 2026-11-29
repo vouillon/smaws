@@ -29,17 +29,19 @@ module CancelQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_query_request) =
-    let input = Json_serializers.cancel_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.CancelQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_query_request) -> [])
+      ~input_serializer:(fun (request : cancel_query_request) ->
+        Json_serializers.cancel_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.CancelQuery" ~service
       ~output_deserializer:Json_deserializers.cancel_query_response_of_yojson ~error_deserializer
 
+  let request context (request : cancel_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_query_request) =
-    let input = Json_serializers.cancel_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.CancelQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_query_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateScheduledQuery = struct
@@ -78,19 +80,20 @@ module CreateScheduledQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_scheduled_query_request) =
-    let input = Json_serializers.create_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.CreateScheduledQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_scheduled_query_request) -> [])
+      ~input_serializer:(fun (request : create_scheduled_query_request) ->
+        Json_serializers.create_scheduled_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.CreateScheduledQuery" ~service
       ~output_deserializer:Json_deserializers.create_scheduled_query_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_scheduled_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_scheduled_query_request) =
-    let input = Json_serializers.create_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.CreateScheduledQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_scheduled_query_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteScheduledQuery = struct
@@ -125,19 +128,20 @@ module DeleteScheduledQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_scheduled_query_request) =
-    let input = Json_serializers.delete_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DeleteScheduledQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_scheduled_query_request) -> [])
+      ~input_serializer:(fun (request : delete_scheduled_query_request) ->
+        Json_serializers.delete_scheduled_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.DeleteScheduledQuery" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_scheduled_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_scheduled_query_request) =
-    let input = Json_serializers.delete_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DeleteScheduledQuery" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAccountSettings = struct
@@ -165,19 +169,20 @@ module DescribeAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_account_settings_request) =
-    let input = Json_serializers.describe_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DescribeAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_account_settings_request) -> [])
+      ~input_serializer:(fun (request : describe_account_settings_request) ->
+        Json_serializers.describe_account_settings_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.DescribeAccountSettings" ~service
       ~output_deserializer:Json_deserializers.describe_account_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_account_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_account_settings_request) =
-    let input = Json_serializers.describe_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DescribeAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_account_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEndpoints = struct
@@ -201,19 +206,20 @@ module DescribeEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_endpoints_request) =
-    let input = Json_serializers.describe_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DescribeEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_endpoints_request) -> [])
+      ~input_serializer:(fun (request : describe_endpoints_request) ->
+        Json_serializers.describe_endpoints_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.DescribeEndpoints" ~service
       ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_endpoints_request) =
-    let input = Json_serializers.describe_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DescribeEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeScheduledQuery = struct
@@ -248,19 +254,20 @@ module DescribeScheduledQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_scheduled_query_request) =
-    let input = Json_serializers.describe_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DescribeScheduledQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_scheduled_query_request) -> [])
+      ~input_serializer:(fun (request : describe_scheduled_query_request) ->
+        Json_serializers.describe_scheduled_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.DescribeScheduledQuery" ~service
       ~output_deserializer:Json_deserializers.describe_scheduled_query_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_scheduled_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_scheduled_query_request) =
-    let input = Json_serializers.describe_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.DescribeScheduledQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_scheduled_query_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExecuteScheduledQuery = struct
@@ -295,19 +302,20 @@ module ExecuteScheduledQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : execute_scheduled_query_request) =
-    let input = Json_serializers.execute_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.ExecuteScheduledQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : execute_scheduled_query_request) -> [])
+      ~input_serializer:(fun (request : execute_scheduled_query_request) ->
+        Json_serializers.execute_scheduled_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.ExecuteScheduledQuery" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : execute_scheduled_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : execute_scheduled_query_request) =
-    let input = Json_serializers.execute_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.ExecuteScheduledQuery" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListScheduledQueries = struct
@@ -338,19 +346,20 @@ module ListScheduledQueries = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_scheduled_queries_request) =
-    let input = Json_serializers.list_scheduled_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.ListScheduledQueries" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_scheduled_queries_request) -> [])
+      ~input_serializer:(fun (request : list_scheduled_queries_request) ->
+        Json_serializers.list_scheduled_queries_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.ListScheduledQueries" ~service
       ~output_deserializer:Json_deserializers.list_scheduled_queries_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_scheduled_queries_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_scheduled_queries_request) =
-    let input = Json_serializers.list_scheduled_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.ListScheduledQueries" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_scheduled_queries_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -378,19 +387,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PrepareQuery = struct
@@ -421,17 +431,19 @@ module PrepareQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : prepare_query_request) =
-    let input = Json_serializers.prepare_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.PrepareQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : prepare_query_request) -> [])
+      ~input_serializer:(fun (request : prepare_query_request) ->
+        Json_serializers.prepare_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.PrepareQuery" ~service
       ~output_deserializer:Json_deserializers.prepare_query_response_of_yojson ~error_deserializer
 
+  let request context (request : prepare_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : prepare_query_request) =
-    let input = Json_serializers.prepare_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.PrepareQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.prepare_query_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Query = struct
@@ -469,17 +481,18 @@ module Query = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : query_request) =
-    let input = Json_serializers.query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Timestream_20181101.Query"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.query_response_of_yojson
-      ~error_deserializer
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : query_request) -> [])
+      ~input_serializer:(fun (request : query_request) ->
+        Json_serializers.query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.Query" ~service
+      ~output_deserializer:Json_deserializers.query_response_of_yojson ~error_deserializer
+
+  let request context (request : query_request) = Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : query_request) =
-    let input = Json_serializers.query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.Query" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.query_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -512,17 +525,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -550,17 +565,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAccountSettings = struct
@@ -591,19 +608,20 @@ module UpdateAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_account_settings_request) =
-    let input = Json_serializers.update_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.UpdateAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_account_settings_request) -> [])
+      ~input_serializer:(fun (request : update_account_settings_request) ->
+        Json_serializers.update_account_settings_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.UpdateAccountSettings" ~service
       ~output_deserializer:Json_deserializers.update_account_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_account_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_account_settings_request) =
-    let input = Json_serializers.update_account_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.UpdateAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_account_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateScheduledQuery = struct
@@ -638,17 +656,18 @@ module UpdateScheduledQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_scheduled_query_request) =
-    let input = Json_serializers.update_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.UpdateScheduledQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_scheduled_query_request) -> [])
+      ~input_serializer:(fun (request : update_scheduled_query_request) ->
+        Json_serializers.update_scheduled_query_request_to_yojson request)
+      ~shape_name:"Timestream_20181101.UpdateScheduledQuery" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_scheduled_query_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_scheduled_query_request) =
-    let input = Json_serializers.update_scheduled_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Timestream_20181101.UpdateScheduledQuery" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

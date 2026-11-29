@@ -20,19 +20,20 @@ module AssociateFileSystemAliases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_file_system_aliases_request) =
-    let input = Json_serializers.associate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.AssociateFileSystemAliases" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_file_system_aliases_request) -> [])
+      ~input_serializer:(fun (request : associate_file_system_aliases_request) ->
+        Json_serializers.associate_file_system_aliases_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.AssociateFileSystemAliases" ~service
       ~output_deserializer:Json_deserializers.associate_file_system_aliases_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_file_system_aliases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_file_system_aliases_request) =
-    let input = Json_serializers.associate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.AssociateFileSystemAliases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_file_system_aliases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelDataRepositoryTask = struct
@@ -62,19 +63,20 @@ module CancelDataRepositoryTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_data_repository_task_request) =
-    let input = Json_serializers.cancel_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CancelDataRepositoryTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_data_repository_task_request) -> [])
+      ~input_serializer:(fun (request : cancel_data_repository_task_request) ->
+        Json_serializers.cancel_data_repository_task_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CancelDataRepositoryTask" ~service
       ~output_deserializer:Json_deserializers.cancel_data_repository_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_data_repository_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_data_repository_task_request) =
-    let input = Json_serializers.cancel_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CancelDataRepositoryTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_data_repository_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopyBackup = struct
@@ -123,17 +125,19 @@ module CopyBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : copy_backup_request) =
-    let input = Json_serializers.copy_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CopyBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : copy_backup_request) -> [])
+      ~input_serializer:(fun (request : copy_backup_request) ->
+        Json_serializers.copy_backup_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CopyBackup" ~service
       ~output_deserializer:Json_deserializers.copy_backup_response_of_yojson ~error_deserializer
 
+  let request context (request : copy_backup_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : copy_backup_request) =
-    let input = Json_serializers.copy_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CopyBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.copy_backup_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopySnapshotAndUpdateVolume = struct
@@ -159,21 +163,20 @@ module CopySnapshotAndUpdateVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : copy_snapshot_and_update_volume_request) =
-    let input = Json_serializers.copy_snapshot_and_update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CopySnapshotAndUpdateVolume" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : copy_snapshot_and_update_volume_request) -> [])
+      ~input_serializer:(fun (request : copy_snapshot_and_update_volume_request) ->
+        Json_serializers.copy_snapshot_and_update_volume_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CopySnapshotAndUpdateVolume" ~service
       ~output_deserializer:Json_deserializers.copy_snapshot_and_update_volume_response_of_yojson
       ~error_deserializer
 
+  let request context (request : copy_snapshot_and_update_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : copy_snapshot_and_update_volume_request) =
-    let input = Json_serializers.copy_snapshot_and_update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CopySnapshotAndUpdateVolume" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.copy_snapshot_and_update_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAndAttachS3AccessPoint = struct
@@ -215,21 +218,20 @@ module CreateAndAttachS3AccessPoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_and_attach_s3_access_point_request) =
-    let input = Json_serializers.create_and_attach_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateAndAttachS3AccessPoint" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_and_attach_s3_access_point_request) -> [])
+      ~input_serializer:(fun (request : create_and_attach_s3_access_point_request) ->
+        Json_serializers.create_and_attach_s3_access_point_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateAndAttachS3AccessPoint" ~service
       ~output_deserializer:Json_deserializers.create_and_attach_s3_access_point_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_and_attach_s3_access_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_and_attach_s3_access_point_request) =
-    let input = Json_serializers.create_and_attach_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateAndAttachS3AccessPoint" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_and_attach_s3_access_point_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateBackup = struct
@@ -267,17 +269,19 @@ module CreateBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_backup_request) =
-    let input = Json_serializers.create_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_backup_request) -> [])
+      ~input_serializer:(fun (request : create_backup_request) ->
+        Json_serializers.create_backup_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateBackup" ~service
       ~output_deserializer:Json_deserializers.create_backup_response_of_yojson ~error_deserializer
 
+  let request context (request : create_backup_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_backup_request) =
-    let input = Json_serializers.create_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_backup_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDataRepositoryAssociation = struct
@@ -309,21 +313,20 @@ module CreateDataRepositoryAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_data_repository_association_request) =
-    let input = Json_serializers.create_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryAssociation" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_data_repository_association_request) -> [])
+      ~input_serializer:(fun (request : create_data_repository_association_request) ->
+        Json_serializers.create_data_repository_association_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryAssociation" ~service
       ~output_deserializer:Json_deserializers.create_data_repository_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_data_repository_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_data_repository_association_request) =
-    let input = Json_serializers.create_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryAssociation" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_data_repository_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDataRepositoryTask = struct
@@ -359,19 +362,20 @@ module CreateDataRepositoryTask = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_data_repository_task_request) =
-    let input = Json_serializers.create_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryTask" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_data_repository_task_request) -> [])
+      ~input_serializer:(fun (request : create_data_repository_task_request) ->
+        Json_serializers.create_data_repository_task_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryTask" ~service
       ~output_deserializer:Json_deserializers.create_data_repository_task_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_data_repository_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_data_repository_task_request) =
-    let input = Json_serializers.create_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryTask" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_data_repository_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFileCache = struct
@@ -408,19 +412,20 @@ module CreateFileCache = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_file_cache_request) =
-    let input = Json_serializers.create_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileCache" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_file_cache_request) -> [])
+      ~input_serializer:(fun (request : create_file_cache_request) ->
+        Json_serializers.create_file_cache_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileCache" ~service
       ~output_deserializer:Json_deserializers.create_file_cache_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_file_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_file_cache_request) =
-    let input = Json_serializers.create_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileCache" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_file_cache_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFileSystem = struct
@@ -466,19 +471,20 @@ module CreateFileSystem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_file_system_request) =
-    let input = Json_serializers.create_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_file_system_request) -> [])
+      ~input_serializer:(fun (request : create_file_system_request) ->
+        Json_serializers.create_file_system_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystem" ~service
       ~output_deserializer:Json_deserializers.create_file_system_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_file_system_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_file_system_request) =
-    let input = Json_serializers.create_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_file_system_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFileSystemFromBackup = struct
@@ -521,19 +527,20 @@ module CreateFileSystemFromBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_file_system_from_backup_request) =
-    let input = Json_serializers.create_file_system_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystemFromBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_file_system_from_backup_request) -> [])
+      ~input_serializer:(fun (request : create_file_system_from_backup_request) ->
+        Json_serializers.create_file_system_from_backup_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystemFromBackup" ~service
       ~output_deserializer:Json_deserializers.create_file_system_from_backup_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_file_system_from_backup_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_file_system_from_backup_request) =
-    let input = Json_serializers.create_file_system_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystemFromBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_file_system_from_backup_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSnapshot = struct
@@ -558,17 +565,19 @@ module CreateSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_snapshot_request) =
-    let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_snapshot_request) ->
+        Json_serializers.create_snapshot_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateSnapshot" ~service
       ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 
+  let request context (request : create_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_snapshot_request) =
-    let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateStorageVirtualMachine = struct
@@ -603,21 +612,20 @@ module CreateStorageVirtualMachine = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_storage_virtual_machine_request) =
-    let input = Json_serializers.create_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateStorageVirtualMachine" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_storage_virtual_machine_request) -> [])
+      ~input_serializer:(fun (request : create_storage_virtual_machine_request) ->
+        Json_serializers.create_storage_virtual_machine_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateStorageVirtualMachine" ~service
       ~output_deserializer:Json_deserializers.create_storage_virtual_machine_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_storage_virtual_machine_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_storage_virtual_machine_request) =
-    let input = Json_serializers.create_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateStorageVirtualMachine" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_storage_virtual_machine_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVolume = struct
@@ -657,17 +665,19 @@ module CreateVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_volume_request) =
-    let input = Json_serializers.create_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_volume_request) -> [])
+      ~input_serializer:(fun (request : create_volume_request) ->
+        Json_serializers.create_volume_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolume" ~service
       ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
 
+  let request context (request : create_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_volume_request) =
-    let input = Json_serializers.create_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVolumeFromBackup = struct
@@ -707,19 +717,20 @@ module CreateVolumeFromBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_volume_from_backup_request) =
-    let input = Json_serializers.create_volume_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolumeFromBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_volume_from_backup_request) -> [])
+      ~input_serializer:(fun (request : create_volume_from_backup_request) ->
+        Json_serializers.create_volume_from_backup_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolumeFromBackup" ~service
       ~output_deserializer:Json_deserializers.create_volume_from_backup_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_volume_from_backup_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_volume_from_backup_request) =
-    let input = Json_serializers.create_volume_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolumeFromBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_volume_from_backup_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteBackup = struct
@@ -754,17 +765,19 @@ module DeleteBackup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_backup_request) =
-    let input = Json_serializers.delete_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteBackup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_backup_request) -> [])
+      ~input_serializer:(fun (request : delete_backup_request) ->
+        Json_serializers.delete_backup_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteBackup" ~service
       ~output_deserializer:Json_deserializers.delete_backup_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_backup_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_backup_request) =
-    let input = Json_serializers.delete_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteBackup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_backup_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDataRepositoryAssociation = struct
@@ -794,21 +807,20 @@ module DeleteDataRepositoryAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_data_repository_association_request) =
-    let input = Json_serializers.delete_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteDataRepositoryAssociation" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_data_repository_association_request) -> [])
+      ~input_serializer:(fun (request : delete_data_repository_association_request) ->
+        Json_serializers.delete_data_repository_association_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteDataRepositoryAssociation" ~service
       ~output_deserializer:Json_deserializers.delete_data_repository_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_data_repository_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_data_repository_association_request) =
-    let input = Json_serializers.delete_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteDataRepositoryAssociation" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.delete_data_repository_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFileCache = struct
@@ -837,19 +849,20 @@ module DeleteFileCache = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_file_cache_request) =
-    let input = Json_serializers.delete_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileCache" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_file_cache_request) -> [])
+      ~input_serializer:(fun (request : delete_file_cache_request) ->
+        Json_serializers.delete_file_cache_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileCache" ~service
       ~output_deserializer:Json_deserializers.delete_file_cache_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_file_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_file_cache_request) =
-    let input = Json_serializers.delete_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileCache" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_file_cache_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFileSystem = struct
@@ -878,19 +891,20 @@ module DeleteFileSystem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_file_system_request) =
-    let input = Json_serializers.delete_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileSystem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_file_system_request) -> [])
+      ~input_serializer:(fun (request : delete_file_system_request) ->
+        Json_serializers.delete_file_system_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileSystem" ~service
       ~output_deserializer:Json_deserializers.delete_file_system_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_file_system_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_file_system_request) =
-    let input = Json_serializers.delete_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileSystem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_file_system_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteSnapshot = struct
@@ -912,17 +926,19 @@ module DeleteSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_snapshot_request) =
-    let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_snapshot_request) -> [])
+      ~input_serializer:(fun (request : delete_snapshot_request) ->
+        Json_serializers.delete_snapshot_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteSnapshot" ~service
       ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_snapshot_request) =
-    let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteStorageVirtualMachine = struct
@@ -949,21 +965,20 @@ module DeleteStorageVirtualMachine = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_storage_virtual_machine_request) =
-    let input = Json_serializers.delete_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteStorageVirtualMachine" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_storage_virtual_machine_request) -> [])
+      ~input_serializer:(fun (request : delete_storage_virtual_machine_request) ->
+        Json_serializers.delete_storage_virtual_machine_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteStorageVirtualMachine" ~service
       ~output_deserializer:Json_deserializers.delete_storage_virtual_machine_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_storage_virtual_machine_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_storage_virtual_machine_request) =
-    let input = Json_serializers.delete_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteStorageVirtualMachine" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.delete_storage_virtual_machine_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVolume = struct
@@ -992,17 +1007,19 @@ module DeleteVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_volume_request) =
-    let input = Json_serializers.delete_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_volume_request) -> [])
+      ~input_serializer:(fun (request : delete_volume_request) ->
+        Json_serializers.delete_volume_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteVolume" ~service
       ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_volume_request) =
-    let input = Json_serializers.delete_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeBackups = struct
@@ -1030,19 +1047,20 @@ module DescribeBackups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_backups_request) =
-    let input = Json_serializers.describe_backups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeBackups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_backups_request) -> [])
+      ~input_serializer:(fun (request : describe_backups_request) ->
+        Json_serializers.describe_backups_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeBackups" ~service
       ~output_deserializer:Json_deserializers.describe_backups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_backups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_backups_request) =
-    let input = Json_serializers.describe_backups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeBackups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_backups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDataRepositoryAssociations = struct
@@ -1072,23 +1090,21 @@ module DescribeDataRepositoryAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_data_repository_associations_request) =
-    let input = Json_serializers.describe_data_repository_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_data_repository_associations_request) -> [])
+      ~input_serializer:(fun (request : describe_data_repository_associations_request) ->
+        Json_serializers.describe_data_repository_associations_request_to_yojson request)
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryAssociations" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_data_repository_associations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_data_repository_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_data_repository_associations_request) =
-    let input = Json_serializers.describe_data_repository_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryAssociations" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_data_repository_associations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDataRepositoryTasks = struct
@@ -1114,21 +1130,20 @@ module DescribeDataRepositoryTasks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_data_repository_tasks_request) =
-    let input = Json_serializers.describe_data_repository_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryTasks" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_data_repository_tasks_request) -> [])
+      ~input_serializer:(fun (request : describe_data_repository_tasks_request) ->
+        Json_serializers.describe_data_repository_tasks_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryTasks" ~service
       ~output_deserializer:Json_deserializers.describe_data_repository_tasks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_data_repository_tasks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_data_repository_tasks_request) =
-    let input = Json_serializers.describe_data_repository_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryTasks" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_data_repository_tasks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFileCaches = struct
@@ -1150,19 +1165,20 @@ module DescribeFileCaches = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_file_caches_request) =
-    let input = Json_serializers.describe_file_caches_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileCaches" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_file_caches_request) -> [])
+      ~input_serializer:(fun (request : describe_file_caches_request) ->
+        Json_serializers.describe_file_caches_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileCaches" ~service
       ~output_deserializer:Json_deserializers.describe_file_caches_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_file_caches_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_file_caches_request) =
-    let input = Json_serializers.describe_file_caches_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileCaches" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_file_caches_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFileSystemAliases = struct
@@ -1184,19 +1200,20 @@ module DescribeFileSystemAliases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_file_system_aliases_request) =
-    let input = Json_serializers.describe_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystemAliases" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_file_system_aliases_request) -> [])
+      ~input_serializer:(fun (request : describe_file_system_aliases_request) ->
+        Json_serializers.describe_file_system_aliases_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystemAliases" ~service
       ~output_deserializer:Json_deserializers.describe_file_system_aliases_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_file_system_aliases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_file_system_aliases_request) =
-    let input = Json_serializers.describe_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystemAliases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_file_system_aliases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFileSystems = struct
@@ -1218,19 +1235,20 @@ module DescribeFileSystems = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_file_systems_request) =
-    let input = Json_serializers.describe_file_systems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystems" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_file_systems_request) -> [])
+      ~input_serializer:(fun (request : describe_file_systems_request) ->
+        Json_serializers.describe_file_systems_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystems" ~service
       ~output_deserializer:Json_deserializers.describe_file_systems_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_file_systems_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_file_systems_request) =
-    let input = Json_serializers.describe_file_systems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystems" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_file_systems_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeS3AccessPointAttachments = struct
@@ -1256,23 +1274,21 @@ module DescribeS3AccessPointAttachments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_s3_access_point_attachments_request) =
-    let input = Json_serializers.describe_s3_access_point_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeS3AccessPointAttachments" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_s3_access_point_attachments_request) -> [])
+      ~input_serializer:(fun (request : describe_s3_access_point_attachments_request) ->
+        Json_serializers.describe_s3_access_point_attachments_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeS3AccessPointAttachments" ~service
       ~output_deserializer:
         Json_deserializers.describe_s3_access_point_attachments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_s3_access_point_attachments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_s3_access_point_attachments_request) =
-    let input = Json_serializers.describe_s3_access_point_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeS3AccessPointAttachments" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_s3_access_point_attachments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSharedVpcConfiguration = struct
@@ -1291,21 +1307,20 @@ module DescribeSharedVpcConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_shared_vpc_configuration_request) =
-    let input = Json_serializers.describe_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSharedVpcConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_shared_vpc_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_shared_vpc_configuration_request) ->
+        Json_serializers.describe_shared_vpc_configuration_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSharedVpcConfiguration" ~service
       ~output_deserializer:Json_deserializers.describe_shared_vpc_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_shared_vpc_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_shared_vpc_configuration_request) =
-    let input = Json_serializers.describe_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSharedVpcConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_shared_vpc_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeSnapshots = struct
@@ -1327,19 +1342,20 @@ module DescribeSnapshots = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_snapshots_request) =
-    let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSnapshots" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_snapshots_request) -> [])
+      ~input_serializer:(fun (request : describe_snapshots_request) ->
+        Json_serializers.describe_snapshots_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSnapshots" ~service
       ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_snapshots_request) =
-    let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSnapshots" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStorageVirtualMachines = struct
@@ -1362,21 +1378,20 @@ module DescribeStorageVirtualMachines = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_storage_virtual_machines_request) =
-    let input = Json_serializers.describe_storage_virtual_machines_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeStorageVirtualMachines" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_storage_virtual_machines_request) -> [])
+      ~input_serializer:(fun (request : describe_storage_virtual_machines_request) ->
+        Json_serializers.describe_storage_virtual_machines_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeStorageVirtualMachines" ~service
       ~output_deserializer:Json_deserializers.describe_storage_virtual_machines_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_storage_virtual_machines_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_storage_virtual_machines_request) =
-    let input = Json_serializers.describe_storage_virtual_machines_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeStorageVirtualMachines" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.describe_storage_virtual_machines_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeVolumes = struct
@@ -1398,19 +1413,20 @@ module DescribeVolumes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_volumes_request) =
-    let input = Json_serializers.describe_volumes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeVolumes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_volumes_request) -> [])
+      ~input_serializer:(fun (request : describe_volumes_request) ->
+        Json_serializers.describe_volumes_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeVolumes" ~service
       ~output_deserializer:Json_deserializers.describe_volumes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_volumes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_volumes_request) =
-    let input = Json_serializers.describe_volumes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeVolumes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_volumes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachAndDeleteS3AccessPoint = struct
@@ -1440,21 +1456,20 @@ module DetachAndDeleteS3AccessPoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_and_delete_s3_access_point_request) =
-    let input = Json_serializers.detach_and_delete_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DetachAndDeleteS3AccessPoint" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_and_delete_s3_access_point_request) -> [])
+      ~input_serializer:(fun (request : detach_and_delete_s3_access_point_request) ->
+        Json_serializers.detach_and_delete_s3_access_point_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DetachAndDeleteS3AccessPoint" ~service
       ~output_deserializer:Json_deserializers.detach_and_delete_s3_access_point_response_of_yojson
       ~error_deserializer
 
+  let request context (request : detach_and_delete_s3_access_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_and_delete_s3_access_point_request) =
-    let input = Json_serializers.detach_and_delete_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DetachAndDeleteS3AccessPoint" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.detach_and_delete_s3_access_point_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateFileSystemAliases = struct
@@ -1476,21 +1491,20 @@ module DisassociateFileSystemAliases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_file_system_aliases_request) =
-    let input = Json_serializers.disassociate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DisassociateFileSystemAliases" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_file_system_aliases_request) -> [])
+      ~input_serializer:(fun (request : disassociate_file_system_aliases_request) ->
+        Json_serializers.disassociate_file_system_aliases_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.DisassociateFileSystemAliases" ~service
       ~output_deserializer:Json_deserializers.disassociate_file_system_aliases_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_file_system_aliases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_file_system_aliases_request) =
-    let input = Json_serializers.disassociate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.DisassociateFileSystemAliases" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.disassociate_file_system_aliases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1520,19 +1534,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ReleaseFileSystemNfsV3Locks = struct
@@ -1561,21 +1576,20 @@ module ReleaseFileSystemNfsV3Locks = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : release_file_system_nfs_v3_locks_request) =
-    let input = Json_serializers.release_file_system_nfs_v3_locks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.ReleaseFileSystemNfsV3Locks" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : release_file_system_nfs_v3_locks_request) -> [])
+      ~input_serializer:(fun (request : release_file_system_nfs_v3_locks_request) ->
+        Json_serializers.release_file_system_nfs_v3_locks_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.ReleaseFileSystemNfsV3Locks" ~service
       ~output_deserializer:Json_deserializers.release_file_system_nfs_v3_locks_response_of_yojson
       ~error_deserializer
 
+  let request context (request : release_file_system_nfs_v3_locks_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : release_file_system_nfs_v3_locks_request) =
-    let input = Json_serializers.release_file_system_nfs_v3_locks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.ReleaseFileSystemNfsV3Locks" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.release_file_system_nfs_v3_locks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreVolumeFromSnapshot = struct
@@ -1597,19 +1611,20 @@ module RestoreVolumeFromSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_volume_from_snapshot_request) =
-    let input = Json_serializers.restore_volume_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.RestoreVolumeFromSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : restore_volume_from_snapshot_request) -> [])
+      ~input_serializer:(fun (request : restore_volume_from_snapshot_request) ->
+        Json_serializers.restore_volume_from_snapshot_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.RestoreVolumeFromSnapshot" ~service
       ~output_deserializer:Json_deserializers.restore_volume_from_snapshot_response_of_yojson
       ~error_deserializer
 
+  let request context (request : restore_volume_from_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_volume_from_snapshot_request) =
-    let input = Json_serializers.restore_volume_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.RestoreVolumeFromSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_volume_from_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartMisconfiguredStateRecovery = struct
@@ -1631,21 +1646,20 @@ module StartMisconfiguredStateRecovery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_misconfigured_state_recovery_request) =
-    let input = Json_serializers.start_misconfigured_state_recovery_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.StartMisconfiguredStateRecovery" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_misconfigured_state_recovery_request) -> [])
+      ~input_serializer:(fun (request : start_misconfigured_state_recovery_request) ->
+        Json_serializers.start_misconfigured_state_recovery_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.StartMisconfiguredStateRecovery" ~service
       ~output_deserializer:Json_deserializers.start_misconfigured_state_recovery_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_misconfigured_state_recovery_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_misconfigured_state_recovery_request) =
-    let input = Json_serializers.start_misconfigured_state_recovery_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.StartMisconfiguredStateRecovery" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.start_misconfigured_state_recovery_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1675,17 +1689,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1715,17 +1731,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDataRepositoryAssociation = struct
@@ -1755,21 +1773,20 @@ module UpdateDataRepositoryAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_data_repository_association_request) =
-    let input = Json_serializers.update_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateDataRepositoryAssociation" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_data_repository_association_request) -> [])
+      ~input_serializer:(fun (request : update_data_repository_association_request) ->
+        Json_serializers.update_data_repository_association_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateDataRepositoryAssociation" ~service
       ~output_deserializer:Json_deserializers.update_data_repository_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_data_repository_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_data_repository_association_request) =
-    let input = Json_serializers.update_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateDataRepositoryAssociation" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_data_repository_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFileCache = struct
@@ -1805,19 +1822,20 @@ module UpdateFileCache = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_file_cache_request) =
-    let input = Json_serializers.update_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileCache" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_file_cache_request) -> [])
+      ~input_serializer:(fun (request : update_file_cache_request) ->
+        Json_serializers.update_file_cache_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileCache" ~service
       ~output_deserializer:Json_deserializers.update_file_cache_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_file_cache_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_file_cache_request) =
-    let input = Json_serializers.update_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileCache" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_file_cache_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFileSystem = struct
@@ -1856,19 +1874,20 @@ module UpdateFileSystem = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_file_system_request) =
-    let input = Json_serializers.update_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileSystem" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_file_system_request) -> [])
+      ~input_serializer:(fun (request : update_file_system_request) ->
+        Json_serializers.update_file_system_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileSystem" ~service
       ~output_deserializer:Json_deserializers.update_file_system_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_file_system_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_file_system_request) =
-    let input = Json_serializers.update_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileSystem" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_file_system_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSharedVpcConfiguration = struct
@@ -1891,21 +1910,20 @@ module UpdateSharedVpcConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_shared_vpc_configuration_request) =
-    let input = Json_serializers.update_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSharedVpcConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_shared_vpc_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_shared_vpc_configuration_request) ->
+        Json_serializers.update_shared_vpc_configuration_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSharedVpcConfiguration" ~service
       ~output_deserializer:Json_deserializers.update_shared_vpc_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_shared_vpc_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_shared_vpc_configuration_request) =
-    let input = Json_serializers.update_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSharedVpcConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_shared_vpc_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSnapshot = struct
@@ -1927,17 +1945,19 @@ module UpdateSnapshot = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_snapshot_request) =
-    let input = Json_serializers.update_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSnapshot" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_snapshot_request) -> [])
+      ~input_serializer:(fun (request : update_snapshot_request) ->
+        Json_serializers.update_snapshot_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSnapshot" ~service
       ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson ~error_deserializer
 
+  let request context (request : update_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_snapshot_request) =
-    let input = Json_serializers.update_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSnapshot" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateStorageVirtualMachine = struct
@@ -1967,21 +1987,20 @@ module UpdateStorageVirtualMachine = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_storage_virtual_machine_request) =
-    let input = Json_serializers.update_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateStorageVirtualMachine" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_storage_virtual_machine_request) -> [])
+      ~input_serializer:(fun (request : update_storage_virtual_machine_request) ->
+        Json_serializers.update_storage_virtual_machine_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateStorageVirtualMachine" ~service
       ~output_deserializer:Json_deserializers.update_storage_virtual_machine_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_storage_virtual_machine_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_storage_virtual_machine_request) =
-    let input = Json_serializers.update_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateStorageVirtualMachine" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_storage_virtual_machine_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateVolume = struct
@@ -2011,15 +2030,17 @@ module UpdateVolume = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_volume_request) =
-    let input = Json_serializers.update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateVolume" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_volume_request) -> [])
+      ~input_serializer:(fun (request : update_volume_request) ->
+        Json_serializers.update_volume_request_to_yojson request)
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateVolume" ~service
       ~output_deserializer:Json_deserializers.update_volume_response_of_yojson ~error_deserializer
 
+  let request context (request : update_volume_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_volume_request) =
-    let input = Json_serializers.update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateVolume" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

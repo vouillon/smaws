@@ -9,6 +9,17 @@ module BatchDetectDominantLanguage : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( batch_detect_dominant_language_request,
+      batch_detect_dominant_language_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BatchSizeLimitExceededException of batch_size_limit_exceeded_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_detect_dominant_language_request ->
@@ -47,6 +58,18 @@ module BatchDetectEntities : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( batch_detect_entities_request,
+      batch_detect_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BatchSizeLimitExceededException of batch_size_limit_exceeded_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -89,6 +112,18 @@ module BatchDetectKeyPhrases : sig
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
 
+  val operation :
+    ( batch_detect_key_phrases_request,
+      batch_detect_key_phrases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BatchSizeLimitExceededException of batch_size_limit_exceeded_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_detect_key_phrases_request ->
@@ -125,6 +160,18 @@ module BatchDetectSentiment : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( batch_detect_sentiment_request,
+      batch_detect_sentiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BatchSizeLimitExceededException of batch_size_limit_exceeded_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -164,6 +211,18 @@ module BatchDetectSyntax : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( batch_detect_syntax_request,
+      batch_detect_syntax_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BatchSizeLimitExceededException of batch_size_limit_exceeded_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -206,6 +265,18 @@ module BatchDetectTargetedSentiment : sig
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
 
+  val operation :
+    ( batch_detect_targeted_sentiment_request,
+      batch_detect_targeted_sentiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BatchSizeLimitExceededException of batch_size_limit_exceeded_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_detect_targeted_sentiment_request ->
@@ -246,6 +317,17 @@ module ClassifyDocument : sig
     | `ResourceUnavailableException of resource_unavailable_exception
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( classify_document_request,
+      classify_document_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -301,6 +383,17 @@ module ContainsPiiEntities : sig
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
 
+  val operation :
+    ( contains_pii_entities_request,
+      contains_pii_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     contains_pii_entities_request ->
@@ -340,6 +433,20 @@ module CreateDataset : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( create_dataset_request,
+      create_dataset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -388,6 +495,21 @@ module CreateDocumentClassifier : sig
     | `TooManyTagsException of too_many_tags_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( create_document_classifier_request,
+      create_document_classifier_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -440,6 +562,21 @@ module CreateEndpoint : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( create_endpoint_request,
+      create_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_endpoint_request ->
@@ -488,6 +625,21 @@ module CreateEntityRecognizer : sig
     | `TooManyTagsException of too_many_tags_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( create_entity_recognizer_request,
+      create_entity_recognizer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -539,6 +691,23 @@ module CreateFlywheel : sig
     | `TooManyTagsException of too_many_tags_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( create_flywheel_request,
+      create_flywheel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -600,6 +769,19 @@ module DeleteDocumentClassifier : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_document_classifier_request,
+      delete_document_classifier_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_document_classifier_request ->
@@ -646,6 +828,18 @@ module DeleteEndpoint : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_endpoint_request,
+      delete_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_endpoint_request ->
@@ -686,6 +880,19 @@ module DeleteEntityRecognizer : sig
     | `ResourceUnavailableException of resource_unavailable_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( delete_entity_recognizer_request,
+      delete_entity_recognizer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -734,6 +941,19 @@ module DeleteFlywheel : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_flywheel_request,
+      delete_flywheel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_flywheel_request ->
@@ -776,6 +996,16 @@ module DeleteResourcePolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_resource_policy_request,
+      delete_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
@@ -807,6 +1037,17 @@ module DescribeDataset : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_dataset_request,
+      describe_dataset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -845,6 +1086,17 @@ module DescribeDocumentClassificationJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_document_classification_job_request,
+      describe_document_classification_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_document_classification_job_request ->
@@ -881,6 +1133,17 @@ module DescribeDocumentClassifier : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_document_classifier_request,
+      describe_document_classifier_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_document_classifier_request ->
@@ -914,6 +1177,17 @@ module DescribeDominantLanguageDetectionJob : sig
     | `JobNotFoundException of job_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_dominant_language_detection_job_request,
+      describe_dominant_language_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -950,6 +1224,17 @@ module DescribeEndpoint : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_endpoint_request,
+      describe_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -988,6 +1273,17 @@ module DescribeEntitiesDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_entities_detection_job_request,
+      describe_entities_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_entities_detection_job_request ->
@@ -1023,6 +1319,17 @@ module DescribeEntityRecognizer : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_entity_recognizer_request,
+      describe_entity_recognizer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1060,6 +1367,17 @@ module DescribeEventsDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_events_detection_job_request,
+      describe_events_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_events_detection_job_request ->
@@ -1093,6 +1411,17 @@ module DescribeFlywheel : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_flywheel_request,
+      describe_flywheel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1131,6 +1460,17 @@ module DescribeFlywheelIteration : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_flywheel_iteration_request,
+      describe_flywheel_iteration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_flywheel_iteration_request ->
@@ -1168,6 +1508,17 @@ module DescribeKeyPhrasesDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_key_phrases_detection_job_request,
+      describe_key_phrases_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_key_phrases_detection_job_request ->
@@ -1204,6 +1555,17 @@ module DescribePiiEntitiesDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_pii_entities_detection_job_request,
+      describe_pii_entities_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_pii_entities_detection_job_request ->
@@ -1239,6 +1601,16 @@ module DescribeResourcePolicy : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_resource_policy_request,
+      describe_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_resource_policy_request ->
@@ -1272,6 +1644,17 @@ module DescribeSentimentDetectionJob : sig
     | `JobNotFoundException of job_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_sentiment_detection_job_request,
+      describe_sentiment_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1309,6 +1692,17 @@ module DescribeTargetedSentimentDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_targeted_sentiment_detection_job_request,
+      describe_targeted_sentiment_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_targeted_sentiment_detection_job_request ->
@@ -1345,6 +1739,17 @@ module DescribeTopicsDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_topics_detection_job_request,
+      describe_topics_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_topics_detection_job_request ->
@@ -1379,6 +1784,16 @@ module DetectDominantLanguage : sig
     | `InvalidRequestException of invalid_request_exception
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( detect_dominant_language_request,
+      detect_dominant_language_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1416,6 +1831,18 @@ module DetectEntities : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( detect_entities_request,
+      detect_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1467,6 +1894,17 @@ module DetectKeyPhrases : sig
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
 
+  val operation :
+    ( detect_key_phrases_request,
+      detect_key_phrases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     detect_key_phrases_request ->
@@ -1500,6 +1938,17 @@ module DetectPiiEntities : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( detect_pii_entities_request,
+      detect_pii_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1537,6 +1986,17 @@ module DetectSentiment : sig
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
 
+  val operation :
+    ( detect_sentiment_request,
+      detect_sentiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     detect_sentiment_request ->
@@ -1572,6 +2032,17 @@ module DetectSyntax : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( detect_syntax_request,
+      detect_syntax_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1609,6 +2080,17 @@ module DetectTargetedSentiment : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( detect_targeted_sentiment_request,
+      detect_targeted_sentiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1648,6 +2130,17 @@ module DetectToxicContent : sig
     | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
     | `UnsupportedLanguageException of unsupported_language_exception ] ->
     string
+
+  val operation :
+    ( detect_toxic_content_request,
+      detect_toxic_content_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+      | `UnsupportedLanguageException of unsupported_language_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1692,6 +2185,22 @@ module ImportModel : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( import_model_request,
+      import_model_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1744,6 +2253,18 @@ module ListDatasets : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_datasets_request,
+      list_datasets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_datasets_request ->
@@ -1783,6 +2304,17 @@ module ListDocumentClassificationJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_document_classification_jobs_request,
+      list_document_classification_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_document_classification_jobs_request ->
@@ -1816,6 +2348,16 @@ module ListDocumentClassifierSummaries : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_document_classifier_summaries_request,
+      list_document_classifier_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_document_classifier_summaries_request ->
@@ -1847,6 +2389,17 @@ module ListDocumentClassifiers : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_document_classifiers_request,
+      list_document_classifiers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1882,6 +2435,17 @@ module ListDominantLanguageDetectionJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_dominant_language_detection_jobs_request,
+      list_dominant_language_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dominant_language_detection_jobs_request ->
@@ -1914,6 +2478,16 @@ module ListEndpoints : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_endpoints_request,
+      list_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1950,6 +2524,17 @@ module ListEntitiesDetectionJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_entities_detection_jobs_request,
+      list_entities_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_entities_detection_jobs_request ->
@@ -1983,6 +2568,16 @@ module ListEntityRecognizerSummaries : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_entity_recognizer_summaries_request,
+      list_entity_recognizer_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_entity_recognizer_summaries_request ->
@@ -2014,6 +2609,17 @@ module ListEntityRecognizers : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_entity_recognizers_request,
+      list_entity_recognizers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2055,6 +2661,17 @@ module ListEventsDetectionJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_events_detection_jobs_request,
+      list_events_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_events_detection_jobs_request ->
@@ -2089,6 +2706,18 @@ module ListFlywheelIterationHistory : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_flywheel_iteration_history_request,
+      list_flywheel_iteration_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2129,6 +2758,17 @@ module ListFlywheels : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_flywheels_request,
+      list_flywheels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_flywheels_request ->
@@ -2162,6 +2802,17 @@ module ListKeyPhrasesDetectionJobs : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_key_phrases_detection_jobs_request,
+      list_key_phrases_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2197,6 +2848,17 @@ module ListPiiEntitiesDetectionJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_pii_entities_detection_jobs_request,
+      list_pii_entities_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pii_entities_detection_jobs_request ->
@@ -2231,6 +2893,17 @@ module ListSentimentDetectionJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_sentiment_detection_jobs_request,
+      list_sentiment_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_sentiment_detection_jobs_request ->
@@ -2264,6 +2937,16 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -2295,6 +2978,17 @@ module ListTargetedSentimentDetectionJobs : sig
     | `InvalidRequestException of invalid_request_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_targeted_sentiment_detection_jobs_request,
+      list_targeted_sentiment_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2330,6 +3024,17 @@ module ListTopicsDetectionJobs : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_topics_detection_jobs_request,
+      list_topics_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_topics_detection_jobs_request ->
@@ -2362,6 +3067,16 @@ module PutResourcePolicy : sig
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( put_resource_policy_request,
+      put_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2401,6 +3116,21 @@ module StartDocumentClassificationJob : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( start_document_classification_job_request,
+      start_document_classification_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2448,6 +3178,19 @@ module StartDominantLanguageDetectionJob : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( start_dominant_language_detection_job_request,
+      start_dominant_language_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_dominant_language_detection_job_request ->
@@ -2491,6 +3234,21 @@ module StartEntitiesDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( start_entities_detection_job_request,
+      start_entities_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2542,6 +3300,19 @@ module StartEventsDetectionJob : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( start_events_detection_job_request,
+      start_events_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_events_detection_job_request ->
@@ -2580,6 +3351,18 @@ module StartFlywheelIteration : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( start_flywheel_iteration_request,
+      start_flywheel_iteration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2623,6 +3406,19 @@ module StartKeyPhrasesDetectionJob : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( start_key_phrases_detection_job_request,
+      start_key_phrases_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_key_phrases_detection_job_request ->
@@ -2665,6 +3461,19 @@ module StartPiiEntitiesDetectionJob : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( start_pii_entities_detection_job_request,
+      start_pii_entities_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_pii_entities_detection_job_request ->
@@ -2704,6 +3513,19 @@ module StartSentimentDetectionJob : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
+
+  val operation :
+    ( start_sentiment_detection_job_request,
+      start_sentiment_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2747,6 +3569,19 @@ module StartTargetedSentimentDetectionJob : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( start_targeted_sentiment_detection_job_request,
+      start_targeted_sentiment_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_targeted_sentiment_detection_job_request ->
@@ -2789,6 +3624,19 @@ module StartTopicsDetectionJob : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( start_topics_detection_job_request,
+      start_topics_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_topics_detection_job_request ->
@@ -2827,6 +3675,16 @@ module StopDominantLanguageDetectionJob : sig
     | `InvalidRequestException of invalid_request_exception
     | `JobNotFoundException of job_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_dominant_language_detection_job_request,
+      stop_dominant_language_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2867,6 +3725,16 @@ module StopEntitiesDetectionJob : sig
     | `JobNotFoundException of job_not_found_exception ] ->
     string
 
+  val operation :
+    ( stop_entities_detection_job_request,
+      stop_entities_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_entities_detection_job_request ->
@@ -2906,6 +3774,16 @@ module StopEventsDetectionJob : sig
     | `JobNotFoundException of job_not_found_exception ] ->
     string
 
+  val operation :
+    ( stop_events_detection_job_request,
+      stop_events_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_events_detection_job_request ->
@@ -2936,6 +3814,16 @@ module StopKeyPhrasesDetectionJob : sig
     | `InvalidRequestException of invalid_request_exception
     | `JobNotFoundException of job_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_key_phrases_detection_job_request,
+      stop_key_phrases_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2976,6 +3864,16 @@ module StopPiiEntitiesDetectionJob : sig
     | `JobNotFoundException of job_not_found_exception ] ->
     string
 
+  val operation :
+    ( stop_pii_entities_detection_job_request,
+      stop_pii_entities_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_pii_entities_detection_job_request ->
@@ -3006,6 +3904,16 @@ module StopSentimentDetectionJob : sig
     | `InvalidRequestException of invalid_request_exception
     | `JobNotFoundException of job_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_sentiment_detection_job_request,
+      stop_sentiment_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3045,6 +3953,16 @@ module StopTargetedSentimentDetectionJob : sig
     | `InvalidRequestException of invalid_request_exception
     | `JobNotFoundException of job_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_targeted_sentiment_detection_job_request,
+      stop_targeted_sentiment_detection_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `JobNotFoundException of job_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3086,6 +4004,17 @@ module StopTrainingDocumentClassifier : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( stop_training_document_classifier_request,
+      stop_training_document_classifier_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_training_document_classifier_request ->
@@ -3124,6 +4053,17 @@ module StopTrainingEntityRecognizer : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( stop_training_entity_recognizer_request,
+      stop_training_entity_recognizer_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3165,6 +4105,18 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -3205,6 +4157,18 @@ module UntagResource : sig
     | `TooManyTagKeysException of too_many_tag_keys_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagKeysException of too_many_tag_keys_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -3243,6 +4207,20 @@ module UpdateEndpoint : sig
     | `ResourceUnavailableException of resource_unavailable_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_endpoint_request,
+      update_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceUnavailableException of resource_unavailable_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3286,6 +4264,18 @@ module UpdateFlywheel : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_flywheel_request,
+      update_flywheel_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `KmsKeyValidationException of kms_key_validation_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

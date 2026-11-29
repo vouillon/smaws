@@ -9,6 +9,17 @@ module ActivatePipeline : sig
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
 
+  val operation :
+    ( activate_pipeline_input,
+      activate_pipeline_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     activate_pipeline_input ->
@@ -54,6 +65,17 @@ module AddTags : sig
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
 
+  val operation :
+    ( add_tags_input,
+      add_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_input ->
@@ -85,6 +107,15 @@ module CreatePipeline : sig
     | `InternalServiceError of internal_service_error
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_pipeline_input,
+      create_pipeline_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -124,6 +155,17 @@ module DeactivatePipeline : sig
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
 
+  val operation :
+    ( deactivate_pipeline_input,
+      deactivate_pipeline_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     deactivate_pipeline_input ->
@@ -161,6 +203,16 @@ module DeletePipeline : sig
     | `InvalidRequestException of invalid_request_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_pipeline_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -206,6 +258,17 @@ module DescribeObjects : sig
     | `PipelineDeletedException of pipeline_deleted_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_objects_input,
+      describe_objects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -256,6 +319,17 @@ module DescribePipelines : sig
     | `PipelineDeletedException of pipeline_deleted_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_pipelines_input,
+      describe_pipelines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -315,6 +389,18 @@ module EvaluateExpression : sig
     | `TaskNotFoundException of task_not_found_exception ] ->
     string
 
+  val operation :
+    ( evaluate_expression_input,
+      evaluate_expression_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `TaskNotFoundException of task_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     evaluate_expression_input ->
@@ -360,6 +446,17 @@ module GetPipelineDefinition : sig
     | `PipelineDeletedException of pipeline_deleted_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_pipeline_definition_input,
+      get_pipeline_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -410,6 +507,15 @@ module ListPipelines : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_pipelines_input,
+      list_pipelines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pipelines_input ->
@@ -446,6 +552,16 @@ module PollForTask : sig
     | `InvalidRequestException of invalid_request_exception
     | `TaskNotFoundException of task_not_found_exception ] ->
     string
+
+  val operation :
+    ( poll_for_task_input,
+      poll_for_task_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `TaskNotFoundException of task_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -516,6 +632,17 @@ module PutPipelineDefinition : sig
     | `PipelineDeletedException of pipeline_deleted_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( put_pipeline_definition_input,
+      put_pipeline_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -599,6 +726,17 @@ module QueryObjects : sig
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
 
+  val operation :
+    ( query_objects_input,
+      query_objects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     query_objects_input ->
@@ -643,6 +781,17 @@ module RemoveTags : sig
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
 
+  val operation :
+    ( remove_tags_input,
+      remove_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_input ->
@@ -677,6 +826,18 @@ module ReportTaskProgress : sig
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `TaskNotFoundException of task_not_found_exception ] ->
     string
+
+  val operation :
+    ( report_task_progress_input,
+      report_task_progress_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `TaskNotFoundException of task_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -729,6 +890,15 @@ module ReportTaskRunnerHeartbeat : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( report_task_runner_heartbeat_input,
+      report_task_runner_heartbeat_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     report_task_runner_heartbeat_input ->
@@ -769,6 +939,17 @@ module SetStatus : sig
     | `PipelineDeletedException of pipeline_deleted_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( set_status_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -817,6 +998,18 @@ module SetTaskStatus : sig
     | `TaskNotFoundException of task_not_found_exception ] ->
     string
 
+  val operation :
+    ( set_task_status_input,
+      set_task_status_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `TaskNotFoundException of task_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_task_status_input ->
@@ -863,6 +1056,17 @@ module ValidatePipelineDefinition : sig
     | `PipelineDeletedException of pipeline_deleted_exception
     | `PipelineNotFoundException of pipeline_not_found_exception ] ->
     string
+
+  val operation :
+    ( validate_pipeline_definition_input,
+      validate_pipeline_definition_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

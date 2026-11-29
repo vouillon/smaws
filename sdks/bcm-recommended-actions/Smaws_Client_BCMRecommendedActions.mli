@@ -61,6 +61,17 @@ module ListRecommendedActions : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_recommended_actions_request,
+      list_recommended_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_recommended_actions_request ->

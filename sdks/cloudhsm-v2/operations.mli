@@ -11,6 +11,19 @@ module CopyBackupToRegion : sig
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
 
+  val operation :
+    ( copy_backup_to_region_request,
+      copy_backup_to_region_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_backup_to_region_request ->
@@ -54,6 +67,19 @@ module CreateCluster : sig
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
 
+  val operation :
+    ( create_cluster_request,
+      create_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cluster_request ->
@@ -96,6 +122,18 @@ module CreateHsm : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( create_hsm_request,
+      create_hsm_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_hsm_request ->
@@ -135,6 +173,18 @@ module DeleteBackup : sig
     | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
+
+  val operation :
+    ( delete_backup_request,
+      delete_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -178,6 +228,19 @@ module DeleteCluster : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
+
+  val operation :
+    ( delete_cluster_request,
+      delete_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -223,6 +286,18 @@ module DeleteHsm : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( delete_hsm_request,
+      delete_hsm_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_hsm_request ->
@@ -264,6 +339,18 @@ module DeleteResourcePolicy : sig
     | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
+
+  val operation :
+    ( delete_resource_policy_request,
+      delete_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -307,6 +394,19 @@ module DescribeBackups : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
+
+  val operation :
+    ( describe_backups_request,
+      describe_backups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -357,6 +457,18 @@ module DescribeClusters : sig
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
 
+  val operation :
+    ( describe_clusters_request,
+      describe_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_clusters_request ->
@@ -403,6 +515,18 @@ module GetResourcePolicy : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( get_resource_policy_request,
+      get_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_request ->
@@ -442,6 +566,18 @@ module InitializeCluster : sig
     | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
+
+  val operation :
+    ( initialize_cluster_request,
+      initialize_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -486,6 +622,19 @@ module ListTags : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
+
+  val operation :
+    ( list_tags_request,
+      list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -535,6 +684,18 @@ module ModifyBackupAttributes : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( modify_backup_attributes_request,
+      modify_backup_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_backup_attributes_request ->
@@ -575,6 +736,18 @@ module ModifyCluster : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( modify_cluster_request,
+      modify_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_cluster_request ->
@@ -614,6 +787,18 @@ module PutResourcePolicy : sig
     | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
+
+  val operation :
+    ( put_resource_policy_request,
+      put_resource_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -669,6 +854,18 @@ module RestoreBackup : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( restore_backup_request,
+      restore_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_backup_request ->
@@ -711,6 +908,20 @@ module TagResource : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceLimitExceededException of cloud_hsm_resource_limit_exceeded_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -756,6 +967,19 @@ module UntagResource : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `CloudHsmTagException of cloud_hsm_tag_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

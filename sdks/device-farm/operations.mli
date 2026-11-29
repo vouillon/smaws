@@ -9,6 +9,17 @@ module CreateDevicePool : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( create_device_pool_request,
+      create_device_pool_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_device_pool_request ->
@@ -42,6 +53,17 @@ module CreateInstanceProfile : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( create_instance_profile_request,
+      create_instance_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -77,6 +99,17 @@ module CreateNetworkProfile : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( create_network_profile_request,
+      create_network_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_network_profile_request ->
@@ -111,6 +144,18 @@ module CreateProject : sig
     | `ServiceAccountException of service_account_exception
     | `TagOperationException of tag_operation_exception ] ->
     string
+
+  val operation :
+    ( create_project_request,
+      create_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception
+      | `TagOperationException of tag_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -148,6 +193,17 @@ module CreateRemoteAccessSession : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( create_remote_access_session_request,
+      create_remote_access_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_remote_access_session_request ->
@@ -180,6 +236,16 @@ module CreateTestGridProject : sig
     | `InternalServiceException of internal_service_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( create_test_grid_project_request,
+      create_test_grid_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -214,6 +280,16 @@ module CreateTestGridUrl : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( create_test_grid_url_request,
+      create_test_grid_url_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_test_grid_url_request ->
@@ -246,6 +322,17 @@ module CreateUpload : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( create_upload_request,
+      create_upload_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -280,6 +367,16 @@ module CreateVPCEConfiguration : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( create_vpce_configuration_request,
+      create_vpce_configuration_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vpce_configuration_request ->
@@ -313,6 +410,17 @@ module DeleteDevicePool : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( delete_device_pool_request,
+      delete_device_pool_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -350,6 +458,17 @@ module DeleteInstanceProfile : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( delete_instance_profile_request,
+      delete_instance_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_profile_request ->
@@ -384,6 +503,17 @@ module DeleteNetworkProfile : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( delete_network_profile_request,
+      delete_network_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_network_profile_request ->
@@ -417,6 +547,17 @@ module DeleteProject : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( delete_project_request,
+      delete_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -455,6 +596,17 @@ module DeleteRemoteAccessSession : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( delete_remote_access_session_request,
+      delete_remote_access_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_remote_access_session_request ->
@@ -492,6 +644,17 @@ module DeleteRun : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( delete_run_request,
+      delete_run_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_run_request ->
@@ -527,6 +690,17 @@ module DeleteTestGridProject : sig
     | `InternalServiceException of internal_service_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_test_grid_project_request,
+      delete_test_grid_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `CannotDeleteException of cannot_delete_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -565,6 +739,17 @@ module DeleteUpload : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( delete_upload_request,
+      delete_upload_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_upload_request ->
@@ -599,6 +784,17 @@ module DeleteVPCEConfiguration : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( delete_vpce_configuration_request,
+      delete_vpce_configuration_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vpce_configuration_request ->
@@ -632,6 +828,17 @@ module GetAccountSettings : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_account_settings_request,
+      get_account_settings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -669,6 +876,17 @@ module GetDevice : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_device_request,
+      get_device_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_device_request ->
@@ -702,6 +920,17 @@ module GetDeviceInstance : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_device_instance_request,
+      get_device_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -737,6 +966,17 @@ module GetDevicePool : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_device_pool_request,
+      get_device_pool_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_device_pool_request ->
@@ -770,6 +1010,17 @@ module GetDevicePoolCompatibility : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_device_pool_compatibility_request,
+      get_device_pool_compatibility_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -805,6 +1056,17 @@ module GetInstanceProfile : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_instance_profile_request,
+      get_instance_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_profile_request ->
@@ -838,6 +1100,17 @@ module GetJob : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_job_request,
+      get_job_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -873,6 +1146,17 @@ module GetNetworkProfile : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_network_profile_request,
+      get_network_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_network_profile_request ->
@@ -907,6 +1191,18 @@ module GetOfferingStatus : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_offering_status_request,
+      get_offering_status_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -949,6 +1245,17 @@ module GetProject : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_project_request,
+      get_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_project_request ->
@@ -982,6 +1289,17 @@ module GetRemoteAccessSession : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_remote_access_session_request,
+      get_remote_access_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1017,6 +1335,17 @@ module GetRun : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_run_request,
+      get_run_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_run_request ->
@@ -1050,6 +1379,17 @@ module GetSuite : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_suite_request,
+      get_suite_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1085,6 +1425,17 @@ module GetTest : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_test_request,
+      get_test_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_test_request ->
@@ -1118,6 +1469,16 @@ module GetTestGridProject : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( get_test_grid_project_request,
+      get_test_grid_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_test_grid_project_request ->
@@ -1148,6 +1509,16 @@ module GetTestGridSession : sig
     | `InternalServiceException of internal_service_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( get_test_grid_session_request,
+      get_test_grid_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1187,6 +1558,17 @@ module GetUpload : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( get_upload_request,
+      get_upload_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_upload_request ->
@@ -1219,6 +1601,16 @@ module GetVPCEConfiguration : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( get_vpce_configuration_request,
+      get_vpce_configuration_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1253,6 +1645,17 @@ module InstallToRemoteAccessSession : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( install_to_remote_access_session_request,
+      install_to_remote_access_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1290,6 +1693,17 @@ module ListArtifacts : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_artifacts_request,
+      list_artifacts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_artifacts_request ->
@@ -1323,6 +1737,17 @@ module ListDeviceInstances : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_device_instances_request,
+      list_device_instances_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1359,6 +1784,17 @@ module ListDevicePools : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_device_pools_request,
+      list_device_pools_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_device_pools_request ->
@@ -1392,6 +1828,17 @@ module ListDevices : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_devices_request,
+      list_devices_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1427,6 +1874,17 @@ module ListInstanceProfiles : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_instance_profiles_request,
+      list_instance_profiles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_request ->
@@ -1460,6 +1918,17 @@ module ListJobs : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_jobs_request,
+      list_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1495,6 +1964,17 @@ module ListNetworkProfiles : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_network_profiles_request,
+      list_network_profiles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_network_profiles_request ->
@@ -1529,6 +2009,18 @@ module ListOfferingPromotions : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_offering_promotions_request,
+      list_offering_promotions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1570,6 +2062,18 @@ module ListOfferingTransactions : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_offering_transactions_request,
+      list_offering_transactions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1613,6 +2117,18 @@ module ListOfferings : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_offerings_request,
+      list_offerings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_offerings_request ->
@@ -1654,6 +2170,17 @@ module ListProjects : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_projects_request,
+      list_projects_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_projects_request ->
@@ -1687,6 +2214,17 @@ module ListRemoteAccessSessions : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_remote_access_sessions_request,
+      list_remote_access_sessions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1722,6 +2260,17 @@ module ListRuns : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_runs_request,
+      list_runs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_runs_request ->
@@ -1755,6 +2304,17 @@ module ListSamples : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_samples_request,
+      list_samples_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1790,6 +2350,17 @@ module ListSuites : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_suites_request,
+      list_suites_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_suites_request ->
@@ -1823,6 +2394,16 @@ module ListTagsForResource : sig
     | `TagOperationException of tag_operation_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `NotFoundException of not_found_exception
+      | `TagOperationException of tag_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -1853,6 +2434,15 @@ module ListTestGridProjects : sig
     | `InternalServiceException of internal_service_exception ] ->
     string
 
+  val operation :
+    ( list_test_grid_projects_request,
+      list_test_grid_projects_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_test_grid_projects_request ->
@@ -1881,6 +2471,16 @@ module ListTestGridSessionActions : sig
     | `InternalServiceException of internal_service_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( list_test_grid_session_actions_request,
+      list_test_grid_session_actions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1913,6 +2513,16 @@ module ListTestGridSessionArtifacts : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( list_test_grid_session_artifacts_request,
+      list_test_grid_session_artifacts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_test_grid_session_artifacts_request ->
@@ -1943,6 +2553,16 @@ module ListTestGridSessions : sig
     | `InternalServiceException of internal_service_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( list_test_grid_sessions_request,
+      list_test_grid_sessions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1975,6 +2595,17 @@ module ListTests : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_tests_request,
+      list_tests_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2009,6 +2640,17 @@ module ListUniqueProblems : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_unique_problems_request,
+      list_unique_problems_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2049,6 +2691,17 @@ module ListUploads : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( list_uploads_request,
+      list_uploads_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_uploads_request ->
@@ -2080,6 +2733,15 @@ module ListVPCEConfigurations : sig
     | `ArgumentException of argument_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( list_vpce_configurations_request,
+      list_vpce_configurations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2113,6 +2775,18 @@ module PurchaseOffering : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( purchase_offering_request,
+      purchase_offering_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2156,6 +2830,18 @@ module RenewOffering : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( renew_offering_request,
+      renew_offering_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     renew_offering_request ->
@@ -2197,6 +2883,18 @@ module ScheduleRun : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( schedule_run_request,
+      schedule_run_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `IdempotencyException of idempotency_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     schedule_run_request ->
@@ -2232,6 +2930,17 @@ module StopJob : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( stop_job_request,
+      stop_job_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2271,6 +2980,17 @@ module StopRemoteAccessSession : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( stop_remote_access_session_request,
+      stop_remote_access_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_remote_access_session_request ->
@@ -2304,6 +3024,17 @@ module StopRun : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( stop_run_request,
+      stop_run_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2345,6 +3076,18 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `NotFoundException of not_found_exception
+      | `TagOperationException of tag_operation_exception
+      | `TagPolicyException of tag_policy_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -2383,6 +3126,16 @@ module UntagResource : sig
     | `TagOperationException of tag_operation_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `NotFoundException of not_found_exception
+      | `TagOperationException of tag_operation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -2414,6 +3167,17 @@ module UpdateDeviceInstance : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( update_device_instance_request,
+      update_device_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2448,6 +3212,17 @@ module UpdateDevicePool : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( update_device_pool_request,
+      update_device_pool_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2486,6 +3261,17 @@ module UpdateInstanceProfile : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( update_instance_profile_request,
+      update_instance_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_instance_profile_request ->
@@ -2519,6 +3305,17 @@ module UpdateNetworkProfile : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( update_network_profile_request,
+      update_network_profile_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2554,6 +3351,17 @@ module UpdateProject : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( update_project_request,
+      update_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_project_request ->
@@ -2587,6 +3395,17 @@ module UpdateTestGridProject : sig
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( update_test_grid_project_request,
+      update_test_grid_project_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2622,6 +3441,17 @@ module UpdateUpload : sig
     | `ServiceAccountException of service_account_exception ] ->
     string
 
+  val operation :
+    ( update_upload_request,
+      update_upload_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_upload_request ->
@@ -2655,6 +3485,17 @@ module UpdateVPCEConfiguration : sig
     | `NotFoundException of not_found_exception
     | `ServiceAccountException of service_account_exception ] ->
     string
+
+  val operation :
+    ( update_vpce_configuration_request,
+      update_vpce_configuration_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InvalidOperationException of invalid_operation_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

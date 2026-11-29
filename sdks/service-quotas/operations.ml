@@ -47,19 +47,20 @@ module AssociateServiceQuotaTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_service_quota_template_request) =
-    let input = Json_serializers.associate_service_quota_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.AssociateServiceQuotaTemplate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_service_quota_template_request) -> [])
+      ~input_serializer:(fun (request : associate_service_quota_template_request) ->
+        Json_serializers.associate_service_quota_template_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.AssociateServiceQuotaTemplate" ~service
       ~output_deserializer:Json_deserializers.associate_service_quota_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_service_quota_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_service_quota_template_request) =
-    let input = Json_serializers.associate_service_quota_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.AssociateServiceQuotaTemplate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_service_quota_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateSupportCase = struct
@@ -106,19 +107,20 @@ module CreateSupportCase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_support_case_request) =
-    let input = Json_serializers.create_support_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.CreateSupportCase" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_support_case_request) -> [])
+      ~input_serializer:(fun (request : create_support_case_request) ->
+        Json_serializers.create_support_case_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.CreateSupportCase" ~service
       ~output_deserializer:Json_deserializers.create_support_case_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_support_case_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_support_case_request) =
-    let input = Json_serializers.create_support_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.CreateSupportCase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_support_case_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteServiceQuotaIncreaseRequestFromTemplate = struct
@@ -170,28 +172,24 @@ module DeleteServiceQuotaIncreaseRequestFromTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_service_quota_increase_request_from_template_request) =
-    let input =
-      Json_serializers.delete_service_quota_increase_request_from_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_service_quota_increase_request_from_template_request) -> [])
+      ~input_serializer:(fun
+          (request : delete_service_quota_increase_request_from_template_request) ->
+        Json_serializers.delete_service_quota_increase_request_from_template_request_to_yojson
+          request)
       ~shape_name:"ServiceQuotasV20190624.DeleteServiceQuotaIncreaseRequestFromTemplate" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_service_quota_increase_request_from_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_service_quota_increase_request_from_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : delete_service_quota_increase_request_from_template_request) =
-    let input =
-      Json_serializers.delete_service_quota_increase_request_from_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.DeleteServiceQuotaIncreaseRequestFromTemplate" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.delete_service_quota_increase_request_from_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateServiceQuotaTemplate = struct
@@ -240,19 +238,20 @@ module DisassociateServiceQuotaTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_service_quota_template_request) =
-    let input = Json_serializers.disassociate_service_quota_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.DisassociateServiceQuotaTemplate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_service_quota_template_request) -> [])
+      ~input_serializer:(fun (request : disassociate_service_quota_template_request) ->
+        Json_serializers.disassociate_service_quota_template_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.DisassociateServiceQuotaTemplate" ~service
       ~output_deserializer:Json_deserializers.disassociate_service_quota_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_service_quota_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_service_quota_template_request) =
-    let input = Json_serializers.disassociate_service_quota_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.DisassociateServiceQuotaTemplate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_service_quota_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAssociationForServiceQuotaTemplate = struct
@@ -301,27 +300,21 @@ module GetAssociationForServiceQuotaTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_association_for_service_quota_template_request) =
-    let input =
-      Json_serializers.get_association_for_service_quota_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetAssociationForServiceQuotaTemplate" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_association_for_service_quota_template_request) -> [])
+      ~input_serializer:(fun (request : get_association_for_service_quota_template_request) ->
+        Json_serializers.get_association_for_service_quota_template_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.GetAssociationForServiceQuotaTemplate" ~service
       ~output_deserializer:
         Json_deserializers.get_association_for_service_quota_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_association_for_service_quota_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_association_for_service_quota_template_request) =
-    let input =
-      Json_serializers.get_association_for_service_quota_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetAssociationForServiceQuotaTemplate" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_association_for_service_quota_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAutoManagementConfiguration = struct
@@ -353,19 +346,20 @@ module GetAutoManagementConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_auto_management_configuration_request) =
-    let input = Json_serializers.get_auto_management_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetAutoManagementConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_auto_management_configuration_request) -> [])
+      ~input_serializer:(fun (request : get_auto_management_configuration_request) ->
+        Json_serializers.get_auto_management_configuration_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.GetAutoManagementConfiguration" ~service
       ~output_deserializer:Json_deserializers.get_auto_management_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_auto_management_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_auto_management_configuration_request) =
-    let input = Json_serializers.get_auto_management_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetAutoManagementConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_auto_management_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAWSDefaultServiceQuota = struct
@@ -397,19 +391,20 @@ module GetAWSDefaultServiceQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_aws_default_service_quota_request) =
-    let input = Json_serializers.get_aws_default_service_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetAWSDefaultServiceQuota" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_aws_default_service_quota_request) -> [])
+      ~input_serializer:(fun (request : get_aws_default_service_quota_request) ->
+        Json_serializers.get_aws_default_service_quota_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.GetAWSDefaultServiceQuota" ~service
       ~output_deserializer:Json_deserializers.get_aws_default_service_quota_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_aws_default_service_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_aws_default_service_quota_request) =
-    let input = Json_serializers.get_aws_default_service_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetAWSDefaultServiceQuota" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_aws_default_service_quota_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQuotaUtilizationReport = struct
@@ -441,19 +436,20 @@ module GetQuotaUtilizationReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_quota_utilization_report_request) =
-    let input = Json_serializers.get_quota_utilization_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetQuotaUtilizationReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_quota_utilization_report_request) -> [])
+      ~input_serializer:(fun (request : get_quota_utilization_report_request) ->
+        Json_serializers.get_quota_utilization_report_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.GetQuotaUtilizationReport" ~service
       ~output_deserializer:Json_deserializers.get_quota_utilization_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_quota_utilization_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_quota_utilization_report_request) =
-    let input = Json_serializers.get_quota_utilization_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetQuotaUtilizationReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_quota_utilization_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRequestedServiceQuotaChange = struct
@@ -485,19 +481,20 @@ module GetRequestedServiceQuotaChange = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_requested_service_quota_change_request) =
-    let input = Json_serializers.get_requested_service_quota_change_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetRequestedServiceQuotaChange" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_requested_service_quota_change_request) -> [])
+      ~input_serializer:(fun (request : get_requested_service_quota_change_request) ->
+        Json_serializers.get_requested_service_quota_change_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.GetRequestedServiceQuotaChange" ~service
       ~output_deserializer:Json_deserializers.get_requested_service_quota_change_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_requested_service_quota_change_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_requested_service_quota_change_request) =
-    let input = Json_serializers.get_requested_service_quota_change_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetRequestedServiceQuotaChange" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_requested_service_quota_change_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetServiceQuota = struct
@@ -529,19 +526,20 @@ module GetServiceQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_service_quota_request) =
-    let input = Json_serializers.get_service_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetServiceQuota" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_service_quota_request) -> [])
+      ~input_serializer:(fun (request : get_service_quota_request) ->
+        Json_serializers.get_service_quota_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.GetServiceQuota" ~service
       ~output_deserializer:Json_deserializers.get_service_quota_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_service_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_service_quota_request) =
-    let input = Json_serializers.get_service_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetServiceQuota" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_service_quota_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetServiceQuotaIncreaseRequestFromTemplate = struct
@@ -593,28 +591,22 @@ module GetServiceQuotaIncreaseRequestFromTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_service_quota_increase_request_from_template_request) =
-    let input =
-      Json_serializers.get_service_quota_increase_request_from_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_service_quota_increase_request_from_template_request) -> [])
+      ~input_serializer:(fun (request : get_service_quota_increase_request_from_template_request) ->
+        Json_serializers.get_service_quota_increase_request_from_template_request_to_yojson request)
       ~shape_name:"ServiceQuotasV20190624.GetServiceQuotaIncreaseRequestFromTemplate" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.get_service_quota_increase_request_from_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_service_quota_increase_request_from_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : get_service_quota_increase_request_from_template_request) =
-    let input =
-      Json_serializers.get_service_quota_increase_request_from_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.GetServiceQuotaIncreaseRequestFromTemplate" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_service_quota_increase_request_from_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAWSDefaultServiceQuotas = struct
@@ -651,19 +643,20 @@ module ListAWSDefaultServiceQuotas = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_aws_default_service_quotas_request) =
-    let input = Json_serializers.list_aws_default_service_quotas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListAWSDefaultServiceQuotas" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_aws_default_service_quotas_request) -> [])
+      ~input_serializer:(fun (request : list_aws_default_service_quotas_request) ->
+        Json_serializers.list_aws_default_service_quotas_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.ListAWSDefaultServiceQuotas" ~service
       ~output_deserializer:Json_deserializers.list_aws_default_service_quotas_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_aws_default_service_quotas_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_aws_default_service_quotas_request) =
-    let input = Json_serializers.list_aws_default_service_quotas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListAWSDefaultServiceQuotas" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_aws_default_service_quotas_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRequestedServiceQuotaChangeHistory = struct
@@ -700,28 +693,22 @@ module ListRequestedServiceQuotaChangeHistory = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_requested_service_quota_change_history_request) =
-    let input =
-      Json_serializers.list_requested_service_quota_change_history_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListRequestedServiceQuotaChangeHistory" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_requested_service_quota_change_history_request) -> [])
+      ~input_serializer:(fun (request : list_requested_service_quota_change_history_request) ->
+        Json_serializers.list_requested_service_quota_change_history_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.ListRequestedServiceQuotaChangeHistory" ~service
       ~output_deserializer:
         Json_deserializers.list_requested_service_quota_change_history_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_requested_service_quota_change_history_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_requested_service_quota_change_history_request)
       =
-    let input =
-      Json_serializers.list_requested_service_quota_change_history_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListRequestedServiceQuotaChangeHistory" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_requested_service_quota_change_history_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRequestedServiceQuotaChangeHistoryByQuota = struct
@@ -758,30 +745,25 @@ module ListRequestedServiceQuotaChangeHistoryByQuota = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_requested_service_quota_change_history_by_quota_request) =
-    let input =
-      Json_serializers.list_requested_service_quota_change_history_by_quota_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_requested_service_quota_change_history_by_quota_request) ->
+        [])
+      ~input_serializer:(fun
+          (request : list_requested_service_quota_change_history_by_quota_request) ->
+        Json_serializers.list_requested_service_quota_change_history_by_quota_request_to_yojson
+          request)
       ~shape_name:"ServiceQuotasV20190624.ListRequestedServiceQuotaChangeHistoryByQuota" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.list_requested_service_quota_change_history_by_quota_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_requested_service_quota_change_history_by_quota_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_requested_service_quota_change_history_by_quota_request) =
-    let input =
-      Json_serializers.list_requested_service_quota_change_history_by_quota_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListRequestedServiceQuotaChangeHistoryByQuota" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_requested_service_quota_change_history_by_quota_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListServiceQuotaIncreaseRequestsInTemplate = struct
@@ -829,28 +811,22 @@ module ListServiceQuotaIncreaseRequestsInTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_service_quota_increase_requests_in_template_request) =
-    let input =
-      Json_serializers.list_service_quota_increase_requests_in_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_service_quota_increase_requests_in_template_request) -> [])
+      ~input_serializer:(fun (request : list_service_quota_increase_requests_in_template_request) ->
+        Json_serializers.list_service_quota_increase_requests_in_template_request_to_yojson request)
       ~shape_name:"ServiceQuotasV20190624.ListServiceQuotaIncreaseRequestsInTemplate" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.list_service_quota_increase_requests_in_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_service_quota_increase_requests_in_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_service_quota_increase_requests_in_template_request) =
-    let input =
-      Json_serializers.list_service_quota_increase_requests_in_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListServiceQuotaIncreaseRequestsInTemplate" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_service_quota_increase_requests_in_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListServiceQuotas = struct
@@ -887,19 +863,20 @@ module ListServiceQuotas = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_service_quotas_request) =
-    let input = Json_serializers.list_service_quotas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListServiceQuotas" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_service_quotas_request) -> [])
+      ~input_serializer:(fun (request : list_service_quotas_request) ->
+        Json_serializers.list_service_quotas_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.ListServiceQuotas" ~service
       ~output_deserializer:Json_deserializers.list_service_quotas_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_service_quotas_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_service_quotas_request) =
-    let input = Json_serializers.list_service_quotas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListServiceQuotas" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_service_quotas_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListServices = struct
@@ -932,17 +909,19 @@ module ListServices = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_services_request) =
-    let input = Json_serializers.list_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListServices" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_services_request) -> [])
+      ~input_serializer:(fun (request : list_services_request) ->
+        Json_serializers.list_services_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.ListServices" ~service
       ~output_deserializer:Json_deserializers.list_services_response_of_yojson ~error_deserializer
 
+  let request context (request : list_services_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_services_request) =
-    let input = Json_serializers.list_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListServices" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_services_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -974,19 +953,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutServiceQuotaIncreaseRequestIntoTemplate = struct
@@ -1041,28 +1021,22 @@ module PutServiceQuotaIncreaseRequestIntoTemplate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_service_quota_increase_request_into_template_request) =
-    let input =
-      Json_serializers.put_service_quota_increase_request_into_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_service_quota_increase_request_into_template_request) -> [])
+      ~input_serializer:(fun (request : put_service_quota_increase_request_into_template_request) ->
+        Json_serializers.put_service_quota_increase_request_into_template_request_to_yojson request)
       ~shape_name:"ServiceQuotasV20190624.PutServiceQuotaIncreaseRequestIntoTemplate" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.put_service_quota_increase_request_into_template_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_service_quota_increase_request_into_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : put_service_quota_increase_request_into_template_request) =
-    let input =
-      Json_serializers.put_service_quota_increase_request_into_template_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.PutServiceQuotaIncreaseRequestIntoTemplate" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.put_service_quota_increase_request_into_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RequestServiceQuotaIncrease = struct
@@ -1112,19 +1086,20 @@ module RequestServiceQuotaIncrease = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : request_service_quota_increase_request) =
-    let input = Json_serializers.request_service_quota_increase_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.RequestServiceQuotaIncrease" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : request_service_quota_increase_request) -> [])
+      ~input_serializer:(fun (request : request_service_quota_increase_request) ->
+        Json_serializers.request_service_quota_increase_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.RequestServiceQuotaIncrease" ~service
       ~output_deserializer:Json_deserializers.request_service_quota_increase_response_of_yojson
       ~error_deserializer
 
+  let request context (request : request_service_quota_increase_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : request_service_quota_increase_request) =
-    let input = Json_serializers.request_service_quota_increase_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.RequestServiceQuotaIncrease" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.request_service_quota_increase_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartAutoManagement = struct
@@ -1156,19 +1131,20 @@ module StartAutoManagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_auto_management_request) =
-    let input = Json_serializers.start_auto_management_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.StartAutoManagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_auto_management_request) -> [])
+      ~input_serializer:(fun (request : start_auto_management_request) ->
+        Json_serializers.start_auto_management_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.StartAutoManagement" ~service
       ~output_deserializer:Json_deserializers.start_auto_management_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_auto_management_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_auto_management_request) =
-    let input = Json_serializers.start_auto_management_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.StartAutoManagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_auto_management_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartQuotaUtilizationReport = struct
@@ -1205,19 +1181,20 @@ module StartQuotaUtilizationReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_quota_utilization_report_request) =
-    let input = Json_serializers.start_quota_utilization_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.StartQuotaUtilizationReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_quota_utilization_report_request) -> [])
+      ~input_serializer:(fun (request : start_quota_utilization_report_request) ->
+        Json_serializers.start_quota_utilization_report_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.StartQuotaUtilizationReport" ~service
       ~output_deserializer:Json_deserializers.start_quota_utilization_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_quota_utilization_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_quota_utilization_report_request) =
-    let input = Json_serializers.start_quota_utilization_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.StartQuotaUtilizationReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_quota_utilization_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAutoManagement = struct
@@ -1249,19 +1226,20 @@ module StopAutoManagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_auto_management_request) =
-    let input = Json_serializers.stop_auto_management_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.StopAutoManagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_auto_management_request) -> [])
+      ~input_serializer:(fun (request : stop_auto_management_request) ->
+        Json_serializers.stop_auto_management_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.StopAutoManagement" ~service
       ~output_deserializer:Json_deserializers.stop_auto_management_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_auto_management_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_auto_management_request) =
-    let input = Json_serializers.stop_auto_management_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.StopAutoManagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_auto_management_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1300,17 +1278,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1342,17 +1322,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAutoManagement = struct
@@ -1384,17 +1366,18 @@ module UpdateAutoManagement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_auto_management_request) =
-    let input = Json_serializers.update_auto_management_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.UpdateAutoManagement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_auto_management_request) -> [])
+      ~input_serializer:(fun (request : update_auto_management_request) ->
+        Json_serializers.update_auto_management_request_to_yojson request)
+      ~shape_name:"ServiceQuotasV20190624.UpdateAutoManagement" ~service
       ~output_deserializer:Json_deserializers.update_auto_management_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_auto_management_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_auto_management_request) =
-    let input = Json_serializers.update_auto_management_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ServiceQuotasV20190624.UpdateAutoManagement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_auto_management_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

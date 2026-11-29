@@ -1241,6 +1241,13 @@ module BatchDeleteBuilds : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( batch_delete_builds_input,
+      batch_delete_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_builds_input ->
@@ -1262,6 +1269,13 @@ module BatchGetBuildBatches : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( batch_get_build_batches_input,
+      batch_get_build_batches_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1285,6 +1299,13 @@ module BatchGetBuilds : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( batch_get_builds_input,
+      batch_get_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_builds_input ->
@@ -1306,6 +1327,13 @@ module BatchGetCommandExecutions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( batch_get_command_executions_input,
+      batch_get_command_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1329,6 +1357,13 @@ module BatchGetFleets : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( batch_get_fleets_input,
+      batch_get_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_fleets_input ->
@@ -1350,6 +1385,13 @@ module BatchGetProjects : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( batch_get_projects_input,
+      batch_get_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1373,6 +1415,13 @@ module BatchGetReportGroups : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( batch_get_report_groups_input,
+      batch_get_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_report_groups_input ->
@@ -1395,6 +1444,13 @@ module BatchGetReports : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( batch_get_reports_input,
+      batch_get_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_reports_input ->
@@ -1416,6 +1472,13 @@ module BatchGetSandboxes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( batch_get_sandboxes_input,
+      batch_get_sandboxes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1441,6 +1504,16 @@ module CreateFleet : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
+
+  val operation :
+    ( create_fleet_input,
+      create_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1473,6 +1546,16 @@ module CreateProject : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
 
+  val operation :
+    ( create_project_input,
+      create_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_project_input ->
@@ -1503,6 +1586,16 @@ module CreateReportGroup : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
+
+  val operation :
+    ( create_report_group_input,
+      create_report_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1535,6 +1628,17 @@ module CreateWebhook : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_webhook_input,
+      create_webhook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `OAuthProviderException of o_auth_provider_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1577,6 +1681,13 @@ module DeleteBuildBatch : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( delete_build_batch_input,
+      delete_build_batch_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_build_batch_input ->
@@ -1598,6 +1709,13 @@ module DeleteFleet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( delete_fleet_input,
+      delete_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1622,6 +1740,13 @@ module DeleteProject : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( delete_project_input,
+      delete_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_project_input ->
@@ -1644,6 +1769,13 @@ module DeleteReport : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( delete_report_input,
+      delete_report_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_report_input ->
@@ -1665,6 +1797,13 @@ module DeleteReportGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( delete_report_group_input,
+      delete_report_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1689,6 +1828,13 @@ module DeleteResourcePolicy : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( delete_resource_policy_input,
+      delete_resource_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_input ->
@@ -1712,6 +1858,15 @@ module DeleteSourceCredentials : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_source_credentials_input,
+      delete_source_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1741,6 +1896,16 @@ module DeleteWebhook : sig
     | `OAuthProviderException of o_auth_provider_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_webhook_input,
+      delete_webhook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `OAuthProviderException of o_auth_provider_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1773,6 +1938,13 @@ module DescribeCodeCoverages : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( describe_code_coverages_input,
+      describe_code_coverages_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_code_coverages_input ->
@@ -1796,6 +1968,15 @@ module DescribeTestCases : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_test_cases_input,
+      describe_test_cases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1825,6 +2006,15 @@ module GetReportGroupTrend : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_report_group_trend_input,
+      get_report_group_trend_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_report_group_trend_input ->
@@ -1852,6 +2042,15 @@ module GetResourcePolicy : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_resource_policy_input,
+      get_resource_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1881,6 +2080,16 @@ module ImportSourceCredentials : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
+
+  val operation :
+    ( import_source_credentials_input,
+      import_source_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1914,6 +2123,15 @@ module InvalidateProjectCache : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( invalidate_project_cache_input,
+      invalidate_project_cache_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     invalidate_project_cache_input ->
@@ -1940,6 +2158,13 @@ module ListBuildBatches : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_build_batches_input,
+      list_build_batches_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_build_batches_input ->
@@ -1963,6 +2188,15 @@ module ListBuildBatchesForProject : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_build_batches_for_project_input,
+      list_build_batches_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1990,6 +2224,13 @@ module ListBuilds : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_builds_input,
+      list_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_builds_input ->
@@ -2013,6 +2254,15 @@ module ListBuildsForProject : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_builds_for_project_input,
+      list_builds_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2044,6 +2294,15 @@ module ListCommandExecutionsForSandbox : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_command_executions_for_sandbox_input,
+      list_command_executions_for_sandbox_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_command_executions_for_sandbox_input ->
@@ -2068,6 +2327,13 @@ end
 module ListCuratedEnvironmentImages : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_curated_environment_images_input,
+      list_curated_environment_images_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_curated_environment_images_input ->
@@ -2086,6 +2352,13 @@ module ListFleets : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( list_fleets_input,
+      list_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2111,6 +2384,13 @@ module ListProjects : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_projects_input,
+      list_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_projects_input ->
@@ -2135,6 +2415,13 @@ module ListReportGroups : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_report_groups_input,
+      list_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_report_groups_input ->
@@ -2156,6 +2443,13 @@ module ListReports : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( list_reports_input,
+      list_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2180,6 +2474,15 @@ module ListReportsForReportGroup : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_reports_for_report_group_input,
+      list_reports_for_report_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2207,6 +2510,13 @@ module ListSandboxes : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_sandboxes_input,
+      list_sandboxes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_sandboxes_input ->
@@ -2230,6 +2540,15 @@ module ListSandboxesForProject : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_sandboxes_for_project_input,
+      list_sandboxes_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2257,6 +2576,13 @@ module ListSharedProjects : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_shared_projects_input,
+      list_shared_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_shared_projects_input ->
@@ -2279,6 +2605,13 @@ module ListSharedReportGroups : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
+
+  val operation :
+    ( list_shared_report_groups_input,
+      list_shared_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2303,6 +2636,13 @@ module ListSourceCredentials : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] ->
     string
 
+  val operation :
+    ( list_source_credentials_input,
+      list_source_credentials_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_source_credentials_input ->
@@ -2326,6 +2666,15 @@ module PutResourcePolicy : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( put_resource_policy_input,
+      put_resource_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2358,6 +2707,16 @@ module RetryBuild : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( retry_build_input,
+      retry_build_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     retry_build_input ->
@@ -2388,6 +2747,15 @@ module RetryBuildBatch : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( retry_build_batch_input,
+      retry_build_batch_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     retry_build_batch_input ->
@@ -2416,6 +2784,16 @@ module StartBuild : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( start_build_input,
+      start_build_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2453,6 +2831,15 @@ module StartBuildBatch : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( start_build_batch_input,
+      start_build_batch_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_build_batch_input ->
@@ -2480,6 +2867,15 @@ module StartCommandExecution : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( start_command_execution_input,
+      start_command_execution_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2509,6 +2905,16 @@ module StartSandbox : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( start_sandbox_input,
+      start_sandbox_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountSuspendedException of account_suspended_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2540,6 +2946,15 @@ module StartSandboxConnection : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( start_sandbox_connection_input,
+      start_sandbox_connection_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_sandbox_connection_input ->
@@ -2567,6 +2982,15 @@ module StopBuild : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_build_input,
+      stop_build_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2596,6 +3020,15 @@ module StopBuildBatch : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( stop_build_batch_input,
+      stop_build_batch_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_build_batch_input ->
@@ -2623,6 +3056,15 @@ module StopSandbox : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_sandbox_input,
+      stop_sandbox_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2652,6 +3094,16 @@ module UpdateFleet : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_fleet_input,
+      update_fleet_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccountLimitExceededException of account_limit_exceeded_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2683,6 +3135,15 @@ module UpdateProject : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_project_input,
+      update_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_project_input ->
@@ -2710,6 +3171,15 @@ module UpdateProjectVisibility : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_project_visibility_input,
+      update_project_visibility_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2761,6 +3231,15 @@ module UpdateReportGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_report_group_input,
+      update_report_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_report_group_input ->
@@ -2790,6 +3269,16 @@ module UpdateWebhook : sig
     | `OAuthProviderException of o_auth_provider_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_webhook_input,
+      update_webhook_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `OAuthProviderException of o_auth_provider_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -20,19 +20,20 @@ module BatchGetNamedQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_named_query_input) =
-    let input = Json_serializers.batch_get_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.BatchGetNamedQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_named_query_input) -> [])
+      ~input_serializer:(fun (request : batch_get_named_query_input) ->
+        Json_serializers.batch_get_named_query_input_to_yojson request)
+      ~shape_name:"AmazonAthena.BatchGetNamedQuery" ~service
       ~output_deserializer:Json_deserializers.batch_get_named_query_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_named_query_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_named_query_input) =
-    let input = Json_serializers.batch_get_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.BatchGetNamedQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_named_query_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetPreparedStatement = struct
@@ -54,19 +55,20 @@ module BatchGetPreparedStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_prepared_statement_input) =
-    let input = Json_serializers.batch_get_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.BatchGetPreparedStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_prepared_statement_input) -> [])
+      ~input_serializer:(fun (request : batch_get_prepared_statement_input) ->
+        Json_serializers.batch_get_prepared_statement_input_to_yojson request)
+      ~shape_name:"AmazonAthena.BatchGetPreparedStatement" ~service
       ~output_deserializer:Json_deserializers.batch_get_prepared_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_prepared_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_prepared_statement_input) =
-    let input = Json_serializers.batch_get_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.BatchGetPreparedStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_prepared_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchGetQueryExecution = struct
@@ -88,19 +90,20 @@ module BatchGetQueryExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_get_query_execution_input) =
-    let input = Json_serializers.batch_get_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.BatchGetQueryExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_get_query_execution_input) -> [])
+      ~input_serializer:(fun (request : batch_get_query_execution_input) ->
+        Json_serializers.batch_get_query_execution_input_to_yojson request)
+      ~shape_name:"AmazonAthena.BatchGetQueryExecution" ~service
       ~output_deserializer:Json_deserializers.batch_get_query_execution_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_get_query_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_get_query_execution_input) =
-    let input = Json_serializers.batch_get_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.BatchGetQueryExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.batch_get_query_execution_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelCapacityReservation = struct
@@ -122,19 +125,20 @@ module CancelCapacityReservation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_capacity_reservation_input) =
-    let input = Json_serializers.cancel_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CancelCapacityReservation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_capacity_reservation_input) -> [])
+      ~input_serializer:(fun (request : cancel_capacity_reservation_input) ->
+        Json_serializers.cancel_capacity_reservation_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CancelCapacityReservation" ~service
       ~output_deserializer:Json_deserializers.cancel_capacity_reservation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_capacity_reservation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_capacity_reservation_input) =
-    let input = Json_serializers.cancel_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CancelCapacityReservation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_capacity_reservation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCapacityReservation = struct
@@ -156,19 +160,20 @@ module CreateCapacityReservation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_capacity_reservation_input) =
-    let input = Json_serializers.create_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateCapacityReservation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_capacity_reservation_input) -> [])
+      ~input_serializer:(fun (request : create_capacity_reservation_input) ->
+        Json_serializers.create_capacity_reservation_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CreateCapacityReservation" ~service
       ~output_deserializer:Json_deserializers.create_capacity_reservation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_capacity_reservation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_capacity_reservation_input) =
-    let input = Json_serializers.create_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateCapacityReservation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_capacity_reservation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDataCatalog = struct
@@ -190,19 +195,20 @@ module CreateDataCatalog = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_data_catalog_input) =
-    let input = Json_serializers.create_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateDataCatalog" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_data_catalog_input) -> [])
+      ~input_serializer:(fun (request : create_data_catalog_input) ->
+        Json_serializers.create_data_catalog_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CreateDataCatalog" ~service
       ~output_deserializer:Json_deserializers.create_data_catalog_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_data_catalog_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_data_catalog_input) =
-    let input = Json_serializers.create_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateDataCatalog" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_data_catalog_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateNamedQuery = struct
@@ -224,19 +230,20 @@ module CreateNamedQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_named_query_input) =
-    let input = Json_serializers.create_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateNamedQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_named_query_input) -> [])
+      ~input_serializer:(fun (request : create_named_query_input) ->
+        Json_serializers.create_named_query_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CreateNamedQuery" ~service
       ~output_deserializer:Json_deserializers.create_named_query_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_named_query_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_named_query_input) =
-    let input = Json_serializers.create_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateNamedQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_named_query_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateNotebook = struct
@@ -262,17 +269,19 @@ module CreateNotebook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_notebook_input) =
-    let input = Json_serializers.create_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateNotebook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_notebook_input) -> [])
+      ~input_serializer:(fun (request : create_notebook_input) ->
+        Json_serializers.create_notebook_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CreateNotebook" ~service
       ~output_deserializer:Json_deserializers.create_notebook_output_of_yojson ~error_deserializer
 
+  let request context (request : create_notebook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_notebook_input) =
-    let input = Json_serializers.create_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateNotebook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_notebook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePreparedStatement = struct
@@ -294,19 +303,20 @@ module CreatePreparedStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_prepared_statement_input) =
-    let input = Json_serializers.create_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreatePreparedStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_prepared_statement_input) -> [])
+      ~input_serializer:(fun (request : create_prepared_statement_input) ->
+        Json_serializers.create_prepared_statement_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CreatePreparedStatement" ~service
       ~output_deserializer:Json_deserializers.create_prepared_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_prepared_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_prepared_statement_input) =
-    let input = Json_serializers.create_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreatePreparedStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_prepared_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePresignedNotebookUrl = struct
@@ -332,19 +342,20 @@ module CreatePresignedNotebookUrl = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_presigned_notebook_url_request) =
-    let input = Json_serializers.create_presigned_notebook_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreatePresignedNotebookUrl" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_presigned_notebook_url_request) -> [])
+      ~input_serializer:(fun (request : create_presigned_notebook_url_request) ->
+        Json_serializers.create_presigned_notebook_url_request_to_yojson request)
+      ~shape_name:"AmazonAthena.CreatePresignedNotebookUrl" ~service
       ~output_deserializer:Json_deserializers.create_presigned_notebook_url_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_presigned_notebook_url_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_presigned_notebook_url_request) =
-    let input = Json_serializers.create_presigned_notebook_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreatePresignedNotebookUrl" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_presigned_notebook_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateWorkGroup = struct
@@ -366,17 +377,19 @@ module CreateWorkGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_work_group_input) =
-    let input = Json_serializers.create_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateWorkGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_work_group_input) -> [])
+      ~input_serializer:(fun (request : create_work_group_input) ->
+        Json_serializers.create_work_group_input_to_yojson request)
+      ~shape_name:"AmazonAthena.CreateWorkGroup" ~service
       ~output_deserializer:Json_deserializers.create_work_group_output_of_yojson ~error_deserializer
 
+  let request context (request : create_work_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_work_group_input) =
-    let input = Json_serializers.create_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.CreateWorkGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_work_group_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCapacityReservation = struct
@@ -398,19 +411,20 @@ module DeleteCapacityReservation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_capacity_reservation_input) =
-    let input = Json_serializers.delete_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteCapacityReservation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_capacity_reservation_input) -> [])
+      ~input_serializer:(fun (request : delete_capacity_reservation_input) ->
+        Json_serializers.delete_capacity_reservation_input_to_yojson request)
+      ~shape_name:"AmazonAthena.DeleteCapacityReservation" ~service
       ~output_deserializer:Json_deserializers.delete_capacity_reservation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_capacity_reservation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_capacity_reservation_input) =
-    let input = Json_serializers.delete_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteCapacityReservation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_capacity_reservation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDataCatalog = struct
@@ -432,19 +446,20 @@ module DeleteDataCatalog = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_data_catalog_input) =
-    let input = Json_serializers.delete_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteDataCatalog" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_data_catalog_input) -> [])
+      ~input_serializer:(fun (request : delete_data_catalog_input) ->
+        Json_serializers.delete_data_catalog_input_to_yojson request)
+      ~shape_name:"AmazonAthena.DeleteDataCatalog" ~service
       ~output_deserializer:Json_deserializers.delete_data_catalog_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_data_catalog_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_data_catalog_input) =
-    let input = Json_serializers.delete_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteDataCatalog" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_data_catalog_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNamedQuery = struct
@@ -466,19 +481,20 @@ module DeleteNamedQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_named_query_input) =
-    let input = Json_serializers.delete_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteNamedQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_named_query_input) -> [])
+      ~input_serializer:(fun (request : delete_named_query_input) ->
+        Json_serializers.delete_named_query_input_to_yojson request)
+      ~shape_name:"AmazonAthena.DeleteNamedQuery" ~service
       ~output_deserializer:Json_deserializers.delete_named_query_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_named_query_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_named_query_input) =
-    let input = Json_serializers.delete_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteNamedQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_named_query_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNotebook = struct
@@ -504,17 +520,19 @@ module DeleteNotebook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_notebook_input) =
-    let input = Json_serializers.delete_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteNotebook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_notebook_input) -> [])
+      ~input_serializer:(fun (request : delete_notebook_input) ->
+        Json_serializers.delete_notebook_input_to_yojson request)
+      ~shape_name:"AmazonAthena.DeleteNotebook" ~service
       ~output_deserializer:Json_deserializers.delete_notebook_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_notebook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_notebook_input) =
-    let input = Json_serializers.delete_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteNotebook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_notebook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePreparedStatement = struct
@@ -540,19 +558,20 @@ module DeletePreparedStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_prepared_statement_input) =
-    let input = Json_serializers.delete_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeletePreparedStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_prepared_statement_input) -> [])
+      ~input_serializer:(fun (request : delete_prepared_statement_input) ->
+        Json_serializers.delete_prepared_statement_input_to_yojson request)
+      ~shape_name:"AmazonAthena.DeletePreparedStatement" ~service
       ~output_deserializer:Json_deserializers.delete_prepared_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_prepared_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_prepared_statement_input) =
-    let input = Json_serializers.delete_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeletePreparedStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_prepared_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteWorkGroup = struct
@@ -574,17 +593,19 @@ module DeleteWorkGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_work_group_input) =
-    let input = Json_serializers.delete_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteWorkGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_work_group_input) -> [])
+      ~input_serializer:(fun (request : delete_work_group_input) ->
+        Json_serializers.delete_work_group_input_to_yojson request)
+      ~shape_name:"AmazonAthena.DeleteWorkGroup" ~service
       ~output_deserializer:Json_deserializers.delete_work_group_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_work_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_work_group_input) =
-    let input = Json_serializers.delete_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.DeleteWorkGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_work_group_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExportNotebook = struct
@@ -610,17 +631,19 @@ module ExportNotebook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : export_notebook_input) =
-    let input = Json_serializers.export_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ExportNotebook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : export_notebook_input) -> [])
+      ~input_serializer:(fun (request : export_notebook_input) ->
+        Json_serializers.export_notebook_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ExportNotebook" ~service
       ~output_deserializer:Json_deserializers.export_notebook_output_of_yojson ~error_deserializer
 
+  let request context (request : export_notebook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : export_notebook_input) =
-    let input = Json_serializers.export_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ExportNotebook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.export_notebook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCalculationExecution = struct
@@ -646,19 +669,20 @@ module GetCalculationExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_calculation_execution_request) =
-    let input = Json_serializers.get_calculation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCalculationExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_calculation_execution_request) -> [])
+      ~input_serializer:(fun (request : get_calculation_execution_request) ->
+        Json_serializers.get_calculation_execution_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetCalculationExecution" ~service
       ~output_deserializer:Json_deserializers.get_calculation_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_calculation_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_calculation_execution_request) =
-    let input = Json_serializers.get_calculation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCalculationExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_calculation_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCalculationExecutionCode = struct
@@ -684,19 +708,20 @@ module GetCalculationExecutionCode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_calculation_execution_code_request) =
-    let input = Json_serializers.get_calculation_execution_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCalculationExecutionCode" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_calculation_execution_code_request) -> [])
+      ~input_serializer:(fun (request : get_calculation_execution_code_request) ->
+        Json_serializers.get_calculation_execution_code_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetCalculationExecutionCode" ~service
       ~output_deserializer:Json_deserializers.get_calculation_execution_code_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_calculation_execution_code_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_calculation_execution_code_request) =
-    let input = Json_serializers.get_calculation_execution_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCalculationExecutionCode" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_calculation_execution_code_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCalculationExecutionStatus = struct
@@ -722,19 +747,20 @@ module GetCalculationExecutionStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_calculation_execution_status_request) =
-    let input = Json_serializers.get_calculation_execution_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCalculationExecutionStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_calculation_execution_status_request) -> [])
+      ~input_serializer:(fun (request : get_calculation_execution_status_request) ->
+        Json_serializers.get_calculation_execution_status_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetCalculationExecutionStatus" ~service
       ~output_deserializer:Json_deserializers.get_calculation_execution_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_calculation_execution_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_calculation_execution_status_request) =
-    let input = Json_serializers.get_calculation_execution_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCalculationExecutionStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_calculation_execution_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCapacityAssignmentConfiguration = struct
@@ -756,19 +782,20 @@ module GetCapacityAssignmentConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_capacity_assignment_configuration_input) =
-    let input = Json_serializers.get_capacity_assignment_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCapacityAssignmentConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_capacity_assignment_configuration_input) -> [])
+      ~input_serializer:(fun (request : get_capacity_assignment_configuration_input) ->
+        Json_serializers.get_capacity_assignment_configuration_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetCapacityAssignmentConfiguration" ~service
       ~output_deserializer:Json_deserializers.get_capacity_assignment_configuration_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_capacity_assignment_configuration_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_capacity_assignment_configuration_input) =
-    let input = Json_serializers.get_capacity_assignment_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCapacityAssignmentConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_capacity_assignment_configuration_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCapacityReservation = struct
@@ -790,19 +817,20 @@ module GetCapacityReservation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_capacity_reservation_input) =
-    let input = Json_serializers.get_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCapacityReservation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_capacity_reservation_input) -> [])
+      ~input_serializer:(fun (request : get_capacity_reservation_input) ->
+        Json_serializers.get_capacity_reservation_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetCapacityReservation" ~service
       ~output_deserializer:Json_deserializers.get_capacity_reservation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_capacity_reservation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_capacity_reservation_input) =
-    let input = Json_serializers.get_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetCapacityReservation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_capacity_reservation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDataCatalog = struct
@@ -824,17 +852,19 @@ module GetDataCatalog = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_data_catalog_input) =
-    let input = Json_serializers.get_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetDataCatalog" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_data_catalog_input) -> [])
+      ~input_serializer:(fun (request : get_data_catalog_input) ->
+        Json_serializers.get_data_catalog_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetDataCatalog" ~service
       ~output_deserializer:Json_deserializers.get_data_catalog_output_of_yojson ~error_deserializer
 
+  let request context (request : get_data_catalog_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_data_catalog_input) =
-    let input = Json_serializers.get_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetDataCatalog" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_data_catalog_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDatabase = struct
@@ -859,17 +889,19 @@ module GetDatabase = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_database_input) -> [])
+      ~input_serializer:(fun (request : get_database_input) ->
+        Json_serializers.get_database_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetDatabase" ~service
+      ~output_deserializer:Json_deserializers.get_database_output_of_yojson ~error_deserializer
+
   let request context (request : get_database_input) =
-    let input = Json_serializers.get_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.GetDatabase"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_database_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_database_input) =
-    let input = Json_serializers.get_database_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetDatabase" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_database_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetNamedQuery = struct
@@ -891,17 +923,19 @@ module GetNamedQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_named_query_input) =
-    let input = Json_serializers.get_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.GetNamedQuery"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_named_query_input) -> [])
+      ~input_serializer:(fun (request : get_named_query_input) ->
+        Json_serializers.get_named_query_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetNamedQuery" ~service
       ~output_deserializer:Json_deserializers.get_named_query_output_of_yojson ~error_deserializer
 
+  let request context (request : get_named_query_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_named_query_input) =
-    let input = Json_serializers.get_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetNamedQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_named_query_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetNotebookMetadata = struct
@@ -927,19 +961,20 @@ module GetNotebookMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_notebook_metadata_input) =
-    let input = Json_serializers.get_notebook_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetNotebookMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_notebook_metadata_input) -> [])
+      ~input_serializer:(fun (request : get_notebook_metadata_input) ->
+        Json_serializers.get_notebook_metadata_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetNotebookMetadata" ~service
       ~output_deserializer:Json_deserializers.get_notebook_metadata_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_notebook_metadata_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_notebook_metadata_input) =
-    let input = Json_serializers.get_notebook_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetNotebookMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_notebook_metadata_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPreparedStatement = struct
@@ -965,19 +1000,20 @@ module GetPreparedStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_prepared_statement_input) =
-    let input = Json_serializers.get_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetPreparedStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_prepared_statement_input) -> [])
+      ~input_serializer:(fun (request : get_prepared_statement_input) ->
+        Json_serializers.get_prepared_statement_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetPreparedStatement" ~service
       ~output_deserializer:Json_deserializers.get_prepared_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_prepared_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_prepared_statement_input) =
-    let input = Json_serializers.get_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetPreparedStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_prepared_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQueryExecution = struct
@@ -999,19 +1035,20 @@ module GetQueryExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_query_execution_input) =
-    let input = Json_serializers.get_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetQueryExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_query_execution_input) -> [])
+      ~input_serializer:(fun (request : get_query_execution_input) ->
+        Json_serializers.get_query_execution_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetQueryExecution" ~service
       ~output_deserializer:Json_deserializers.get_query_execution_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_query_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_query_execution_input) =
-    let input = Json_serializers.get_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetQueryExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_query_execution_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQueryResults = struct
@@ -1037,17 +1074,19 @@ module GetQueryResults = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_query_results_input) =
-    let input = Json_serializers.get_query_results_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetQueryResults" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_query_results_input) -> [])
+      ~input_serializer:(fun (request : get_query_results_input) ->
+        Json_serializers.get_query_results_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetQueryResults" ~service
       ~output_deserializer:Json_deserializers.get_query_results_output_of_yojson ~error_deserializer
 
+  let request context (request : get_query_results_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_query_results_input) =
-    let input = Json_serializers.get_query_results_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetQueryResults" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_query_results_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetQueryRuntimeStatistics = struct
@@ -1069,19 +1108,20 @@ module GetQueryRuntimeStatistics = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_query_runtime_statistics_input) =
-    let input = Json_serializers.get_query_runtime_statistics_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetQueryRuntimeStatistics" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_query_runtime_statistics_input) -> [])
+      ~input_serializer:(fun (request : get_query_runtime_statistics_input) ->
+        Json_serializers.get_query_runtime_statistics_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetQueryRuntimeStatistics" ~service
       ~output_deserializer:Json_deserializers.get_query_runtime_statistics_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_query_runtime_statistics_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_query_runtime_statistics_input) =
-    let input = Json_serializers.get_query_runtime_statistics_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetQueryRuntimeStatistics" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_query_runtime_statistics_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourceDashboard = struct
@@ -1107,19 +1147,20 @@ module GetResourceDashboard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_dashboard_request) =
-    let input = Json_serializers.get_resource_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetResourceDashboard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_dashboard_request) -> [])
+      ~input_serializer:(fun (request : get_resource_dashboard_request) ->
+        Json_serializers.get_resource_dashboard_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetResourceDashboard" ~service
       ~output_deserializer:Json_deserializers.get_resource_dashboard_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_dashboard_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_dashboard_request) =
-    let input = Json_serializers.get_resource_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetResourceDashboard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_dashboard_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSession = struct
@@ -1145,17 +1186,19 @@ module GetSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_session_request) =
-    let input = Json_serializers.get_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.GetSession"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_session_request) -> [])
+      ~input_serializer:(fun (request : get_session_request) ->
+        Json_serializers.get_session_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetSession" ~service
       ~output_deserializer:Json_deserializers.get_session_response_of_yojson ~error_deserializer
 
+  let request context (request : get_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_session_request) =
-    let input = Json_serializers.get_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_session_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSessionEndpoint = struct
@@ -1181,19 +1224,20 @@ module GetSessionEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_session_endpoint_request) =
-    let input = Json_serializers.get_session_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetSessionEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_session_endpoint_request) -> [])
+      ~input_serializer:(fun (request : get_session_endpoint_request) ->
+        Json_serializers.get_session_endpoint_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetSessionEndpoint" ~service
       ~output_deserializer:Json_deserializers.get_session_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_session_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_session_endpoint_request) =
-    let input = Json_serializers.get_session_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetSessionEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_session_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSessionStatus = struct
@@ -1219,19 +1263,20 @@ module GetSessionStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_session_status_request) =
-    let input = Json_serializers.get_session_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetSessionStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_session_status_request) -> [])
+      ~input_serializer:(fun (request : get_session_status_request) ->
+        Json_serializers.get_session_status_request_to_yojson request)
+      ~shape_name:"AmazonAthena.GetSessionStatus" ~service
       ~output_deserializer:Json_deserializers.get_session_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_session_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_session_status_request) =
-    let input = Json_serializers.get_session_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetSessionStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_session_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTableMetadata = struct
@@ -1256,19 +1301,20 @@ module GetTableMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_table_metadata_input) =
-    let input = Json_serializers.get_table_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetTableMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_table_metadata_input) -> [])
+      ~input_serializer:(fun (request : get_table_metadata_input) ->
+        Json_serializers.get_table_metadata_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetTableMetadata" ~service
       ~output_deserializer:Json_deserializers.get_table_metadata_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_table_metadata_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_table_metadata_input) =
-    let input = Json_serializers.get_table_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetTableMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_table_metadata_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetWorkGroup = struct
@@ -1290,17 +1336,19 @@ module GetWorkGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_work_group_input) =
-    let input = Json_serializers.get_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.GetWorkGroup"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_work_group_input) -> [])
+      ~input_serializer:(fun (request : get_work_group_input) ->
+        Json_serializers.get_work_group_input_to_yojson request)
+      ~shape_name:"AmazonAthena.GetWorkGroup" ~service
       ~output_deserializer:Json_deserializers.get_work_group_output_of_yojson ~error_deserializer
 
+  let request context (request : get_work_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_work_group_input) =
-    let input = Json_serializers.get_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.GetWorkGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_work_group_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportNotebook = struct
@@ -1326,17 +1374,19 @@ module ImportNotebook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_notebook_input) =
-    let input = Json_serializers.import_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ImportNotebook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_notebook_input) -> [])
+      ~input_serializer:(fun (request : import_notebook_input) ->
+        Json_serializers.import_notebook_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ImportNotebook" ~service
       ~output_deserializer:Json_deserializers.import_notebook_output_of_yojson ~error_deserializer
 
+  let request context (request : import_notebook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_notebook_input) =
-    let input = Json_serializers.import_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ImportNotebook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_notebook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationDPUSizes = struct
@@ -1362,19 +1412,20 @@ module ListApplicationDPUSizes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_dpu_sizes_input) =
-    let input = Json_serializers.list_application_dpu_sizes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListApplicationDPUSizes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_dpu_sizes_input) -> [])
+      ~input_serializer:(fun (request : list_application_dpu_sizes_input) ->
+        Json_serializers.list_application_dpu_sizes_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListApplicationDPUSizes" ~service
       ~output_deserializer:Json_deserializers.list_application_dpu_sizes_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_dpu_sizes_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_dpu_sizes_input) =
-    let input = Json_serializers.list_application_dpu_sizes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListApplicationDPUSizes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_dpu_sizes_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCalculationExecutions = struct
@@ -1400,19 +1451,20 @@ module ListCalculationExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_calculation_executions_request) =
-    let input = Json_serializers.list_calculation_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListCalculationExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_calculation_executions_request) -> [])
+      ~input_serializer:(fun (request : list_calculation_executions_request) ->
+        Json_serializers.list_calculation_executions_request_to_yojson request)
+      ~shape_name:"AmazonAthena.ListCalculationExecutions" ~service
       ~output_deserializer:Json_deserializers.list_calculation_executions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_calculation_executions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_calculation_executions_request) =
-    let input = Json_serializers.list_calculation_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListCalculationExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_calculation_executions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCapacityReservations = struct
@@ -1434,19 +1486,20 @@ module ListCapacityReservations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_capacity_reservations_input) =
-    let input = Json_serializers.list_capacity_reservations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListCapacityReservations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_capacity_reservations_input) -> [])
+      ~input_serializer:(fun (request : list_capacity_reservations_input) ->
+        Json_serializers.list_capacity_reservations_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListCapacityReservations" ~service
       ~output_deserializer:Json_deserializers.list_capacity_reservations_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_capacity_reservations_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_capacity_reservations_input) =
-    let input = Json_serializers.list_capacity_reservations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListCapacityReservations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_capacity_reservations_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDataCatalogs = struct
@@ -1468,19 +1521,20 @@ module ListDataCatalogs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_data_catalogs_input) =
-    let input = Json_serializers.list_data_catalogs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListDataCatalogs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_data_catalogs_input) -> [])
+      ~input_serializer:(fun (request : list_data_catalogs_input) ->
+        Json_serializers.list_data_catalogs_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListDataCatalogs" ~service
       ~output_deserializer:Json_deserializers.list_data_catalogs_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_data_catalogs_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_data_catalogs_input) =
-    let input = Json_serializers.list_data_catalogs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListDataCatalogs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_data_catalogs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDatabases = struct
@@ -1505,17 +1559,19 @@ module ListDatabases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_databases_input) =
-    let input = Json_serializers.list_databases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.ListDatabases"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_databases_input) -> [])
+      ~input_serializer:(fun (request : list_databases_input) ->
+        Json_serializers.list_databases_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListDatabases" ~service
       ~output_deserializer:Json_deserializers.list_databases_output_of_yojson ~error_deserializer
 
+  let request context (request : list_databases_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_databases_input) =
-    let input = Json_serializers.list_databases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListDatabases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_databases_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListEngineVersions = struct
@@ -1537,19 +1593,20 @@ module ListEngineVersions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_engine_versions_input) =
-    let input = Json_serializers.list_engine_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListEngineVersions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engine_versions_input) -> [])
+      ~input_serializer:(fun (request : list_engine_versions_input) ->
+        Json_serializers.list_engine_versions_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListEngineVersions" ~service
       ~output_deserializer:Json_deserializers.list_engine_versions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_engine_versions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_engine_versions_input) =
-    let input = Json_serializers.list_engine_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListEngineVersions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_engine_versions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListExecutors = struct
@@ -1575,17 +1632,19 @@ module ListExecutors = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_executors_request) =
-    let input = Json_serializers.list_executors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.ListExecutors"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_executors_request) -> [])
+      ~input_serializer:(fun (request : list_executors_request) ->
+        Json_serializers.list_executors_request_to_yojson request)
+      ~shape_name:"AmazonAthena.ListExecutors" ~service
       ~output_deserializer:Json_deserializers.list_executors_response_of_yojson ~error_deserializer
 
+  let request context (request : list_executors_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_executors_request) =
-    let input = Json_serializers.list_executors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListExecutors" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_executors_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNamedQueries = struct
@@ -1607,19 +1666,20 @@ module ListNamedQueries = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_named_queries_input) =
-    let input = Json_serializers.list_named_queries_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListNamedQueries" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_named_queries_input) -> [])
+      ~input_serializer:(fun (request : list_named_queries_input) ->
+        Json_serializers.list_named_queries_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListNamedQueries" ~service
       ~output_deserializer:Json_deserializers.list_named_queries_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_named_queries_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_named_queries_input) =
-    let input = Json_serializers.list_named_queries_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListNamedQueries" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_named_queries_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNotebookMetadata = struct
@@ -1645,19 +1705,20 @@ module ListNotebookMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_notebook_metadata_input) =
-    let input = Json_serializers.list_notebook_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListNotebookMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_notebook_metadata_input) -> [])
+      ~input_serializer:(fun (request : list_notebook_metadata_input) ->
+        Json_serializers.list_notebook_metadata_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListNotebookMetadata" ~service
       ~output_deserializer:Json_deserializers.list_notebook_metadata_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_notebook_metadata_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_notebook_metadata_input) =
-    let input = Json_serializers.list_notebook_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListNotebookMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_notebook_metadata_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListNotebookSessions = struct
@@ -1683,19 +1744,20 @@ module ListNotebookSessions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_notebook_sessions_request) =
-    let input = Json_serializers.list_notebook_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListNotebookSessions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_notebook_sessions_request) -> [])
+      ~input_serializer:(fun (request : list_notebook_sessions_request) ->
+        Json_serializers.list_notebook_sessions_request_to_yojson request)
+      ~shape_name:"AmazonAthena.ListNotebookSessions" ~service
       ~output_deserializer:Json_deserializers.list_notebook_sessions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_notebook_sessions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_notebook_sessions_request) =
-    let input = Json_serializers.list_notebook_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListNotebookSessions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_notebook_sessions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPreparedStatements = struct
@@ -1717,19 +1779,20 @@ module ListPreparedStatements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_prepared_statements_input) =
-    let input = Json_serializers.list_prepared_statements_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListPreparedStatements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_prepared_statements_input) -> [])
+      ~input_serializer:(fun (request : list_prepared_statements_input) ->
+        Json_serializers.list_prepared_statements_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListPreparedStatements" ~service
       ~output_deserializer:Json_deserializers.list_prepared_statements_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_prepared_statements_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_prepared_statements_input) =
-    let input = Json_serializers.list_prepared_statements_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListPreparedStatements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_prepared_statements_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListQueryExecutions = struct
@@ -1751,19 +1814,20 @@ module ListQueryExecutions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_query_executions_input) =
-    let input = Json_serializers.list_query_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListQueryExecutions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_query_executions_input) -> [])
+      ~input_serializer:(fun (request : list_query_executions_input) ->
+        Json_serializers.list_query_executions_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListQueryExecutions" ~service
       ~output_deserializer:Json_deserializers.list_query_executions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_query_executions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_query_executions_input) =
-    let input = Json_serializers.list_query_executions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListQueryExecutions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_query_executions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListSessions = struct
@@ -1789,17 +1853,19 @@ module ListSessions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_sessions_request) =
-    let input = Json_serializers.list_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.ListSessions"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_sessions_request) -> [])
+      ~input_serializer:(fun (request : list_sessions_request) ->
+        Json_serializers.list_sessions_request_to_yojson request)
+      ~shape_name:"AmazonAthena.ListSessions" ~service
       ~output_deserializer:Json_deserializers.list_sessions_response_of_yojson ~error_deserializer
 
+  let request context (request : list_sessions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_sessions_request) =
-    let input = Json_serializers.list_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListSessions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_sessions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTableMetadata = struct
@@ -1824,19 +1890,20 @@ module ListTableMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_table_metadata_input) =
-    let input = Json_serializers.list_table_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListTableMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_table_metadata_input) -> [])
+      ~input_serializer:(fun (request : list_table_metadata_input) ->
+        Json_serializers.list_table_metadata_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListTableMetadata" ~service
       ~output_deserializer:Json_deserializers.list_table_metadata_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_table_metadata_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_table_metadata_input) =
-    let input = Json_serializers.list_table_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListTableMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_table_metadata_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1862,19 +1929,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+        Json_serializers.list_tags_for_resource_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListWorkGroups = struct
@@ -1896,17 +1964,19 @@ module ListWorkGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_work_groups_input) =
-    let input = Json_serializers.list_work_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListWorkGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_work_groups_input) -> [])
+      ~input_serializer:(fun (request : list_work_groups_input) ->
+        Json_serializers.list_work_groups_input_to_yojson request)
+      ~shape_name:"AmazonAthena.ListWorkGroups" ~service
       ~output_deserializer:Json_deserializers.list_work_groups_output_of_yojson ~error_deserializer
 
+  let request context (request : list_work_groups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_work_groups_input) =
-    let input = Json_serializers.list_work_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.ListWorkGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_work_groups_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutCapacityAssignmentConfiguration = struct
@@ -1928,19 +1998,20 @@ module PutCapacityAssignmentConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_capacity_assignment_configuration_input) =
-    let input = Json_serializers.put_capacity_assignment_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.PutCapacityAssignmentConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_capacity_assignment_configuration_input) -> [])
+      ~input_serializer:(fun (request : put_capacity_assignment_configuration_input) ->
+        Json_serializers.put_capacity_assignment_configuration_input_to_yojson request)
+      ~shape_name:"AmazonAthena.PutCapacityAssignmentConfiguration" ~service
       ~output_deserializer:Json_deserializers.put_capacity_assignment_configuration_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_capacity_assignment_configuration_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_capacity_assignment_configuration_input) =
-    let input = Json_serializers.put_capacity_assignment_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.PutCapacityAssignmentConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_capacity_assignment_configuration_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartCalculationExecution = struct
@@ -1966,19 +2037,20 @@ module StartCalculationExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_calculation_execution_request) =
-    let input = Json_serializers.start_calculation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StartCalculationExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_calculation_execution_request) -> [])
+      ~input_serializer:(fun (request : start_calculation_execution_request) ->
+        Json_serializers.start_calculation_execution_request_to_yojson request)
+      ~shape_name:"AmazonAthena.StartCalculationExecution" ~service
       ~output_deserializer:Json_deserializers.start_calculation_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_calculation_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_calculation_execution_request) =
-    let input = Json_serializers.start_calculation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StartCalculationExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_calculation_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartQueryExecution = struct
@@ -2004,19 +2076,20 @@ module StartQueryExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_query_execution_input) =
-    let input = Json_serializers.start_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StartQueryExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_query_execution_input) -> [])
+      ~input_serializer:(fun (request : start_query_execution_input) ->
+        Json_serializers.start_query_execution_input_to_yojson request)
+      ~shape_name:"AmazonAthena.StartQueryExecution" ~service
       ~output_deserializer:Json_deserializers.start_query_execution_output_of_yojson
       ~error_deserializer
 
+  let request context (request : start_query_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_query_execution_input) =
-    let input = Json_serializers.start_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StartQueryExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_query_execution_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartSession = struct
@@ -2050,17 +2123,19 @@ module StartSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_session_request) =
-    let input = Json_serializers.start_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.StartSession"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_session_request) -> [])
+      ~input_serializer:(fun (request : start_session_request) ->
+        Json_serializers.start_session_request_to_yojson request)
+      ~shape_name:"AmazonAthena.StartSession" ~service
       ~output_deserializer:Json_deserializers.start_session_response_of_yojson ~error_deserializer
 
+  let request context (request : start_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_session_request) =
-    let input = Json_serializers.start_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StartSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_session_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopCalculationExecution = struct
@@ -2086,19 +2161,20 @@ module StopCalculationExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_calculation_execution_request) =
-    let input = Json_serializers.stop_calculation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StopCalculationExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_calculation_execution_request) -> [])
+      ~input_serializer:(fun (request : stop_calculation_execution_request) ->
+        Json_serializers.stop_calculation_execution_request_to_yojson request)
+      ~shape_name:"AmazonAthena.StopCalculationExecution" ~service
       ~output_deserializer:Json_deserializers.stop_calculation_execution_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_calculation_execution_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_calculation_execution_request) =
-    let input = Json_serializers.stop_calculation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StopCalculationExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_calculation_execution_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopQueryExecution = struct
@@ -2120,19 +2196,20 @@ module StopQueryExecution = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_query_execution_input) =
-    let input = Json_serializers.stop_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StopQueryExecution" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_query_execution_input) -> [])
+      ~input_serializer:(fun (request : stop_query_execution_input) ->
+        Json_serializers.stop_query_execution_input_to_yojson request)
+      ~shape_name:"AmazonAthena.StopQueryExecution" ~service
       ~output_deserializer:Json_deserializers.stop_query_execution_output_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_query_execution_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_query_execution_input) =
-    let input = Json_serializers.stop_query_execution_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.StopQueryExecution" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_query_execution_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2158,17 +2235,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_input) -> [])
+      ~input_serializer:(fun (request : tag_resource_input) ->
+        Json_serializers.tag_resource_input_to_yojson request)
+      ~shape_name:"AmazonAthena.TagResource" ~service
+      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
+
   let request context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.TagResource"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TerminateSession = struct
@@ -2194,19 +2273,20 @@ module TerminateSession = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : terminate_session_request) =
-    let input = Json_serializers.terminate_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.TerminateSession" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : terminate_session_request) -> [])
+      ~input_serializer:(fun (request : terminate_session_request) ->
+        Json_serializers.terminate_session_request_to_yojson request)
+      ~shape_name:"AmazonAthena.TerminateSession" ~service
       ~output_deserializer:Json_deserializers.terminate_session_response_of_yojson
       ~error_deserializer
 
+  let request context (request : terminate_session_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : terminate_session_request) =
-    let input = Json_serializers.terminate_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.TerminateSession" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.terminate_session_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2232,17 +2312,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonAthena.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_input) -> [])
+      ~input_serializer:(fun (request : untag_resource_input) ->
+        Json_serializers.untag_resource_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCapacityReservation = struct
@@ -2264,19 +2346,20 @@ module UpdateCapacityReservation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_capacity_reservation_input) =
-    let input = Json_serializers.update_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateCapacityReservation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_capacity_reservation_input) -> [])
+      ~input_serializer:(fun (request : update_capacity_reservation_input) ->
+        Json_serializers.update_capacity_reservation_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdateCapacityReservation" ~service
       ~output_deserializer:Json_deserializers.update_capacity_reservation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_capacity_reservation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_capacity_reservation_input) =
-    let input = Json_serializers.update_capacity_reservation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateCapacityReservation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_capacity_reservation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDataCatalog = struct
@@ -2298,19 +2381,20 @@ module UpdateDataCatalog = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_data_catalog_input) =
-    let input = Json_serializers.update_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateDataCatalog" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_data_catalog_input) -> [])
+      ~input_serializer:(fun (request : update_data_catalog_input) ->
+        Json_serializers.update_data_catalog_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdateDataCatalog" ~service
       ~output_deserializer:Json_deserializers.update_data_catalog_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_data_catalog_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_data_catalog_input) =
-    let input = Json_serializers.update_data_catalog_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateDataCatalog" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_data_catalog_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNamedQuery = struct
@@ -2332,19 +2416,20 @@ module UpdateNamedQuery = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_named_query_input) =
-    let input = Json_serializers.update_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateNamedQuery" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_named_query_input) -> [])
+      ~input_serializer:(fun (request : update_named_query_input) ->
+        Json_serializers.update_named_query_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdateNamedQuery" ~service
       ~output_deserializer:Json_deserializers.update_named_query_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_named_query_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_named_query_input) =
-    let input = Json_serializers.update_named_query_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateNamedQuery" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_named_query_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNotebook = struct
@@ -2370,17 +2455,19 @@ module UpdateNotebook = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_notebook_input) =
-    let input = Json_serializers.update_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateNotebook" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_notebook_input) -> [])
+      ~input_serializer:(fun (request : update_notebook_input) ->
+        Json_serializers.update_notebook_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdateNotebook" ~service
       ~output_deserializer:Json_deserializers.update_notebook_output_of_yojson ~error_deserializer
 
+  let request context (request : update_notebook_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_notebook_input) =
-    let input = Json_serializers.update_notebook_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateNotebook" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_notebook_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateNotebookMetadata = struct
@@ -2406,19 +2493,20 @@ module UpdateNotebookMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_notebook_metadata_input) =
-    let input = Json_serializers.update_notebook_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateNotebookMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_notebook_metadata_input) -> [])
+      ~input_serializer:(fun (request : update_notebook_metadata_input) ->
+        Json_serializers.update_notebook_metadata_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdateNotebookMetadata" ~service
       ~output_deserializer:Json_deserializers.update_notebook_metadata_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_notebook_metadata_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_notebook_metadata_input) =
-    let input = Json_serializers.update_notebook_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateNotebookMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_notebook_metadata_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePreparedStatement = struct
@@ -2444,19 +2532,20 @@ module UpdatePreparedStatement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_prepared_statement_input) =
-    let input = Json_serializers.update_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdatePreparedStatement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_prepared_statement_input) -> [])
+      ~input_serializer:(fun (request : update_prepared_statement_input) ->
+        Json_serializers.update_prepared_statement_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdatePreparedStatement" ~service
       ~output_deserializer:Json_deserializers.update_prepared_statement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_prepared_statement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_prepared_statement_input) =
-    let input = Json_serializers.update_prepared_statement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdatePreparedStatement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_prepared_statement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateWorkGroup = struct
@@ -2478,15 +2567,17 @@ module UpdateWorkGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_work_group_input) =
-    let input = Json_serializers.update_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateWorkGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_work_group_input) -> [])
+      ~input_serializer:(fun (request : update_work_group_input) ->
+        Json_serializers.update_work_group_input_to_yojson request)
+      ~shape_name:"AmazonAthena.UpdateWorkGroup" ~service
       ~output_deserializer:Json_deserializers.update_work_group_output_of_yojson ~error_deserializer
 
+  let request context (request : update_work_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_work_group_input) =
-    let input = Json_serializers.update_work_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonAthena.UpdateWorkGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_work_group_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

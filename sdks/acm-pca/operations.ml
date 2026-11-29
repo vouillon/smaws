@@ -24,19 +24,20 @@ module CreateCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_certificate_authority_request) =
-    let input = Json_serializers.create_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.CreateCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : create_certificate_authority_request) ->
+        Json_serializers.create_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.CreateCertificateAuthority" ~service
       ~output_deserializer:Json_deserializers.create_certificate_authority_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_certificate_authority_request) =
-    let input = Json_serializers.create_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.CreateCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_certificate_authority_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCertificateAuthorityAuditReport = struct
@@ -70,25 +71,21 @@ module CreateCertificateAuthorityAuditReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_certificate_authority_audit_report_request) =
-    let input =
-      Json_serializers.create_certificate_authority_audit_report_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.CreateCertificateAuthorityAuditReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_certificate_authority_audit_report_request) -> [])
+      ~input_serializer:(fun (request : create_certificate_authority_audit_report_request) ->
+        Json_serializers.create_certificate_authority_audit_report_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.CreateCertificateAuthorityAuditReport" ~service
       ~output_deserializer:
         Json_deserializers.create_certificate_authority_audit_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_certificate_authority_audit_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_certificate_authority_audit_report_request) =
-    let input =
-      Json_serializers.create_certificate_authority_audit_report_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.CreateCertificateAuthorityAuditReport" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_certificate_authority_audit_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePermission = struct
@@ -122,19 +119,20 @@ module CreatePermission = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_permission_request) =
-    let input = Json_serializers.create_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.CreatePermission" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_permission_request) -> [])
+      ~input_serializer:(fun (request : create_permission_request) ->
+        Json_serializers.create_permission_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.CreatePermission" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : create_permission_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_permission_request) =
-    let input = Json_serializers.create_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.CreatePermission" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCertificateAuthority = struct
@@ -162,19 +160,20 @@ module DeleteCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_certificate_authority_request) =
-    let input = Json_serializers.delete_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DeleteCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : delete_certificate_authority_request) ->
+        Json_serializers.delete_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.DeleteCertificateAuthority" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_certificate_authority_request) =
-    let input = Json_serializers.delete_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DeleteCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePermission = struct
@@ -201,19 +200,20 @@ module DeletePermission = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_permission_request) =
-    let input = Json_serializers.delete_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DeletePermission" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_permission_request) -> [])
+      ~input_serializer:(fun (request : delete_permission_request) ->
+        Json_serializers.delete_permission_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.DeletePermission" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_permission_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_permission_request) =
-    let input = Json_serializers.delete_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DeletePermission" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePolicy = struct
@@ -248,19 +248,20 @@ module DeletePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_policy_request) =
-    let input = Json_serializers.delete_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"ACMPrivateCA.DeletePolicy"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_policy_request) ->
+        Json_serializers.delete_policy_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.DeletePolicy" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_policy_request) =
-    let input = Json_serializers.delete_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DeletePolicy" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCertificateAuthority = struct
@@ -281,19 +282,20 @@ module DescribeCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_certificate_authority_request) =
-    let input = Json_serializers.describe_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DescribeCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : describe_certificate_authority_request) ->
+        Json_serializers.describe_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.DescribeCertificateAuthority" ~service
       ~output_deserializer:Json_deserializers.describe_certificate_authority_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_certificate_authority_request) =
-    let input = Json_serializers.describe_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DescribeCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_certificate_authority_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCertificateAuthorityAuditReport = struct
@@ -317,26 +319,22 @@ module DescribeCertificateAuthorityAuditReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_certificate_authority_audit_report_request) =
-    let input =
-      Json_serializers.describe_certificate_authority_audit_report_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DescribeCertificateAuthorityAuditReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_certificate_authority_audit_report_request) -> [])
+      ~input_serializer:(fun (request : describe_certificate_authority_audit_report_request) ->
+        Json_serializers.describe_certificate_authority_audit_report_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.DescribeCertificateAuthorityAuditReport" ~service
       ~output_deserializer:
         Json_deserializers.describe_certificate_authority_audit_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_certificate_authority_audit_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_certificate_authority_audit_report_request)
       =
-    let input =
-      Json_serializers.describe_certificate_authority_audit_report_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.DescribeCertificateAuthorityAuditReport" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_certificate_authority_audit_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCertificate = struct
@@ -367,17 +365,19 @@ module GetCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_certificate_request) =
-    let input = Json_serializers.get_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_certificate_request) -> [])
+      ~input_serializer:(fun (request : get_certificate_request) ->
+        Json_serializers.get_certificate_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.GetCertificate" ~service
       ~output_deserializer:Json_deserializers.get_certificate_response_of_yojson ~error_deserializer
 
+  let request context (request : get_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_certificate_request) =
-    let input = Json_serializers.get_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_certificate_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCertificateAuthorityCertificate = struct
@@ -401,21 +401,21 @@ module GetCertificateAuthorityCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_certificate_authority_certificate_request) =
-    let input = Json_serializers.get_certificate_authority_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetCertificateAuthorityCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_certificate_authority_certificate_request) -> [])
+      ~input_serializer:(fun (request : get_certificate_authority_certificate_request) ->
+        Json_serializers.get_certificate_authority_certificate_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.GetCertificateAuthorityCertificate" ~service
       ~output_deserializer:
         Json_deserializers.get_certificate_authority_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_certificate_authority_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_certificate_authority_certificate_request) =
-    let input = Json_serializers.get_certificate_authority_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetCertificateAuthorityCertificate" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_certificate_authority_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCertificateAuthorityCsr = struct
@@ -446,19 +446,20 @@ module GetCertificateAuthorityCsr = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_certificate_authority_csr_request) =
-    let input = Json_serializers.get_certificate_authority_csr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetCertificateAuthorityCsr" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_certificate_authority_csr_request) -> [])
+      ~input_serializer:(fun (request : get_certificate_authority_csr_request) ->
+        Json_serializers.get_certificate_authority_csr_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.GetCertificateAuthorityCsr" ~service
       ~output_deserializer:Json_deserializers.get_certificate_authority_csr_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_certificate_authority_csr_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_certificate_authority_csr_request) =
-    let input = Json_serializers.get_certificate_authority_csr_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetCertificateAuthorityCsr" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_certificate_authority_csr_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPolicy = struct
@@ -485,17 +486,19 @@ module GetPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_policy_request) -> [])
+      ~input_serializer:(fun (request : get_policy_request) ->
+        Json_serializers.get_policy_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.GetPolicy" ~service
+      ~output_deserializer:Json_deserializers.get_policy_response_of_yojson ~error_deserializer
+
   let request context (request : get_policy_request) =
-    let input = Json_serializers.get_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"ACMPrivateCA.GetPolicy"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_policy_request) =
-    let input = Json_serializers.get_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.GetPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_policy_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportCertificateAuthorityCertificate = struct
@@ -542,23 +545,20 @@ module ImportCertificateAuthorityCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_certificate_authority_certificate_request) =
-    let input =
-      Json_serializers.import_certificate_authority_certificate_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ImportCertificateAuthorityCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_certificate_authority_certificate_request) -> [])
+      ~input_serializer:(fun (request : import_certificate_authority_certificate_request) ->
+        Json_serializers.import_certificate_authority_certificate_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.ImportCertificateAuthorityCertificate" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : import_certificate_authority_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_certificate_authority_certificate_request) =
-    let input =
-      Json_serializers.import_certificate_authority_certificate_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ImportCertificateAuthorityCertificate" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module IssueCertificate = struct
@@ -591,19 +591,20 @@ module IssueCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : issue_certificate_request) =
-    let input = Json_serializers.issue_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.IssueCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : issue_certificate_request) -> [])
+      ~input_serializer:(fun (request : issue_certificate_request) ->
+        Json_serializers.issue_certificate_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.IssueCertificate" ~service
       ~output_deserializer:Json_deserializers.issue_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : issue_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : issue_certificate_request) =
-    let input = Json_serializers.issue_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.IssueCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.issue_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCertificateAuthorities = struct
@@ -621,19 +622,20 @@ module ListCertificateAuthorities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_certificate_authorities_request) =
-    let input = Json_serializers.list_certificate_authorities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ListCertificateAuthorities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_certificate_authorities_request) -> [])
+      ~input_serializer:(fun (request : list_certificate_authorities_request) ->
+        Json_serializers.list_certificate_authorities_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.ListCertificateAuthorities" ~service
       ~output_deserializer:Json_deserializers.list_certificate_authorities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_certificate_authorities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_certificate_authorities_request) =
-    let input = Json_serializers.list_certificate_authorities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ListCertificateAuthorities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_certificate_authorities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPermissions = struct
@@ -664,19 +666,20 @@ module ListPermissions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_permissions_request) =
-    let input = Json_serializers.list_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ListPermissions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_permissions_request) -> [])
+      ~input_serializer:(fun (request : list_permissions_request) ->
+        Json_serializers.list_permissions_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.ListPermissions" ~service
       ~output_deserializer:Json_deserializers.list_permissions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_permissions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_permissions_request) =
-    let input = Json_serializers.list_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ListPermissions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_permissions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTags = struct
@@ -703,17 +706,19 @@ module ListTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_request) -> [])
+      ~input_serializer:(fun (request : list_tags_request) ->
+        Json_serializers.list_tags_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.ListTags" ~service
+      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
+
   let request context (request : list_tags_request) =
-    let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"ACMPrivateCA.ListTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tags_request) =
-    let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.ListTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutPolicy = struct
@@ -751,19 +756,20 @@ module PutPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_policy_request) =
-    let input = Json_serializers.put_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"ACMPrivateCA.PutPolicy"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_policy_request) -> [])
+      ~input_serializer:(fun (request : put_policy_request) ->
+        Json_serializers.put_policy_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.PutPolicy" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_policy_request) =
-    let input = Json_serializers.put_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.PutPolicy" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreCertificateAuthority = struct
@@ -787,19 +793,20 @@ module RestoreCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_certificate_authority_request) =
-    let input = Json_serializers.restore_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.RestoreCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : restore_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : restore_certificate_authority_request) ->
+        Json_serializers.restore_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.RestoreCertificateAuthority" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : restore_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_certificate_authority_request) =
-    let input = Json_serializers.restore_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.RestoreCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RevokeCertificate = struct
@@ -845,19 +852,20 @@ module RevokeCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : revoke_certificate_request) =
-    let input = Json_serializers.revoke_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.RevokeCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : revoke_certificate_request) -> [])
+      ~input_serializer:(fun (request : revoke_certificate_request) ->
+        Json_serializers.revoke_certificate_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.RevokeCertificate" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : revoke_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : revoke_certificate_request) =
-    let input = Json_serializers.revoke_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.RevokeCertificate" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagCertificateAuthority = struct
@@ -887,19 +895,20 @@ module TagCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_certificate_authority_request) =
-    let input = Json_serializers.tag_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.TagCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : tag_certificate_authority_request) ->
+        Json_serializers.tag_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.TagCertificateAuthority" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_certificate_authority_request) =
-    let input = Json_serializers.tag_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.TagCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagCertificateAuthority = struct
@@ -926,19 +935,20 @@ module UntagCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_certificate_authority_request) =
-    let input = Json_serializers.untag_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.UntagCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : untag_certificate_authority_request) ->
+        Json_serializers.untag_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.UntagCertificateAuthority" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_certificate_authority_request) =
-    let input = Json_serializers.untag_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.UntagCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCertificateAuthority = struct
@@ -972,17 +982,18 @@ module UpdateCertificateAuthority = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_certificate_authority_request) =
-    let input = Json_serializers.update_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.UpdateCertificateAuthority" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_certificate_authority_request) -> [])
+      ~input_serializer:(fun (request : update_certificate_authority_request) ->
+        Json_serializers.update_certificate_authority_request_to_yojson request)
+      ~shape_name:"ACMPrivateCA.UpdateCertificateAuthority" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_certificate_authority_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_certificate_authority_request) =
-    let input = Json_serializers.update_certificate_authority_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ACMPrivateCA.UpdateCertificateAuthority" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -37,17 +37,19 @@ module CreateDbCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_db_cluster_input) =
-    let input = Json_serializers.create_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_input) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_input) ->
+        Json_serializers.create_db_cluster_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbCluster" ~service
       ~output_deserializer:Json_deserializers.create_db_cluster_output_of_yojson ~error_deserializer
 
+  let request context (request : create_db_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_db_cluster_input) =
-    let input = Json_serializers.create_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDbInstance = struct
@@ -86,19 +88,20 @@ module CreateDbInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_db_instance_input) =
-    let input = Json_serializers.create_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_db_instance_input) -> [])
+      ~input_serializer:(fun (request : create_db_instance_input) ->
+        Json_serializers.create_db_instance_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbInstance" ~service
       ~output_deserializer:Json_deserializers.create_db_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_db_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_db_instance_input) =
-    let input = Json_serializers.create_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDbParameterGroup = struct
@@ -137,19 +140,20 @@ module CreateDbParameterGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_db_parameter_group_input) =
-    let input = Json_serializers.create_db_parameter_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbParameterGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_db_parameter_group_input) -> [])
+      ~input_serializer:(fun (request : create_db_parameter_group_input) ->
+        Json_serializers.create_db_parameter_group_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbParameterGroup" ~service
       ~output_deserializer:Json_deserializers.create_db_parameter_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_db_parameter_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_db_parameter_group_input) =
-    let input = Json_serializers.create_db_parameter_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbParameterGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_db_parameter_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDbCluster = struct
@@ -183,17 +187,19 @@ module DeleteDbCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_db_cluster_input) =
-    let input = Json_serializers.delete_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_db_cluster_input) -> [])
+      ~input_serializer:(fun (request : delete_db_cluster_input) ->
+        Json_serializers.delete_db_cluster_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbCluster" ~service
       ~output_deserializer:Json_deserializers.delete_db_cluster_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_db_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_db_cluster_input) =
-    let input = Json_serializers.delete_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDbInstance = struct
@@ -227,19 +233,20 @@ module DeleteDbInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_db_instance_input) =
-    let input = Json_serializers.delete_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_db_instance_input) -> [])
+      ~input_serializer:(fun (request : delete_db_instance_input) ->
+        Json_serializers.delete_db_instance_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbInstance" ~service
       ~output_deserializer:Json_deserializers.delete_db_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_db_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_db_instance_input) =
-    let input = Json_serializers.delete_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDbCluster = struct
@@ -270,17 +277,19 @@ module GetDbCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_db_cluster_input) =
-    let input = Json_serializers.get_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_db_cluster_input) -> [])
+      ~input_serializer:(fun (request : get_db_cluster_input) ->
+        Json_serializers.get_db_cluster_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.GetDbCluster" ~service
       ~output_deserializer:Json_deserializers.get_db_cluster_output_of_yojson ~error_deserializer
 
+  let request context (request : get_db_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_db_cluster_input) =
-    let input = Json_serializers.get_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDbInstance = struct
@@ -311,17 +320,19 @@ module GetDbInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_db_instance_input) =
-    let input = Json_serializers.get_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_db_instance_input) -> [])
+      ~input_serializer:(fun (request : get_db_instance_input) ->
+        Json_serializers.get_db_instance_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.GetDbInstance" ~service
       ~output_deserializer:Json_deserializers.get_db_instance_output_of_yojson ~error_deserializer
 
+  let request context (request : get_db_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_db_instance_input) =
-    let input = Json_serializers.get_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_db_instance_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDbParameterGroup = struct
@@ -352,19 +363,20 @@ module GetDbParameterGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_db_parameter_group_input) =
-    let input = Json_serializers.get_db_parameter_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbParameterGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_db_parameter_group_input) -> [])
+      ~input_serializer:(fun (request : get_db_parameter_group_input) ->
+        Json_serializers.get_db_parameter_group_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.GetDbParameterGroup" ~service
       ~output_deserializer:Json_deserializers.get_db_parameter_group_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_db_parameter_group_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_db_parameter_group_input) =
-    let input = Json_serializers.get_db_parameter_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbParameterGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_db_parameter_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbClusters = struct
@@ -395,17 +407,19 @@ module ListDbClusters = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_db_clusters_input) =
-    let input = Json_serializers.list_db_clusters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbClusters" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_clusters_input) -> [])
+      ~input_serializer:(fun (request : list_db_clusters_input) ->
+        Json_serializers.list_db_clusters_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.ListDbClusters" ~service
       ~output_deserializer:Json_deserializers.list_db_clusters_output_of_yojson ~error_deserializer
 
+  let request context (request : list_db_clusters_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_db_clusters_input) =
-    let input = Json_serializers.list_db_clusters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbClusters" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_clusters_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbInstances = struct
@@ -436,17 +450,19 @@ module ListDbInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_db_instances_input) =
-    let input = Json_serializers.list_db_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_instances_input) -> [])
+      ~input_serializer:(fun (request : list_db_instances_input) ->
+        Json_serializers.list_db_instances_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstances" ~service
       ~output_deserializer:Json_deserializers.list_db_instances_output_of_yojson ~error_deserializer
 
+  let request context (request : list_db_instances_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_db_instances_input) =
-    let input = Json_serializers.list_db_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_instances_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbInstancesForCluster = struct
@@ -477,19 +493,20 @@ module ListDbInstancesForCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_db_instances_for_cluster_input) =
-    let input = Json_serializers.list_db_instances_for_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstancesForCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_instances_for_cluster_input) -> [])
+      ~input_serializer:(fun (request : list_db_instances_for_cluster_input) ->
+        Json_serializers.list_db_instances_for_cluster_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstancesForCluster" ~service
       ~output_deserializer:Json_deserializers.list_db_instances_for_cluster_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_db_instances_for_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_db_instances_for_cluster_input) =
-    let input = Json_serializers.list_db_instances_for_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstancesForCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_instances_for_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListDbParameterGroups = struct
@@ -520,19 +537,20 @@ module ListDbParameterGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_db_parameter_groups_input) =
-    let input = Json_serializers.list_db_parameter_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbParameterGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_db_parameter_groups_input) -> [])
+      ~input_serializer:(fun (request : list_db_parameter_groups_input) ->
+        Json_serializers.list_db_parameter_groups_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.ListDbParameterGroups" ~service
       ~output_deserializer:Json_deserializers.list_db_parameter_groups_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_db_parameter_groups_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_db_parameter_groups_input) =
-    let input = Json_serializers.list_db_parameter_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbParameterGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_db_parameter_groups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -550,19 +568,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootDbCluster = struct
@@ -596,17 +615,19 @@ module RebootDbCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reboot_db_cluster_input) =
-    let input = Json_serializers.reboot_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_db_cluster_input) -> [])
+      ~input_serializer:(fun (request : reboot_db_cluster_input) ->
+        Json_serializers.reboot_db_cluster_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbCluster" ~service
       ~output_deserializer:Json_deserializers.reboot_db_cluster_output_of_yojson ~error_deserializer
 
+  let request context (request : reboot_db_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_db_cluster_input) =
-    let input = Json_serializers.reboot_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootDbInstance = struct
@@ -640,19 +661,20 @@ module RebootDbInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reboot_db_instance_input) =
-    let input = Json_serializers.reboot_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reboot_db_instance_input) -> [])
+      ~input_serializer:(fun (request : reboot_db_instance_input) ->
+        Json_serializers.reboot_db_instance_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbInstance" ~service
       ~output_deserializer:Json_deserializers.reboot_db_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : reboot_db_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_db_instance_input) =
-    let input = Json_serializers.reboot_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.reboot_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -675,19 +697,20 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.TagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -705,19 +728,20 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDbCluster = struct
@@ -751,17 +775,19 @@ module UpdateDbCluster = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_db_cluster_input) =
-    let input = Json_serializers.update_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbCluster" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_db_cluster_input) -> [])
+      ~input_serializer:(fun (request : update_db_cluster_input) ->
+        Json_serializers.update_db_cluster_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbCluster" ~service
       ~output_deserializer:Json_deserializers.update_db_cluster_output_of_yojson ~error_deserializer
 
+  let request context (request : update_db_cluster_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_db_cluster_input) =
-    let input = Json_serializers.update_db_cluster_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbCluster" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateDbInstance = struct
@@ -795,17 +821,18 @@ module UpdateDbInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_db_instance_input) =
-    let input = Json_serializers.update_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_db_instance_input) -> [])
+      ~input_serializer:(fun (request : update_db_instance_input) ->
+        Json_serializers.update_db_instance_input_to_yojson request)
+      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbInstance" ~service
       ~output_deserializer:Json_deserializers.update_db_instance_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_db_instance_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_db_instance_input) =
-    let input = Json_serializers.update_db_instance_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -37,19 +37,20 @@ module AddKeyReplicationRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_key_replication_regions_input) =
-    let input = Json_serializers.add_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.AddKeyReplicationRegions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.add_key_replication_regions_output_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_key_replication_regions_input) -> [])
+      ~input_serializer:(fun (request : add_key_replication_regions_input) ->
+        Json_serializers.add_key_replication_regions_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.AddKeyReplicationRegions" ~service
+      ~output_deserializer:Json_deserializers.add_key_replication_regions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : add_key_replication_regions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_key_replication_regions_input) =
-    let input = Json_serializers.add_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.AddKeyReplicationRegions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.add_key_replication_regions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAlias = struct
@@ -93,17 +94,19 @@ module CreateAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_alias_input) =
-    let input = Json_serializers.create_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.CreateAlias" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_alias_input) -> [])
+      ~input_serializer:(fun (request : create_alias_input) ->
+        Json_serializers.create_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.CreateAlias" ~service
       ~output_deserializer:Json_deserializers.create_alias_output_of_yojson ~error_deserializer
 
+  let request context (request : create_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_alias_input) =
-    let input = Json_serializers.create_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.CreateAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_alias_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateKey = struct
@@ -147,17 +150,19 @@ module CreateKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_key_input) =
-    let input = Json_serializers.create_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.CreateKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_key_input) -> [])
+      ~input_serializer:(fun (request : create_key_input) ->
+        Json_serializers.create_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.CreateKey" ~service
       ~output_deserializer:Json_deserializers.create_key_output_of_yojson ~error_deserializer
 
+  let request context (request : create_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_key_input) =
-    let input = Json_serializers.create_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.CreateKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_key_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAlias = struct
@@ -196,17 +201,19 @@ module DeleteAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_alias_input) =
-    let input = Json_serializers.delete_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteAlias" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_alias_input) -> [])
+      ~input_serializer:(fun (request : delete_alias_input) ->
+        Json_serializers.delete_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.DeleteAlias" ~service
       ~output_deserializer:Json_deserializers.delete_alias_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_alias_input) =
-    let input = Json_serializers.delete_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_alias_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteKey = struct
@@ -245,17 +252,19 @@ module DeleteKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_key_input) =
-    let input = Json_serializers.delete_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_key_input) -> [])
+      ~input_serializer:(fun (request : delete_key_input) ->
+        Json_serializers.delete_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.DeleteKey" ~service
       ~output_deserializer:Json_deserializers.delete_key_output_of_yojson ~error_deserializer
 
+  let request context (request : delete_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_key_input) =
-    let input = Json_serializers.delete_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_key_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAlias = struct
@@ -291,17 +300,19 @@ module GetAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_alias_input) =
-    let input = Json_serializers.get_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetAlias" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_alias_input) -> [])
+      ~input_serializer:(fun (request : get_alias_input) ->
+        Json_serializers.get_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetAlias" ~service
       ~output_deserializer:Json_deserializers.get_alias_output_of_yojson ~error_deserializer
 
+  let request context (request : get_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_alias_input) =
-    let input = Json_serializers.get_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_alias_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKey = struct
@@ -337,17 +348,18 @@ module GetKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_key_input) =
-    let input = Json_serializers.get_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_input) -> [])
+      ~input_serializer:(fun (request : get_key_input) ->
+        Json_serializers.get_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetKey" ~service
       ~output_deserializer:Json_deserializers.get_key_output_of_yojson ~error_deserializer
 
+  let request context (request : get_key_input) = Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_key_input) =
-    let input = Json_serializers.get_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_key_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAliases = struct
@@ -383,17 +395,19 @@ module ListAliases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_aliases_input) =
-    let input = Json_serializers.list_aliases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ListAliases" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_aliases_input) -> [])
+      ~input_serializer:(fun (request : list_aliases_input) ->
+        Json_serializers.list_aliases_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ListAliases" ~service
       ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson ~error_deserializer
 
+  let request context (request : list_aliases_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_aliases_input) =
-    let input = Json_serializers.list_aliases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ListAliases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListKeys = struct
@@ -429,17 +443,19 @@ module ListKeys = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_keys_input) =
-    let input = Json_serializers.list_keys_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ListKeys" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_keys_input) -> [])
+      ~input_serializer:(fun (request : list_keys_input) ->
+        Json_serializers.list_keys_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ListKeys" ~service
       ~output_deserializer:Json_deserializers.list_keys_output_of_yojson ~error_deserializer
 
+  let request context (request : list_keys_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_keys_input) =
-    let input = Json_serializers.list_keys_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ListKeys" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_keys_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateMpaTeam = struct
@@ -483,19 +499,20 @@ module AssociateMpaTeam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_mpa_team_input) =
-    let input = Json_serializers.associate_mpa_team_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.AssociateMpaTeam" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_mpa_team_input) -> [])
+      ~input_serializer:(fun (request : associate_mpa_team_input) ->
+        Json_serializers.associate_mpa_team_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.AssociateMpaTeam" ~service
       ~output_deserializer:Json_deserializers.associate_mpa_team_output_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_mpa_team_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_mpa_team_input) =
-    let input = Json_serializers.associate_mpa_team_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.AssociateMpaTeam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_mpa_team_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourcePolicy = struct
@@ -534,19 +551,20 @@ module DeleteResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_policy_input) -> [])
+      ~input_serializer:(fun (request : delete_resource_policy_input) ->
+        Json_serializers.delete_resource_policy_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.DeleteResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.delete_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableDefaultKeyReplicationRegions = struct
@@ -585,23 +603,21 @@ module DisableDefaultKeyReplicationRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_default_key_replication_regions_input) =
-    let input = Json_serializers.disable_default_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_default_key_replication_regions_input) -> [])
+      ~input_serializer:(fun (request : disable_default_key_replication_regions_input) ->
+        Json_serializers.disable_default_key_replication_regions_input_to_yojson request)
       ~shape_name:"PaymentCryptographyControlPlane.DisableDefaultKeyReplicationRegions" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.disable_default_key_replication_regions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_default_key_replication_regions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_default_key_replication_regions_input) =
-    let input = Json_serializers.disable_default_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DisableDefaultKeyReplicationRegions" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.disable_default_key_replication_regions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateMpaTeam = struct
@@ -645,19 +661,20 @@ module DisassociateMpaTeam = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_mpa_team_input) =
-    let input = Json_serializers.disassociate_mpa_team_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DisassociateMpaTeam" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_mpa_team_input) -> [])
+      ~input_serializer:(fun (request : disassociate_mpa_team_input) ->
+        Json_serializers.disassociate_mpa_team_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.DisassociateMpaTeam" ~service
       ~output_deserializer:Json_deserializers.disassociate_mpa_team_output_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_mpa_team_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_mpa_team_input) =
-    let input = Json_serializers.disassociate_mpa_team_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.DisassociateMpaTeam" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_mpa_team_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableDefaultKeyReplicationRegions = struct
@@ -696,23 +713,21 @@ module EnableDefaultKeyReplicationRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_default_key_replication_regions_input) =
-    let input = Json_serializers.enable_default_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_default_key_replication_regions_input) -> [])
+      ~input_serializer:(fun (request : enable_default_key_replication_regions_input) ->
+        Json_serializers.enable_default_key_replication_regions_input_to_yojson request)
       ~shape_name:"PaymentCryptographyControlPlane.EnableDefaultKeyReplicationRegions" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.enable_default_key_replication_regions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_default_key_replication_regions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_default_key_replication_regions_input) =
-    let input = Json_serializers.enable_default_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.EnableDefaultKeyReplicationRegions" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.enable_default_key_replication_regions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExportKey = struct
@@ -751,17 +766,19 @@ module ExportKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : export_key_input) =
-    let input = Json_serializers.export_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ExportKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : export_key_input) -> [])
+      ~input_serializer:(fun (request : export_key_input) ->
+        Json_serializers.export_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ExportKey" ~service
       ~output_deserializer:Json_deserializers.export_key_output_of_yojson ~error_deserializer
 
+  let request context (request : export_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : export_key_input) =
-    let input = Json_serializers.export_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ExportKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.export_key_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCertificateSigningRequest = struct
@@ -797,21 +814,20 @@ module GetCertificateSigningRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_certificate_signing_request_input) =
-    let input = Json_serializers.get_certificate_signing_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetCertificateSigningRequest" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_certificate_signing_request_input) -> [])
+      ~input_serializer:(fun (request : get_certificate_signing_request_input) ->
+        Json_serializers.get_certificate_signing_request_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetCertificateSigningRequest" ~service
       ~output_deserializer:Json_deserializers.get_certificate_signing_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_certificate_signing_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_certificate_signing_request_input) =
-    let input = Json_serializers.get_certificate_signing_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetCertificateSigningRequest" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.get_certificate_signing_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetDefaultKeyReplicationRegions = struct
@@ -850,21 +866,20 @@ module GetDefaultKeyReplicationRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_default_key_replication_regions_input) =
-    let input = Json_serializers.get_default_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_default_key_replication_regions_input) -> [])
+      ~input_serializer:(fun (request : get_default_key_replication_regions_input) ->
+        Json_serializers.get_default_key_replication_regions_input_to_yojson request)
       ~shape_name:"PaymentCryptographyControlPlane.GetDefaultKeyReplicationRegions" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.get_default_key_replication_regions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_default_key_replication_regions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_default_key_replication_regions_input) =
-    let input = Json_serializers.get_default_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetDefaultKeyReplicationRegions" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.get_default_key_replication_regions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetMpaTeamAssociation = struct
@@ -908,19 +923,20 @@ module GetMpaTeamAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_mpa_team_association_input) =
-    let input = Json_serializers.get_mpa_team_association_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetMpaTeamAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_mpa_team_association_input) -> [])
+      ~input_serializer:(fun (request : get_mpa_team_association_input) ->
+        Json_serializers.get_mpa_team_association_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetMpaTeamAssociation" ~service
       ~output_deserializer:Json_deserializers.get_mpa_team_association_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_mpa_team_association_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_mpa_team_association_input) =
-    let input = Json_serializers.get_mpa_team_association_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetMpaTeamAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_mpa_team_association_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetParametersForExport = struct
@@ -964,19 +980,20 @@ module GetParametersForExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_parameters_for_export_input) =
-    let input = Json_serializers.get_parameters_for_export_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetParametersForExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_parameters_for_export_input) -> [])
+      ~input_serializer:(fun (request : get_parameters_for_export_input) ->
+        Json_serializers.get_parameters_for_export_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetParametersForExport" ~service
       ~output_deserializer:Json_deserializers.get_parameters_for_export_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_parameters_for_export_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_parameters_for_export_input) =
-    let input = Json_serializers.get_parameters_for_export_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetParametersForExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_parameters_for_export_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetParametersForImport = struct
@@ -1020,19 +1037,20 @@ module GetParametersForImport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_parameters_for_import_input) =
-    let input = Json_serializers.get_parameters_for_import_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetParametersForImport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_parameters_for_import_input) -> [])
+      ~input_serializer:(fun (request : get_parameters_for_import_input) ->
+        Json_serializers.get_parameters_for_import_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetParametersForImport" ~service
       ~output_deserializer:Json_deserializers.get_parameters_for_import_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_parameters_for_import_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_parameters_for_import_input) =
-    let input = Json_serializers.get_parameters_for_import_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetParametersForImport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_parameters_for_import_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPublicKeyCertificate = struct
@@ -1068,19 +1086,20 @@ module GetPublicKeyCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_public_key_certificate_input) =
-    let input = Json_serializers.get_public_key_certificate_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetPublicKeyCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_public_key_certificate_input) -> [])
+      ~input_serializer:(fun (request : get_public_key_certificate_input) ->
+        Json_serializers.get_public_key_certificate_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetPublicKeyCertificate" ~service
       ~output_deserializer:Json_deserializers.get_public_key_certificate_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_public_key_certificate_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_public_key_certificate_input) =
-    let input = Json_serializers.get_public_key_certificate_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetPublicKeyCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_public_key_certificate_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourcePolicy = struct
@@ -1116,19 +1135,20 @@ module GetResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_policy_input) -> [])
+      ~input_serializer:(fun (request : get_resource_policy_input) ->
+        Json_serializers.get_resource_policy_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.GetResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportKey = struct
@@ -1172,17 +1192,19 @@ module ImportKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_key_input) =
-    let input = Json_serializers.import_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ImportKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_key_input) -> [])
+      ~input_serializer:(fun (request : import_key_input) ->
+        Json_serializers.import_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ImportKey" ~service
       ~output_deserializer:Json_deserializers.import_key_output_of_yojson ~error_deserializer
 
+  let request context (request : import_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_key_input) =
-    let input = Json_serializers.import_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ImportKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_key_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1218,19 +1240,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+        Json_serializers.list_tags_for_resource_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutResourcePolicy = struct
@@ -1277,19 +1300,20 @@ module PutResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.PutResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_resource_policy_input) -> [])
+      ~input_serializer:(fun (request : put_resource_policy_input) ->
+        Json_serializers.put_resource_policy_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.PutResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.put_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : put_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.PutResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveKeyReplicationRegions = struct
@@ -1328,19 +1352,20 @@ module RemoveKeyReplicationRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_key_replication_regions_input) =
-    let input = Json_serializers.remove_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.RemoveKeyReplicationRegions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.remove_key_replication_regions_output_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_key_replication_regions_input) -> [])
+      ~input_serializer:(fun (request : remove_key_replication_regions_input) ->
+        Json_serializers.remove_key_replication_regions_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.RemoveKeyReplicationRegions" ~service
+      ~output_deserializer:Json_deserializers.remove_key_replication_regions_output_of_yojson
       ~error_deserializer
 
+  let request context (request : remove_key_replication_regions_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_key_replication_regions_input) =
-    let input = Json_serializers.remove_key_replication_regions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.RemoveKeyReplicationRegions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.remove_key_replication_regions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreKey = struct
@@ -1384,17 +1409,19 @@ module RestoreKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_key_input) =
-    let input = Json_serializers.restore_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.RestoreKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : restore_key_input) -> [])
+      ~input_serializer:(fun (request : restore_key_input) ->
+        Json_serializers.restore_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.RestoreKey" ~service
       ~output_deserializer:Json_deserializers.restore_key_output_of_yojson ~error_deserializer
 
+  let request context (request : restore_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_key_input) =
-    let input = Json_serializers.restore_key_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.RestoreKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_key_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartKeyUsage = struct
@@ -1438,17 +1465,19 @@ module StartKeyUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_key_usage_input) =
-    let input = Json_serializers.start_key_usage_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.StartKeyUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_key_usage_input) -> [])
+      ~input_serializer:(fun (request : start_key_usage_input) ->
+        Json_serializers.start_key_usage_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.StartKeyUsage" ~service
       ~output_deserializer:Json_deserializers.start_key_usage_output_of_yojson ~error_deserializer
 
+  let request context (request : start_key_usage_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_key_usage_input) =
-    let input = Json_serializers.start_key_usage_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.StartKeyUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_key_usage_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopKeyUsage = struct
@@ -1492,17 +1521,19 @@ module StopKeyUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_key_usage_input) =
-    let input = Json_serializers.stop_key_usage_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.StopKeyUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_key_usage_input) -> [])
+      ~input_serializer:(fun (request : stop_key_usage_input) ->
+        Json_serializers.stop_key_usage_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.StopKeyUsage" ~service
       ~output_deserializer:Json_deserializers.stop_key_usage_output_of_yojson ~error_deserializer
 
+  let request context (request : stop_key_usage_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_key_usage_input) =
-    let input = Json_serializers.stop_key_usage_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.StopKeyUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_key_usage_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1546,17 +1577,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_input) -> [])
+      ~input_serializer:(fun (request : tag_resource_input) ->
+        Json_serializers.tag_resource_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1595,17 +1628,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_input) -> [])
+      ~input_serializer:(fun (request : untag_resource_input) ->
+        Json_serializers.untag_resource_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAlias = struct
@@ -1644,15 +1679,17 @@ module UpdateAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_alias_input) =
-    let input = Json_serializers.update_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.UpdateAlias" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_alias_input) -> [])
+      ~input_serializer:(fun (request : update_alias_input) ->
+        Json_serializers.update_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.UpdateAlias" ~service
       ~output_deserializer:Json_deserializers.update_alias_output_of_yojson ~error_deserializer
 
+  let request context (request : update_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_alias_input) =
-    let input = Json_serializers.update_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"PaymentCryptographyControlPlane.UpdateAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_alias_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

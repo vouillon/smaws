@@ -8,6 +8,16 @@ module GetEntitlements : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( get_entitlements_request,
+      get_entitlements_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_entitlements_request ->

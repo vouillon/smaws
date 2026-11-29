@@ -26,28 +26,24 @@ module AcceptNetworkFirewallTransitGatewayAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_network_firewall_transit_gateway_attachment_request) =
-    let input =
-      Json_serializers.accept_network_firewall_transit_gateway_attachment_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_network_firewall_transit_gateway_attachment_request) -> [])
+      ~input_serializer:(fun
+          (request : accept_network_firewall_transit_gateway_attachment_request) ->
+        Json_serializers.accept_network_firewall_transit_gateway_attachment_request_to_yojson
+          request)
       ~shape_name:"NetworkFirewall_20201112.AcceptNetworkFirewallTransitGatewayAttachment" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.accept_network_firewall_transit_gateway_attachment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_network_firewall_transit_gateway_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : accept_network_firewall_transit_gateway_attachment_request) =
-    let input =
-      Json_serializers.accept_network_firewall_transit_gateway_attachment_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AcceptNetworkFirewallTransitGatewayAttachment" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.accept_network_firewall_transit_gateway_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateAvailabilityZones = struct
@@ -87,19 +83,20 @@ module AssociateAvailabilityZones = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_availability_zones_request) =
-    let input = Json_serializers.associate_availability_zones_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AssociateAvailabilityZones" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_availability_zones_request) -> [])
+      ~input_serializer:(fun (request : associate_availability_zones_request) ->
+        Json_serializers.associate_availability_zones_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.AssociateAvailabilityZones" ~service
       ~output_deserializer:Json_deserializers.associate_availability_zones_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_availability_zones_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_availability_zones_request) =
-    let input = Json_serializers.associate_availability_zones_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AssociateAvailabilityZones" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_availability_zones_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateFirewallPolicy = struct
@@ -134,19 +131,20 @@ module AssociateFirewallPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_firewall_policy_request) =
-    let input = Json_serializers.associate_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AssociateFirewallPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_firewall_policy_request) -> [])
+      ~input_serializer:(fun (request : associate_firewall_policy_request) ->
+        Json_serializers.associate_firewall_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.AssociateFirewallPolicy" ~service
       ~output_deserializer:Json_deserializers.associate_firewall_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_firewall_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_firewall_policy_request) =
-    let input = Json_serializers.associate_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AssociateFirewallPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_firewall_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateSubnets = struct
@@ -186,19 +184,20 @@ module AssociateSubnets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : associate_subnets_request) =
-    let input = Json_serializers.associate_subnets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AssociateSubnets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_subnets_request) -> [])
+      ~input_serializer:(fun (request : associate_subnets_request) ->
+        Json_serializers.associate_subnets_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.AssociateSubnets" ~service
       ~output_deserializer:Json_deserializers.associate_subnets_response_of_yojson
       ~error_deserializer
 
+  let request context (request : associate_subnets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : associate_subnets_request) =
-    let input = Json_serializers.associate_subnets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AssociateSubnets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.associate_subnets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachRuleGroupsToProxyConfiguration = struct
@@ -226,27 +225,21 @@ module AttachRuleGroupsToProxyConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_rule_groups_to_proxy_configuration_request) =
-    let input =
-      Json_serializers.attach_rule_groups_to_proxy_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AttachRuleGroupsToProxyConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_rule_groups_to_proxy_configuration_request) -> [])
+      ~input_serializer:(fun (request : attach_rule_groups_to_proxy_configuration_request) ->
+        Json_serializers.attach_rule_groups_to_proxy_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.AttachRuleGroupsToProxyConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.attach_rule_groups_to_proxy_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_rule_groups_to_proxy_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_rule_groups_to_proxy_configuration_request) =
-    let input =
-      Json_serializers.attach_rule_groups_to_proxy_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.AttachRuleGroupsToProxyConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.attach_rule_groups_to_proxy_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateContainerAssociation = struct
@@ -278,19 +271,20 @@ module CreateContainerAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_container_association_request) =
-    let input = Json_serializers.create_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateContainerAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_container_association_request) -> [])
+      ~input_serializer:(fun (request : create_container_association_request) ->
+        Json_serializers.create_container_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateContainerAssociation" ~service
       ~output_deserializer:Json_deserializers.create_container_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_container_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_container_association_request) =
-    let input = Json_serializers.create_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateContainerAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_container_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFirewall = struct
@@ -326,17 +320,19 @@ module CreateFirewall = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_firewall_request) =
-    let input = Json_serializers.create_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateFirewall" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_firewall_request) -> [])
+      ~input_serializer:(fun (request : create_firewall_request) ->
+        Json_serializers.create_firewall_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateFirewall" ~service
       ~output_deserializer:Json_deserializers.create_firewall_response_of_yojson ~error_deserializer
 
+  let request context (request : create_firewall_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_firewall_request) =
-    let input = Json_serializers.create_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateFirewall" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_firewall_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateFirewallPolicy = struct
@@ -368,19 +364,20 @@ module CreateFirewallPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_firewall_policy_request) =
-    let input = Json_serializers.create_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateFirewallPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_firewall_policy_request) -> [])
+      ~input_serializer:(fun (request : create_firewall_policy_request) ->
+        Json_serializers.create_firewall_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateFirewallPolicy" ~service
       ~output_deserializer:Json_deserializers.create_firewall_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_firewall_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_firewall_policy_request) =
-    let input = Json_serializers.create_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateFirewallPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_firewall_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProxy = struct
@@ -416,17 +413,19 @@ module CreateProxy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_proxy_request) =
-    let input = Json_serializers.create_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_proxy_request) -> [])
+      ~input_serializer:(fun (request : create_proxy_request) ->
+        Json_serializers.create_proxy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateProxy" ~service
       ~output_deserializer:Json_deserializers.create_proxy_response_of_yojson ~error_deserializer
 
+  let request context (request : create_proxy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_proxy_request) =
-    let input = Json_serializers.create_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_proxy_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProxyConfiguration = struct
@@ -457,19 +456,20 @@ module CreateProxyConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_proxy_configuration_request) =
-    let input = Json_serializers.create_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxyConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_proxy_configuration_request) -> [])
+      ~input_serializer:(fun (request : create_proxy_configuration_request) ->
+        Json_serializers.create_proxy_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateProxyConfiguration" ~service
       ~output_deserializer:Json_deserializers.create_proxy_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_proxy_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_proxy_configuration_request) =
-    let input = Json_serializers.create_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxyConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_proxy_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProxyRuleGroup = struct
@@ -496,19 +496,20 @@ module CreateProxyRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_proxy_rule_group_request) =
-    let input = Json_serializers.create_proxy_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxyRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_proxy_rule_group_request) -> [])
+      ~input_serializer:(fun (request : create_proxy_rule_group_request) ->
+        Json_serializers.create_proxy_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateProxyRuleGroup" ~service
       ~output_deserializer:Json_deserializers.create_proxy_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_proxy_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_proxy_rule_group_request) =
-    let input = Json_serializers.create_proxy_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxyRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_proxy_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateProxyRules = struct
@@ -532,19 +533,20 @@ module CreateProxyRules = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_proxy_rules_request) =
-    let input = Json_serializers.create_proxy_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxyRules" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_proxy_rules_request) -> [])
+      ~input_serializer:(fun (request : create_proxy_rules_request) ->
+        Json_serializers.create_proxy_rules_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateProxyRules" ~service
       ~output_deserializer:Json_deserializers.create_proxy_rules_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_proxy_rules_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_proxy_rules_request) =
-    let input = Json_serializers.create_proxy_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateProxyRules" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_proxy_rules_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRuleGroup = struct
@@ -576,19 +578,20 @@ module CreateRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_rule_group_request) =
-    let input = Json_serializers.create_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_rule_group_request) -> [])
+      ~input_serializer:(fun (request : create_rule_group_request) ->
+        Json_serializers.create_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateRuleGroup" ~service
       ~output_deserializer:Json_deserializers.create_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_rule_group_request) =
-    let input = Json_serializers.create_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTLSInspectionConfiguration = struct
@@ -620,21 +623,20 @@ module CreateTLSInspectionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_tls_inspection_configuration_request) =
-    let input = Json_serializers.create_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateTLSInspectionConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_tls_inspection_configuration_request) -> [])
+      ~input_serializer:(fun (request : create_tls_inspection_configuration_request) ->
+        Json_serializers.create_tls_inspection_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateTLSInspectionConfiguration" ~service
       ~output_deserializer:Json_deserializers.create_tls_inspection_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_tls_inspection_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_tls_inspection_configuration_request) =
-    let input = Json_serializers.create_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateTLSInspectionConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.create_tls_inspection_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateVpcEndpointAssociation = struct
@@ -674,19 +676,20 @@ module CreateVpcEndpointAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_vpc_endpoint_association_request) =
-    let input = Json_serializers.create_vpc_endpoint_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateVpcEndpointAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_vpc_endpoint_association_request) -> [])
+      ~input_serializer:(fun (request : create_vpc_endpoint_association_request) ->
+        Json_serializers.create_vpc_endpoint_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.CreateVpcEndpointAssociation" ~service
       ~output_deserializer:Json_deserializers.create_vpc_endpoint_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_vpc_endpoint_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_vpc_endpoint_association_request) =
-    let input = Json_serializers.create_vpc_endpoint_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.CreateVpcEndpointAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_vpc_endpoint_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteContainerAssociation = struct
@@ -718,19 +721,20 @@ module DeleteContainerAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_container_association_request) =
-    let input = Json_serializers.delete_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteContainerAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_container_association_request) -> [])
+      ~input_serializer:(fun (request : delete_container_association_request) ->
+        Json_serializers.delete_container_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteContainerAssociation" ~service
       ~output_deserializer:Json_deserializers.delete_container_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_container_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_container_association_request) =
-    let input = Json_serializers.delete_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteContainerAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_container_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFirewall = struct
@@ -767,17 +771,19 @@ module DeleteFirewall = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_firewall_request) =
-    let input = Json_serializers.delete_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteFirewall" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_firewall_request) -> [])
+      ~input_serializer:(fun (request : delete_firewall_request) ->
+        Json_serializers.delete_firewall_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteFirewall" ~service
       ~output_deserializer:Json_deserializers.delete_firewall_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_firewall_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_firewall_request) =
-    let input = Json_serializers.delete_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteFirewall" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_firewall_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFirewallPolicy = struct
@@ -814,19 +820,20 @@ module DeleteFirewallPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_firewall_policy_request) =
-    let input = Json_serializers.delete_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteFirewallPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_firewall_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_firewall_policy_request) ->
+        Json_serializers.delete_firewall_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteFirewallPolicy" ~service
       ~output_deserializer:Json_deserializers.delete_firewall_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_firewall_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_firewall_policy_request) =
-    let input = Json_serializers.delete_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteFirewallPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_firewall_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteNetworkFirewallTransitGatewayAttachment = struct
@@ -854,28 +861,24 @@ module DeleteNetworkFirewallTransitGatewayAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_network_firewall_transit_gateway_attachment_request) =
-    let input =
-      Json_serializers.delete_network_firewall_transit_gateway_attachment_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_network_firewall_transit_gateway_attachment_request) -> [])
+      ~input_serializer:(fun
+          (request : delete_network_firewall_transit_gateway_attachment_request) ->
+        Json_serializers.delete_network_firewall_transit_gateway_attachment_request_to_yojson
+          request)
       ~shape_name:"NetworkFirewall_20201112.DeleteNetworkFirewallTransitGatewayAttachment" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_network_firewall_transit_gateway_attachment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_network_firewall_transit_gateway_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : delete_network_firewall_transit_gateway_attachment_request) =
-    let input =
-      Json_serializers.delete_network_firewall_transit_gateway_attachment_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteNetworkFirewallTransitGatewayAttachment" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.delete_network_firewall_transit_gateway_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProxy = struct
@@ -908,17 +911,19 @@ module DeleteProxy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_proxy_request) =
-    let input = Json_serializers.delete_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_proxy_request) -> [])
+      ~input_serializer:(fun (request : delete_proxy_request) ->
+        Json_serializers.delete_proxy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteProxy" ~service
       ~output_deserializer:Json_deserializers.delete_proxy_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_proxy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_proxy_request) =
-    let input = Json_serializers.delete_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_proxy_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProxyConfiguration = struct
@@ -946,19 +951,20 @@ module DeleteProxyConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_proxy_configuration_request) =
-    let input = Json_serializers.delete_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxyConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_proxy_configuration_request) -> [])
+      ~input_serializer:(fun (request : delete_proxy_configuration_request) ->
+        Json_serializers.delete_proxy_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteProxyConfiguration" ~service
       ~output_deserializer:Json_deserializers.delete_proxy_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_proxy_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_proxy_configuration_request) =
-    let input = Json_serializers.delete_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxyConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_proxy_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProxyRuleGroup = struct
@@ -986,19 +992,20 @@ module DeleteProxyRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_proxy_rule_group_request) =
-    let input = Json_serializers.delete_proxy_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxyRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_proxy_rule_group_request) -> [])
+      ~input_serializer:(fun (request : delete_proxy_rule_group_request) ->
+        Json_serializers.delete_proxy_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteProxyRuleGroup" ~service
       ~output_deserializer:Json_deserializers.delete_proxy_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_proxy_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_proxy_rule_group_request) =
-    let input = Json_serializers.delete_proxy_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxyRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_proxy_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteProxyRules = struct
@@ -1026,19 +1033,20 @@ module DeleteProxyRules = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_proxy_rules_request) =
-    let input = Json_serializers.delete_proxy_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxyRules" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_proxy_rules_request) -> [])
+      ~input_serializer:(fun (request : delete_proxy_rules_request) ->
+        Json_serializers.delete_proxy_rules_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteProxyRules" ~service
       ~output_deserializer:Json_deserializers.delete_proxy_rules_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_proxy_rules_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_proxy_rules_request) =
-    let input = Json_serializers.delete_proxy_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteProxyRules" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_proxy_rules_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourcePolicy = struct
@@ -1071,19 +1079,20 @@ module DeleteResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_policy_request) =
-    let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_resource_policy_request) ->
+        Json_serializers.delete_resource_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_policy_request) =
-    let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRuleGroup = struct
@@ -1120,19 +1129,20 @@ module DeleteRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_rule_group_request) =
-    let input = Json_serializers.delete_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_rule_group_request) -> [])
+      ~input_serializer:(fun (request : delete_rule_group_request) ->
+        Json_serializers.delete_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteRuleGroup" ~service
       ~output_deserializer:Json_deserializers.delete_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_rule_group_request) =
-    let input = Json_serializers.delete_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTLSInspectionConfiguration = struct
@@ -1164,21 +1174,20 @@ module DeleteTLSInspectionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_tls_inspection_configuration_request) =
-    let input = Json_serializers.delete_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteTLSInspectionConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_tls_inspection_configuration_request) -> [])
+      ~input_serializer:(fun (request : delete_tls_inspection_configuration_request) ->
+        Json_serializers.delete_tls_inspection_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteTLSInspectionConfiguration" ~service
       ~output_deserializer:Json_deserializers.delete_tls_inspection_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_tls_inspection_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_tls_inspection_configuration_request) =
-    let input = Json_serializers.delete_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteTLSInspectionConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.delete_tls_inspection_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVpcEndpointAssociation = struct
@@ -1210,19 +1219,20 @@ module DeleteVpcEndpointAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_vpc_endpoint_association_request) =
-    let input = Json_serializers.delete_vpc_endpoint_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteVpcEndpointAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_vpc_endpoint_association_request) -> [])
+      ~input_serializer:(fun (request : delete_vpc_endpoint_association_request) ->
+        Json_serializers.delete_vpc_endpoint_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DeleteVpcEndpointAssociation" ~service
       ~output_deserializer:Json_deserializers.delete_vpc_endpoint_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_vpc_endpoint_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_vpc_endpoint_association_request) =
-    let input = Json_serializers.delete_vpc_endpoint_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DeleteVpcEndpointAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_vpc_endpoint_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeContainerAssociation = struct
@@ -1250,19 +1260,20 @@ module DescribeContainerAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_container_association_request) =
-    let input = Json_serializers.describe_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeContainerAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_container_association_request) -> [])
+      ~input_serializer:(fun (request : describe_container_association_request) ->
+        Json_serializers.describe_container_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeContainerAssociation" ~service
       ~output_deserializer:Json_deserializers.describe_container_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_container_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_container_association_request) =
-    let input = Json_serializers.describe_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeContainerAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_container_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFirewall = struct
@@ -1290,19 +1301,20 @@ module DescribeFirewall = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_firewall_request) =
-    let input = Json_serializers.describe_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFirewall" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_firewall_request) -> [])
+      ~input_serializer:(fun (request : describe_firewall_request) ->
+        Json_serializers.describe_firewall_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeFirewall" ~service
       ~output_deserializer:Json_deserializers.describe_firewall_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_firewall_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_firewall_request) =
-    let input = Json_serializers.describe_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFirewall" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_firewall_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFirewallMetadata = struct
@@ -1330,19 +1342,20 @@ module DescribeFirewallMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_firewall_metadata_request) =
-    let input = Json_serializers.describe_firewall_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFirewallMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_firewall_metadata_request) -> [])
+      ~input_serializer:(fun (request : describe_firewall_metadata_request) ->
+        Json_serializers.describe_firewall_metadata_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeFirewallMetadata" ~service
       ~output_deserializer:Json_deserializers.describe_firewall_metadata_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_firewall_metadata_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_firewall_metadata_request) =
-    let input = Json_serializers.describe_firewall_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFirewallMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_firewall_metadata_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFirewallPolicy = struct
@@ -1370,19 +1383,20 @@ module DescribeFirewallPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_firewall_policy_request) =
-    let input = Json_serializers.describe_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFirewallPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_firewall_policy_request) -> [])
+      ~input_serializer:(fun (request : describe_firewall_policy_request) ->
+        Json_serializers.describe_firewall_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeFirewallPolicy" ~service
       ~output_deserializer:Json_deserializers.describe_firewall_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_firewall_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_firewall_policy_request) =
-    let input = Json_serializers.describe_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFirewallPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_firewall_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFlowOperation = struct
@@ -1410,19 +1424,20 @@ module DescribeFlowOperation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_flow_operation_request) =
-    let input = Json_serializers.describe_flow_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFlowOperation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_flow_operation_request) -> [])
+      ~input_serializer:(fun (request : describe_flow_operation_request) ->
+        Json_serializers.describe_flow_operation_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeFlowOperation" ~service
       ~output_deserializer:Json_deserializers.describe_flow_operation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_flow_operation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_flow_operation_request) =
-    let input = Json_serializers.describe_flow_operation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeFlowOperation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_flow_operation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLoggingConfiguration = struct
@@ -1450,19 +1465,20 @@ module DescribeLoggingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_logging_configuration_request) =
-    let input = Json_serializers.describe_logging_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeLoggingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_logging_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_logging_configuration_request) ->
+        Json_serializers.describe_logging_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeLoggingConfiguration" ~service
       ~output_deserializer:Json_deserializers.describe_logging_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_logging_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_logging_configuration_request) =
-    let input = Json_serializers.describe_logging_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeLoggingConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_logging_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProxy = struct
@@ -1490,17 +1506,19 @@ module DescribeProxy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_proxy_request) =
-    let input = Json_serializers.describe_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_proxy_request) -> [])
+      ~input_serializer:(fun (request : describe_proxy_request) ->
+        Json_serializers.describe_proxy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeProxy" ~service
       ~output_deserializer:Json_deserializers.describe_proxy_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_proxy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_proxy_request) =
-    let input = Json_serializers.describe_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_proxy_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProxyConfiguration = struct
@@ -1528,19 +1546,20 @@ module DescribeProxyConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_proxy_configuration_request) =
-    let input = Json_serializers.describe_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxyConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_proxy_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_proxy_configuration_request) ->
+        Json_serializers.describe_proxy_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeProxyConfiguration" ~service
       ~output_deserializer:Json_deserializers.describe_proxy_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_proxy_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_proxy_configuration_request) =
-    let input = Json_serializers.describe_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxyConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_proxy_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProxyRule = struct
@@ -1568,19 +1587,20 @@ module DescribeProxyRule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_proxy_rule_request) =
-    let input = Json_serializers.describe_proxy_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxyRule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_proxy_rule_request) -> [])
+      ~input_serializer:(fun (request : describe_proxy_rule_request) ->
+        Json_serializers.describe_proxy_rule_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeProxyRule" ~service
       ~output_deserializer:Json_deserializers.describe_proxy_rule_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_proxy_rule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_proxy_rule_request) =
-    let input = Json_serializers.describe_proxy_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxyRule" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_proxy_rule_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeProxyRuleGroup = struct
@@ -1608,19 +1628,20 @@ module DescribeProxyRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_proxy_rule_group_request) =
-    let input = Json_serializers.describe_proxy_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxyRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_proxy_rule_group_request) -> [])
+      ~input_serializer:(fun (request : describe_proxy_rule_group_request) ->
+        Json_serializers.describe_proxy_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeProxyRuleGroup" ~service
       ~output_deserializer:Json_deserializers.describe_proxy_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_proxy_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_proxy_rule_group_request) =
-    let input = Json_serializers.describe_proxy_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeProxyRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_proxy_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeResourcePolicy = struct
@@ -1648,19 +1669,20 @@ module DescribeResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_resource_policy_request) =
-    let input = Json_serializers.describe_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_resource_policy_request) -> [])
+      ~input_serializer:(fun (request : describe_resource_policy_request) ->
+        Json_serializers.describe_resource_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.describe_resource_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_resource_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_resource_policy_request) =
-    let input = Json_serializers.describe_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_resource_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeRuleGroup = struct
@@ -1688,19 +1710,20 @@ module DescribeRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_rule_group_request) =
-    let input = Json_serializers.describe_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_rule_group_request) -> [])
+      ~input_serializer:(fun (request : describe_rule_group_request) ->
+        Json_serializers.describe_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroup" ~service
       ~output_deserializer:Json_deserializers.describe_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_rule_group_request) =
-    let input = Json_serializers.describe_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeRuleGroupMetadata = struct
@@ -1728,19 +1751,20 @@ module DescribeRuleGroupMetadata = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_rule_group_metadata_request) =
-    let input = Json_serializers.describe_rule_group_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroupMetadata" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_rule_group_metadata_request) -> [])
+      ~input_serializer:(fun (request : describe_rule_group_metadata_request) ->
+        Json_serializers.describe_rule_group_metadata_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroupMetadata" ~service
       ~output_deserializer:Json_deserializers.describe_rule_group_metadata_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_rule_group_metadata_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_rule_group_metadata_request) =
-    let input = Json_serializers.describe_rule_group_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroupMetadata" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_rule_group_metadata_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeRuleGroupSummary = struct
@@ -1768,19 +1792,20 @@ module DescribeRuleGroupSummary = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_rule_group_summary_request) =
-    let input = Json_serializers.describe_rule_group_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroupSummary" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_rule_group_summary_request) -> [])
+      ~input_serializer:(fun (request : describe_rule_group_summary_request) ->
+        Json_serializers.describe_rule_group_summary_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroupSummary" ~service
       ~output_deserializer:Json_deserializers.describe_rule_group_summary_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_rule_group_summary_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_rule_group_summary_request) =
-    let input = Json_serializers.describe_rule_group_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeRuleGroupSummary" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_rule_group_summary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTLSInspectionConfiguration = struct
@@ -1808,23 +1833,21 @@ module DescribeTLSInspectionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_tls_inspection_configuration_request) =
-    let input = Json_serializers.describe_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeTLSInspectionConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_tls_inspection_configuration_request) -> [])
+      ~input_serializer:(fun (request : describe_tls_inspection_configuration_request) ->
+        Json_serializers.describe_tls_inspection_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeTLSInspectionConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.describe_tls_inspection_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_tls_inspection_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_tls_inspection_configuration_request) =
-    let input = Json_serializers.describe_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeTLSInspectionConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_tls_inspection_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeVpcEndpointAssociation = struct
@@ -1852,19 +1875,20 @@ module DescribeVpcEndpointAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_vpc_endpoint_association_request) =
-    let input = Json_serializers.describe_vpc_endpoint_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeVpcEndpointAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_vpc_endpoint_association_request) -> [])
+      ~input_serializer:(fun (request : describe_vpc_endpoint_association_request) ->
+        Json_serializers.describe_vpc_endpoint_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DescribeVpcEndpointAssociation" ~service
       ~output_deserializer:Json_deserializers.describe_vpc_endpoint_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_vpc_endpoint_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_vpc_endpoint_association_request) =
-    let input = Json_serializers.describe_vpc_endpoint_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DescribeVpcEndpointAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_vpc_endpoint_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachRuleGroupsFromProxyConfiguration = struct
@@ -1892,28 +1916,22 @@ module DetachRuleGroupsFromProxyConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_rule_groups_from_proxy_configuration_request) =
-    let input =
-      Json_serializers.detach_rule_groups_from_proxy_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_rule_groups_from_proxy_configuration_request) -> [])
+      ~input_serializer:(fun (request : detach_rule_groups_from_proxy_configuration_request) ->
+        Json_serializers.detach_rule_groups_from_proxy_configuration_request_to_yojson request)
       ~shape_name:"NetworkFirewall_20201112.DetachRuleGroupsFromProxyConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.detach_rule_groups_from_proxy_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : detach_rule_groups_from_proxy_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_rule_groups_from_proxy_configuration_request)
       =
-    let input =
-      Json_serializers.detach_rule_groups_from_proxy_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DetachRuleGroupsFromProxyConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.detach_rule_groups_from_proxy_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateAvailabilityZones = struct
@@ -1948,19 +1966,20 @@ module DisassociateAvailabilityZones = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_availability_zones_request) =
-    let input = Json_serializers.disassociate_availability_zones_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DisassociateAvailabilityZones" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_availability_zones_request) -> [])
+      ~input_serializer:(fun (request : disassociate_availability_zones_request) ->
+        Json_serializers.disassociate_availability_zones_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DisassociateAvailabilityZones" ~service
       ~output_deserializer:Json_deserializers.disassociate_availability_zones_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_availability_zones_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_availability_zones_request) =
-    let input = Json_serializers.disassociate_availability_zones_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DisassociateAvailabilityZones" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_availability_zones_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisassociateSubnets = struct
@@ -1995,19 +2014,20 @@ module DisassociateSubnets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disassociate_subnets_request) =
-    let input = Json_serializers.disassociate_subnets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DisassociateSubnets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_subnets_request) -> [])
+      ~input_serializer:(fun (request : disassociate_subnets_request) ->
+        Json_serializers.disassociate_subnets_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.DisassociateSubnets" ~service
       ~output_deserializer:Json_deserializers.disassociate_subnets_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disassociate_subnets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disassociate_subnets_request) =
-    let input = Json_serializers.disassociate_subnets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.DisassociateSubnets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disassociate_subnets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAnalysisReportResults = struct
@@ -2035,19 +2055,20 @@ module GetAnalysisReportResults = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_analysis_report_results_request) =
-    let input = Json_serializers.get_analysis_report_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.GetAnalysisReportResults" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_analysis_report_results_request) -> [])
+      ~input_serializer:(fun (request : get_analysis_report_results_request) ->
+        Json_serializers.get_analysis_report_results_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.GetAnalysisReportResults" ~service
       ~output_deserializer:Json_deserializers.get_analysis_report_results_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_analysis_report_results_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_analysis_report_results_request) =
-    let input = Json_serializers.get_analysis_report_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.GetAnalysisReportResults" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_analysis_report_results_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAnalysisReports = struct
@@ -2075,19 +2096,20 @@ module ListAnalysisReports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_analysis_reports_request) =
-    let input = Json_serializers.list_analysis_reports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListAnalysisReports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_analysis_reports_request) -> [])
+      ~input_serializer:(fun (request : list_analysis_reports_request) ->
+        Json_serializers.list_analysis_reports_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListAnalysisReports" ~service
       ~output_deserializer:Json_deserializers.list_analysis_reports_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_analysis_reports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_analysis_reports_request) =
-    let input = Json_serializers.list_analysis_reports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListAnalysisReports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_analysis_reports_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListContainerAssociations = struct
@@ -2111,19 +2133,20 @@ module ListContainerAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_container_associations_request) =
-    let input = Json_serializers.list_container_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListContainerAssociations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_container_associations_request) -> [])
+      ~input_serializer:(fun (request : list_container_associations_request) ->
+        Json_serializers.list_container_associations_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListContainerAssociations" ~service
       ~output_deserializer:Json_deserializers.list_container_associations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_container_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_container_associations_request) =
-    let input = Json_serializers.list_container_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListContainerAssociations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_container_associations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFirewallPolicies = struct
@@ -2147,19 +2170,20 @@ module ListFirewallPolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_firewall_policies_request) =
-    let input = Json_serializers.list_firewall_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFirewallPolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_firewall_policies_request) -> [])
+      ~input_serializer:(fun (request : list_firewall_policies_request) ->
+        Json_serializers.list_firewall_policies_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListFirewallPolicies" ~service
       ~output_deserializer:Json_deserializers.list_firewall_policies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_firewall_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_firewall_policies_request) =
-    let input = Json_serializers.list_firewall_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFirewallPolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_firewall_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFirewalls = struct
@@ -2183,17 +2207,19 @@ module ListFirewalls = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_firewalls_request) =
-    let input = Json_serializers.list_firewalls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFirewalls" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_firewalls_request) -> [])
+      ~input_serializer:(fun (request : list_firewalls_request) ->
+        Json_serializers.list_firewalls_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListFirewalls" ~service
       ~output_deserializer:Json_deserializers.list_firewalls_response_of_yojson ~error_deserializer
 
+  let request context (request : list_firewalls_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_firewalls_request) =
-    let input = Json_serializers.list_firewalls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFirewalls" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_firewalls_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFlowOperationResults = struct
@@ -2221,19 +2247,20 @@ module ListFlowOperationResults = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_flow_operation_results_request) =
-    let input = Json_serializers.list_flow_operation_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFlowOperationResults" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_flow_operation_results_request) -> [])
+      ~input_serializer:(fun (request : list_flow_operation_results_request) ->
+        Json_serializers.list_flow_operation_results_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListFlowOperationResults" ~service
       ~output_deserializer:Json_deserializers.list_flow_operation_results_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_flow_operation_results_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_flow_operation_results_request) =
-    let input = Json_serializers.list_flow_operation_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFlowOperationResults" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_flow_operation_results_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFlowOperations = struct
@@ -2261,19 +2288,20 @@ module ListFlowOperations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_flow_operations_request) =
-    let input = Json_serializers.list_flow_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFlowOperations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_flow_operations_request) -> [])
+      ~input_serializer:(fun (request : list_flow_operations_request) ->
+        Json_serializers.list_flow_operations_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListFlowOperations" ~service
       ~output_deserializer:Json_deserializers.list_flow_operations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_flow_operations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_flow_operations_request) =
-    let input = Json_serializers.list_flow_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListFlowOperations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_flow_operations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProxies = struct
@@ -2297,17 +2325,19 @@ module ListProxies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_proxies_request) =
-    let input = Json_serializers.list_proxies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListProxies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_proxies_request) -> [])
+      ~input_serializer:(fun (request : list_proxies_request) ->
+        Json_serializers.list_proxies_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListProxies" ~service
       ~output_deserializer:Json_deserializers.list_proxies_response_of_yojson ~error_deserializer
 
+  let request context (request : list_proxies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_proxies_request) =
-    let input = Json_serializers.list_proxies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListProxies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_proxies_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProxyConfigurations = struct
@@ -2335,19 +2365,20 @@ module ListProxyConfigurations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_proxy_configurations_request) =
-    let input = Json_serializers.list_proxy_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListProxyConfigurations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_proxy_configurations_request) -> [])
+      ~input_serializer:(fun (request : list_proxy_configurations_request) ->
+        Json_serializers.list_proxy_configurations_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListProxyConfigurations" ~service
       ~output_deserializer:Json_deserializers.list_proxy_configurations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_proxy_configurations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_proxy_configurations_request) =
-    let input = Json_serializers.list_proxy_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListProxyConfigurations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_proxy_configurations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListProxyRuleGroups = struct
@@ -2375,19 +2406,20 @@ module ListProxyRuleGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_proxy_rule_groups_request) =
-    let input = Json_serializers.list_proxy_rule_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListProxyRuleGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_proxy_rule_groups_request) -> [])
+      ~input_serializer:(fun (request : list_proxy_rule_groups_request) ->
+        Json_serializers.list_proxy_rule_groups_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListProxyRuleGroups" ~service
       ~output_deserializer:Json_deserializers.list_proxy_rule_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_proxy_rule_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_proxy_rule_groups_request) =
-    let input = Json_serializers.list_proxy_rule_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListProxyRuleGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_proxy_rule_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRuleGroups = struct
@@ -2411,19 +2443,20 @@ module ListRuleGroups = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_rule_groups_request) =
-    let input = Json_serializers.list_rule_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListRuleGroups" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_rule_groups_request) -> [])
+      ~input_serializer:(fun (request : list_rule_groups_request) ->
+        Json_serializers.list_rule_groups_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListRuleGroups" ~service
       ~output_deserializer:Json_deserializers.list_rule_groups_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_rule_groups_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_rule_groups_request) =
-    let input = Json_serializers.list_rule_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListRuleGroups" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_rule_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -2451,19 +2484,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTLSInspectionConfigurations = struct
@@ -2487,21 +2521,20 @@ module ListTLSInspectionConfigurations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tls_inspection_configurations_request) =
-    let input = Json_serializers.list_tls_inspection_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListTLSInspectionConfigurations" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tls_inspection_configurations_request) -> [])
+      ~input_serializer:(fun (request : list_tls_inspection_configurations_request) ->
+        Json_serializers.list_tls_inspection_configurations_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListTLSInspectionConfigurations" ~service
       ~output_deserializer:Json_deserializers.list_tls_inspection_configurations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tls_inspection_configurations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tls_inspection_configurations_request) =
-    let input = Json_serializers.list_tls_inspection_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListTLSInspectionConfigurations" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_tls_inspection_configurations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVpcEndpointAssociations = struct
@@ -2525,19 +2558,20 @@ module ListVpcEndpointAssociations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_vpc_endpoint_associations_request) =
-    let input = Json_serializers.list_vpc_endpoint_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListVpcEndpointAssociations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vpc_endpoint_associations_request) -> [])
+      ~input_serializer:(fun (request : list_vpc_endpoint_associations_request) ->
+        Json_serializers.list_vpc_endpoint_associations_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.ListVpcEndpointAssociations" ~service
       ~output_deserializer:Json_deserializers.list_vpc_endpoint_associations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_vpc_endpoint_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_vpc_endpoint_associations_request) =
-    let input = Json_serializers.list_vpc_endpoint_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.ListVpcEndpointAssociations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_vpc_endpoint_associations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutResourcePolicy = struct
@@ -2570,19 +2604,20 @@ module PutResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_resource_policy_request) =
-    let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.PutResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_resource_policy_request) -> [])
+      ~input_serializer:(fun (request : put_resource_policy_request) ->
+        Json_serializers.put_resource_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.PutResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_resource_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_resource_policy_request) =
-    let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.PutResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectNetworkFirewallTransitGatewayAttachment = struct
@@ -2610,28 +2645,24 @@ module RejectNetworkFirewallTransitGatewayAttachment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_network_firewall_transit_gateway_attachment_request) =
-    let input =
-      Json_serializers.reject_network_firewall_transit_gateway_attachment_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_network_firewall_transit_gateway_attachment_request) -> [])
+      ~input_serializer:(fun
+          (request : reject_network_firewall_transit_gateway_attachment_request) ->
+        Json_serializers.reject_network_firewall_transit_gateway_attachment_request_to_yojson
+          request)
       ~shape_name:"NetworkFirewall_20201112.RejectNetworkFirewallTransitGatewayAttachment" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.reject_network_firewall_transit_gateway_attachment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : reject_network_firewall_transit_gateway_attachment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : reject_network_firewall_transit_gateway_attachment_request) =
-    let input =
-      Json_serializers.reject_network_firewall_transit_gateway_attachment_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.RejectNetworkFirewallTransitGatewayAttachment" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.reject_network_firewall_transit_gateway_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartAnalysisReport = struct
@@ -2659,19 +2690,20 @@ module StartAnalysisReport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_analysis_report_request) =
-    let input = Json_serializers.start_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.StartAnalysisReport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_analysis_report_request) -> [])
+      ~input_serializer:(fun (request : start_analysis_report_request) ->
+        Json_serializers.start_analysis_report_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.StartAnalysisReport" ~service
       ~output_deserializer:Json_deserializers.start_analysis_report_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_analysis_report_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_analysis_report_request) =
-    let input = Json_serializers.start_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.StartAnalysisReport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_analysis_report_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartFlowCapture = struct
@@ -2699,19 +2731,20 @@ module StartFlowCapture = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_flow_capture_request) =
-    let input = Json_serializers.start_flow_capture_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.StartFlowCapture" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_flow_capture_request) -> [])
+      ~input_serializer:(fun (request : start_flow_capture_request) ->
+        Json_serializers.start_flow_capture_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.StartFlowCapture" ~service
       ~output_deserializer:Json_deserializers.start_flow_capture_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_flow_capture_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_flow_capture_request) =
-    let input = Json_serializers.start_flow_capture_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.StartFlowCapture" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_flow_capture_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartFlowFlush = struct
@@ -2739,19 +2772,20 @@ module StartFlowFlush = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_flow_flush_request) =
-    let input = Json_serializers.start_flow_flush_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.StartFlowFlush" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_flow_flush_request) -> [])
+      ~input_serializer:(fun (request : start_flow_flush_request) ->
+        Json_serializers.start_flow_flush_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.StartFlowFlush" ~service
       ~output_deserializer:Json_deserializers.start_flow_flush_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_flow_flush_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_flow_flush_request) =
-    let input = Json_serializers.start_flow_flush_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.StartFlowFlush" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_flow_flush_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2779,17 +2813,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2817,17 +2853,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAvailabilityZoneChangeProtection = struct
@@ -2862,27 +2900,21 @@ module UpdateAvailabilityZoneChangeProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_availability_zone_change_protection_request) =
-    let input =
-      Json_serializers.update_availability_zone_change_protection_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_availability_zone_change_protection_request) -> [])
+      ~input_serializer:(fun (request : update_availability_zone_change_protection_request) ->
+        Json_serializers.update_availability_zone_change_protection_request_to_yojson request)
       ~shape_name:"NetworkFirewall_20201112.UpdateAvailabilityZoneChangeProtection" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.update_availability_zone_change_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_availability_zone_change_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_availability_zone_change_protection_request) =
-    let input =
-      Json_serializers.update_availability_zone_change_protection_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateAvailabilityZoneChangeProtection" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_availability_zone_change_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateContainerAssociation = struct
@@ -2913,19 +2945,20 @@ module UpdateContainerAssociation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_container_association_request) =
-    let input = Json_serializers.update_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateContainerAssociation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_container_association_request) -> [])
+      ~input_serializer:(fun (request : update_container_association_request) ->
+        Json_serializers.update_container_association_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateContainerAssociation" ~service
       ~output_deserializer:Json_deserializers.update_container_association_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_container_association_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_container_association_request) =
-    let input = Json_serializers.update_container_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateContainerAssociation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_container_association_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFirewallAnalysisSettings = struct
@@ -2956,19 +2989,20 @@ module UpdateFirewallAnalysisSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_firewall_analysis_settings_request) =
-    let input = Json_serializers.update_firewall_analysis_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallAnalysisSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_firewall_analysis_settings_request) -> [])
+      ~input_serializer:(fun (request : update_firewall_analysis_settings_request) ->
+        Json_serializers.update_firewall_analysis_settings_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallAnalysisSettings" ~service
       ~output_deserializer:Json_deserializers.update_firewall_analysis_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_firewall_analysis_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_firewall_analysis_settings_request) =
-    let input = Json_serializers.update_firewall_analysis_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallAnalysisSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_firewall_analysis_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFirewallDeleteProtection = struct
@@ -3003,19 +3037,20 @@ module UpdateFirewallDeleteProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_firewall_delete_protection_request) =
-    let input = Json_serializers.update_firewall_delete_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallDeleteProtection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_firewall_delete_protection_request) -> [])
+      ~input_serializer:(fun (request : update_firewall_delete_protection_request) ->
+        Json_serializers.update_firewall_delete_protection_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallDeleteProtection" ~service
       ~output_deserializer:Json_deserializers.update_firewall_delete_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_firewall_delete_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_firewall_delete_protection_request) =
-    let input = Json_serializers.update_firewall_delete_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallDeleteProtection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_firewall_delete_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFirewallDescription = struct
@@ -3046,19 +3081,20 @@ module UpdateFirewallDescription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_firewall_description_request) =
-    let input = Json_serializers.update_firewall_description_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallDescription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_firewall_description_request) -> [])
+      ~input_serializer:(fun (request : update_firewall_description_request) ->
+        Json_serializers.update_firewall_description_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallDescription" ~service
       ~output_deserializer:Json_deserializers.update_firewall_description_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_firewall_description_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_firewall_description_request) =
-    let input = Json_serializers.update_firewall_description_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallDescription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_firewall_description_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFirewallEncryptionConfiguration = struct
@@ -3093,27 +3129,21 @@ module UpdateFirewallEncryptionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_firewall_encryption_configuration_request) =
-    let input =
-      Json_serializers.update_firewall_encryption_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallEncryptionConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_firewall_encryption_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_firewall_encryption_configuration_request) ->
+        Json_serializers.update_firewall_encryption_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallEncryptionConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.update_firewall_encryption_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_firewall_encryption_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_firewall_encryption_configuration_request) =
-    let input =
-      Json_serializers.update_firewall_encryption_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallEncryptionConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.update_firewall_encryption_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFirewallPolicy = struct
@@ -3144,19 +3174,20 @@ module UpdateFirewallPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_firewall_policy_request) =
-    let input = Json_serializers.update_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_firewall_policy_request) -> [])
+      ~input_serializer:(fun (request : update_firewall_policy_request) ->
+        Json_serializers.update_firewall_policy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallPolicy" ~service
       ~output_deserializer:Json_deserializers.update_firewall_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_firewall_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_firewall_policy_request) =
-    let input = Json_serializers.update_firewall_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_firewall_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFirewallPolicyChangeProtection = struct
@@ -3191,27 +3222,21 @@ module UpdateFirewallPolicyChangeProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_firewall_policy_change_protection_request) =
-    let input =
-      Json_serializers.update_firewall_policy_change_protection_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallPolicyChangeProtection" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_firewall_policy_change_protection_request) -> [])
+      ~input_serializer:(fun (request : update_firewall_policy_change_protection_request) ->
+        Json_serializers.update_firewall_policy_change_protection_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallPolicyChangeProtection" ~service
       ~output_deserializer:
         Json_deserializers.update_firewall_policy_change_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_firewall_policy_change_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_firewall_policy_change_protection_request) =
-    let input =
-      Json_serializers.update_firewall_policy_change_protection_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateFirewallPolicyChangeProtection" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.update_firewall_policy_change_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateLoggingConfiguration = struct
@@ -3247,19 +3272,20 @@ module UpdateLoggingConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_logging_configuration_request) =
-    let input = Json_serializers.update_logging_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateLoggingConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_logging_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_logging_configuration_request) ->
+        Json_serializers.update_logging_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateLoggingConfiguration" ~service
       ~output_deserializer:Json_deserializers.update_logging_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_logging_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_logging_configuration_request) =
-    let input = Json_serializers.update_logging_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateLoggingConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_logging_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProxy = struct
@@ -3292,17 +3318,19 @@ module UpdateProxy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_proxy_request) =
-    let input = Json_serializers.update_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_proxy_request) -> [])
+      ~input_serializer:(fun (request : update_proxy_request) ->
+        Json_serializers.update_proxy_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateProxy" ~service
       ~output_deserializer:Json_deserializers.update_proxy_response_of_yojson ~error_deserializer
 
+  let request context (request : update_proxy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_proxy_request) =
-    let input = Json_serializers.update_proxy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_proxy_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProxyConfiguration = struct
@@ -3330,19 +3358,20 @@ module UpdateProxyConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_proxy_configuration_request) =
-    let input = Json_serializers.update_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_proxy_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_proxy_configuration_request) ->
+        Json_serializers.update_proxy_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateProxyConfiguration" ~service
       ~output_deserializer:Json_deserializers.update_proxy_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_proxy_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_proxy_configuration_request) =
-    let input = Json_serializers.update_proxy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_proxy_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProxyRule = struct
@@ -3370,19 +3399,20 @@ module UpdateProxyRule = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_proxy_rule_request) =
-    let input = Json_serializers.update_proxy_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRule" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_proxy_rule_request) -> [])
+      ~input_serializer:(fun (request : update_proxy_rule_request) ->
+        Json_serializers.update_proxy_rule_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRule" ~service
       ~output_deserializer:Json_deserializers.update_proxy_rule_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_proxy_rule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_proxy_rule_request) =
-    let input = Json_serializers.update_proxy_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRule" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_proxy_rule_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProxyRuleGroupPriorities = struct
@@ -3410,19 +3440,20 @@ module UpdateProxyRuleGroupPriorities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_proxy_rule_group_priorities_request) =
-    let input = Json_serializers.update_proxy_rule_group_priorities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRuleGroupPriorities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_proxy_rule_group_priorities_request) -> [])
+      ~input_serializer:(fun (request : update_proxy_rule_group_priorities_request) ->
+        Json_serializers.update_proxy_rule_group_priorities_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRuleGroupPriorities" ~service
       ~output_deserializer:Json_deserializers.update_proxy_rule_group_priorities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_proxy_rule_group_priorities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_proxy_rule_group_priorities_request) =
-    let input = Json_serializers.update_proxy_rule_group_priorities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRuleGroupPriorities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_proxy_rule_group_priorities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateProxyRulePriorities = struct
@@ -3450,19 +3481,20 @@ module UpdateProxyRulePriorities = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_proxy_rule_priorities_request) =
-    let input = Json_serializers.update_proxy_rule_priorities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRulePriorities" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_proxy_rule_priorities_request) -> [])
+      ~input_serializer:(fun (request : update_proxy_rule_priorities_request) ->
+        Json_serializers.update_proxy_rule_priorities_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRulePriorities" ~service
       ~output_deserializer:Json_deserializers.update_proxy_rule_priorities_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_proxy_rule_priorities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_proxy_rule_priorities_request) =
-    let input = Json_serializers.update_proxy_rule_priorities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateProxyRulePriorities" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_proxy_rule_priorities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRuleGroup = struct
@@ -3493,19 +3525,20 @@ module UpdateRuleGroup = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_rule_group_request) =
-    let input = Json_serializers.update_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateRuleGroup" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_rule_group_request) -> [])
+      ~input_serializer:(fun (request : update_rule_group_request) ->
+        Json_serializers.update_rule_group_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateRuleGroup" ~service
       ~output_deserializer:Json_deserializers.update_rule_group_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_rule_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_rule_group_request) =
-    let input = Json_serializers.update_rule_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateRuleGroup" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_rule_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateSubnetChangeProtection = struct
@@ -3540,19 +3573,20 @@ module UpdateSubnetChangeProtection = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_subnet_change_protection_request) =
-    let input = Json_serializers.update_subnet_change_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateSubnetChangeProtection" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_subnet_change_protection_request) -> [])
+      ~input_serializer:(fun (request : update_subnet_change_protection_request) ->
+        Json_serializers.update_subnet_change_protection_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateSubnetChangeProtection" ~service
       ~output_deserializer:Json_deserializers.update_subnet_change_protection_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_subnet_change_protection_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_subnet_change_protection_request) =
-    let input = Json_serializers.update_subnet_change_protection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateSubnetChangeProtection" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_subnet_change_protection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTLSInspectionConfiguration = struct
@@ -3583,19 +3617,18 @@ module UpdateTLSInspectionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_tls_inspection_configuration_request) =
-    let input = Json_serializers.update_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateTLSInspectionConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_tls_inspection_configuration_request) -> [])
+      ~input_serializer:(fun (request : update_tls_inspection_configuration_request) ->
+        Json_serializers.update_tls_inspection_configuration_request_to_yojson request)
+      ~shape_name:"NetworkFirewall_20201112.UpdateTLSInspectionConfiguration" ~service
       ~output_deserializer:Json_deserializers.update_tls_inspection_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_tls_inspection_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_tls_inspection_configuration_request) =
-    let input = Json_serializers.update_tls_inspection_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"NetworkFirewall_20201112.UpdateTLSInspectionConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.update_tls_inspection_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

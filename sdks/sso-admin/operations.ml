@@ -32,19 +32,20 @@ module DeleteApplicationAccessScope = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_access_scope_request) =
-    let input = Json_serializers.delete_application_access_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationAccessScope" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_access_scope_request) -> [])
+      ~input_serializer:(fun (request : delete_application_access_scope_request) ->
+        Json_serializers.delete_application_access_scope_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationAccessScope" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_access_scope_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_access_scope_request) =
-    let input = Json_serializers.delete_application_access_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationAccessScope" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationAuthenticationMethod = struct
@@ -78,23 +79,20 @@ module DeleteApplicationAuthenticationMethod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_authentication_method_request) =
-    let input =
-      Json_serializers.delete_application_authentication_method_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationAuthenticationMethod" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_authentication_method_request) -> [])
+      ~input_serializer:(fun (request : delete_application_authentication_method_request) ->
+        Json_serializers.delete_application_authentication_method_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationAuthenticationMethod" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_authentication_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_authentication_method_request) =
-    let input =
-      Json_serializers.delete_application_authentication_method_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationAuthenticationMethod" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationGrant = struct
@@ -128,19 +126,20 @@ module DeleteApplicationGrant = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_grant_request) =
-    let input = Json_serializers.delete_application_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationGrant" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_grant_request) -> [])
+      ~input_serializer:(fun (request : delete_application_grant_request) ->
+        Json_serializers.delete_application_grant_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationGrant" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_grant_request) =
-    let input = Json_serializers.delete_application_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationGrant" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetApplicationAccessScope = struct
@@ -171,19 +170,20 @@ module GetApplicationAccessScope = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_application_access_scope_request) =
-    let input = Json_serializers.get_application_access_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationAccessScope" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_access_scope_request) -> [])
+      ~input_serializer:(fun (request : get_application_access_scope_request) ->
+        Json_serializers.get_application_access_scope_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationAccessScope" ~service
       ~output_deserializer:Json_deserializers.get_application_access_scope_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_application_access_scope_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_application_access_scope_request) =
-    let input = Json_serializers.get_application_access_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationAccessScope" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_application_access_scope_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetApplicationAuthenticationMethod = struct
@@ -214,21 +214,21 @@ module GetApplicationAuthenticationMethod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_application_authentication_method_request) =
-    let input = Json_serializers.get_application_authentication_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationAuthenticationMethod" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_authentication_method_request) -> [])
+      ~input_serializer:(fun (request : get_application_authentication_method_request) ->
+        Json_serializers.get_application_authentication_method_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationAuthenticationMethod" ~service
       ~output_deserializer:
         Json_deserializers.get_application_authentication_method_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_application_authentication_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_application_authentication_method_request) =
-    let input = Json_serializers.get_application_authentication_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationAuthenticationMethod" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_application_authentication_method_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetApplicationGrant = struct
@@ -259,19 +259,20 @@ module GetApplicationGrant = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_application_grant_request) =
-    let input = Json_serializers.get_application_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationGrant" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_grant_request) -> [])
+      ~input_serializer:(fun (request : get_application_grant_request) ->
+        Json_serializers.get_application_grant_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationGrant" ~service
       ~output_deserializer:Json_deserializers.get_application_grant_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_application_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_application_grant_request) =
-    let input = Json_serializers.get_application_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationGrant" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_application_grant_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationAccessScopes = struct
@@ -302,19 +303,20 @@ module ListApplicationAccessScopes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_access_scopes_request) =
-    let input = Json_serializers.list_application_access_scopes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAccessScopes" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_access_scopes_request) -> [])
+      ~input_serializer:(fun (request : list_application_access_scopes_request) ->
+        Json_serializers.list_application_access_scopes_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationAccessScopes" ~service
       ~output_deserializer:Json_deserializers.list_application_access_scopes_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_access_scopes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_access_scopes_request) =
-    let input = Json_serializers.list_application_access_scopes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAccessScopes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_access_scopes_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationAuthenticationMethods = struct
@@ -345,25 +347,21 @@ module ListApplicationAuthenticationMethods = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_authentication_methods_request) =
-    let input =
-      Json_serializers.list_application_authentication_methods_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAuthenticationMethods" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_authentication_methods_request) -> [])
+      ~input_serializer:(fun (request : list_application_authentication_methods_request) ->
+        Json_serializers.list_application_authentication_methods_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationAuthenticationMethods" ~service
       ~output_deserializer:
         Json_deserializers.list_application_authentication_methods_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_authentication_methods_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_authentication_methods_request) =
-    let input =
-      Json_serializers.list_application_authentication_methods_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAuthenticationMethods" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_application_authentication_methods_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationGrants = struct
@@ -394,19 +392,20 @@ module ListApplicationGrants = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_grants_request) =
-    let input = Json_serializers.list_application_grants_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationGrants" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_grants_request) -> [])
+      ~input_serializer:(fun (request : list_application_grants_request) ->
+        Json_serializers.list_application_grants_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationGrants" ~service
       ~output_deserializer:Json_deserializers.list_application_grants_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_grants_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_grants_request) =
-    let input = Json_serializers.list_application_grants_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationGrants" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_grants_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutApplicationAccessScope = struct
@@ -440,19 +439,20 @@ module PutApplicationAccessScope = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_application_access_scope_request) =
-    let input = Json_serializers.put_application_access_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationAccessScope" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_access_scope_request) -> [])
+      ~input_serializer:(fun (request : put_application_access_scope_request) ->
+        Json_serializers.put_application_access_scope_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationAccessScope" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_application_access_scope_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_application_access_scope_request) =
-    let input = Json_serializers.put_application_access_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationAccessScope" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutApplicationAuthenticationMethod = struct
@@ -486,19 +486,20 @@ module PutApplicationAuthenticationMethod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_application_authentication_method_request) =
-    let input = Json_serializers.put_application_authentication_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationAuthenticationMethod" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_authentication_method_request) -> [])
+      ~input_serializer:(fun (request : put_application_authentication_method_request) ->
+        Json_serializers.put_application_authentication_method_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationAuthenticationMethod" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_application_authentication_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_application_authentication_method_request) =
-    let input = Json_serializers.put_application_authentication_method_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationAuthenticationMethod" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutApplicationGrant = struct
@@ -532,19 +533,20 @@ module PutApplicationGrant = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_application_grant_request) =
-    let input = Json_serializers.put_application_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationGrant" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_grant_request) -> [])
+      ~input_serializer:(fun (request : put_application_grant_request) ->
+        Json_serializers.put_application_grant_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationGrant" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_application_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_application_grant_request) =
-    let input = Json_serializers.put_application_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationGrant" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddRegion = struct
@@ -578,17 +580,19 @@ module AddRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_region_request) =
-    let input = Json_serializers.add_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.AddRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_region_request) -> [])
+      ~input_serializer:(fun (request : add_region_request) ->
+        Json_serializers.add_region_request_to_yojson request)
+      ~shape_name:"SWBExternalService.AddRegion" ~service
       ~output_deserializer:Json_deserializers.add_region_response_of_yojson ~error_deserializer
 
+  let request context (request : add_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_region_request) =
-    let input = Json_serializers.add_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.AddRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_region_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachCustomerManagedPolicyReferenceToPermissionSet = struct
@@ -626,33 +630,27 @@ module AttachCustomerManagedPolicyReferenceToPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_customer_managed_policy_reference_to_permission_set_request)
-      =
-    let input =
-      Json_serializers.attach_customer_managed_policy_reference_to_permission_set_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun
+          (_ : attach_customer_managed_policy_reference_to_permission_set_request) -> [])
+      ~input_serializer:(fun
+          (request : attach_customer_managed_policy_reference_to_permission_set_request) ->
+        Json_serializers
+        .attach_customer_managed_policy_reference_to_permission_set_request_to_yojson request)
       ~shape_name:"SWBExternalService.AttachCustomerManagedPolicyReferenceToPermissionSet" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers
         .attach_customer_managed_policy_reference_to_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_customer_managed_policy_reference_to_permission_set_request)
+      =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : attach_customer_managed_policy_reference_to_permission_set_request) =
-    let input =
-      Json_serializers.attach_customer_managed_policy_reference_to_permission_set_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.AttachCustomerManagedPolicyReferenceToPermissionSet" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers
-        .attach_customer_managed_policy_reference_to_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AttachManagedPolicyToPermissionSet = struct
@@ -690,25 +688,21 @@ module AttachManagedPolicyToPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : attach_managed_policy_to_permission_set_request) =
-    let input =
-      Json_serializers.attach_managed_policy_to_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.AttachManagedPolicyToPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : attach_managed_policy_to_permission_set_request) -> [])
+      ~input_serializer:(fun (request : attach_managed_policy_to_permission_set_request) ->
+        Json_serializers.attach_managed_policy_to_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.AttachManagedPolicyToPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.attach_managed_policy_to_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : attach_managed_policy_to_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : attach_managed_policy_to_permission_set_request) =
-    let input =
-      Json_serializers.attach_managed_policy_to_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.AttachManagedPolicyToPermissionSet" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.attach_managed_policy_to_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAccountAssignment = struct
@@ -746,19 +740,20 @@ module CreateAccountAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_account_assignment_request) =
-    let input = Json_serializers.create_account_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateAccountAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_account_assignment_request) -> [])
+      ~input_serializer:(fun (request : create_account_assignment_request) ->
+        Json_serializers.create_account_assignment_request_to_yojson request)
+      ~shape_name:"SWBExternalService.CreateAccountAssignment" ~service
       ~output_deserializer:Json_deserializers.create_account_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_account_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_account_assignment_request) =
-    let input = Json_serializers.create_account_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateAccountAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_account_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplication = struct
@@ -796,19 +791,20 @@ module CreateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_request) -> [])
+      ~input_serializer:(fun (request : create_application_request) ->
+        Json_serializers.create_application_request_to_yojson request)
+      ~shape_name:"SWBExternalService.CreateApplication" ~service
       ~output_deserializer:Json_deserializers.create_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_request) =
-    let input = Json_serializers.create_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateApplicationAssignment = struct
@@ -846,19 +842,20 @@ module CreateApplicationAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_application_assignment_request) =
-    let input = Json_serializers.create_application_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateApplicationAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_application_assignment_request) -> [])
+      ~input_serializer:(fun (request : create_application_assignment_request) ->
+        Json_serializers.create_application_assignment_request_to_yojson request)
+      ~shape_name:"SWBExternalService.CreateApplicationAssignment" ~service
       ~output_deserializer:Json_deserializers.create_application_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_application_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_application_assignment_request) =
-    let input = Json_serializers.create_application_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateApplicationAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_application_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInstance = struct
@@ -892,17 +889,19 @@ module CreateInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_instance_request) =
-    let input = Json_serializers.create_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_instance_request) -> [])
+      ~input_serializer:(fun (request : create_instance_request) ->
+        Json_serializers.create_instance_request_to_yojson request)
+      ~shape_name:"SWBExternalService.CreateInstance" ~service
       ~output_deserializer:Json_deserializers.create_instance_response_of_yojson ~error_deserializer
 
+  let request context (request : create_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_instance_request) =
-    let input = Json_serializers.create_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_instance_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateInstanceAccessControlAttributeConfiguration = struct
@@ -936,30 +935,25 @@ module CreateInstanceAccessControlAttributeConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.create_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_instance_access_control_attribute_configuration_request) ->
+        [])
+      ~input_serializer:(fun
+          (request : create_instance_access_control_attribute_configuration_request) ->
+        Json_serializers.create_instance_access_control_attribute_configuration_request_to_yojson
+          request)
       ~shape_name:"SWBExternalService.CreateInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.create_instance_access_control_attribute_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_instance_access_control_attribute_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : create_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.create_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_instance_access_control_attribute_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreatePermissionSet = struct
@@ -997,19 +991,20 @@ module CreatePermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_permission_set_request) =
-    let input = Json_serializers.create_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreatePermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_permission_set_request) -> [])
+      ~input_serializer:(fun (request : create_permission_set_request) ->
+        Json_serializers.create_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.CreatePermissionSet" ~service
       ~output_deserializer:Json_deserializers.create_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_permission_set_request) =
-    let input = Json_serializers.create_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreatePermissionSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrustedTokenIssuer = struct
@@ -1043,19 +1038,20 @@ module CreateTrustedTokenIssuer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_trusted_token_issuer_request) =
-    let input = Json_serializers.create_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateTrustedTokenIssuer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_trusted_token_issuer_request) -> [])
+      ~input_serializer:(fun (request : create_trusted_token_issuer_request) ->
+        Json_serializers.create_trusted_token_issuer_request_to_yojson request)
+      ~shape_name:"SWBExternalService.CreateTrustedTokenIssuer" ~service
       ~output_deserializer:Json_deserializers.create_trusted_token_issuer_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_trusted_token_issuer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_trusted_token_issuer_request) =
-    let input = Json_serializers.create_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.CreateTrustedTokenIssuer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_trusted_token_issuer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAccountAssignment = struct
@@ -1089,19 +1085,20 @@ module DeleteAccountAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_account_assignment_request) =
-    let input = Json_serializers.delete_account_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteAccountAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_account_assignment_request) -> [])
+      ~input_serializer:(fun (request : delete_account_assignment_request) ->
+        Json_serializers.delete_account_assignment_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteAccountAssignment" ~service
       ~output_deserializer:Json_deserializers.delete_account_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_account_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_account_assignment_request) =
-    let input = Json_serializers.delete_account_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteAccountAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_account_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplication = struct
@@ -1135,19 +1132,20 @@ module DeleteApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_request) -> [])
+      ~input_serializer:(fun (request : delete_application_request) ->
+        Json_serializers.delete_application_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplication" ~service
       ~output_deserializer:Json_deserializers.delete_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_request) =
-    let input = Json_serializers.delete_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteApplicationAssignment = struct
@@ -1181,19 +1179,20 @@ module DeleteApplicationAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_application_assignment_request) =
-    let input = Json_serializers.delete_application_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_assignment_request) -> [])
+      ~input_serializer:(fun (request : delete_application_assignment_request) ->
+        Json_serializers.delete_application_assignment_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationAssignment" ~service
       ~output_deserializer:Json_deserializers.delete_application_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_application_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_application_assignment_request) =
-    let input = Json_serializers.delete_application_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteApplicationAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_application_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInlinePolicyFromPermissionSet = struct
@@ -1227,25 +1226,21 @@ module DeleteInlinePolicyFromPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_inline_policy_from_permission_set_request) =
-    let input =
-      Json_serializers.delete_inline_policy_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteInlinePolicyFromPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_inline_policy_from_permission_set_request) -> [])
+      ~input_serializer:(fun (request : delete_inline_policy_from_permission_set_request) ->
+        Json_serializers.delete_inline_policy_from_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteInlinePolicyFromPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.delete_inline_policy_from_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_inline_policy_from_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_inline_policy_from_permission_set_request) =
-    let input =
-      Json_serializers.delete_inline_policy_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteInlinePolicyFromPermissionSet" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.delete_inline_policy_from_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInstance = struct
@@ -1275,17 +1270,19 @@ module DeleteInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_instance_request) =
-    let input = Json_serializers.delete_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_instance_request) -> [])
+      ~input_serializer:(fun (request : delete_instance_request) ->
+        Json_serializers.delete_instance_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteInstance" ~service
       ~output_deserializer:Json_deserializers.delete_instance_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_instance_request) =
-    let input = Json_serializers.delete_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_instance_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteInstanceAccessControlAttributeConfiguration = struct
@@ -1319,30 +1316,25 @@ module DeleteInstanceAccessControlAttributeConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.delete_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_instance_access_control_attribute_configuration_request) ->
+        [])
+      ~input_serializer:(fun
+          (request : delete_instance_access_control_attribute_configuration_request) ->
+        Json_serializers.delete_instance_access_control_attribute_configuration_request_to_yojson
+          request)
       ~shape_name:"SWBExternalService.DeleteInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_instance_access_control_attribute_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_instance_access_control_attribute_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : delete_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.delete_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.delete_instance_access_control_attribute_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePermissionsBoundaryFromPermissionSet = struct
@@ -1376,28 +1368,22 @@ module DeletePermissionsBoundaryFromPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_permissions_boundary_from_permission_set_request) =
-    let input =
-      Json_serializers.delete_permissions_boundary_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeletePermissionsBoundaryFromPermissionSet" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_permissions_boundary_from_permission_set_request) -> [])
+      ~input_serializer:(fun (request : delete_permissions_boundary_from_permission_set_request) ->
+        Json_serializers.delete_permissions_boundary_from_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeletePermissionsBoundaryFromPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.delete_permissions_boundary_from_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_permissions_boundary_from_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : delete_permissions_boundary_from_permission_set_request) =
-    let input =
-      Json_serializers.delete_permissions_boundary_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeletePermissionsBoundaryFromPermissionSet" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.delete_permissions_boundary_from_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeletePermissionSet = struct
@@ -1431,19 +1417,20 @@ module DeletePermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_permission_set_request) =
-    let input = Json_serializers.delete_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeletePermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_permission_set_request) -> [])
+      ~input_serializer:(fun (request : delete_permission_set_request) ->
+        Json_serializers.delete_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeletePermissionSet" ~service
       ~output_deserializer:Json_deserializers.delete_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_permission_set_request) =
-    let input = Json_serializers.delete_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeletePermissionSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTrustedTokenIssuer = struct
@@ -1477,19 +1464,20 @@ module DeleteTrustedTokenIssuer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_trusted_token_issuer_request) =
-    let input = Json_serializers.delete_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteTrustedTokenIssuer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_trusted_token_issuer_request) -> [])
+      ~input_serializer:(fun (request : delete_trusted_token_issuer_request) ->
+        Json_serializers.delete_trusted_token_issuer_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteTrustedTokenIssuer" ~service
       ~output_deserializer:Json_deserializers.delete_trusted_token_issuer_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_trusted_token_issuer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_trusted_token_issuer_request) =
-    let input = Json_serializers.delete_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DeleteTrustedTokenIssuer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_trusted_token_issuer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAccountAssignmentCreationStatus = struct
@@ -1520,28 +1508,22 @@ module DescribeAccountAssignmentCreationStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_account_assignment_creation_status_request) =
-    let input =
-      Json_serializers.describe_account_assignment_creation_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeAccountAssignmentCreationStatus" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_account_assignment_creation_status_request) -> [])
+      ~input_serializer:(fun (request : describe_account_assignment_creation_status_request) ->
+        Json_serializers.describe_account_assignment_creation_status_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeAccountAssignmentCreationStatus" ~service
       ~output_deserializer:
         Json_deserializers.describe_account_assignment_creation_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_account_assignment_creation_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_account_assignment_creation_status_request)
       =
-    let input =
-      Json_serializers.describe_account_assignment_creation_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeAccountAssignmentCreationStatus" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_account_assignment_creation_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAccountAssignmentDeletionStatus = struct
@@ -1572,28 +1554,22 @@ module DescribeAccountAssignmentDeletionStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_account_assignment_deletion_status_request) =
-    let input =
-      Json_serializers.describe_account_assignment_deletion_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeAccountAssignmentDeletionStatus" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_account_assignment_deletion_status_request) -> [])
+      ~input_serializer:(fun (request : describe_account_assignment_deletion_status_request) ->
+        Json_serializers.describe_account_assignment_deletion_status_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeAccountAssignmentDeletionStatus" ~service
       ~output_deserializer:
         Json_deserializers.describe_account_assignment_deletion_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_account_assignment_deletion_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_account_assignment_deletion_status_request)
       =
-    let input =
-      Json_serializers.describe_account_assignment_deletion_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeAccountAssignmentDeletionStatus" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_account_assignment_deletion_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplication = struct
@@ -1624,19 +1600,20 @@ module DescribeApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_request) =
-    let input = Json_serializers.describe_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_request) -> [])
+      ~input_serializer:(fun (request : describe_application_request) ->
+        Json_serializers.describe_application_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeApplication" ~service
       ~output_deserializer:Json_deserializers.describe_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_request) =
-    let input = Json_serializers.describe_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplicationAssignment = struct
@@ -1667,19 +1644,20 @@ module DescribeApplicationAssignment = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_assignment_request) =
-    let input = Json_serializers.describe_application_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeApplicationAssignment" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_assignment_request) -> [])
+      ~input_serializer:(fun (request : describe_application_assignment_request) ->
+        Json_serializers.describe_application_assignment_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeApplicationAssignment" ~service
       ~output_deserializer:Json_deserializers.describe_application_assignment_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_assignment_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_assignment_request) =
-    let input = Json_serializers.describe_application_assignment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeApplicationAssignment" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_assignment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeApplicationProvider = struct
@@ -1710,19 +1688,20 @@ module DescribeApplicationProvider = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_application_provider_request) =
-    let input = Json_serializers.describe_application_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeApplicationProvider" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_application_provider_request) -> [])
+      ~input_serializer:(fun (request : describe_application_provider_request) ->
+        Json_serializers.describe_application_provider_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeApplicationProvider" ~service
       ~output_deserializer:Json_deserializers.describe_application_provider_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_application_provider_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_application_provider_request) =
-    let input = Json_serializers.describe_application_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeApplicationProvider" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_application_provider_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeInstance = struct
@@ -1749,19 +1728,20 @@ module DescribeInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_instance_request) =
-    let input = Json_serializers.describe_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_instance_request) -> [])
+      ~input_serializer:(fun (request : describe_instance_request) ->
+        Json_serializers.describe_instance_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeInstance" ~service
       ~output_deserializer:Json_deserializers.describe_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_instance_request) =
-    let input = Json_serializers.describe_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeInstanceAccessControlAttributeConfiguration = struct
@@ -1792,32 +1772,26 @@ module DescribeInstanceAccessControlAttributeConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.describe_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun
+          (_ : describe_instance_access_control_attribute_configuration_request) -> [])
+      ~input_serializer:(fun
+          (request : describe_instance_access_control_attribute_configuration_request) ->
+        Json_serializers.describe_instance_access_control_attribute_configuration_request_to_yojson
+          request)
       ~shape_name:"SWBExternalService.DescribeInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers
         .describe_instance_access_control_attribute_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_instance_access_control_attribute_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : describe_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.describe_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers
-        .describe_instance_access_control_attribute_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePermissionSet = struct
@@ -1848,19 +1822,20 @@ module DescribePermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_permission_set_request) =
-    let input = Json_serializers.describe_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribePermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_permission_set_request) -> [])
+      ~input_serializer:(fun (request : describe_permission_set_request) ->
+        Json_serializers.describe_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribePermissionSet" ~service
       ~output_deserializer:Json_deserializers.describe_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_permission_set_request) =
-    let input = Json_serializers.describe_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribePermissionSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePermissionSetProvisioningStatus = struct
@@ -1891,28 +1866,22 @@ module DescribePermissionSetProvisioningStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_permission_set_provisioning_status_request) =
-    let input =
-      Json_serializers.describe_permission_set_provisioning_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribePermissionSetProvisioningStatus" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_permission_set_provisioning_status_request) -> [])
+      ~input_serializer:(fun (request : describe_permission_set_provisioning_status_request) ->
+        Json_serializers.describe_permission_set_provisioning_status_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribePermissionSetProvisioningStatus" ~service
       ~output_deserializer:
         Json_deserializers.describe_permission_set_provisioning_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_permission_set_provisioning_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_permission_set_provisioning_status_request)
       =
-    let input =
-      Json_serializers.describe_permission_set_provisioning_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribePermissionSetProvisioningStatus" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.describe_permission_set_provisioning_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeRegion = struct
@@ -1943,17 +1912,19 @@ module DescribeRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_region_request) =
-    let input = Json_serializers.describe_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_region_request) -> [])
+      ~input_serializer:(fun (request : describe_region_request) ->
+        Json_serializers.describe_region_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeRegion" ~service
       ~output_deserializer:Json_deserializers.describe_region_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_region_request) =
-    let input = Json_serializers.describe_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_region_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeTrustedTokenIssuer = struct
@@ -1984,19 +1955,20 @@ module DescribeTrustedTokenIssuer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_trusted_token_issuer_request) =
-    let input = Json_serializers.describe_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeTrustedTokenIssuer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_trusted_token_issuer_request) -> [])
+      ~input_serializer:(fun (request : describe_trusted_token_issuer_request) ->
+        Json_serializers.describe_trusted_token_issuer_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DescribeTrustedTokenIssuer" ~service
       ~output_deserializer:Json_deserializers.describe_trusted_token_issuer_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_trusted_token_issuer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_trusted_token_issuer_request) =
-    let input = Json_serializers.describe_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DescribeTrustedTokenIssuer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_trusted_token_issuer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachCustomerManagedPolicyReferenceFromPermissionSet = struct
@@ -2030,33 +2002,28 @@ module DetachCustomerManagedPolicyReferenceFromPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context
-      (request : detach_customer_managed_policy_reference_from_permission_set_request) =
-    let input =
-      Json_serializers
-      .detach_customer_managed_policy_reference_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun
+          (_ : detach_customer_managed_policy_reference_from_permission_set_request) -> [])
+      ~input_serializer:(fun
+          (request : detach_customer_managed_policy_reference_from_permission_set_request) ->
+        Json_serializers
+        .detach_customer_managed_policy_reference_from_permission_set_request_to_yojson request)
       ~shape_name:"SWBExternalService.DetachCustomerManagedPolicyReferenceFromPermissionSet"
-      ~service ~context ~input
+      ~service
       ~output_deserializer:
         Json_deserializers
         .detach_customer_managed_policy_reference_from_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context
+      (request : detach_customer_managed_policy_reference_from_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : detach_customer_managed_policy_reference_from_permission_set_request) =
-    let input =
-      Json_serializers
-      .detach_customer_managed_policy_reference_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DetachCustomerManagedPolicyReferenceFromPermissionSet"
-      ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers
-        .detach_customer_managed_policy_reference_from_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DetachManagedPolicyFromPermissionSet = struct
@@ -2090,25 +2057,21 @@ module DetachManagedPolicyFromPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : detach_managed_policy_from_permission_set_request) =
-    let input =
-      Json_serializers.detach_managed_policy_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DetachManagedPolicyFromPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : detach_managed_policy_from_permission_set_request) -> [])
+      ~input_serializer:(fun (request : detach_managed_policy_from_permission_set_request) ->
+        Json_serializers.detach_managed_policy_from_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DetachManagedPolicyFromPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.detach_managed_policy_from_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : detach_managed_policy_from_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : detach_managed_policy_from_permission_set_request) =
-    let input =
-      Json_serializers.detach_managed_policy_from_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.DetachManagedPolicyFromPermissionSet" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.detach_managed_policy_from_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetApplicationAssignmentConfiguration = struct
@@ -2139,27 +2102,21 @@ module GetApplicationAssignmentConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_application_assignment_configuration_request) =
-    let input =
-      Json_serializers.get_application_assignment_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationAssignmentConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_assignment_configuration_request) -> [])
+      ~input_serializer:(fun (request : get_application_assignment_configuration_request) ->
+        Json_serializers.get_application_assignment_configuration_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationAssignmentConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.get_application_assignment_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_application_assignment_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_application_assignment_configuration_request) =
-    let input =
-      Json_serializers.get_application_assignment_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationAssignmentConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_application_assignment_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetApplicationSessionConfiguration = struct
@@ -2190,21 +2147,21 @@ module GetApplicationSessionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_application_session_configuration_request) =
-    let input = Json_serializers.get_application_session_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationSessionConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_session_configuration_request) -> [])
+      ~input_serializer:(fun (request : get_application_session_configuration_request) ->
+        Json_serializers.get_application_session_configuration_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationSessionConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.get_application_session_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_application_session_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_application_session_configuration_request) =
-    let input = Json_serializers.get_application_session_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetApplicationSessionConfiguration" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_application_session_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetInlinePolicyForPermissionSet = struct
@@ -2235,21 +2192,21 @@ module GetInlinePolicyForPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_inline_policy_for_permission_set_request) =
-    let input = Json_serializers.get_inline_policy_for_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetInlinePolicyForPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_inline_policy_for_permission_set_request) -> [])
+      ~input_serializer:(fun (request : get_inline_policy_for_permission_set_request) ->
+        Json_serializers.get_inline_policy_for_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetInlinePolicyForPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.get_inline_policy_for_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_inline_policy_for_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_inline_policy_for_permission_set_request) =
-    let input = Json_serializers.get_inline_policy_for_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetInlinePolicyForPermissionSet" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.get_inline_policy_for_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPermissionsBoundaryForPermissionSet = struct
@@ -2280,28 +2237,22 @@ module GetPermissionsBoundaryForPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_permissions_boundary_for_permission_set_request) =
-    let input =
-      Json_serializers.get_permissions_boundary_for_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetPermissionsBoundaryForPermissionSet" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_permissions_boundary_for_permission_set_request) -> [])
+      ~input_serializer:(fun (request : get_permissions_boundary_for_permission_set_request) ->
+        Json_serializers.get_permissions_boundary_for_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetPermissionsBoundaryForPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.get_permissions_boundary_for_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_permissions_boundary_for_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_permissions_boundary_for_permission_set_request)
       =
-    let input =
-      Json_serializers.get_permissions_boundary_for_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.GetPermissionsBoundaryForPermissionSet" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_permissions_boundary_for_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccountAssignmentCreationStatus = struct
@@ -2332,25 +2283,21 @@ module ListAccountAssignmentCreationStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_account_assignment_creation_status_request) =
-    let input =
-      Json_serializers.list_account_assignment_creation_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignmentCreationStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_account_assignment_creation_status_request) -> [])
+      ~input_serializer:(fun (request : list_account_assignment_creation_status_request) ->
+        Json_serializers.list_account_assignment_creation_status_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListAccountAssignmentCreationStatus" ~service
       ~output_deserializer:
         Json_deserializers.list_account_assignment_creation_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_account_assignment_creation_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_account_assignment_creation_status_request) =
-    let input =
-      Json_serializers.list_account_assignment_creation_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignmentCreationStatus" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_account_assignment_creation_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccountAssignmentDeletionStatus = struct
@@ -2381,25 +2328,21 @@ module ListAccountAssignmentDeletionStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_account_assignment_deletion_status_request) =
-    let input =
-      Json_serializers.list_account_assignment_deletion_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignmentDeletionStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_account_assignment_deletion_status_request) -> [])
+      ~input_serializer:(fun (request : list_account_assignment_deletion_status_request) ->
+        Json_serializers.list_account_assignment_deletion_status_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListAccountAssignmentDeletionStatus" ~service
       ~output_deserializer:
         Json_deserializers.list_account_assignment_deletion_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_account_assignment_deletion_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_account_assignment_deletion_status_request) =
-    let input =
-      Json_serializers.list_account_assignment_deletion_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignmentDeletionStatus" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_account_assignment_deletion_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccountAssignments = struct
@@ -2430,19 +2373,20 @@ module ListAccountAssignments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_account_assignments_request) =
-    let input = Json_serializers.list_account_assignments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_account_assignments_request) -> [])
+      ~input_serializer:(fun (request : list_account_assignments_request) ->
+        Json_serializers.list_account_assignments_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListAccountAssignments" ~service
       ~output_deserializer:Json_deserializers.list_account_assignments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_account_assignments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_account_assignments_request) =
-    let input = Json_serializers.list_account_assignments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_account_assignments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccountAssignmentsForPrincipal = struct
@@ -2473,21 +2417,21 @@ module ListAccountAssignmentsForPrincipal = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_account_assignments_for_principal_request) =
-    let input = Json_serializers.list_account_assignments_for_principal_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignmentsForPrincipal" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_account_assignments_for_principal_request) -> [])
+      ~input_serializer:(fun (request : list_account_assignments_for_principal_request) ->
+        Json_serializers.list_account_assignments_for_principal_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListAccountAssignmentsForPrincipal" ~service
       ~output_deserializer:
         Json_deserializers.list_account_assignments_for_principal_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_account_assignments_for_principal_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_account_assignments_for_principal_request) =
-    let input = Json_serializers.list_account_assignments_for_principal_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountAssignmentsForPrincipal" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_account_assignments_for_principal_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAccountsForProvisionedPermissionSet = struct
@@ -2518,28 +2462,22 @@ module ListAccountsForProvisionedPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_accounts_for_provisioned_permission_set_request) =
-    let input =
-      Json_serializers.list_accounts_for_provisioned_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountsForProvisionedPermissionSet" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_accounts_for_provisioned_permission_set_request) -> [])
+      ~input_serializer:(fun (request : list_accounts_for_provisioned_permission_set_request) ->
+        Json_serializers.list_accounts_for_provisioned_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListAccountsForProvisionedPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.list_accounts_for_provisioned_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_accounts_for_provisioned_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_accounts_for_provisioned_permission_set_request)
       =
-    let input =
-      Json_serializers.list_accounts_for_provisioned_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListAccountsForProvisionedPermissionSet" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_accounts_for_provisioned_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationAssignments = struct
@@ -2570,19 +2508,20 @@ module ListApplicationAssignments = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_assignments_request) =
-    let input = Json_serializers.list_application_assignments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAssignments" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_assignments_request) -> [])
+      ~input_serializer:(fun (request : list_application_assignments_request) ->
+        Json_serializers.list_application_assignments_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationAssignments" ~service
       ~output_deserializer:Json_deserializers.list_application_assignments_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_assignments_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_assignments_request) =
-    let input = Json_serializers.list_application_assignments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAssignments" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_assignments_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationAssignmentsForPrincipal = struct
@@ -2613,27 +2552,21 @@ module ListApplicationAssignmentsForPrincipal = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_assignments_for_principal_request) =
-    let input =
-      Json_serializers.list_application_assignments_for_principal_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAssignmentsForPrincipal" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_assignments_for_principal_request) -> [])
+      ~input_serializer:(fun (request : list_application_assignments_for_principal_request) ->
+        Json_serializers.list_application_assignments_for_principal_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationAssignmentsForPrincipal" ~service
       ~output_deserializer:
         Json_deserializers.list_application_assignments_for_principal_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_assignments_for_principal_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_assignments_for_principal_request) =
-    let input =
-      Json_serializers.list_application_assignments_for_principal_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationAssignmentsForPrincipal" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_application_assignments_for_principal_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplicationProviders = struct
@@ -2660,19 +2593,20 @@ module ListApplicationProviders = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_application_providers_request) =
-    let input = Json_serializers.list_application_providers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationProviders" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_providers_request) -> [])
+      ~input_serializer:(fun (request : list_application_providers_request) ->
+        Json_serializers.list_application_providers_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationProviders" ~service
       ~output_deserializer:Json_deserializers.list_application_providers_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_application_providers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_application_providers_request) =
-    let input = Json_serializers.list_application_providers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplicationProviders" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_application_providers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListApplications = struct
@@ -2699,19 +2633,20 @@ module ListApplications = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_applications_request) =
-    let input = Json_serializers.list_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplications" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_applications_request) -> [])
+      ~input_serializer:(fun (request : list_applications_request) ->
+        Json_serializers.list_applications_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplications" ~service
       ~output_deserializer:Json_deserializers.list_applications_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_applications_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_applications_request) =
-    let input = Json_serializers.list_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListApplications" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_applications_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomerManagedPolicyReferencesInPermissionSet = struct
@@ -2742,33 +2677,27 @@ module ListCustomerManagedPolicyReferencesInPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_customer_managed_policy_references_in_permission_set_request)
-      =
-    let input =
-      Json_serializers.list_customer_managed_policy_references_in_permission_set_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun
+          (_ : list_customer_managed_policy_references_in_permission_set_request) -> [])
+      ~input_serializer:(fun
+          (request : list_customer_managed_policy_references_in_permission_set_request) ->
+        Json_serializers.list_customer_managed_policy_references_in_permission_set_request_to_yojson
+          request)
       ~shape_name:"SWBExternalService.ListCustomerManagedPolicyReferencesInPermissionSet" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers
         .list_customer_managed_policy_references_in_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_customer_managed_policy_references_in_permission_set_request)
+      =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : list_customer_managed_policy_references_in_permission_set_request) =
-    let input =
-      Json_serializers.list_customer_managed_policy_references_in_permission_set_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListCustomerManagedPolicyReferencesInPermissionSet" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers
-        .list_customer_managed_policy_references_in_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListInstances = struct
@@ -2795,17 +2724,19 @@ module ListInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_instances_request) =
-    let input = Json_serializers.list_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_instances_request) -> [])
+      ~input_serializer:(fun (request : list_instances_request) ->
+        Json_serializers.list_instances_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListInstances" ~service
       ~output_deserializer:Json_deserializers.list_instances_response_of_yojson ~error_deserializer
 
+  let request context (request : list_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_instances_request) =
-    let input = Json_serializers.list_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_instances_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListManagedPoliciesInPermissionSet = struct
@@ -2836,25 +2767,21 @@ module ListManagedPoliciesInPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_managed_policies_in_permission_set_request) =
-    let input =
-      Json_serializers.list_managed_policies_in_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListManagedPoliciesInPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_managed_policies_in_permission_set_request) -> [])
+      ~input_serializer:(fun (request : list_managed_policies_in_permission_set_request) ->
+        Json_serializers.list_managed_policies_in_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListManagedPoliciesInPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.list_managed_policies_in_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_managed_policies_in_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_managed_policies_in_permission_set_request) =
-    let input =
-      Json_serializers.list_managed_policies_in_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListManagedPoliciesInPermissionSet" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_managed_policies_in_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPermissionSetProvisioningStatus = struct
@@ -2885,25 +2812,21 @@ module ListPermissionSetProvisioningStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_permission_set_provisioning_status_request) =
-    let input =
-      Json_serializers.list_permission_set_provisioning_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListPermissionSetProvisioningStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_permission_set_provisioning_status_request) -> [])
+      ~input_serializer:(fun (request : list_permission_set_provisioning_status_request) ->
+        Json_serializers.list_permission_set_provisioning_status_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListPermissionSetProvisioningStatus" ~service
       ~output_deserializer:
         Json_deserializers.list_permission_set_provisioning_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_permission_set_provisioning_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_permission_set_provisioning_status_request) =
-    let input =
-      Json_serializers.list_permission_set_provisioning_status_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListPermissionSetProvisioningStatus" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.list_permission_set_provisioning_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPermissionSets = struct
@@ -2934,19 +2857,20 @@ module ListPermissionSets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_permission_sets_request) =
-    let input = Json_serializers.list_permission_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListPermissionSets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_permission_sets_request) -> [])
+      ~input_serializer:(fun (request : list_permission_sets_request) ->
+        Json_serializers.list_permission_sets_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListPermissionSets" ~service
       ~output_deserializer:Json_deserializers.list_permission_sets_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_permission_sets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_permission_sets_request) =
-    let input = Json_serializers.list_permission_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListPermissionSets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_permission_sets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListPermissionSetsProvisionedToAccount = struct
@@ -2977,28 +2901,22 @@ module ListPermissionSetsProvisionedToAccount = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_permission_sets_provisioned_to_account_request) =
-    let input =
-      Json_serializers.list_permission_sets_provisioned_to_account_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListPermissionSetsProvisionedToAccount" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_permission_sets_provisioned_to_account_request) -> [])
+      ~input_serializer:(fun (request : list_permission_sets_provisioned_to_account_request) ->
+        Json_serializers.list_permission_sets_provisioned_to_account_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListPermissionSetsProvisionedToAccount" ~service
       ~output_deserializer:
         Json_deserializers.list_permission_sets_provisioned_to_account_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_permission_sets_provisioned_to_account_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_permission_sets_provisioned_to_account_request)
       =
-    let input =
-      Json_serializers.list_permission_sets_provisioned_to_account_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListPermissionSetsProvisionedToAccount" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.list_permission_sets_provisioned_to_account_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRegions = struct
@@ -3025,17 +2943,19 @@ module ListRegions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_regions_request) =
-    let input = Json_serializers.list_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListRegions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_regions_request) -> [])
+      ~input_serializer:(fun (request : list_regions_request) ->
+        Json_serializers.list_regions_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListRegions" ~service
       ~output_deserializer:Json_deserializers.list_regions_response_of_yojson ~error_deserializer
 
+  let request context (request : list_regions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_regions_request) =
-    let input = Json_serializers.list_regions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListRegions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_regions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -3066,19 +2986,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrustedTokenIssuers = struct
@@ -3105,19 +3026,20 @@ module ListTrustedTokenIssuers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_trusted_token_issuers_request) =
-    let input = Json_serializers.list_trusted_token_issuers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListTrustedTokenIssuers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_trusted_token_issuers_request) -> [])
+      ~input_serializer:(fun (request : list_trusted_token_issuers_request) ->
+        Json_serializers.list_trusted_token_issuers_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListTrustedTokenIssuers" ~service
       ~output_deserializer:Json_deserializers.list_trusted_token_issuers_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_trusted_token_issuers_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_trusted_token_issuers_request) =
-    let input = Json_serializers.list_trusted_token_issuers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ListTrustedTokenIssuers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_trusted_token_issuers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ProvisionPermissionSet = struct
@@ -3151,19 +3073,20 @@ module ProvisionPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : provision_permission_set_request) =
-    let input = Json_serializers.provision_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ProvisionPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : provision_permission_set_request) -> [])
+      ~input_serializer:(fun (request : provision_permission_set_request) ->
+        Json_serializers.provision_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ProvisionPermissionSet" ~service
       ~output_deserializer:Json_deserializers.provision_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : provision_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : provision_permission_set_request) =
-    let input = Json_serializers.provision_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.ProvisionPermissionSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.provision_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutApplicationAssignmentConfiguration = struct
@@ -3197,27 +3120,21 @@ module PutApplicationAssignmentConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_application_assignment_configuration_request) =
-    let input =
-      Json_serializers.put_application_assignment_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationAssignmentConfiguration" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_assignment_configuration_request) -> [])
+      ~input_serializer:(fun (request : put_application_assignment_configuration_request) ->
+        Json_serializers.put_application_assignment_configuration_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationAssignmentConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.put_application_assignment_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_application_assignment_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_application_assignment_configuration_request) =
-    let input =
-      Json_serializers.put_application_assignment_configuration_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationAssignmentConfiguration" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.put_application_assignment_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutApplicationSessionConfiguration = struct
@@ -3251,21 +3168,21 @@ module PutApplicationSessionConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_application_session_configuration_request) =
-    let input = Json_serializers.put_application_session_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationSessionConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_session_configuration_request) -> [])
+      ~input_serializer:(fun (request : put_application_session_configuration_request) ->
+        Json_serializers.put_application_session_configuration_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationSessionConfiguration" ~service
       ~output_deserializer:
         Json_deserializers.put_application_session_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_application_session_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_application_session_configuration_request) =
-    let input = Json_serializers.put_application_session_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutApplicationSessionConfiguration" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.put_application_session_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutInlinePolicyToPermissionSet = struct
@@ -3303,19 +3220,20 @@ module PutInlinePolicyToPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_inline_policy_to_permission_set_request) =
-    let input = Json_serializers.put_inline_policy_to_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutInlinePolicyToPermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_inline_policy_to_permission_set_request) -> [])
+      ~input_serializer:(fun (request : put_inline_policy_to_permission_set_request) ->
+        Json_serializers.put_inline_policy_to_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutInlinePolicyToPermissionSet" ~service
       ~output_deserializer:Json_deserializers.put_inline_policy_to_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_inline_policy_to_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_inline_policy_to_permission_set_request) =
-    let input = Json_serializers.put_inline_policy_to_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutInlinePolicyToPermissionSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_inline_policy_to_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutPermissionsBoundaryToPermissionSet = struct
@@ -3349,27 +3267,21 @@ module PutPermissionsBoundaryToPermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_permissions_boundary_to_permission_set_request) =
-    let input =
-      Json_serializers.put_permissions_boundary_to_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutPermissionsBoundaryToPermissionSet" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_permissions_boundary_to_permission_set_request) -> [])
+      ~input_serializer:(fun (request : put_permissions_boundary_to_permission_set_request) ->
+        Json_serializers.put_permissions_boundary_to_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutPermissionsBoundaryToPermissionSet" ~service
       ~output_deserializer:
         Json_deserializers.put_permissions_boundary_to_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : put_permissions_boundary_to_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_permissions_boundary_to_permission_set_request) =
-    let input =
-      Json_serializers.put_permissions_boundary_to_permission_set_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.PutPermissionsBoundaryToPermissionSet" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.put_permissions_boundary_to_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveRegion = struct
@@ -3403,17 +3315,19 @@ module RemoveRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_region_request) =
-    let input = Json_serializers.remove_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.RemoveRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : remove_region_request) -> [])
+      ~input_serializer:(fun (request : remove_region_request) ->
+        Json_serializers.remove_region_request_to_yojson request)
+      ~shape_name:"SWBExternalService.RemoveRegion" ~service
       ~output_deserializer:Json_deserializers.remove_region_response_of_yojson ~error_deserializer
 
+  let request context (request : remove_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_region_request) =
-    let input = Json_serializers.remove_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.RemoveRegion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.remove_region_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -3451,17 +3365,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"SWBExternalService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -3495,17 +3411,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"SWBExternalService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateApplication = struct
@@ -3539,19 +3457,20 @@ module UpdateApplication = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateApplication" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_application_request) -> [])
+      ~input_serializer:(fun (request : update_application_request) ->
+        Json_serializers.update_application_request_to_yojson request)
+      ~shape_name:"SWBExternalService.UpdateApplication" ~service
       ~output_deserializer:Json_deserializers.update_application_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_application_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_application_request) =
-    let input = Json_serializers.update_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateApplication" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_application_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInstance = struct
@@ -3585,17 +3504,19 @@ module UpdateInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_instance_request) =
-    let input = Json_serializers.update_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_instance_request) -> [])
+      ~input_serializer:(fun (request : update_instance_request) ->
+        Json_serializers.update_instance_request_to_yojson request)
+      ~shape_name:"SWBExternalService.UpdateInstance" ~service
       ~output_deserializer:Json_deserializers.update_instance_response_of_yojson ~error_deserializer
 
+  let request context (request : update_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_instance_request) =
-    let input = Json_serializers.update_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_instance_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateInstanceAccessControlAttributeConfiguration = struct
@@ -3629,30 +3550,25 @@ module UpdateInstanceAccessControlAttributeConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.update_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_instance_access_control_attribute_configuration_request) ->
+        [])
+      ~input_serializer:(fun
+          (request : update_instance_access_control_attribute_configuration_request) ->
+        Json_serializers.update_instance_access_control_attribute_configuration_request_to_yojson
+          request)
       ~shape_name:"SWBExternalService.UpdateInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.update_instance_access_control_attribute_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_instance_access_control_attribute_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : update_instance_access_control_attribute_configuration_request) =
-    let input =
-      Json_serializers.update_instance_access_control_attribute_configuration_request_to_yojson
-        request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateInstanceAccessControlAttributeConfiguration" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.update_instance_access_control_attribute_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePermissionSet = struct
@@ -3686,19 +3602,20 @@ module UpdatePermissionSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_permission_set_request) =
-    let input = Json_serializers.update_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdatePermissionSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_permission_set_request) -> [])
+      ~input_serializer:(fun (request : update_permission_set_request) ->
+        Json_serializers.update_permission_set_request_to_yojson request)
+      ~shape_name:"SWBExternalService.UpdatePermissionSet" ~service
       ~output_deserializer:Json_deserializers.update_permission_set_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_permission_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_permission_set_request) =
-    let input = Json_serializers.update_permission_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdatePermissionSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_permission_set_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTrustedTokenIssuer = struct
@@ -3732,17 +3649,18 @@ module UpdateTrustedTokenIssuer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_trusted_token_issuer_request) =
-    let input = Json_serializers.update_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateTrustedTokenIssuer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_trusted_token_issuer_request) -> [])
+      ~input_serializer:(fun (request : update_trusted_token_issuer_request) ->
+        Json_serializers.update_trusted_token_issuer_request_to_yojson request)
+      ~shape_name:"SWBExternalService.UpdateTrustedTokenIssuer" ~service
       ~output_deserializer:Json_deserializers.update_trusted_token_issuer_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_trusted_token_issuer_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_trusted_token_issuer_request) =
-    let input = Json_serializers.update_trusted_token_issuer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"SWBExternalService.UpdateTrustedTokenIssuer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_trusted_token_issuer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -35,19 +35,20 @@ module GetRoutingControlState = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_routing_control_state_request) =
-    let input = Json_serializers.get_routing_control_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.GetRoutingControlState" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_routing_control_state_request) -> [])
+      ~input_serializer:(fun (request : get_routing_control_state_request) ->
+        Json_serializers.get_routing_control_state_request_to_yojson request)
+      ~shape_name:"ToggleCustomerAPI.GetRoutingControlState" ~service
       ~output_deserializer:Json_deserializers.get_routing_control_state_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_routing_control_state_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_routing_control_state_request) =
-    let input = Json_serializers.get_routing_control_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.GetRoutingControlState" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_routing_control_state_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRoutingControls = struct
@@ -84,19 +85,20 @@ module ListRoutingControls = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_routing_controls_request) =
-    let input = Json_serializers.list_routing_controls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.ListRoutingControls" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_routing_controls_request) -> [])
+      ~input_serializer:(fun (request : list_routing_controls_request) ->
+        Json_serializers.list_routing_controls_request_to_yojson request)
+      ~shape_name:"ToggleCustomerAPI.ListRoutingControls" ~service
       ~output_deserializer:Json_deserializers.list_routing_controls_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_routing_controls_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_routing_controls_request) =
-    let input = Json_serializers.list_routing_controls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.ListRoutingControls" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_routing_controls_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRoutingControlState = struct
@@ -136,19 +138,20 @@ module UpdateRoutingControlState = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_routing_control_state_request) =
-    let input = Json_serializers.update_routing_control_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.UpdateRoutingControlState" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_routing_control_state_request) -> [])
+      ~input_serializer:(fun (request : update_routing_control_state_request) ->
+        Json_serializers.update_routing_control_state_request_to_yojson request)
+      ~shape_name:"ToggleCustomerAPI.UpdateRoutingControlState" ~service
       ~output_deserializer:Json_deserializers.update_routing_control_state_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_routing_control_state_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_routing_control_state_request) =
-    let input = Json_serializers.update_routing_control_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.UpdateRoutingControlState" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_routing_control_state_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRoutingControlStates = struct
@@ -193,17 +196,18 @@ module UpdateRoutingControlStates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_routing_control_states_request) =
-    let input = Json_serializers.update_routing_control_states_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.UpdateRoutingControlStates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_routing_control_states_request) -> [])
+      ~input_serializer:(fun (request : update_routing_control_states_request) ->
+        Json_serializers.update_routing_control_states_request_to_yojson request)
+      ~shape_name:"ToggleCustomerAPI.UpdateRoutingControlStates" ~service
       ~output_deserializer:Json_deserializers.update_routing_control_states_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_routing_control_states_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_routing_control_states_request) =
-    let input = Json_serializers.update_routing_control_states_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ToggleCustomerAPI.UpdateRoutingControlStates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_routing_control_states_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

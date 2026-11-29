@@ -25,19 +25,20 @@ module CreateFHIRDatastore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_fhir_datastore_request) =
-    let input = Json_serializers.create_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.CreateFHIRDatastore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_fhir_datastore_request) -> [])
+      ~input_serializer:(fun (request : create_fhir_datastore_request) ->
+        Json_serializers.create_fhir_datastore_request_to_yojson request)
+      ~shape_name:"HealthLake.CreateFHIRDatastore" ~service
       ~output_deserializer:Json_deserializers.create_fhir_datastore_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_fhir_datastore_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_fhir_datastore_request) =
-    let input = Json_serializers.create_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.CreateFHIRDatastore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_fhir_datastore_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteFHIRDatastore = struct
@@ -71,19 +72,20 @@ module DeleteFHIRDatastore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_fhir_datastore_request) =
-    let input = Json_serializers.delete_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.DeleteFHIRDatastore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_fhir_datastore_request) -> [])
+      ~input_serializer:(fun (request : delete_fhir_datastore_request) ->
+        Json_serializers.delete_fhir_datastore_request_to_yojson request)
+      ~shape_name:"HealthLake.DeleteFHIRDatastore" ~service
       ~output_deserializer:Json_deserializers.delete_fhir_datastore_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_fhir_datastore_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_fhir_datastore_request) =
-    let input = Json_serializers.delete_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.DeleteFHIRDatastore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_fhir_datastore_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFHIRDatastore = struct
@@ -111,19 +113,20 @@ module DescribeFHIRDatastore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_fhir_datastore_request) =
-    let input = Json_serializers.describe_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.DescribeFHIRDatastore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_fhir_datastore_request) -> [])
+      ~input_serializer:(fun (request : describe_fhir_datastore_request) ->
+        Json_serializers.describe_fhir_datastore_request_to_yojson request)
+      ~shape_name:"HealthLake.DescribeFHIRDatastore" ~service
       ~output_deserializer:Json_deserializers.describe_fhir_datastore_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_fhir_datastore_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_fhir_datastore_request) =
-    let input = Json_serializers.describe_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.DescribeFHIRDatastore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_fhir_datastore_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFHIRExportJob = struct
@@ -151,19 +154,20 @@ module DescribeFHIRExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_fhir_export_job_request) =
-    let input = Json_serializers.describe_fhir_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.DescribeFHIRExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_fhir_export_job_request) -> [])
+      ~input_serializer:(fun (request : describe_fhir_export_job_request) ->
+        Json_serializers.describe_fhir_export_job_request_to_yojson request)
+      ~shape_name:"HealthLake.DescribeFHIRExportJob" ~service
       ~output_deserializer:Json_deserializers.describe_fhir_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_fhir_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_fhir_export_job_request) =
-    let input = Json_serializers.describe_fhir_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.DescribeFHIRExportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_fhir_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeFHIRImportJob = struct
@@ -191,19 +195,20 @@ module DescribeFHIRImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_fhir_import_job_request) =
-    let input = Json_serializers.describe_fhir_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.DescribeFHIRImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_fhir_import_job_request) -> [])
+      ~input_serializer:(fun (request : describe_fhir_import_job_request) ->
+        Json_serializers.describe_fhir_import_job_request_to_yojson request)
+      ~shape_name:"HealthLake.DescribeFHIRImportJob" ~service
       ~output_deserializer:Json_deserializers.describe_fhir_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_fhir_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_fhir_import_job_request) =
-    let input = Json_serializers.describe_fhir_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.DescribeFHIRImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_fhir_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFHIRDatastores = struct
@@ -227,19 +232,20 @@ module ListFHIRDatastores = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_fhir_datastores_request) =
-    let input = Json_serializers.list_fhir_datastores_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListFHIRDatastores" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_fhir_datastores_request) -> [])
+      ~input_serializer:(fun (request : list_fhir_datastores_request) ->
+        Json_serializers.list_fhir_datastores_request_to_yojson request)
+      ~shape_name:"HealthLake.ListFHIRDatastores" ~service
       ~output_deserializer:Json_deserializers.list_fhir_datastores_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_fhir_datastores_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_fhir_datastores_request) =
-    let input = Json_serializers.list_fhir_datastores_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListFHIRDatastores" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_fhir_datastores_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFHIRExportJobs = struct
@@ -270,19 +276,20 @@ module ListFHIRExportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_fhir_export_jobs_request) =
-    let input = Json_serializers.list_fhir_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListFHIRExportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_fhir_export_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_fhir_export_jobs_request) ->
+        Json_serializers.list_fhir_export_jobs_request_to_yojson request)
+      ~shape_name:"HealthLake.ListFHIRExportJobs" ~service
       ~output_deserializer:Json_deserializers.list_fhir_export_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_fhir_export_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_fhir_export_jobs_request) =
-    let input = Json_serializers.list_fhir_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListFHIRExportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_fhir_export_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListFHIRImportJobs = struct
@@ -313,19 +320,20 @@ module ListFHIRImportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_fhir_import_jobs_request) =
-    let input = Json_serializers.list_fhir_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListFHIRImportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_fhir_import_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_fhir_import_jobs_request) ->
+        Json_serializers.list_fhir_import_jobs_request_to_yojson request)
+      ~shape_name:"HealthLake.ListFHIRImportJobs" ~service
       ~output_deserializer:Json_deserializers.list_fhir_import_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_fhir_import_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_fhir_import_jobs_request) =
-    let input = Json_serializers.list_fhir_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListFHIRImportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_fhir_import_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -346,19 +354,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"HealthLake.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartFHIRExportJob = struct
@@ -389,19 +398,20 @@ module StartFHIRExportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_fhir_export_job_request) =
-    let input = Json_serializers.start_fhir_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.StartFHIRExportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_fhir_export_job_request) -> [])
+      ~input_serializer:(fun (request : start_fhir_export_job_request) ->
+        Json_serializers.start_fhir_export_job_request_to_yojson request)
+      ~shape_name:"HealthLake.StartFHIRExportJob" ~service
       ~output_deserializer:Json_deserializers.start_fhir_export_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_fhir_export_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_fhir_export_job_request) =
-    let input = Json_serializers.start_fhir_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.StartFHIRExportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_fhir_export_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartFHIRImportJob = struct
@@ -432,19 +442,20 @@ module StartFHIRImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_fhir_import_job_request) =
-    let input = Json_serializers.start_fhir_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.StartFHIRImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_fhir_import_job_request) -> [])
+      ~input_serializer:(fun (request : start_fhir_import_job_request) ->
+        Json_serializers.start_fhir_import_job_request_to_yojson request)
+      ~shape_name:"HealthLake.StartFHIRImportJob" ~service
       ~output_deserializer:Json_deserializers.start_fhir_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_fhir_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_fhir_import_job_request) =
-    let input = Json_serializers.start_fhir_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.StartFHIRImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_fhir_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -465,17 +476,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"HealthLake.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"HealthLake.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -496,17 +509,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"HealthLake.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"HealthLake.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateFHIRDatastore = struct
@@ -540,17 +555,18 @@ module UpdateFHIRDatastore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_fhir_datastore_request) =
-    let input = Json_serializers.update_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"HealthLake.UpdateFHIRDatastore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_fhir_datastore_request) -> [])
+      ~input_serializer:(fun (request : update_fhir_datastore_request) ->
+        Json_serializers.update_fhir_datastore_request_to_yojson request)
+      ~shape_name:"HealthLake.UpdateFHIRDatastore" ~service
       ~output_deserializer:Json_deserializers.update_fhir_datastore_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_fhir_datastore_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_fhir_datastore_request) =
-    let input = Json_serializers.update_fhir_datastore_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"HealthLake.UpdateFHIRDatastore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_fhir_datastore_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

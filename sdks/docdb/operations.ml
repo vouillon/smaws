@@ -27,19 +27,20 @@ module AddSourceIdentifierToSubscription = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : add_source_identifier_to_subscription_message) =
-    let fields = add_source_identifier_to_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_source_identifier_to_subscription_message) -> [])
+      ~input_serializer:(fun (request : add_source_identifier_to_subscription_message) ->
+        add_source_identifier_to_subscription_message_to_query [] request)
       ~action:"AddSourceIdentifierToSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:add_source_identifier_to_subscription_result_of_xml ~error_deserializer
 
+  let request context (request : add_source_identifier_to_subscription_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_source_identifier_to_subscription_message) =
-    let fields = add_source_identifier_to_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"AddSourceIdentifierToSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:add_source_identifier_to_subscription_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AddTagsToResource = struct
@@ -74,18 +75,19 @@ module AddTagsToResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : add_tags_to_resource_message) =
-    let fields = add_tags_to_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AddTagsToResource"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_tags_to_resource_message) -> [])
+      ~input_serializer:(fun (request : add_tags_to_resource_message) ->
+        add_tags_to_resource_message_to_query [] request)
+      ~action:"AddTagsToResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : add_tags_to_resource_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_tags_to_resource_message) =
-    let fields = add_tags_to_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"AddTagsToResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ApplyPendingMaintenanceAction = struct
@@ -120,18 +122,20 @@ module ApplyPendingMaintenanceAction = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : apply_pending_maintenance_action_message) =
-    let fields = apply_pending_maintenance_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ApplyPendingMaintenanceAction"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : apply_pending_maintenance_action_message) -> [])
+      ~input_serializer:(fun (request : apply_pending_maintenance_action_message) ->
+        apply_pending_maintenance_action_message_to_query [] request)
+      ~action:"ApplyPendingMaintenanceAction"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:apply_pending_maintenance_action_result_of_xml ~error_deserializer
 
+  let request context (request : apply_pending_maintenance_action_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : apply_pending_maintenance_action_message) =
-    let fields = apply_pending_maintenance_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ApplyPendingMaintenanceAction"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:apply_pending_maintenance_action_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopyDBClusterParameterGroup = struct
@@ -168,18 +172,20 @@ module CopyDBClusterParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : copy_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : copy_db_cluster_parameter_group_message) ->
+        copy_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"CopyDBClusterParameterGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:copy_db_cluster_parameter_group_result_of_xml
+      ~error_deserializer
+
   let request context (request : copy_db_cluster_parameter_group_message) =
-    let fields = copy_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CopyDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:copy_db_cluster_parameter_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : copy_db_cluster_parameter_group_message) =
-    let fields = copy_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CopyDBClusterParameterGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:copy_db_cluster_parameter_group_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CopyDBClusterSnapshot = struct
@@ -240,18 +246,19 @@ module CopyDBClusterSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : copy_db_cluster_snapshot_message) -> [])
+      ~input_serializer:(fun (request : copy_db_cluster_snapshot_message) ->
+        copy_db_cluster_snapshot_message_to_query [] request)
+      ~action:"CopyDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:copy_db_cluster_snapshot_result_of_xml ~error_deserializer
+
   let request context (request : copy_db_cluster_snapshot_message) =
-    let fields = copy_db_cluster_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CopyDBClusterSnapshot"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:copy_db_cluster_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : copy_db_cluster_snapshot_message) =
-    let fields = copy_db_cluster_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CopyDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:copy_db_cluster_snapshot_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDBCluster = struct
@@ -409,17 +416,19 @@ module CreateDBCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_db_cluster_message) =
-    let fields = create_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_message) ->
+        create_db_cluster_message_to_query [] request)
+      ~action:"CreateDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:create_db_cluster_result_of_xml ~error_deserializer
 
+  let request context (request : create_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_db_cluster_message) =
-    let fields = create_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:create_db_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDBClusterParameterGroup = struct
@@ -448,18 +457,20 @@ module CreateDBClusterParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_db_cluster_parameter_group_message) =
-    let fields = create_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_parameter_group_message) ->
+        create_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"CreateDBClusterParameterGroup"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:create_db_cluster_parameter_group_result_of_xml ~error_deserializer
 
+  let request context (request : create_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_db_cluster_parameter_group_message) =
-    let fields = create_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:create_db_cluster_parameter_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDBClusterSnapshot = struct
@@ -512,18 +523,19 @@ module CreateDBClusterSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_snapshot_message) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_snapshot_message) ->
+        create_db_cluster_snapshot_message_to_query [] request)
+      ~action:"CreateDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:create_db_cluster_snapshot_result_of_xml ~error_deserializer
+
   let request context (request : create_db_cluster_snapshot_message) =
-    let fields = create_db_cluster_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateDBClusterSnapshot"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:create_db_cluster_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_db_cluster_snapshot_message) =
-    let fields = create_db_cluster_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:create_db_cluster_snapshot_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDBInstance = struct
@@ -656,17 +668,19 @@ module CreateDBInstance = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_db_instance_message) =
-    let fields = create_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateDBInstance"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_instance_message) -> [])
+      ~input_serializer:(fun (request : create_db_instance_message) ->
+        create_db_instance_message_to_query [] request)
+      ~action:"CreateDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:create_db_instance_result_of_xml ~error_deserializer
 
+  let request context (request : create_db_instance_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_db_instance_message) =
-    let fields = create_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:create_db_instance_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateDBSubnetGroup = struct
@@ -718,18 +732,19 @@ module CreateDBSubnetGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : create_db_subnet_group_message) ->
+        create_db_subnet_group_message_to_query [] request)
+      ~action:"CreateDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:create_db_subnet_group_result_of_xml ~error_deserializer
+
   let request context (request : create_db_subnet_group_message) =
-    let fields = create_db_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateDBSubnetGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:create_db_subnet_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_db_subnet_group_message) =
-    let fields = create_db_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:create_db_subnet_group_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateEventSubscription = struct
@@ -798,18 +813,19 @@ module CreateEventSubscription = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_event_subscription_message) -> [])
+      ~input_serializer:(fun (request : create_event_subscription_message) ->
+        create_event_subscription_message_to_query [] request)
+      ~action:"CreateEventSubscription" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:create_event_subscription_result_of_xml ~error_deserializer
+
   let request context (request : create_event_subscription_message) =
-    let fields = create_event_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateEventSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:create_event_subscription_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_event_subscription_message) =
-    let fields = create_event_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateEventSubscription" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:create_event_subscription_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGlobalCluster = struct
@@ -852,18 +868,19 @@ module CreateGlobalCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_global_cluster_message) -> [])
+      ~input_serializer:(fun (request : create_global_cluster_message) ->
+        create_global_cluster_message_to_query [] request)
+      ~action:"CreateGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:create_global_cluster_result_of_xml ~error_deserializer
+
   let request context (request : create_global_cluster_message) =
-    let fields = create_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateGlobalCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:create_global_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_global_cluster_message) =
-    let fields = create_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:create_global_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDBCluster = struct
@@ -916,17 +933,19 @@ module DeleteDBCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_db_cluster_message) =
-    let fields = delete_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : delete_db_cluster_message) ->
+        delete_db_cluster_message_to_query [] request)
+      ~action:"DeleteDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:delete_db_cluster_result_of_xml ~error_deserializer
 
+  let request context (request : delete_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_db_cluster_message) =
-    let fields = delete_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:delete_db_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDBClusterParameterGroup = struct
@@ -954,18 +973,20 @@ module DeleteDBClusterParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_db_cluster_parameter_group_message) =
-    let fields = delete_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : delete_db_cluster_parameter_group_message) ->
+        delete_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"DeleteDBClusterParameterGroup"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_db_cluster_parameter_group_message) =
-    let fields = delete_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDBClusterSnapshot = struct
@@ -993,18 +1014,19 @@ module DeleteDBClusterSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_db_cluster_snapshot_message) -> [])
+      ~input_serializer:(fun (request : delete_db_cluster_snapshot_message) ->
+        delete_db_cluster_snapshot_message_to_query [] request)
+      ~action:"DeleteDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:delete_db_cluster_snapshot_result_of_xml ~error_deserializer
+
   let request context (request : delete_db_cluster_snapshot_message) =
-    let fields = delete_db_cluster_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDBClusterSnapshot"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:delete_db_cluster_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_db_cluster_snapshot_message) =
-    let fields = delete_db_cluster_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:delete_db_cluster_snapshot_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDBInstance = struct
@@ -1055,17 +1077,19 @@ module DeleteDBInstance = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_db_instance_message) =
-    let fields = delete_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDBInstance"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_db_instance_message) -> [])
+      ~input_serializer:(fun (request : delete_db_instance_message) ->
+        delete_db_instance_message_to_query [] request)
+      ~action:"DeleteDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:delete_db_instance_result_of_xml ~error_deserializer
 
+  let request context (request : delete_db_instance_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_db_instance_message) =
-    let fields = delete_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:delete_db_instance_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteDBSubnetGroup = struct
@@ -1100,18 +1124,20 @@ module DeleteDBSubnetGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_db_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : delete_db_subnet_group_message) ->
+        delete_db_subnet_group_message_to_query [] request)
+      ~action:"DeleteDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : delete_db_subnet_group_message) =
-    let fields = delete_db_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDBSubnetGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_db_subnet_group_message) =
-    let fields = delete_db_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteEventSubscription = struct
@@ -1139,18 +1165,19 @@ module DeleteEventSubscription = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_event_subscription_message) -> [])
+      ~input_serializer:(fun (request : delete_event_subscription_message) ->
+        delete_event_subscription_message_to_query [] request)
+      ~action:"DeleteEventSubscription" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:delete_event_subscription_result_of_xml ~error_deserializer
+
   let request context (request : delete_event_subscription_message) =
-    let fields = delete_event_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteEventSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:delete_event_subscription_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_event_subscription_message) =
-    let fields = delete_event_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteEventSubscription" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:delete_event_subscription_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteGlobalCluster = struct
@@ -1177,18 +1204,19 @@ module DeleteGlobalCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_global_cluster_message) -> [])
+      ~input_serializer:(fun (request : delete_global_cluster_message) ->
+        delete_global_cluster_message_to_query [] request)
+      ~action:"DeleteGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:delete_global_cluster_result_of_xml ~error_deserializer
+
   let request context (request : delete_global_cluster_message) =
-    let fields = delete_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteGlobalCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:delete_global_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_global_cluster_message) =
-    let fields = delete_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:delete_global_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCertificates = struct
@@ -1207,17 +1235,19 @@ module DescribeCertificates = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_certificates_message) -> [])
+      ~input_serializer:(fun (request : describe_certificates_message) ->
+        describe_certificates_message_to_query [] request)
+      ~action:"DescribeCertificates" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:certificate_message_of_xml ~error_deserializer
+
   let request context (request : describe_certificates_message) =
-    let fields = describe_certificates_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCertificates"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:certificate_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_certificates_message) =
-    let fields = describe_certificates_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeCertificates" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:certificate_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBClusterParameterGroups = struct
@@ -1236,19 +1266,20 @@ module DescribeDBClusterParameterGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_db_cluster_parameter_groups_message) =
-    let fields = describe_db_cluster_parameter_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_cluster_parameter_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_db_cluster_parameter_groups_message) ->
+        describe_db_cluster_parameter_groups_message_to_query [] request)
       ~action:"DescribeDBClusterParameterGroups"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:db_cluster_parameter_groups_message_of_xml ~error_deserializer
 
+  let request context (request : describe_db_cluster_parameter_groups_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_db_cluster_parameter_groups_message) =
-    let fields = describe_db_cluster_parameter_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBClusterParameterGroups"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_cluster_parameter_groups_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBClusterParameters = struct
@@ -1267,18 +1298,19 @@ module DescribeDBClusterParameters = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_cluster_parameters_message) -> [])
+      ~input_serializer:(fun (request : describe_db_cluster_parameters_message) ->
+        describe_db_cluster_parameters_message_to_query [] request)
+      ~action:"DescribeDBClusterParameters" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:db_cluster_parameter_group_details_of_xml ~error_deserializer
+
   let request context (request : describe_db_cluster_parameters_message) =
-    let fields = describe_db_cluster_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDBClusterParameters"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_cluster_parameter_group_details_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_db_cluster_parameters_message) =
-    let fields = describe_db_cluster_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBClusterParameters" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:db_cluster_parameter_group_details_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBClusterSnapshotAttributes = struct
@@ -1297,19 +1329,20 @@ module DescribeDBClusterSnapshotAttributes = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_db_cluster_snapshot_attributes_message) =
-    let fields = describe_db_cluster_snapshot_attributes_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_cluster_snapshot_attributes_message) -> [])
+      ~input_serializer:(fun (request : describe_db_cluster_snapshot_attributes_message) ->
+        describe_db_cluster_snapshot_attributes_message_to_query [] request)
       ~action:"DescribeDBClusterSnapshotAttributes"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:describe_db_cluster_snapshot_attributes_result_of_xml ~error_deserializer
 
+  let request context (request : describe_db_cluster_snapshot_attributes_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_db_cluster_snapshot_attributes_message) =
-    let fields = describe_db_cluster_snapshot_attributes_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBClusterSnapshotAttributes"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:describe_db_cluster_snapshot_attributes_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBClusterSnapshots = struct
@@ -1328,18 +1361,19 @@ module DescribeDBClusterSnapshots = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_cluster_snapshots_message) -> [])
+      ~input_serializer:(fun (request : describe_db_cluster_snapshots_message) ->
+        describe_db_cluster_snapshots_message_to_query [] request)
+      ~action:"DescribeDBClusterSnapshots" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:db_cluster_snapshot_message_of_xml ~error_deserializer
+
   let request context (request : describe_db_cluster_snapshots_message) =
-    let fields = describe_db_cluster_snapshots_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDBClusterSnapshots"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_cluster_snapshot_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_db_cluster_snapshots_message) =
-    let fields = describe_db_cluster_snapshots_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBClusterSnapshots" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:db_cluster_snapshot_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBClusters = struct
@@ -1358,17 +1392,19 @@ module DescribeDBClusters = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_db_clusters_message) =
-    let fields = describe_db_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDBClusters"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_clusters_message) -> [])
+      ~input_serializer:(fun (request : describe_db_clusters_message) ->
+        describe_db_clusters_message_to_query [] request)
+      ~action:"DescribeDBClusters" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:db_cluster_message_of_xml ~error_deserializer
 
+  let request context (request : describe_db_clusters_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_db_clusters_message) =
-    let fields = describe_db_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBClusters" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:db_cluster_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBEngineVersions = struct
@@ -1377,18 +1413,19 @@ module DescribeDBEngineVersions = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_engine_versions_message) -> [])
+      ~input_serializer:(fun (request : describe_db_engine_versions_message) ->
+        describe_db_engine_versions_message_to_query [] request)
+      ~action:"DescribeDBEngineVersions" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:db_engine_version_message_of_xml ~error_deserializer
+
   let request context (request : describe_db_engine_versions_message) =
-    let fields = describe_db_engine_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDBEngineVersions"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_engine_version_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_db_engine_versions_message) =
-    let fields = describe_db_engine_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBEngineVersions" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:db_engine_version_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBInstances = struct
@@ -1407,17 +1444,19 @@ module DescribeDBInstances = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_instances_message) -> [])
+      ~input_serializer:(fun (request : describe_db_instances_message) ->
+        describe_db_instances_message_to_query [] request)
+      ~action:"DescribeDBInstances" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:db_instance_message_of_xml ~error_deserializer
+
   let request context (request : describe_db_instances_message) =
-    let fields = describe_db_instances_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDBInstances"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_instance_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_db_instances_message) =
-    let fields = describe_db_instances_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBInstances" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:db_instance_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeDBSubnetGroups = struct
@@ -1436,18 +1475,19 @@ module DescribeDBSubnetGroups = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_db_subnet_groups_message) -> [])
+      ~input_serializer:(fun (request : describe_db_subnet_groups_message) ->
+        describe_db_subnet_groups_message_to_query [] request)
+      ~action:"DescribeDBSubnetGroups" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:db_subnet_group_message_of_xml ~error_deserializer
+
   let request context (request : describe_db_subnet_groups_message) =
-    let fields = describe_db_subnet_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDBSubnetGroups"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_subnet_group_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_db_subnet_groups_message) =
-    let fields = describe_db_subnet_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeDBSubnetGroups" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:db_subnet_group_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEngineDefaultClusterParameters = struct
@@ -1456,21 +1496,21 @@ module DescribeEngineDefaultClusterParameters = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_engine_default_cluster_parameters_message) =
-    let fields = describe_engine_default_cluster_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_engine_default_cluster_parameters_message) -> [])
+      ~input_serializer:(fun (request : describe_engine_default_cluster_parameters_message) ->
+        describe_engine_default_cluster_parameters_message_to_query [] request)
       ~action:"DescribeEngineDefaultClusterParameters"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:describe_engine_default_cluster_parameters_result_of_xml
       ~error_deserializer
 
+  let request context (request : describe_engine_default_cluster_parameters_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_engine_default_cluster_parameters_message) =
-    let fields = describe_engine_default_cluster_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeEngineDefaultClusterParameters"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:describe_engine_default_cluster_parameters_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEventCategories = struct
@@ -1479,18 +1519,19 @@ module DescribeEventCategories = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_event_categories_message) -> [])
+      ~input_serializer:(fun (request : describe_event_categories_message) ->
+        describe_event_categories_message_to_query [] request)
+      ~action:"DescribeEventCategories" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:event_categories_message_of_xml ~error_deserializer
+
   let request context (request : describe_event_categories_message) =
-    let fields = describe_event_categories_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEventCategories"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:event_categories_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_event_categories_message) =
-    let fields = describe_event_categories_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeEventCategories" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:event_categories_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEventSubscriptions = struct
@@ -1509,18 +1550,19 @@ module DescribeEventSubscriptions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_event_subscriptions_message) -> [])
+      ~input_serializer:(fun (request : describe_event_subscriptions_message) ->
+        describe_event_subscriptions_message_to_query [] request)
+      ~action:"DescribeEventSubscriptions" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:event_subscriptions_message_of_xml ~error_deserializer
+
   let request context (request : describe_event_subscriptions_message) =
-    let fields = describe_event_subscriptions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEventSubscriptions"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:event_subscriptions_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_event_subscriptions_message) =
-    let fields = describe_event_subscriptions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeEventSubscriptions" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:event_subscriptions_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeEvents = struct
@@ -1529,17 +1571,19 @@ module DescribeEvents = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_events_message) =
-    let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEvents"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_events_message) -> [])
+      ~input_serializer:(fun (request : describe_events_message) ->
+        describe_events_message_to_query [] request)
+      ~action:"DescribeEvents" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:events_message_of_xml ~error_deserializer
 
+  let request context (request : describe_events_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_events_message) =
-    let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeEvents"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:events_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeGlobalClusters = struct
@@ -1558,18 +1602,19 @@ module DescribeGlobalClusters = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_global_clusters_message) -> [])
+      ~input_serializer:(fun (request : describe_global_clusters_message) ->
+        describe_global_clusters_message_to_query [] request)
+      ~action:"DescribeGlobalClusters" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:global_clusters_message_of_xml ~error_deserializer
+
   let request context (request : describe_global_clusters_message) =
-    let fields = describe_global_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeGlobalClusters"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:global_clusters_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_global_clusters_message) =
-    let fields = describe_global_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeGlobalClusters" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:global_clusters_message_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeOrderableDBInstanceOptions = struct
@@ -1578,19 +1623,20 @@ module DescribeOrderableDBInstanceOptions = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_orderable_db_instance_options_message) =
-    let fields = describe_orderable_db_instance_options_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_orderable_db_instance_options_message) -> [])
+      ~input_serializer:(fun (request : describe_orderable_db_instance_options_message) ->
+        describe_orderable_db_instance_options_message_to_query [] request)
       ~action:"DescribeOrderableDBInstanceOptions"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:orderable_db_instance_options_message_of_xml ~error_deserializer
 
+  let request context (request : describe_orderable_db_instance_options_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_orderable_db_instance_options_message) =
-    let fields = describe_orderable_db_instance_options_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeOrderableDBInstanceOptions"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:orderable_db_instance_options_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribePendingMaintenanceActions = struct
@@ -1609,19 +1655,20 @@ module DescribePendingMaintenanceActions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_pending_maintenance_actions_message) =
-    let fields = describe_pending_maintenance_actions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_pending_maintenance_actions_message) -> [])
+      ~input_serializer:(fun (request : describe_pending_maintenance_actions_message) ->
+        describe_pending_maintenance_actions_message_to_query [] request)
       ~action:"DescribePendingMaintenanceActions"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:pending_maintenance_actions_message_of_xml ~error_deserializer
 
+  let request context (request : describe_pending_maintenance_actions_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_pending_maintenance_actions_message) =
-    let fields = describe_pending_maintenance_actions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribePendingMaintenanceActions"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:pending_maintenance_actions_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module FailoverDBCluster = struct
@@ -1656,17 +1703,19 @@ module FailoverDBCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : failover_db_cluster_message) =
-    let fields = failover_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"FailoverDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : failover_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : failover_db_cluster_message) ->
+        failover_db_cluster_message_to_query [] request)
+      ~action:"FailoverDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:failover_db_cluster_result_of_xml ~error_deserializer
 
+  let request context (request : failover_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : failover_db_cluster_message) =
-    let fields = failover_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"FailoverDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:failover_db_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module FailoverGlobalCluster = struct
@@ -1709,18 +1758,19 @@ module FailoverGlobalCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : failover_global_cluster_message) -> [])
+      ~input_serializer:(fun (request : failover_global_cluster_message) ->
+        failover_global_cluster_message_to_query [] request)
+      ~action:"FailoverGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:failover_global_cluster_result_of_xml ~error_deserializer
+
   let request context (request : failover_global_cluster_message) =
-    let fields = failover_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"FailoverGlobalCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:failover_global_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : failover_global_cluster_message) =
-    let fields = failover_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"FailoverGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:failover_global_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1755,17 +1805,19 @@ module ListTagsForResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_message) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_message) ->
+        list_tags_for_resource_message_to_query [] request)
+      ~action:"ListTagsForResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+
   let request context (request : list_tags_for_resource_message) =
-    let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTagsForResource"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_tags_for_resource_message) =
-    let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListTagsForResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyDBCluster = struct
@@ -1873,17 +1925,19 @@ module ModifyDBCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_db_cluster_message) =
-    let fields = modify_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : modify_db_cluster_message) ->
+        modify_db_cluster_message_to_query [] request)
+      ~action:"ModifyDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:modify_db_cluster_result_of_xml ~error_deserializer
 
+  let request context (request : modify_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_db_cluster_message) =
-    let fields = modify_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ModifyDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:modify_db_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyDBClusterParameterGroup = struct
@@ -1911,18 +1965,20 @@ module ModifyDBClusterParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_db_cluster_parameter_group_message) =
-    let fields = modify_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : modify_db_cluster_parameter_group_message) ->
+        modify_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"ModifyDBClusterParameterGroup"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:db_cluster_parameter_group_name_message_of_xml ~error_deserializer
 
+  let request context (request : modify_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_db_cluster_parameter_group_message) =
-    let fields = modify_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_cluster_parameter_group_name_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyDBClusterSnapshotAttribute = struct
@@ -1958,19 +2014,20 @@ module ModifyDBClusterSnapshotAttribute = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_db_cluster_snapshot_attribute_message) =
-    let fields = modify_db_cluster_snapshot_attribute_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_db_cluster_snapshot_attribute_message) -> [])
+      ~input_serializer:(fun (request : modify_db_cluster_snapshot_attribute_message) ->
+        modify_db_cluster_snapshot_attribute_message_to_query [] request)
       ~action:"ModifyDBClusterSnapshotAttribute"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:modify_db_cluster_snapshot_attribute_result_of_xml ~error_deserializer
 
+  let request context (request : modify_db_cluster_snapshot_attribute_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_db_cluster_snapshot_attribute_message) =
-    let fields = modify_db_cluster_snapshot_attribute_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyDBClusterSnapshotAttribute"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:modify_db_cluster_snapshot_attribute_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyDBInstance = struct
@@ -2086,17 +2143,19 @@ module ModifyDBInstance = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : modify_db_instance_message) =
-    let fields = modify_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyDBInstance"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_db_instance_message) -> [])
+      ~input_serializer:(fun (request : modify_db_instance_message) ->
+        modify_db_instance_message_to_query [] request)
+      ~action:"ModifyDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:modify_db_instance_result_of_xml ~error_deserializer
 
+  let request context (request : modify_db_instance_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : modify_db_instance_message) =
-    let fields = modify_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:modify_db_instance_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyDBSubnetGroup = struct
@@ -2148,18 +2207,19 @@ module ModifyDBSubnetGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_db_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : modify_db_subnet_group_message) ->
+        modify_db_subnet_group_message_to_query [] request)
+      ~action:"ModifyDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:modify_db_subnet_group_result_of_xml ~error_deserializer
+
   let request context (request : modify_db_subnet_group_message) =
-    let fields = modify_db_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyDBSubnetGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:modify_db_subnet_group_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : modify_db_subnet_group_message) =
-    let fields = modify_db_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:modify_db_subnet_group_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyEventSubscription = struct
@@ -2220,18 +2280,19 @@ module ModifyEventSubscription = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_event_subscription_message) -> [])
+      ~input_serializer:(fun (request : modify_event_subscription_message) ->
+        modify_event_subscription_message_to_query [] request)
+      ~action:"ModifyEventSubscription" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:modify_event_subscription_result_of_xml ~error_deserializer
+
   let request context (request : modify_event_subscription_message) =
-    let fields = modify_event_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyEventSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:modify_event_subscription_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : modify_event_subscription_message) =
-    let fields = modify_event_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyEventSubscription" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:modify_event_subscription_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ModifyGlobalCluster = struct
@@ -2258,18 +2319,19 @@ module ModifyGlobalCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : modify_global_cluster_message) -> [])
+      ~input_serializer:(fun (request : modify_global_cluster_message) ->
+        modify_global_cluster_message_to_query [] request)
+      ~action:"ModifyGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:modify_global_cluster_result_of_xml ~error_deserializer
+
   let request context (request : modify_global_cluster_message) =
-    let fields = modify_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyGlobalCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:modify_global_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : modify_global_cluster_message) =
-    let fields = modify_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ModifyGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:modify_global_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RebootDBInstance = struct
@@ -2296,17 +2358,19 @@ module RebootDBInstance = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : reboot_db_instance_message) =
-    let fields = reboot_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RebootDBInstance"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : reboot_db_instance_message) -> [])
+      ~input_serializer:(fun (request : reboot_db_instance_message) ->
+        reboot_db_instance_message_to_query [] request)
+      ~action:"RebootDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:reboot_db_instance_result_of_xml ~error_deserializer
 
+  let request context (request : reboot_db_instance_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reboot_db_instance_message) =
-    let fields = reboot_db_instance_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RebootDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~context ~fields ~output_deserializer:reboot_db_instance_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveFromGlobalCluster = struct
@@ -2341,18 +2405,19 @@ module RemoveFromGlobalCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : remove_from_global_cluster_message) -> [])
+      ~input_serializer:(fun (request : remove_from_global_cluster_message) ->
+        remove_from_global_cluster_message_to_query [] request)
+      ~action:"RemoveFromGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:remove_from_global_cluster_result_of_xml ~error_deserializer
+
   let request context (request : remove_from_global_cluster_message) =
-    let fields = remove_from_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RemoveFromGlobalCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:remove_from_global_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : remove_from_global_cluster_message) =
-    let fields = remove_from_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RemoveFromGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:remove_from_global_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveSourceIdentifierFromSubscription = struct
@@ -2379,21 +2444,21 @@ module RemoveSourceIdentifierFromSubscription = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : remove_source_identifier_from_subscription_message) =
-    let fields = remove_source_identifier_from_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : remove_source_identifier_from_subscription_message) -> [])
+      ~input_serializer:(fun (request : remove_source_identifier_from_subscription_message) ->
+        remove_source_identifier_from_subscription_message_to_query [] request)
       ~action:"RemoveSourceIdentifierFromSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:remove_source_identifier_from_subscription_result_of_xml
       ~error_deserializer
 
+  let request context (request : remove_source_identifier_from_subscription_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_source_identifier_from_subscription_message) =
-    let fields = remove_source_identifier_from_subscription_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RemoveSourceIdentifierFromSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:remove_source_identifier_from_subscription_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveTagsFromResource = struct
@@ -2428,18 +2493,20 @@ module RemoveTagsFromResource = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : remove_tags_from_resource_message) -> [])
+      ~input_serializer:(fun (request : remove_tags_from_resource_message) ->
+        remove_tags_from_resource_message_to_query [] request)
+      ~action:"RemoveTagsFromResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : remove_tags_from_resource_message) =
-    let fields = remove_tags_from_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RemoveTagsFromResource"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : remove_tags_from_resource_message) =
-    let fields = remove_tags_from_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RemoveTagsFromResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResetDBClusterParameterGroup = struct
@@ -2467,18 +2534,20 @@ module ResetDBClusterParameterGroup = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : reset_db_cluster_parameter_group_message) =
-    let fields = reset_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ResetDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : reset_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : reset_db_cluster_parameter_group_message) ->
+        reset_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"ResetDBClusterParameterGroup"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:db_cluster_parameter_group_name_message_of_xml ~error_deserializer
 
+  let request context (request : reset_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reset_db_cluster_parameter_group_message) =
-    let fields = reset_db_cluster_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ResetDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:db_cluster_parameter_group_name_message_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreDBClusterFromSnapshot = struct
@@ -2612,18 +2681,20 @@ module RestoreDBClusterFromSnapshot = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : restore_db_cluster_from_snapshot_message) =
-    let fields = restore_db_cluster_from_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RestoreDBClusterFromSnapshot"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : restore_db_cluster_from_snapshot_message) -> [])
+      ~input_serializer:(fun (request : restore_db_cluster_from_snapshot_message) ->
+        restore_db_cluster_from_snapshot_message_to_query [] request)
+      ~action:"RestoreDBClusterFromSnapshot"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:restore_db_cluster_from_snapshot_result_of_xml ~error_deserializer
 
+  let request context (request : restore_db_cluster_from_snapshot_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_db_cluster_from_snapshot_message) =
-    let fields = restore_db_cluster_from_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RestoreDBClusterFromSnapshot"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:restore_db_cluster_from_snapshot_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreDBClusterToPointInTime = struct
@@ -2765,18 +2836,20 @@ module RestoreDBClusterToPointInTime = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : restore_db_cluster_to_point_in_time_message) =
-    let fields = restore_db_cluster_to_point_in_time_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RestoreDBClusterToPointInTime"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : restore_db_cluster_to_point_in_time_message) -> [])
+      ~input_serializer:(fun (request : restore_db_cluster_to_point_in_time_message) ->
+        restore_db_cluster_to_point_in_time_message_to_query [] request)
+      ~action:"RestoreDBClusterToPointInTime"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:restore_db_cluster_to_point_in_time_result_of_xml ~error_deserializer
 
+  let request context (request : restore_db_cluster_to_point_in_time_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_db_cluster_to_point_in_time_message) =
-    let fields = restore_db_cluster_to_point_in_time_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"RestoreDBClusterToPointInTime"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:restore_db_cluster_to_point_in_time_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartDBCluster = struct
@@ -2811,17 +2884,19 @@ module StartDBCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : start_db_cluster_message) =
-    let fields = start_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StartDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : start_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : start_db_cluster_message) ->
+        start_db_cluster_message_to_query [] request)
+      ~action:"StartDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:start_db_cluster_result_of_xml ~error_deserializer
 
+  let request context (request : start_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_db_cluster_message) =
-    let fields = start_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"StartDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:start_db_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopDBCluster = struct
@@ -2856,17 +2931,19 @@ module StopDBCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : stop_db_cluster_message) =
-    let fields = stop_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StopDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : stop_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : stop_db_cluster_message) ->
+        stop_db_cluster_message_to_query [] request)
+      ~action:"StopDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
       ~output_deserializer:stop_db_cluster_result_of_xml ~error_deserializer
 
+  let request context (request : stop_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_db_cluster_message) =
-    let fields = stop_db_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"StopDBCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:stop_db_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SwitchoverGlobalCluster = struct
@@ -2909,16 +2986,17 @@ module SwitchoverGlobalCluster = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : switchover_global_cluster_message) -> [])
+      ~input_serializer:(fun (request : switchover_global_cluster_message) ->
+        switchover_global_cluster_message_to_query [] request)
+      ~action:"SwitchoverGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:switchover_global_cluster_result_of_xml ~error_deserializer
+
   let request context (request : switchover_global_cluster_message) =
-    let fields = switchover_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SwitchoverGlobalCluster"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service ~context ~fields
-      ~output_deserializer:switchover_global_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : switchover_global_cluster_message) =
-    let fields = switchover_global_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SwitchoverGlobalCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~context ~fields ~output_deserializer:switchover_global_cluster_result_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

@@ -1943,6 +1943,21 @@ module AllocateStaticIp : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( allocate_static_ip_request,
+      allocate_static_ip_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_static_ip_request ->
@@ -1986,6 +2001,19 @@ module AttachCertificateToDistribution : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( attach_certificate_to_distribution_request,
+      attach_certificate_to_distribution_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2039,6 +2067,21 @@ module AttachDisk : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( attach_disk_request,
+      attach_disk_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_disk_request ->
@@ -2090,6 +2133,21 @@ module AttachInstancesToLoadBalancer : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( attach_instances_to_load_balancer_request,
+      attach_instances_to_load_balancer_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2144,6 +2202,21 @@ module AttachLoadBalancerTlsCertificate : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( attach_load_balancer_tls_certificate_request,
+      attach_load_balancer_tls_certificate_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2202,6 +2275,21 @@ module AttachStaticIp : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( attach_static_ip_request,
+      attach_static_ip_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_static_ip_request ->
@@ -2247,6 +2335,21 @@ module CloseInstancePublicPorts : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( close_instance_public_ports_request,
+      close_instance_public_ports_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2301,6 +2404,21 @@ module CopySnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( copy_snapshot_request,
+      copy_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_snapshot_request ->
@@ -2353,6 +2471,18 @@ module CreateBucket : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_bucket_request,
+      create_bucket_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bucket_request ->
@@ -2396,6 +2526,19 @@ module CreateBucketAccessKey : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_bucket_access_key_request,
+      create_bucket_access_key_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2451,6 +2594,19 @@ module CreateCertificate : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_certificate_request,
+      create_certificate_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_request ->
@@ -2503,6 +2659,21 @@ module CreateCloudFormationStack : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_cloud_formation_stack_request,
+      create_cloud_formation_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cloud_formation_stack_request ->
@@ -2553,6 +2724,20 @@ module CreateContactMethod : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_contact_method_request,
+      create_contact_method_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2607,6 +2792,19 @@ module CreateContainerService : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_container_service_request,
+      create_container_service_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_request ->
@@ -2651,6 +2849,19 @@ module CreateContainerServiceDeployment : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_container_service_deployment_request,
+      create_container_service_deployment_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2702,6 +2913,19 @@ module CreateContainerServiceRegistryLogin : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_container_service_registry_login_request,
+      create_container_service_registry_login_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2763,6 +2987,21 @@ module CreateDisk : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_disk_request,
+      create_disk_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_disk_request ->
@@ -2814,6 +3053,21 @@ module CreateDiskFromSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_disk_from_snapshot_request,
+      create_disk_from_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2867,6 +3121,21 @@ module CreateDiskSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_disk_snapshot_request,
+      create_disk_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2933,6 +3202,19 @@ module CreateDistribution : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_distribution_request,
+      create_distribution_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_distribution_request ->
@@ -2980,6 +3262,21 @@ module CreateDomain : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_domain_request,
+      create_domain_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3032,6 +3329,21 @@ module CreateDomainEntry : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_domain_entry_request,
+      create_domain_entry_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_domain_entry_request ->
@@ -3083,6 +3395,19 @@ module CreateGUISessionAccessDetails : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_gui_session_access_details_request,
+      create_gui_session_access_details_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_gui_session_access_details_request ->
@@ -3129,6 +3454,21 @@ module CreateInstances : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_instances_request,
+      create_instances_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3180,6 +3520,21 @@ module CreateInstancesFromSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_instances_from_snapshot_request,
+      create_instances_from_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3233,6 +3588,21 @@ module CreateInstanceSnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_instance_snapshot_request,
+      create_instance_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_instance_snapshot_request ->
@@ -3284,6 +3654,21 @@ module CreateKeyPair : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_key_pair_request,
+      create_key_pair_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3339,6 +3724,21 @@ module CreateLoadBalancer : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_load_balancer_request,
+      create_load_balancer_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3397,6 +3797,21 @@ module CreateLoadBalancerTlsCertificate : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_load_balancer_tls_certificate_request,
+      create_load_balancer_tls_certificate_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_tls_certificate_request ->
@@ -3450,6 +3865,21 @@ module CreateRelationalDatabase : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_relational_database_request,
+      create_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_request ->
@@ -3500,6 +3930,21 @@ module CreateRelationalDatabaseFromSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( create_relational_database_from_snapshot_request,
+      create_relational_database_from_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3555,6 +4000,21 @@ module CreateRelationalDatabaseSnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( create_relational_database_snapshot_request,
+      create_relational_database_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_snapshot_request ->
@@ -3606,6 +4066,20 @@ module DeleteAlarm : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_alarm_request,
+      delete_alarm_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_alarm_request ->
@@ -3655,6 +4129,20 @@ module DeleteAutoSnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_auto_snapshot_request,
+      delete_auto_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_auto_snapshot_request ->
@@ -3700,6 +4188,19 @@ module DeleteBucket : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_bucket_request,
+      delete_bucket_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bucket_request ->
@@ -3742,6 +4243,19 @@ module DeleteBucketAccessKey : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_bucket_access_key_request,
+      delete_bucket_access_key_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3789,6 +4303,19 @@ module DeleteCertificate : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_certificate_request,
+      delete_certificate_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_certificate_request ->
@@ -3833,6 +4360,20 @@ module DeleteContactMethod : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_contact_method_request,
+      delete_contact_method_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3883,6 +4424,19 @@ module DeleteContainerImage : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_container_image_request,
+      delete_container_image_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_image_request ->
@@ -3923,6 +4477,19 @@ module DeleteContainerService : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_container_service_request,
+      delete_container_service_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3965,6 +4532,21 @@ module DeleteDisk : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_disk_request,
+      delete_disk_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4018,6 +4600,21 @@ module DeleteDiskSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_disk_snapshot_request,
+      delete_disk_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4073,6 +4670,19 @@ module DeleteDistribution : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_distribution_request,
+      delete_distribution_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_distribution_request ->
@@ -4114,6 +4724,21 @@ module DeleteDomain : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_domain_request,
+      delete_domain_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4166,6 +4791,21 @@ module DeleteDomainEntry : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_domain_entry_request,
+      delete_domain_entry_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_entry_request ->
@@ -4216,6 +4856,21 @@ module DeleteInstance : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_instance_request,
+      delete_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4268,6 +4923,21 @@ module DeleteInstanceSnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_instance_snapshot_request,
+      delete_instance_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_snapshot_request ->
@@ -4319,6 +4989,21 @@ module DeleteKeyPair : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( delete_key_pair_request,
+      delete_key_pair_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4380,6 +5065,21 @@ module DeleteKnownHostKeys : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_known_host_keys_request,
+      delete_known_host_keys_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_known_host_keys_request ->
@@ -4435,6 +5135,21 @@ module DeleteLoadBalancer : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_load_balancer_request,
+      delete_load_balancer_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_request ->
@@ -4488,6 +5203,21 @@ module DeleteLoadBalancerTlsCertificate : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_load_balancer_tls_certificate_request,
+      delete_load_balancer_tls_certificate_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_tls_certificate_request ->
@@ -4540,6 +5270,21 @@ module DeleteRelationalDatabase : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_relational_database_request,
+      delete_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_relational_database_request ->
@@ -4591,6 +5336,21 @@ module DeleteRelationalDatabaseSnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( delete_relational_database_snapshot_request,
+      delete_relational_database_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_relational_database_snapshot_request ->
@@ -4641,6 +5401,19 @@ module DetachCertificateFromDistribution : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( detach_certificate_from_distribution_request,
+      detach_certificate_from_distribution_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_certificate_from_distribution_request ->
@@ -4686,6 +5459,21 @@ module DetachDisk : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( detach_disk_request,
+      detach_disk_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4739,6 +5527,21 @@ module DetachInstancesFromLoadBalancer : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( detach_instances_from_load_balancer_request,
+      detach_instances_from_load_balancer_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4794,6 +5597,21 @@ module DetachStaticIp : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( detach_static_ip_request,
+      detach_static_ip_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_static_ip_request ->
@@ -4838,6 +5656,20 @@ module DisableAddOn : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( disable_add_on_request,
+      disable_add_on_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4885,6 +5717,21 @@ module DownloadDefaultKeyPair : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( download_default_key_pair_request,
+      download_default_key_pair_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4934,6 +5781,20 @@ module EnableAddOn : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( enable_add_on_request,
+      enable_add_on_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_add_on_request ->
@@ -4981,6 +5842,21 @@ module ExportSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( export_snapshot_request,
+      export_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5042,6 +5918,21 @@ module GetActiveNames : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_active_names_request,
+      get_active_names_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_active_names_request ->
@@ -5086,6 +5977,20 @@ module GetAlarms : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_alarms_request,
+      get_alarms_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5138,6 +6043,20 @@ module GetAutoSnapshots : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_auto_snapshots_request,
+      get_auto_snapshots_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_auto_snapshots_request ->
@@ -5185,6 +6104,21 @@ module GetBlueprints : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_blueprints_request,
+      get_blueprints_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5238,6 +6172,19 @@ module GetBucketAccessKeys : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_bucket_access_keys_request,
+      get_bucket_access_keys_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_access_keys_request ->
@@ -5283,6 +6230,18 @@ module GetBucketBundles : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_bucket_bundles_request,
+      get_bucket_bundles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_bundles_request ->
@@ -5327,6 +6286,19 @@ module GetBucketMetricData : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_bucket_metric_data_request,
+      get_bucket_metric_data_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_metric_data_request ->
@@ -5370,6 +6342,19 @@ module GetBuckets : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_buckets_request,
+      get_buckets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5419,6 +6404,21 @@ module GetBundles : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_bundles_request,
+      get_bundles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bundles_request ->
@@ -5467,6 +6467,19 @@ module GetCertificates : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_certificates_request,
+      get_certificates_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_certificates_request ->
@@ -5513,6 +6526,21 @@ module GetCloudFormationStackRecords : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_cloud_formation_stack_records_request,
+      get_cloud_formation_stack_records_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5563,6 +6591,20 @@ module GetContactMethods : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_contact_methods_request,
+      get_contact_methods_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_contact_methods_request ->
@@ -5611,6 +6653,17 @@ module GetContainerAPIMetadata : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_container_api_metadata_request,
+      get_container_api_metadata_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_api_metadata_request ->
@@ -5648,6 +6701,19 @@ module GetContainerImages : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_container_images_request,
+      get_container_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5692,6 +6758,19 @@ module GetContainerLog : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_container_log_request,
+      get_container_log_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5739,6 +6818,19 @@ module GetContainerServiceDeployments : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_container_service_deployments_request,
+      get_container_service_deployments_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5788,6 +6880,19 @@ module GetContainerServiceMetricData : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_container_service_metric_data_request,
+      get_container_service_metric_data_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_metric_data_request ->
@@ -5830,6 +6935,19 @@ module GetContainerServicePowers : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_container_service_powers_request,
+      get_container_service_powers_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5874,6 +6992,19 @@ module GetContainerServices : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_container_services_request,
+      container_services_list_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_services_request ->
@@ -5913,6 +7044,19 @@ module GetCostEstimate : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_cost_estimate_request,
+      get_cost_estimate_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5957,6 +7101,21 @@ module GetDisk : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_disk_request,
+      get_disk_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6004,6 +7163,21 @@ module GetDisks : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_disks_request,
+      get_disks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_disks_request ->
@@ -6049,6 +7223,21 @@ module GetDiskSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_disk_snapshot_request,
+      get_disk_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6096,6 +7285,21 @@ module GetDiskSnapshots : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_disk_snapshots_request,
+      get_disk_snapshots_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_disk_snapshots_request ->
@@ -6141,6 +7345,19 @@ module GetDistributionBundles : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_distribution_bundles_request,
+      get_distribution_bundles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_bundles_request ->
@@ -6185,6 +7402,19 @@ module GetDistributionLatestCacheReset : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_distribution_latest_cache_reset_request,
+      get_distribution_latest_cache_reset_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_latest_cache_reset_request ->
@@ -6226,6 +7456,19 @@ module GetDistributionMetricData : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_distribution_metric_data_request,
+      get_distribution_metric_data_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6272,6 +7515,19 @@ module GetDistributions : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_distributions_request,
+      get_distributions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distributions_request ->
@@ -6315,6 +7571,21 @@ module GetDomain : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_domain_request,
+      get_domain_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6362,6 +7633,21 @@ module GetDomains : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_domains_request,
+      get_domains_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_domains_request ->
@@ -6407,6 +7693,21 @@ module GetExportSnapshotRecords : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_export_snapshot_records_request,
+      get_export_snapshot_records_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6459,6 +7760,21 @@ module GetInstance : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_instance_request,
+      get_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_request ->
@@ -6506,6 +7822,21 @@ module GetInstanceAccessDetails : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_instance_access_details_request,
+      get_instance_access_details_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6559,6 +7890,21 @@ module GetInstanceMetricData : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_instance_metric_data_request,
+      get_instance_metric_data_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_metric_data_request ->
@@ -6610,6 +7956,21 @@ module GetInstancePortStates : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_instance_port_states_request,
+      get_instance_port_states_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_port_states_request ->
@@ -6658,6 +8019,21 @@ module GetInstances : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_instances_request,
+      get_instances_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instances_request ->
@@ -6705,6 +8081,21 @@ module GetInstanceSnapshot : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_instance_snapshot_request,
+      get_instance_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_snapshot_request ->
@@ -6750,6 +8141,21 @@ module GetInstanceSnapshots : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_instance_snapshots_request,
+      get_instance_snapshots_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6797,6 +8203,21 @@ module GetInstanceState : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_instance_state_request,
+      get_instance_state_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_state_request ->
@@ -6842,6 +8263,21 @@ module GetKeyPair : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_key_pair_request,
+      get_key_pair_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6889,6 +8325,21 @@ module GetKeyPairs : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_key_pairs_request,
+      get_key_pairs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_key_pairs_request ->
@@ -6935,6 +8386,21 @@ module GetLoadBalancer : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_load_balancer_request,
+      get_load_balancer_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_request ->
@@ -6980,6 +8446,21 @@ module GetLoadBalancerMetricData : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_load_balancer_metric_data_request,
+      get_load_balancer_metric_data_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7031,6 +8512,21 @@ module GetLoadBalancers : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_load_balancers_request,
+      get_load_balancers_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancers_request ->
@@ -7076,6 +8572,21 @@ module GetLoadBalancerTlsCertificates : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_load_balancer_tls_certificates_request,
+      get_load_balancer_tls_certificates_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7126,6 +8637,19 @@ module GetLoadBalancerTlsPolicies : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_load_balancer_tls_policies_request,
+      get_load_balancer_tls_policies_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_tls_policies_request ->
@@ -7172,6 +8696,21 @@ module GetOperation : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_operation_request,
+      get_operation_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7220,6 +8759,21 @@ module GetOperations : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_operations_request,
+      get_operations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7271,6 +8825,21 @@ module GetOperationsForResource : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_operations_for_resource_request,
+      get_operations_for_resource_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_operations_for_resource_request ->
@@ -7316,6 +8885,21 @@ module GetRegions : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_regions_request,
+      get_regions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7365,6 +8949,21 @@ module GetRelationalDatabase : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_database_request,
+      get_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_request ->
@@ -7410,6 +9009,21 @@ module GetRelationalDatabaseBlueprints : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_relational_database_blueprints_request,
+      get_relational_database_blueprints_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7460,6 +9074,21 @@ module GetRelationalDatabaseBundles : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_database_bundles_request,
+      get_relational_database_bundles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_bundles_request ->
@@ -7509,6 +9138,21 @@ module GetRelationalDatabaseEvents : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_database_events_request,
+      get_relational_database_events_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_events_request ->
@@ -7554,6 +9198,21 @@ module GetRelationalDatabaseLogEvents : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_relational_database_log_events_request,
+      get_relational_database_log_events_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7601,6 +9260,21 @@ module GetRelationalDatabaseLogStreams : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_database_log_streams_request,
+      get_relational_database_log_streams_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_log_streams_request ->
@@ -7646,6 +9320,21 @@ module GetRelationalDatabaseMasterUserPassword : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_relational_database_master_user_password_request,
+      get_relational_database_master_user_password_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7697,6 +9386,21 @@ module GetRelationalDatabaseMetricData : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_database_metric_data_request,
+      get_relational_database_metric_data_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_metric_data_request ->
@@ -7746,6 +9450,21 @@ module GetRelationalDatabaseParameters : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_relational_database_parameters_request,
+      get_relational_database_parameters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7798,6 +9517,21 @@ module GetRelationalDatabases : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_databases_request,
+      get_relational_databases_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_databases_request ->
@@ -7843,6 +9577,21 @@ module GetRelationalDatabaseSnapshot : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_relational_database_snapshot_request,
+      get_relational_database_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7890,6 +9639,21 @@ module GetRelationalDatabaseSnapshots : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_relational_database_snapshots_request,
+      get_relational_database_snapshots_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_snapshots_request ->
@@ -7934,6 +9698,19 @@ module GetSetupHistory : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_setup_history_request,
+      get_setup_history_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_setup_history_request ->
@@ -7977,6 +9754,21 @@ module GetStaticIp : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( get_static_ip_request,
+      get_static_ip_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8024,6 +9816,21 @@ module GetStaticIps : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( get_static_ips_request,
+      get_static_ips_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_static_ips_request ->
@@ -8069,6 +9876,21 @@ module ImportKeyPair : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( import_key_pair_request,
+      import_key_pair_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8116,6 +9938,21 @@ module IsVpcPeered : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( is_vpc_peered_request,
+      is_vpc_peered_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     is_vpc_peered_request ->
@@ -8161,6 +9998,21 @@ module OpenInstancePublicPorts : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( open_instance_public_ports_request,
+      open_instance_public_ports_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8216,6 +10068,21 @@ module PeerVpc : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( peer_vpc_request,
+      peer_vpc_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     peer_vpc_request ->
@@ -8260,6 +10127,20 @@ module PutAlarm : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( put_alarm_request,
+      put_alarm_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8321,6 +10202,21 @@ module PutInstancePublicPorts : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( put_instance_public_ports_request,
+      put_instance_public_ports_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_instance_public_ports_request ->
@@ -8378,6 +10274,21 @@ module RebootInstance : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( reboot_instance_request,
+      reboot_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reboot_instance_request ->
@@ -8429,6 +10340,21 @@ module RebootRelationalDatabase : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( reboot_relational_database_request,
+      reboot_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reboot_relational_database_request ->
@@ -8477,6 +10403,19 @@ module RegisterContainerImage : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( register_container_image_request,
+      register_container_image_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8527,6 +10466,21 @@ module ReleaseStaticIp : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( release_static_ip_request,
+      release_static_ip_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     release_static_ip_request ->
@@ -8570,6 +10524,19 @@ module ResetDistributionCache : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( reset_distribution_cache_request,
+      reset_distribution_cache_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8615,6 +10582,20 @@ module SendContactMethodVerification : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( send_contact_method_verification_request,
+      send_contact_method_verification_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8673,6 +10654,21 @@ module SetIpAddressType : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( set_ip_address_type_request,
+      set_ip_address_type_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_ip_address_type_request ->
@@ -8721,6 +10717,19 @@ module SetResourceAccessForBucket : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( set_resource_access_for_bucket_request,
+      set_resource_access_for_bucket_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_resource_access_for_bucket_request ->
@@ -8763,6 +10772,19 @@ module SetupInstanceHttps : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( setup_instance_https_request,
+      setup_instance_https_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8808,6 +10830,19 @@ module StartGUISession : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( start_gui_session_request,
+      start_gui_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_gui_session_request ->
@@ -8852,6 +10887,21 @@ module StartInstance : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( start_instance_request,
+      start_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8910,6 +10960,21 @@ module StartRelationalDatabase : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( start_relational_database_request,
+      start_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_relational_database_request ->
@@ -8960,6 +11025,19 @@ module StopGUISession : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( stop_gui_session_request,
+      stop_gui_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_gui_session_request ->
@@ -9004,6 +11082,21 @@ module StopInstance : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( stop_instance_request,
+      stop_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9061,6 +11154,21 @@ module StopRelationalDatabase : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( stop_relational_database_request,
+      stop_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_relational_database_request ->
@@ -9114,6 +11222,21 @@ module TagResource : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9169,6 +11292,20 @@ module TestAlarm : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( test_alarm_request,
+      test_alarm_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     test_alarm_request ->
@@ -9221,6 +11358,21 @@ module UnpeerVpc : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( unpeer_vpc_request,
+      unpeer_vpc_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     unpeer_vpc_request ->
@@ -9266,6 +11418,21 @@ module UntagResource : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_request,
+      untag_resource_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9317,6 +11484,19 @@ module UpdateBucket : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( update_bucket_request,
+      update_bucket_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_bucket_request ->
@@ -9359,6 +11539,19 @@ module UpdateBucketBundle : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( update_bucket_bundle_request,
+      update_bucket_bundle_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9413,6 +11606,19 @@ module UpdateContainerService : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( update_container_service_request,
+      update_container_service_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_container_service_request ->
@@ -9455,6 +11661,19 @@ module UpdateDistribution : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( update_distribution_request,
+      update_distribution_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_distribution_request ->
@@ -9496,6 +11715,19 @@ module UpdateDistributionBundle : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( update_distribution_bundle_request,
+      update_distribution_bundle_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9548,6 +11780,21 @@ module UpdateDomainEntry : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( update_domain_entry_request,
+      update_domain_entry_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_domain_entry_request ->
@@ -9598,6 +11845,21 @@ module UpdateInstanceMetadataOptions : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( update_instance_metadata_options_request,
+      update_instance_metadata_options_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9652,6 +11914,21 @@ module UpdateLoadBalancerAttribute : sig
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
 
+  val operation :
+    ( update_load_balancer_attribute_request,
+      update_load_balancer_attribute_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_load_balancer_attribute_request ->
@@ -9704,6 +11981,21 @@ module UpdateRelationalDatabase : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( update_relational_database_request,
+      update_relational_database_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9758,6 +12050,21 @@ module UpdateRelationalDatabaseParameters : sig
     | `ServiceException of service_exception
     | `UnauthenticatedException of unauthenticated_exception ] ->
     string
+
+  val operation :
+    ( update_relational_database_parameters_request,
+      update_relational_database_parameters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountSetupInProgressException of account_setup_in_progress_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NotFoundException of not_found_exception
+      | `OperationFailureException of operation_failure_exception
+      | `RegionSetupInProgressException of region_setup_in_progress_exception
+      | `ServiceException of service_exception
+      | `UnauthenticatedException of unauthenticated_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

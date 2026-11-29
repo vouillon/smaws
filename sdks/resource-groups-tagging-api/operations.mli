@@ -9,6 +9,17 @@ module DescribeReportCreation : sig
     | `ThrottledException of throttled_exception ] ->
     string
 
+  val operation :
+    ( describe_report_creation_input,
+      describe_report_creation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_report_creation_input ->
@@ -45,6 +56,17 @@ module GetComplianceSummary : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( get_compliance_summary_input,
+      get_compliance_summary_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -92,6 +114,17 @@ module GetResources : sig
     | `PaginationTokenExpiredException of pagination_token_expired_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( get_resources_input,
+      get_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -149,6 +182,17 @@ module GetTagKeys : sig
     | `ThrottledException of throttled_exception ] ->
     string
 
+  val operation :
+    ( get_tag_keys_input,
+      get_tag_keys_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_tag_keys_input ->
@@ -191,6 +235,17 @@ module GetTagValues : sig
     | `PaginationTokenExpiredException of pagination_token_expired_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( get_tag_values_input,
+      get_tag_values_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -235,6 +290,17 @@ module ListRequiredTags : sig
     | `ThrottledException of throttled_exception ] ->
     string
 
+  val operation :
+    ( list_required_tags_input,
+      list_required_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_required_tags_input ->
@@ -270,6 +336,18 @@ module StartReportCreation : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( start_report_creation_input,
+      start_report_creation_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -323,6 +401,16 @@ module TagResources : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( tag_resources_input,
+      tag_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -391,6 +479,16 @@ module UntagResources : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ThrottledException of throttled_exception ] ->
     string
+
+  val operation :
+    ( untag_resources_input,
+      untag_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

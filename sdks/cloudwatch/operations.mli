@@ -10,6 +10,18 @@ module AssociateDatasetKmsKey : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_dataset_kms_key_input,
+      associate_dataset_kms_key_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConflictException of conflict_exception
+      | `KmsAccessDeniedException of kms_access_denied_exception
+      | `KmsKeyDisabledException of kms_key_disabled_exception
+      | `KmsKeyNotFoundException of kms_key_not_found_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_dataset_kms_key_input ->
@@ -74,6 +86,13 @@ end
 module DeleteAlarmMuteRule : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( delete_alarm_mute_rule_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_alarm_mute_rule_input ->
@@ -103,6 +122,15 @@ module DeleteAlarms : sig
     | `ResourceConflict of resource_conflict
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_alarms_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceConflict of resource_conflict
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -154,6 +182,18 @@ module DeleteAnomalyDetector : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_anomaly_detector_input,
+      delete_anomaly_detector_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_anomaly_detector_input ->
@@ -193,6 +233,16 @@ module DeleteDashboards : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( delete_dashboards_input,
+      delete_dashboards_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConflictException of conflict_exception
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dashboards_input ->
@@ -226,6 +276,15 @@ module DeleteInsightRules : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( delete_insight_rules_input,
+      delete_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_insight_rules_input ->
@@ -258,6 +317,16 @@ module DeleteMetricStream : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( delete_metric_stream_input,
+      delete_metric_stream_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_metric_stream_input ->
@@ -288,6 +357,15 @@ module DescribeAlarmContributors : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_alarm_contributors_input,
+      describe_alarm_contributors_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_alarm_contributors_input ->
@@ -315,6 +393,13 @@ end
 module DescribeAlarmHistory : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] -> string
+
+  val operation :
+    ( describe_alarm_history_input,
+      describe_alarm_history_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -345,6 +430,13 @@ module DescribeAlarms : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] -> string
 
+  val operation :
+    ( describe_alarms_input,
+      describe_alarms_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_alarms_input ->
@@ -370,6 +462,13 @@ end
 
 module DescribeAlarmsForMetric : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( describe_alarms_for_metric_input,
+      describe_alarms_for_metric_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -398,6 +497,17 @@ module DescribeAnomalyDetectors : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( describe_anomaly_detectors_input,
+      describe_anomaly_detectors_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -434,6 +544,13 @@ module DescribeInsightRules : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] -> string
 
+  val operation :
+    ( describe_insight_rules_input,
+      describe_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_insight_rules_input ->
@@ -458,6 +575,13 @@ end
 module DisableAlarmActions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( disable_alarm_actions_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_alarm_actions_input ->
@@ -480,6 +604,15 @@ module DisableInsightRules : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
+
+  val operation :
+    ( disable_insight_rules_input,
+      disable_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -510,6 +643,15 @@ module DisassociateDatasetKmsKey : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_dataset_kms_key_input,
+      disassociate_dataset_kms_key_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -555,6 +697,13 @@ end
 module EnableAlarmActions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( enable_alarm_actions_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_alarm_actions_input ->
@@ -576,6 +725,16 @@ module EnableInsightRules : sig
     | `LimitExceededException of limit_exceeded_exception
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
+
+  val operation :
+    ( enable_insight_rules_input,
+      enable_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -607,6 +766,14 @@ module GetAlarmMuteRule : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_alarm_mute_rule_input,
+      get_alarm_mute_rule_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -646,6 +813,16 @@ module GetDashboard : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( get_dashboard_input,
+      get_dashboard_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DashboardNotFoundError of dashboard_not_found_error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_dashboard_input ->
@@ -678,6 +855,14 @@ module GetDataset : sig
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_dataset_input,
+      get_dataset_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -718,6 +903,16 @@ module GetInsightRuleReport : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_insight_rule_report_input,
+      get_insight_rule_report_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -762,6 +957,13 @@ end
 module GetMetricData : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] -> string
+
+  val operation :
+    ( get_metric_data_input,
+      get_metric_data_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -833,6 +1035,17 @@ module GetMetricStatistics : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( get_metric_statistics_input,
+      get_metric_statistics_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_metric_statistics_input ->
@@ -902,6 +1115,18 @@ module GetMetricStream : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_metric_stream_input,
+      get_metric_stream_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_metric_stream_input ->
@@ -932,6 +1157,13 @@ end
 module GetMetricWidgetImage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( get_metric_widget_image_input,
+      get_metric_widget_image_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_metric_widget_image_input ->
@@ -959,6 +1191,13 @@ end
 module GetOTelEnrichment : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( get_o_tel_enrichment_input,
+      get_o_tel_enrichment_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_o_tel_enrichment_input ->
@@ -984,6 +1223,15 @@ module ListAlarmMuteRules : sig
     | `InvalidNextToken of invalid_next_token
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_alarm_mute_rules_input,
+      list_alarm_mute_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1022,6 +1270,15 @@ module ListDashboards : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( list_dashboards_input,
+      list_dashboards_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dashboards_input ->
@@ -1058,6 +1315,16 @@ module ListManagedInsightRules : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_managed_insight_rules_input,
+      list_managed_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_managed_insight_rules_input ->
@@ -1091,6 +1358,17 @@ module ListMetricStreams : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( list_metric_streams_input,
+      list_metric_streams_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_metric_streams_input ->
@@ -1122,6 +1400,15 @@ module ListMetrics : sig
     | `InternalServiceFault of internal_service_fault
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( list_metrics_input,
+      list_metrics_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1176,6 +1463,16 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
@@ -1204,6 +1501,13 @@ end
 module PutAlarmMuteRule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ] -> string
+
+  val operation :
+    ( put_alarm_mute_rule_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1254,6 +1558,18 @@ module PutAnomalyDetector : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( put_anomaly_detector_input,
+      put_anomaly_detector_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_anomaly_detector_input ->
@@ -1293,6 +1609,13 @@ end
 module PutCompositeAlarm : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ] -> string
+
+  val operation :
+    ( put_composite_alarm_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1355,6 +1678,16 @@ module PutDashboard : sig
     | `InternalServiceFault of internal_service_fault ] ->
     string
 
+  val operation :
+    ( put_dashboard_input,
+      put_dashboard_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConflictException of conflict_exception
+      | `DashboardInvalidInputError of dashboard_invalid_input_error
+      | `InternalServiceFault of internal_service_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_dashboard_input ->
@@ -1400,6 +1733,16 @@ module PutInsightRule : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( put_insight_rule_input,
+      put_insight_rule_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_insight_rule_input ->
@@ -1436,6 +1779,15 @@ module PutLogAlarm : sig
     | `LimitExceededFault of limit_exceeded_fault
     | `ResourceConflict of resource_conflict ] ->
     string
+
+  val operation :
+    ( put_log_alarm_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LimitExceededFault of limit_exceeded_fault
+      | `ResourceConflict of resource_conflict ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1489,6 +1841,15 @@ module PutManagedInsightRules : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( put_managed_insight_rules_input,
+      put_managed_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_managed_insight_rules_input ->
@@ -1520,6 +1881,13 @@ end
 module PutMetricAlarm : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ] -> string
+
+  val operation :
+    ( put_metric_alarm_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1587,6 +1955,17 @@ module PutMetricData : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
+
+  val operation :
+    ( put_metric_data_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1673,6 +2052,18 @@ module PutMetricStream : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( put_metric_stream_input,
+      put_metric_stream_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_metric_stream_input ->
@@ -1735,6 +2126,15 @@ module SetAlarmState : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( set_alarm_state_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidFormatFault of invalid_format_fault
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_alarm_state_input ->
@@ -1779,6 +2179,16 @@ module StartMetricStreams : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( start_metric_streams_input,
+      start_metric_streams_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_metric_streams_input ->
@@ -1804,6 +2214,13 @@ end
 
 module StartOTelEnrichment : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( start_o_tel_enrichment_input,
+      start_o_tel_enrichment_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1837,6 +2254,16 @@ module StopMetricStreams : sig
     | `MissingRequiredParameterException of missing_required_parameter_exception ] ->
     string
 
+  val operation :
+    ( stop_metric_streams_input,
+      stop_metric_streams_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_metric_streams_input ->
@@ -1862,6 +2289,13 @@ end
 
 module StopOTelEnrichment : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+
+  val operation :
+    ( stop_o_tel_enrichment_input,
+      stop_o_tel_enrichment_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1890,6 +2324,18 @@ module TagResource : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_input,
+      tag_resource_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConflictException of conflict_exception
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1940,6 +2386,18 @@ module UntagResource : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( untag_resource_input,
+      untag_resource_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ConflictException of conflict_exception
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -29,19 +29,20 @@ module CancelKeyDeletion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_key_deletion_request) =
-    let input = Json_serializers.cancel_key_deletion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.CancelKeyDeletion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_key_deletion_request) -> [])
+      ~input_serializer:(fun (request : cancel_key_deletion_request) ->
+        Json_serializers.cancel_key_deletion_request_to_yojson request)
+      ~shape_name:"TrentService.CancelKeyDeletion" ~service
       ~output_deserializer:Json_deserializers.cancel_key_deletion_response_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_key_deletion_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_key_deletion_request) =
-    let input = Json_serializers.cancel_key_deletion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.CancelKeyDeletion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_key_deletion_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ConnectCustomKeyStore = struct
@@ -77,19 +78,20 @@ module ConnectCustomKeyStore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : connect_custom_key_store_request) =
-    let input = Json_serializers.connect_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ConnectCustomKeyStore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : connect_custom_key_store_request) -> [])
+      ~input_serializer:(fun (request : connect_custom_key_store_request) ->
+        Json_serializers.connect_custom_key_store_request_to_yojson request)
+      ~shape_name:"TrentService.ConnectCustomKeyStore" ~service
       ~output_deserializer:Json_deserializers.connect_custom_key_store_response_of_yojson
       ~error_deserializer
 
+  let request context (request : connect_custom_key_store_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : connect_custom_key_store_request) =
-    let input = Json_serializers.connect_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ConnectCustomKeyStore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.connect_custom_key_store_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAlias = struct
@@ -127,19 +129,20 @@ module CreateAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_alias_request) =
-    let input = Json_serializers.create_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.CreateAlias"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_alias_request) -> [])
+      ~input_serializer:(fun (request : create_alias_request) ->
+        Json_serializers.create_alias_request_to_yojson request)
+      ~shape_name:"TrentService.CreateAlias" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : create_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_alias_request) =
-    let input = Json_serializers.create_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.CreateAlias" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCustomKeyStore = struct
@@ -229,19 +232,20 @@ module CreateCustomKeyStore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_custom_key_store_request) =
-    let input = Json_serializers.create_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.CreateCustomKeyStore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_custom_key_store_request) -> [])
+      ~input_serializer:(fun (request : create_custom_key_store_request) ->
+        Json_serializers.create_custom_key_store_request_to_yojson request)
+      ~shape_name:"TrentService.CreateCustomKeyStore" ~service
       ~output_deserializer:Json_deserializers.create_custom_key_store_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_custom_key_store_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_custom_key_store_request) =
-    let input = Json_serializers.create_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.CreateCustomKeyStore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_custom_key_store_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGrant = struct
@@ -286,17 +290,19 @@ module CreateGrant = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_grant_request) =
-    let input = Json_serializers.create_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.CreateGrant"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_grant_request) -> [])
+      ~input_serializer:(fun (request : create_grant_request) ->
+        Json_serializers.create_grant_request_to_yojson request)
+      ~shape_name:"TrentService.CreateGrant" ~service
       ~output_deserializer:Json_deserializers.create_grant_response_of_yojson ~error_deserializer
 
+  let request context (request : create_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_grant_request) =
-    let input = Json_serializers.create_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.CreateGrant" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_grant_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateKey = struct
@@ -361,17 +367,19 @@ module CreateKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_key_request) -> [])
+      ~input_serializer:(fun (request : create_key_request) ->
+        Json_serializers.create_key_request_to_yojson request)
+      ~shape_name:"TrentService.CreateKey" ~service
+      ~output_deserializer:Json_deserializers.create_key_response_of_yojson ~error_deserializer
+
   let request context (request : create_key_request) =
-    let input = Json_serializers.create_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.CreateKey"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_key_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_key_request) =
-    let input = Json_serializers.create_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.CreateKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_key_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Decrypt = struct
@@ -425,17 +433,19 @@ module Decrypt = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : decrypt_request) -> [])
+      ~input_serializer:(fun (request : decrypt_request) ->
+        Json_serializers.decrypt_request_to_yojson request)
+      ~shape_name:"TrentService.Decrypt" ~service
+      ~output_deserializer:Json_deserializers.decrypt_response_of_yojson ~error_deserializer
+
   let request context (request : decrypt_request) =
-    let input = Json_serializers.decrypt_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.Decrypt"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.decrypt_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : decrypt_request) =
-    let input = Json_serializers.decrypt_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.Decrypt" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.decrypt_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAlias = struct
@@ -463,19 +473,20 @@ module DeleteAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_alias_request) =
-    let input = Json_serializers.delete_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.DeleteAlias"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_alias_request) -> [])
+      ~input_serializer:(fun (request : delete_alias_request) ->
+        Json_serializers.delete_alias_request_to_yojson request)
+      ~shape_name:"TrentService.DeleteAlias" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_alias_request) =
-    let input = Json_serializers.delete_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DeleteAlias" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCustomKeyStore = struct
@@ -505,19 +516,20 @@ module DeleteCustomKeyStore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_custom_key_store_request) =
-    let input = Json_serializers.delete_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.DeleteCustomKeyStore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_custom_key_store_request) -> [])
+      ~input_serializer:(fun (request : delete_custom_key_store_request) ->
+        Json_serializers.delete_custom_key_store_request_to_yojson request)
+      ~shape_name:"TrentService.DeleteCustomKeyStore" ~service
       ~output_deserializer:Json_deserializers.delete_custom_key_store_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_custom_key_store_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_custom_key_store_request) =
-    let input = Json_serializers.delete_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DeleteCustomKeyStore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_custom_key_store_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteImportedKeyMaterial = struct
@@ -552,19 +564,20 @@ module DeleteImportedKeyMaterial = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_imported_key_material_request) =
-    let input = Json_serializers.delete_imported_key_material_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.DeleteImportedKeyMaterial" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_imported_key_material_request) -> [])
+      ~input_serializer:(fun (request : delete_imported_key_material_request) ->
+        Json_serializers.delete_imported_key_material_request_to_yojson request)
+      ~shape_name:"TrentService.DeleteImportedKeyMaterial" ~service
       ~output_deserializer:Json_deserializers.delete_imported_key_material_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_imported_key_material_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_imported_key_material_request) =
-    let input = Json_serializers.delete_imported_key_material_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DeleteImportedKeyMaterial" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_imported_key_material_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeriveSharedSecret = struct
@@ -611,19 +624,20 @@ module DeriveSharedSecret = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : derive_shared_secret_request) =
-    let input = Json_serializers.derive_shared_secret_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.DeriveSharedSecret" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : derive_shared_secret_request) -> [])
+      ~input_serializer:(fun (request : derive_shared_secret_request) ->
+        Json_serializers.derive_shared_secret_request_to_yojson request)
+      ~shape_name:"TrentService.DeriveSharedSecret" ~service
       ~output_deserializer:Json_deserializers.derive_shared_secret_response_of_yojson
       ~error_deserializer
 
+  let request context (request : derive_shared_secret_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : derive_shared_secret_request) =
-    let input = Json_serializers.derive_shared_secret_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DeriveSharedSecret" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.derive_shared_secret_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCustomKeyStores = struct
@@ -647,19 +661,20 @@ module DescribeCustomKeyStores = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_custom_key_stores_request) =
-    let input = Json_serializers.describe_custom_key_stores_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.DescribeCustomKeyStores" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_custom_key_stores_request) -> [])
+      ~input_serializer:(fun (request : describe_custom_key_stores_request) ->
+        Json_serializers.describe_custom_key_stores_request_to_yojson request)
+      ~shape_name:"TrentService.DescribeCustomKeyStores" ~service
       ~output_deserializer:Json_deserializers.describe_custom_key_stores_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_custom_key_stores_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_custom_key_stores_request) =
-    let input = Json_serializers.describe_custom_key_stores_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DescribeCustomKeyStores" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_custom_key_stores_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeKey = struct
@@ -686,17 +701,19 @@ module DescribeKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_key_request) =
-    let input = Json_serializers.describe_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.DescribeKey"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_key_request) -> [])
+      ~input_serializer:(fun (request : describe_key_request) ->
+        Json_serializers.describe_key_request_to_yojson request)
+      ~shape_name:"TrentService.DescribeKey" ~service
       ~output_deserializer:Json_deserializers.describe_key_response_of_yojson ~error_deserializer
 
+  let request context (request : describe_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_key_request) =
-    let input = Json_serializers.describe_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DescribeKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_key_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableKey = struct
@@ -727,19 +744,20 @@ module DisableKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_key_request) =
-    let input = Json_serializers.disable_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.DisableKey"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_key_request) -> [])
+      ~input_serializer:(fun (request : disable_key_request) ->
+        Json_serializers.disable_key_request_to_yojson request)
+      ~shape_name:"TrentService.DisableKey" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : disable_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_key_request) =
-    let input = Json_serializers.disable_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DisableKey" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableKeyRotation = struct
@@ -777,19 +795,20 @@ module DisableKeyRotation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_key_rotation_request) =
-    let input = Json_serializers.disable_key_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.DisableKeyRotation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disable_key_rotation_request) -> [])
+      ~input_serializer:(fun (request : disable_key_rotation_request) ->
+        Json_serializers.disable_key_rotation_request_to_yojson request)
+      ~shape_name:"TrentService.DisableKeyRotation" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : disable_key_rotation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_key_rotation_request) =
-    let input = Json_serializers.disable_key_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DisableKeyRotation" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisconnectCustomKeyStore = struct
@@ -815,19 +834,20 @@ module DisconnectCustomKeyStore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disconnect_custom_key_store_request) =
-    let input = Json_serializers.disconnect_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.DisconnectCustomKeyStore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disconnect_custom_key_store_request) -> [])
+      ~input_serializer:(fun (request : disconnect_custom_key_store_request) ->
+        Json_serializers.disconnect_custom_key_store_request_to_yojson request)
+      ~shape_name:"TrentService.DisconnectCustomKeyStore" ~service
       ~output_deserializer:Json_deserializers.disconnect_custom_key_store_response_of_yojson
       ~error_deserializer
 
+  let request context (request : disconnect_custom_key_store_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disconnect_custom_key_store_request) =
-    let input = Json_serializers.disconnect_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.DisconnectCustomKeyStore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.disconnect_custom_key_store_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableKey = struct
@@ -861,19 +881,20 @@ module EnableKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_key_request) =
-    let input = Json_serializers.enable_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.EnableKey"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_key_request) -> [])
+      ~input_serializer:(fun (request : enable_key_request) ->
+        Json_serializers.enable_key_request_to_yojson request)
+      ~shape_name:"TrentService.EnableKey" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : enable_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_key_request) =
-    let input = Json_serializers.enable_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.EnableKey" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableKeyRotation = struct
@@ -911,19 +932,20 @@ module EnableKeyRotation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_key_rotation_request) =
-    let input = Json_serializers.enable_key_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.EnableKeyRotation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : enable_key_rotation_request) -> [])
+      ~input_serializer:(fun (request : enable_key_rotation_request) ->
+        Json_serializers.enable_key_rotation_request_to_yojson request)
+      ~shape_name:"TrentService.EnableKeyRotation" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : enable_key_rotation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_key_rotation_request) =
-    let input = Json_serializers.enable_key_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.EnableKeyRotation" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Encrypt = struct
@@ -970,17 +992,19 @@ module Encrypt = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : encrypt_request) -> [])
+      ~input_serializer:(fun (request : encrypt_request) ->
+        Json_serializers.encrypt_request_to_yojson request)
+      ~shape_name:"TrentService.Encrypt" ~service
+      ~output_deserializer:Json_deserializers.encrypt_response_of_yojson ~error_deserializer
+
   let request context (request : encrypt_request) =
-    let input = Json_serializers.encrypt_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.Encrypt"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.encrypt_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : encrypt_request) =
-    let input = Json_serializers.encrypt_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.Encrypt" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.encrypt_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateDataKey = struct
@@ -1027,19 +1051,20 @@ module GenerateDataKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_data_key_request) =
-    let input = Json_serializers.generate_data_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKey" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_data_key_request) -> [])
+      ~input_serializer:(fun (request : generate_data_key_request) ->
+        Json_serializers.generate_data_key_request_to_yojson request)
+      ~shape_name:"TrentService.GenerateDataKey" ~service
       ~output_deserializer:Json_deserializers.generate_data_key_response_of_yojson
       ~error_deserializer
 
+  let request context (request : generate_data_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_data_key_request) =
-    let input = Json_serializers.generate_data_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_data_key_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateDataKeyPair = struct
@@ -1090,19 +1115,20 @@ module GenerateDataKeyPair = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_data_key_pair_request) =
-    let input = Json_serializers.generate_data_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKeyPair" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_data_key_pair_request) -> [])
+      ~input_serializer:(fun (request : generate_data_key_pair_request) ->
+        Json_serializers.generate_data_key_pair_request_to_yojson request)
+      ~shape_name:"TrentService.GenerateDataKeyPair" ~service
       ~output_deserializer:Json_deserializers.generate_data_key_pair_response_of_yojson
       ~error_deserializer
 
+  let request context (request : generate_data_key_pair_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_data_key_pair_request) =
-    let input = Json_serializers.generate_data_key_pair_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKeyPair" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_data_key_pair_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateDataKeyPairWithoutPlaintext = struct
@@ -1153,25 +1179,21 @@ module GenerateDataKeyPairWithoutPlaintext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_data_key_pair_without_plaintext_request) =
-    let input =
-      Json_serializers.generate_data_key_pair_without_plaintext_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKeyPairWithoutPlaintext" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_data_key_pair_without_plaintext_request) -> [])
+      ~input_serializer:(fun (request : generate_data_key_pair_without_plaintext_request) ->
+        Json_serializers.generate_data_key_pair_without_plaintext_request_to_yojson request)
+      ~shape_name:"TrentService.GenerateDataKeyPairWithoutPlaintext" ~service
       ~output_deserializer:
         Json_deserializers.generate_data_key_pair_without_plaintext_response_of_yojson
       ~error_deserializer
 
+  let request context (request : generate_data_key_pair_without_plaintext_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_data_key_pair_without_plaintext_request) =
-    let input =
-      Json_serializers.generate_data_key_pair_without_plaintext_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKeyPairWithoutPlaintext" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.generate_data_key_pair_without_plaintext_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateDataKeyWithoutPlaintext = struct
@@ -1218,19 +1240,20 @@ module GenerateDataKeyWithoutPlaintext = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_data_key_without_plaintext_request) =
-    let input = Json_serializers.generate_data_key_without_plaintext_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKeyWithoutPlaintext" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_data_key_without_plaintext_request) -> [])
+      ~input_serializer:(fun (request : generate_data_key_without_plaintext_request) ->
+        Json_serializers.generate_data_key_without_plaintext_request_to_yojson request)
+      ~shape_name:"TrentService.GenerateDataKeyWithoutPlaintext" ~service
       ~output_deserializer:Json_deserializers.generate_data_key_without_plaintext_response_of_yojson
       ~error_deserializer
 
+  let request context (request : generate_data_key_without_plaintext_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_data_key_without_plaintext_request) =
-    let input = Json_serializers.generate_data_key_without_plaintext_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateDataKeyWithoutPlaintext" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_data_key_without_plaintext_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateMac = struct
@@ -1273,17 +1296,19 @@ module GenerateMac = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_mac_request) =
-    let input = Json_serializers.generate_mac_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.GenerateMac"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_mac_request) -> [])
+      ~input_serializer:(fun (request : generate_mac_request) ->
+        Json_serializers.generate_mac_request_to_yojson request)
+      ~shape_name:"TrentService.GenerateMac" ~service
       ~output_deserializer:Json_deserializers.generate_mac_response_of_yojson ~error_deserializer
 
+  let request context (request : generate_mac_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_mac_request) =
-    let input = Json_serializers.generate_mac_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateMac" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_mac_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GenerateRandom = struct
@@ -1317,17 +1342,19 @@ module GenerateRandom = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : generate_random_request) =
-    let input = Json_serializers.generate_random_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateRandom" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : generate_random_request) -> [])
+      ~input_serializer:(fun (request : generate_random_request) ->
+        Json_serializers.generate_random_request_to_yojson request)
+      ~shape_name:"TrentService.GenerateRandom" ~service
       ~output_deserializer:Json_deserializers.generate_random_response_of_yojson ~error_deserializer
 
+  let request context (request : generate_random_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : generate_random_request) =
-    let input = Json_serializers.generate_random_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GenerateRandom" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.generate_random_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKeyLastUsage = struct
@@ -1354,19 +1381,20 @@ module GetKeyLastUsage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_key_last_usage_request) =
-    let input = Json_serializers.get_key_last_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GetKeyLastUsage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_last_usage_request) -> [])
+      ~input_serializer:(fun (request : get_key_last_usage_request) ->
+        Json_serializers.get_key_last_usage_request_to_yojson request)
+      ~shape_name:"TrentService.GetKeyLastUsage" ~service
       ~output_deserializer:Json_deserializers.get_key_last_usage_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_key_last_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_key_last_usage_request) =
-    let input = Json_serializers.get_key_last_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GetKeyLastUsage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_key_last_usage_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKeyPolicy = struct
@@ -1397,17 +1425,19 @@ module GetKeyPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_key_policy_request) =
-    let input = Json_serializers.get_key_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.GetKeyPolicy"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_policy_request) -> [])
+      ~input_serializer:(fun (request : get_key_policy_request) ->
+        Json_serializers.get_key_policy_request_to_yojson request)
+      ~shape_name:"TrentService.GetKeyPolicy" ~service
       ~output_deserializer:Json_deserializers.get_key_policy_response_of_yojson ~error_deserializer
 
+  let request context (request : get_key_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_key_policy_request) =
-    let input = Json_serializers.get_key_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GetKeyPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_key_policy_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKeyRotationStatus = struct
@@ -1442,19 +1472,20 @@ module GetKeyRotationStatus = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_key_rotation_status_request) =
-    let input = Json_serializers.get_key_rotation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GetKeyRotationStatus" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_rotation_status_request) -> [])
+      ~input_serializer:(fun (request : get_key_rotation_status_request) ->
+        Json_serializers.get_key_rotation_status_request_to_yojson request)
+      ~shape_name:"TrentService.GetKeyRotationStatus" ~service
       ~output_deserializer:Json_deserializers.get_key_rotation_status_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_key_rotation_status_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_key_rotation_status_request) =
-    let input = Json_serializers.get_key_rotation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GetKeyRotationStatus" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_key_rotation_status_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetParametersForImport = struct
@@ -1489,19 +1520,20 @@ module GetParametersForImport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_parameters_for_import_request) =
-    let input = Json_serializers.get_parameters_for_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.GetParametersForImport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_parameters_for_import_request) -> [])
+      ~input_serializer:(fun (request : get_parameters_for_import_request) ->
+        Json_serializers.get_parameters_for_import_request_to_yojson request)
+      ~shape_name:"TrentService.GetParametersForImport" ~service
       ~output_deserializer:Json_deserializers.get_parameters_for_import_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_parameters_for_import_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_parameters_for_import_request) =
-    let input = Json_serializers.get_parameters_for_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GetParametersForImport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_parameters_for_import_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetPublicKey = struct
@@ -1551,17 +1583,19 @@ module GetPublicKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_public_key_request) =
-    let input = Json_serializers.get_public_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.GetPublicKey"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_public_key_request) -> [])
+      ~input_serializer:(fun (request : get_public_key_request) ->
+        Json_serializers.get_public_key_request_to_yojson request)
+      ~shape_name:"TrentService.GetPublicKey" ~service
       ~output_deserializer:Json_deserializers.get_public_key_response_of_yojson ~error_deserializer
 
+  let request context (request : get_public_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_public_key_request) =
-    let input = Json_serializers.get_public_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.GetPublicKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_public_key_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportKeyMaterial = struct
@@ -1612,19 +1646,20 @@ module ImportKeyMaterial = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_key_material_request) =
-    let input = Json_serializers.import_key_material_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ImportKeyMaterial" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_key_material_request) -> [])
+      ~input_serializer:(fun (request : import_key_material_request) ->
+        Json_serializers.import_key_material_request_to_yojson request)
+      ~shape_name:"TrentService.ImportKeyMaterial" ~service
       ~output_deserializer:Json_deserializers.import_key_material_response_of_yojson
       ~error_deserializer
 
+  let request context (request : import_key_material_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_key_material_request) =
-    let input = Json_serializers.import_key_material_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ImportKeyMaterial" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_key_material_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAliases = struct
@@ -1654,17 +1689,19 @@ module ListAliases = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_aliases_request) =
-    let input = Json_serializers.list_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.ListAliases"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_aliases_request) -> [])
+      ~input_serializer:(fun (request : list_aliases_request) ->
+        Json_serializers.list_aliases_request_to_yojson request)
+      ~shape_name:"TrentService.ListAliases" ~service
       ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson ~error_deserializer
 
+  let request context (request : list_aliases_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_aliases_request) =
-    let input = Json_serializers.list_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListAliases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListGrants = struct
@@ -1702,17 +1739,19 @@ module ListGrants = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_grants_request) =
-    let input = Json_serializers.list_grants_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.ListGrants"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_grants_request) -> [])
+      ~input_serializer:(fun (request : list_grants_request) ->
+        Json_serializers.list_grants_request_to_yojson request)
+      ~shape_name:"TrentService.ListGrants" ~service
       ~output_deserializer:Json_deserializers.list_grants_response_of_yojson ~error_deserializer
 
+  let request context (request : list_grants_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_grants_request) =
-    let input = Json_serializers.list_grants_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListGrants" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_grants_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListKeyPolicies = struct
@@ -1743,19 +1782,20 @@ module ListKeyPolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_key_policies_request) =
-    let input = Json_serializers.list_key_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ListKeyPolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_key_policies_request) -> [])
+      ~input_serializer:(fun (request : list_key_policies_request) ->
+        Json_serializers.list_key_policies_request_to_yojson request)
+      ~shape_name:"TrentService.ListKeyPolicies" ~service
       ~output_deserializer:Json_deserializers.list_key_policies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_key_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_key_policies_request) =
-    let input = Json_serializers.list_key_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListKeyPolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_key_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListKeyRotations = struct
@@ -1789,19 +1829,20 @@ module ListKeyRotations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_key_rotations_request) =
-    let input = Json_serializers.list_key_rotations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ListKeyRotations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_key_rotations_request) -> [])
+      ~input_serializer:(fun (request : list_key_rotations_request) ->
+        Json_serializers.list_key_rotations_request_to_yojson request)
+      ~shape_name:"TrentService.ListKeyRotations" ~service
       ~output_deserializer:Json_deserializers.list_key_rotations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_key_rotations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_key_rotations_request) =
-    let input = Json_serializers.list_key_rotations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListKeyRotations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_key_rotations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListKeys = struct
@@ -1825,17 +1866,19 @@ module ListKeys = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_keys_request) -> [])
+      ~input_serializer:(fun (request : list_keys_request) ->
+        Json_serializers.list_keys_request_to_yojson request)
+      ~shape_name:"TrentService.ListKeys" ~service
+      ~output_deserializer:Json_deserializers.list_keys_response_of_yojson ~error_deserializer
+
   let request context (request : list_keys_request) =
-    let input = Json_serializers.list_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.ListKeys"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_keys_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_keys_request) =
-    let input = Json_serializers.list_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListKeys" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_keys_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListResourceTags = struct
@@ -1861,19 +1904,20 @@ module ListResourceTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_resource_tags_request) =
-    let input = Json_serializers.list_resource_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ListResourceTags" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_tags_request) -> [])
+      ~input_serializer:(fun (request : list_resource_tags_request) ->
+        Json_serializers.list_resource_tags_request_to_yojson request)
+      ~shape_name:"TrentService.ListResourceTags" ~service
       ~output_deserializer:Json_deserializers.list_resource_tags_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_resource_tags_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_resource_tags_request) =
-    let input = Json_serializers.list_resource_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListResourceTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_resource_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRetirableGrants = struct
@@ -1903,17 +1947,19 @@ module ListRetirableGrants = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_retirable_grants_request) =
-    let input = Json_serializers.list_retirable_grants_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ListRetirableGrants" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_retirable_grants_request) -> [])
+      ~input_serializer:(fun (request : list_retirable_grants_request) ->
+        Json_serializers.list_retirable_grants_request_to_yojson request)
+      ~shape_name:"TrentService.ListRetirableGrants" ~service
       ~output_deserializer:Json_deserializers.list_grants_response_of_yojson ~error_deserializer
 
+  let request context (request : list_retirable_grants_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_retirable_grants_request) =
-    let input = Json_serializers.list_retirable_grants_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ListRetirableGrants" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_grants_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutKeyPolicy = struct
@@ -1955,19 +2001,20 @@ module PutKeyPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_key_policy_request) =
-    let input = Json_serializers.put_key_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.PutKeyPolicy"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_key_policy_request) -> [])
+      ~input_serializer:(fun (request : put_key_policy_request) ->
+        Json_serializers.put_key_policy_request_to_yojson request)
+      ~shape_name:"TrentService.PutKeyPolicy" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_key_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_key_policy_request) =
-    let input = Json_serializers.put_key_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.PutKeyPolicy" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ReEncrypt = struct
@@ -2021,17 +2068,19 @@ module ReEncrypt = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : re_encrypt_request) -> [])
+      ~input_serializer:(fun (request : re_encrypt_request) ->
+        Json_serializers.re_encrypt_request_to_yojson request)
+      ~shape_name:"TrentService.ReEncrypt" ~service
+      ~output_deserializer:Json_deserializers.re_encrypt_response_of_yojson ~error_deserializer
+
   let request context (request : re_encrypt_request) =
-    let input = Json_serializers.re_encrypt_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.ReEncrypt"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.re_encrypt_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : re_encrypt_request) =
-    let input = Json_serializers.re_encrypt_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ReEncrypt" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.re_encrypt_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ReplicateKey = struct
@@ -2077,17 +2126,19 @@ module ReplicateKey = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : replicate_key_request) =
-    let input = Json_serializers.replicate_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.ReplicateKey"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : replicate_key_request) -> [])
+      ~input_serializer:(fun (request : replicate_key_request) ->
+        Json_serializers.replicate_key_request_to_yojson request)
+      ~shape_name:"TrentService.ReplicateKey" ~service
       ~output_deserializer:Json_deserializers.replicate_key_response_of_yojson ~error_deserializer
 
+  let request context (request : replicate_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : replicate_key_request) =
-    let input = Json_serializers.replicate_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ReplicateKey" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.replicate_key_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RetireGrant = struct
@@ -2130,19 +2181,20 @@ module RetireGrant = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : retire_grant_request) =
-    let input = Json_serializers.retire_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.RetireGrant"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : retire_grant_request) -> [])
+      ~input_serializer:(fun (request : retire_grant_request) ->
+        Json_serializers.retire_grant_request_to_yojson request)
+      ~shape_name:"TrentService.RetireGrant" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : retire_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : retire_grant_request) =
-    let input = Json_serializers.retire_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.RetireGrant" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RevokeGrant = struct
@@ -2181,19 +2233,20 @@ module RevokeGrant = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : revoke_grant_request) =
-    let input = Json_serializers.revoke_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.RevokeGrant"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : revoke_grant_request) -> [])
+      ~input_serializer:(fun (request : revoke_grant_request) ->
+        Json_serializers.revoke_grant_request_to_yojson request)
+      ~shape_name:"TrentService.RevokeGrant" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : revoke_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : revoke_grant_request) =
-    let input = Json_serializers.revoke_grant_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.RevokeGrant" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RotateKeyOnDemand = struct
@@ -2237,19 +2290,20 @@ module RotateKeyOnDemand = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : rotate_key_on_demand_request) =
-    let input = Json_serializers.rotate_key_on_demand_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.RotateKeyOnDemand" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : rotate_key_on_demand_request) -> [])
+      ~input_serializer:(fun (request : rotate_key_on_demand_request) ->
+        Json_serializers.rotate_key_on_demand_request_to_yojson request)
+      ~shape_name:"TrentService.RotateKeyOnDemand" ~service
       ~output_deserializer:Json_deserializers.rotate_key_on_demand_response_of_yojson
       ~error_deserializer
 
+  let request context (request : rotate_key_on_demand_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : rotate_key_on_demand_request) =
-    let input = Json_serializers.rotate_key_on_demand_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.RotateKeyOnDemand" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.rotate_key_on_demand_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ScheduleKeyDeletion = struct
@@ -2280,19 +2334,20 @@ module ScheduleKeyDeletion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : schedule_key_deletion_request) =
-    let input = Json_serializers.schedule_key_deletion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.ScheduleKeyDeletion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : schedule_key_deletion_request) -> [])
+      ~input_serializer:(fun (request : schedule_key_deletion_request) ->
+        Json_serializers.schedule_key_deletion_request_to_yojson request)
+      ~shape_name:"TrentService.ScheduleKeyDeletion" ~service
       ~output_deserializer:Json_deserializers.schedule_key_deletion_response_of_yojson
       ~error_deserializer
 
+  let request context (request : schedule_key_deletion_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : schedule_key_deletion_request) =
-    let input = Json_serializers.schedule_key_deletion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.ScheduleKeyDeletion" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.schedule_key_deletion_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Sign = struct
@@ -2339,17 +2394,18 @@ module Sign = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : sign_request) =
-    let input = Json_serializers.sign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.Sign" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.sign_response_of_yojson
-      ~error_deserializer
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : sign_request) -> [])
+      ~input_serializer:(fun (request : sign_request) ->
+        Json_serializers.sign_request_to_yojson request)
+      ~shape_name:"TrentService.Sign" ~service
+      ~output_deserializer:Json_deserializers.sign_response_of_yojson ~error_deserializer
+
+  let request context (request : sign_request) = Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : sign_request) =
-    let input = Json_serializers.sign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.Sign" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.sign_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -2381,19 +2437,20 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"TrentService.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.TagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -2422,19 +2479,20 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.UntagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"TrentService.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAlias = struct
@@ -2465,19 +2523,20 @@ module UpdateAlias = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_alias_request) =
-    let input = Json_serializers.update_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.UpdateAlias"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_alias_request) -> [])
+      ~input_serializer:(fun (request : update_alias_request) ->
+        Json_serializers.update_alias_request_to_yojson request)
+      ~shape_name:"TrentService.UpdateAlias" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_alias_request) =
-    let input = Json_serializers.update_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdateAlias" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCustomKeyStore = struct
@@ -2570,19 +2629,20 @@ module UpdateCustomKeyStore = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_custom_key_store_request) =
-    let input = Json_serializers.update_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdateCustomKeyStore" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_custom_key_store_request) -> [])
+      ~input_serializer:(fun (request : update_custom_key_store_request) ->
+        Json_serializers.update_custom_key_store_request_to_yojson request)
+      ~shape_name:"TrentService.UpdateCustomKeyStore" ~service
       ~output_deserializer:Json_deserializers.update_custom_key_store_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_custom_key_store_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_custom_key_store_request) =
-    let input = Json_serializers.update_custom_key_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdateCustomKeyStore" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_custom_key_store_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateKeyDescription = struct
@@ -2613,19 +2673,20 @@ module UpdateKeyDescription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_key_description_request) =
-    let input = Json_serializers.update_key_description_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdateKeyDescription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_key_description_request) -> [])
+      ~input_serializer:(fun (request : update_key_description_request) ->
+        Json_serializers.update_key_description_request_to_yojson request)
+      ~shape_name:"TrentService.UpdateKeyDescription" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_key_description_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_key_description_request) =
-    let input = Json_serializers.update_key_description_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdateKeyDescription" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePrimaryRegion = struct
@@ -2659,19 +2720,20 @@ module UpdatePrimaryRegion = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_primary_region_request) =
-    let input = Json_serializers.update_primary_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdatePrimaryRegion" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_primary_region_request) -> [])
+      ~input_serializer:(fun (request : update_primary_region_request) ->
+        Json_serializers.update_primary_region_request_to_yojson request)
+      ~shape_name:"TrentService.UpdatePrimaryRegion" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_primary_region_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_primary_region_request) =
-    let input = Json_serializers.update_primary_region_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.UpdatePrimaryRegion" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module Verify = struct
@@ -2722,17 +2784,19 @@ module Verify = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : verify_request) -> [])
+      ~input_serializer:(fun (request : verify_request) ->
+        Json_serializers.verify_request_to_yojson request)
+      ~shape_name:"TrentService.Verify" ~service
+      ~output_deserializer:Json_deserializers.verify_response_of_yojson ~error_deserializer
+
   let request context (request : verify_request) =
-    let input = Json_serializers.verify_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.Verify"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.verify_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : verify_request) =
-    let input = Json_serializers.verify_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.Verify" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.verify_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifyMac = struct
@@ -2778,15 +2842,17 @@ module VerifyMac = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : verify_mac_request) -> [])
+      ~input_serializer:(fun (request : verify_mac_request) ->
+        Json_serializers.verify_mac_request_to_yojson request)
+      ~shape_name:"TrentService.VerifyMac" ~service
+      ~output_deserializer:Json_deserializers.verify_mac_response_of_yojson ~error_deserializer
+
   let request context (request : verify_mac_request) =
-    let input = Json_serializers.verify_mac_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"TrentService.VerifyMac"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.verify_mac_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : verify_mac_request) =
-    let input = Json_serializers.verify_mac_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"TrentService.VerifyMac" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.verify_mac_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

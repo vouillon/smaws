@@ -29,33 +29,26 @@ module AddTagsToStream = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_tags_to_stream_input) =
-    let input = Json_serializers.add_tags_to_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.AddTagsToStream" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : add_tags_to_stream_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : add_tags_to_stream_input) ->
+        Json_serializers.add_tags_to_stream_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.AddTagsToStream" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : add_tags_to_stream_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_tags_to_stream_input) =
-    let input = Json_serializers.add_tags_to_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.AddTagsToStream" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateStream = struct
@@ -82,19 +75,20 @@ module CreateStream = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_stream_input) =
-    let input = Json_serializers.create_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.CreateStream" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_stream_input) -> [])
+      ~input_serializer:(fun (request : create_stream_input) ->
+        Json_serializers.create_stream_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.CreateStream" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : create_stream_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_stream_input) =
-    let input = Json_serializers.create_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.CreateStream" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DecreaseStreamRetentionPeriod = struct
@@ -125,33 +119,26 @@ module DecreaseStreamRetentionPeriod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : decrease_stream_retention_period_input) =
-    let input = Json_serializers.decrease_stream_retention_period_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DecreaseStreamRetentionPeriod" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : decrease_stream_retention_period_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : decrease_stream_retention_period_input) ->
+        Json_serializers.decrease_stream_retention_period_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DecreaseStreamRetentionPeriod" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : decrease_stream_retention_period_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : decrease_stream_retention_period_input) =
-    let input = Json_serializers.decrease_stream_retention_period_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DecreaseStreamRetentionPeriod" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteResourcePolicy = struct
@@ -182,33 +169,26 @@ module DeleteResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.DeleteResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_resource_policy_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
+          ])
+      ~input_serializer:(fun (request : delete_resource_policy_input) ->
+        Json_serializers.delete_resource_policy_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DeleteResourcePolicy" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_resource_policy_input) =
-    let input = Json_serializers.delete_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.DeleteResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteStream = struct
@@ -239,33 +219,26 @@ module DeleteStream = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_stream_input) =
-    let input = Json_serializers.delete_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DeleteStream" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_stream_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : delete_stream_input) ->
+        Json_serializers.delete_stream_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DeleteStream" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_stream_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_stream_input) =
-    let input = Json_serializers.delete_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DeleteStream" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeregisterStreamConsumer = struct
@@ -290,39 +263,29 @@ module DeregisterStreamConsumer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deregister_stream_consumer_input) =
-    let input = Json_serializers.deregister_stream_consumer_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map
-               (fun v -> ("ConsumerARN", Smaws_Lib.Endpoints.String v))
-               request.consumer_ar_n;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DeregisterStreamConsumer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : deregister_stream_consumer_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map
+              (fun v -> ("ConsumerARN", Smaws_Lib.Endpoints.String v))
+              request.consumer_ar_n;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : deregister_stream_consumer_input) ->
+        Json_serializers.deregister_stream_consumer_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DeregisterStreamConsumer" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : deregister_stream_consumer_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deregister_stream_consumer_input) =
-    let input = Json_serializers.deregister_stream_consumer_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map
-               (fun v -> ("ConsumerARN", Smaws_Lib.Endpoints.String v))
-               request.consumer_ar_n;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DeregisterStreamConsumer" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAccountSettings = struct
@@ -339,19 +302,20 @@ module DescribeAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_account_settings_input) =
-    let input = Json_serializers.describe_account_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.DescribeAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_account_settings_input) -> [])
+      ~input_serializer:(fun (request : describe_account_settings_input) ->
+        Json_serializers.describe_account_settings_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DescribeAccountSettings" ~service
       ~output_deserializer:Json_deserializers.describe_account_settings_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_account_settings_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_account_settings_input) =
-    let input = Json_serializers.describe_account_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.DescribeAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_account_settings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeLimits = struct
@@ -368,17 +332,19 @@ module DescribeLimits = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_limits_input) =
-    let input = Json_serializers.describe_limits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.DescribeLimits" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_limits_input) -> [])
+      ~input_serializer:(fun (request : describe_limits_input) ->
+        Json_serializers.describe_limits_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DescribeLimits" ~service
       ~output_deserializer:Json_deserializers.describe_limits_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_limits_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_limits_input) =
-    let input = Json_serializers.describe_limits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.DescribeLimits" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_limits_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStream = struct
@@ -406,31 +372,25 @@ module DescribeStream = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_stream_input) =
-    let input = Json_serializers.describe_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DescribeStream" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_stream_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : describe_stream_input) ->
+        Json_serializers.describe_stream_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DescribeStream" ~service
       ~output_deserializer:Json_deserializers.describe_stream_output_of_yojson ~error_deserializer
 
+  let request context (request : describe_stream_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_stream_input) =
-    let input = Json_serializers.describe_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DescribeStream" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_stream_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStreamConsumer = struct
@@ -455,39 +415,29 @@ module DescribeStreamConsumer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_stream_consumer_input) =
-    let input = Json_serializers.describe_stream_consumer_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map
-               (fun v -> ("ConsumerARN", Smaws_Lib.Endpoints.String v))
-               request.consumer_ar_n;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DescribeStreamConsumer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_stream_consumer_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map
+              (fun v -> ("ConsumerARN", Smaws_Lib.Endpoints.String v))
+              request.consumer_ar_n;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : describe_stream_consumer_input) ->
+        Json_serializers.describe_stream_consumer_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DescribeStreamConsumer" ~service
       ~output_deserializer:Json_deserializers.describe_stream_consumer_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_stream_consumer_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_stream_consumer_input) =
-    let input = Json_serializers.describe_stream_consumer_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map
-               (fun v -> ("ConsumerARN", Smaws_Lib.Endpoints.String v))
-               request.consumer_ar_n;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DescribeStreamConsumer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_stream_consumer_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeStreamSummary = struct
@@ -515,33 +465,26 @@ module DescribeStreamSummary = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_stream_summary_input) =
-    let input = Json_serializers.describe_stream_summary_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DescribeStreamSummary" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_stream_summary_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : describe_stream_summary_input) ->
+        Json_serializers.describe_stream_summary_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DescribeStreamSummary" ~service
       ~output_deserializer:Json_deserializers.describe_stream_summary_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_stream_summary_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_stream_summary_input) =
-    let input = Json_serializers.describe_stream_summary_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DescribeStreamSummary" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_stream_summary_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DisableEnhancedMonitoring = struct
@@ -572,33 +515,26 @@ module DisableEnhancedMonitoring = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : disable_enhanced_monitoring_input) =
-    let input = Json_serializers.disable_enhanced_monitoring_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DisableEnhancedMonitoring" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : disable_enhanced_monitoring_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : disable_enhanced_monitoring_input) ->
+        Json_serializers.disable_enhanced_monitoring_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.DisableEnhancedMonitoring" ~service
       ~output_deserializer:Json_deserializers.enhanced_monitoring_output_of_yojson
       ~error_deserializer
 
+  let request context (request : disable_enhanced_monitoring_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : disable_enhanced_monitoring_input) =
-    let input = Json_serializers.disable_enhanced_monitoring_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.DisableEnhancedMonitoring" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enhanced_monitoring_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module EnableEnhancedMonitoring = struct
@@ -629,33 +565,26 @@ module EnableEnhancedMonitoring = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : enable_enhanced_monitoring_input) =
-    let input = Json_serializers.enable_enhanced_monitoring_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.EnableEnhancedMonitoring" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : enable_enhanced_monitoring_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : enable_enhanced_monitoring_input) ->
+        Json_serializers.enable_enhanced_monitoring_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.EnableEnhancedMonitoring" ~service
       ~output_deserializer:Json_deserializers.enhanced_monitoring_output_of_yojson
       ~error_deserializer
 
+  let request context (request : enable_enhanced_monitoring_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : enable_enhanced_monitoring_input) =
-    let input = Json_serializers.enable_enhanced_monitoring_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.EnableEnhancedMonitoring" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.enhanced_monitoring_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRecords = struct
@@ -713,31 +642,25 @@ module GetRecords = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_records_input) =
-    let input = Json_serializers.get_records_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.GetRecords" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_records_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "data");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : get_records_input) ->
+        Json_serializers.get_records_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.GetRecords" ~service
       ~output_deserializer:Json_deserializers.get_records_output_of_yojson ~error_deserializer
 
+  let request context (request : get_records_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_records_input) =
-    let input = Json_serializers.get_records_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.GetRecords" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_records_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResourcePolicy = struct
@@ -768,33 +691,26 @@ module GetResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.GetResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_resource_policy_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
+          ])
+      ~input_serializer:(fun (request : get_resource_policy_input) ->
+        Json_serializers.get_resource_policy_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.GetResourcePolicy" ~service
       ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resource_policy_input) =
-    let input = Json_serializers.get_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.GetResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resource_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetShardIterator = struct
@@ -828,33 +744,26 @@ module GetShardIterator = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_shard_iterator_input) =
-    let input = Json_serializers.get_shard_iterator_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.GetShardIterator" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_shard_iterator_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "data");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : get_shard_iterator_input) ->
+        Json_serializers.get_shard_iterator_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.GetShardIterator" ~service
       ~output_deserializer:Json_deserializers.get_shard_iterator_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_shard_iterator_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_shard_iterator_input) =
-    let input = Json_serializers.get_shard_iterator_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.GetShardIterator" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_shard_iterator_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module IncreaseStreamRetentionPeriod = struct
@@ -885,33 +794,26 @@ module IncreaseStreamRetentionPeriod = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : increase_stream_retention_period_input) =
-    let input = Json_serializers.increase_stream_retention_period_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.IncreaseStreamRetentionPeriod" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : increase_stream_retention_period_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : increase_stream_retention_period_input) ->
+        Json_serializers.increase_stream_retention_period_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.IncreaseStreamRetentionPeriod" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : increase_stream_retention_period_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : increase_stream_retention_period_input) =
-    let input = Json_serializers.increase_stream_retention_period_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.IncreaseStreamRetentionPeriod" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListShards = struct
@@ -946,31 +848,25 @@ module ListShards = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_shards_input) =
-    let input = Json_serializers.list_shards_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.ListShards" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_shards_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : list_shards_input) ->
+        Json_serializers.list_shards_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.ListShards" ~service
       ~output_deserializer:Json_deserializers.list_shards_output_of_yojson ~error_deserializer
 
+  let request context (request : list_shards_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_shards_input) =
-    let input = Json_serializers.list_shards_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.ListShards" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_shards_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListStreamConsumers = struct
@@ -1002,33 +898,26 @@ module ListStreamConsumers = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_stream_consumers_input) =
-    let input = Json_serializers.list_stream_consumers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.ListStreamConsumers" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_stream_consumers_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
+          ])
+      ~input_serializer:(fun (request : list_stream_consumers_input) ->
+        Json_serializers.list_stream_consumers_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.ListStreamConsumers" ~service
       ~output_deserializer:Json_deserializers.list_stream_consumers_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_stream_consumers_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_stream_consumers_input) =
-    let input = Json_serializers.list_stream_consumers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.ListStreamConsumers" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_stream_consumers_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListStreams = struct
@@ -1053,17 +942,19 @@ module ListStreams = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_streams_input) =
-    let input = Json_serializers.list_streams_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.ListStreams" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_streams_input) -> [])
+      ~input_serializer:(fun (request : list_streams_input) ->
+        Json_serializers.list_streams_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.ListStreams" ~service
       ~output_deserializer:Json_deserializers.list_streams_output_of_yojson ~error_deserializer
 
+  let request context (request : list_streams_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_streams_input) =
-    let input = Json_serializers.list_streams_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.ListStreams" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_streams_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1094,33 +985,26 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_tags_for_resource_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
+          ])
+      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+        Json_serializers.list_tags_for_resource_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_input) =
-    let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForStream = struct
@@ -1148,33 +1032,26 @@ module ListTagsForStream = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_stream_input) =
-    let input = Json_serializers.list_tags_for_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.ListTagsForStream" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_tags_for_stream_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : list_tags_for_stream_input) ->
+        Json_serializers.list_tags_for_stream_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.ListTagsForStream" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_stream_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_stream_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_stream_input) =
-    let input = Json_serializers.list_tags_for_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.ListTagsForStream" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_stream_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module MergeShards = struct
@@ -1208,33 +1085,26 @@ module MergeShards = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : merge_shards_input) =
-    let input = Json_serializers.merge_shards_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.MergeShards" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : merge_shards_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : merge_shards_input) ->
+        Json_serializers.merge_shards_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.MergeShards" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : merge_shards_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : merge_shards_input) =
-    let input = Json_serializers.merge_shards_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.MergeShards" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutRecord = struct
@@ -1288,31 +1158,25 @@ module PutRecord = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_record_input) =
-    let input = Json_serializers.put_record_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.PutRecord" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : put_record_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "data");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : put_record_input) ->
+        Json_serializers.put_record_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.PutRecord" ~service
       ~output_deserializer:Json_deserializers.put_record_output_of_yojson ~error_deserializer
 
+  let request context (request : put_record_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_record_input) =
-    let input = Json_serializers.put_record_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.PutRecord" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_record_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutRecords = struct
@@ -1366,31 +1230,25 @@ module PutRecords = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_records_input) =
-    let input = Json_serializers.put_records_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.PutRecords" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : put_records_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "data");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : put_records_input) ->
+        Json_serializers.put_records_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.PutRecords" ~service
       ~output_deserializer:Json_deserializers.put_records_output_of_yojson ~error_deserializer
 
+  let request context (request : put_records_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_records_input) =
-    let input = Json_serializers.put_records_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.PutRecords" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_records_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutResourcePolicy = struct
@@ -1421,33 +1279,26 @@ module PutResourcePolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.PutResourcePolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : put_resource_policy_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
+          ])
+      ~input_serializer:(fun (request : put_resource_policy_input) ->
+        Json_serializers.put_resource_policy_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.PutResourcePolicy" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_resource_policy_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_resource_policy_input) =
-    let input = Json_serializers.put_resource_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.PutResourcePolicy" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterStreamConsumer = struct
@@ -1475,33 +1326,26 @@ module RegisterStreamConsumer = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_stream_consumer_input) =
-    let input = Json_serializers.register_stream_consumer_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.RegisterStreamConsumer" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : register_stream_consumer_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
+          ])
+      ~input_serializer:(fun (request : register_stream_consumer_input) ->
+        Json_serializers.register_stream_consumer_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.RegisterStreamConsumer" ~service
       ~output_deserializer:Json_deserializers.register_stream_consumer_output_of_yojson
       ~error_deserializer
 
+  let request context (request : register_stream_consumer_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_stream_consumer_input) =
-    let input = Json_serializers.register_stream_consumer_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.RegisterStreamConsumer" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_stream_consumer_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveTagsFromStream = struct
@@ -1532,33 +1376,26 @@ module RemoveTagsFromStream = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_tags_from_stream_input) =
-    let input = Json_serializers.remove_tags_from_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.RemoveTagsFromStream" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : remove_tags_from_stream_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : remove_tags_from_stream_input) ->
+        Json_serializers.remove_tags_from_stream_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.RemoveTagsFromStream" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : remove_tags_from_stream_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_tags_from_stream_input) =
-    let input = Json_serializers.remove_tags_from_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.RemoveTagsFromStream" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SplitShard = struct
@@ -1592,33 +1429,26 @@ module SplitShard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : split_shard_input) =
-    let input = Json_serializers.split_shard_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.SplitShard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : split_shard_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : split_shard_input) ->
+        Json_serializers.split_shard_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.SplitShard" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : split_shard_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : split_shard_input) =
-    let input = Json_serializers.split_shard_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.SplitShard" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartStreamEncryption = struct
@@ -1669,33 +1499,26 @@ module StartStreamEncryption = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_stream_encryption_input) =
-    let input = Json_serializers.start_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.StartStreamEncryption" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : start_stream_encryption_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : start_stream_encryption_input) ->
+        Json_serializers.start_stream_encryption_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.StartStreamEncryption" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : start_stream_encryption_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_stream_encryption_input) =
-    let input = Json_serializers.start_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.StartStreamEncryption" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopStreamEncryption = struct
@@ -1726,33 +1549,26 @@ module StopStreamEncryption = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_stream_encryption_input) =
-    let input = Json_serializers.stop_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.StopStreamEncryption" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : stop_stream_encryption_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : stop_stream_encryption_input) ->
+        Json_serializers.stop_stream_encryption_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.StopStreamEncryption" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : stop_stream_encryption_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_stream_encryption_input) =
-    let input = Json_serializers.stop_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.StopStreamEncryption" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SubscribeToShard = struct
@@ -1783,33 +1599,26 @@ module SubscribeToShard = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : subscribe_to_shard_input) =
-    let input = Json_serializers.subscribe_to_shard_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ConsumerARN", Smaws_Lib.Endpoints.String request.consumer_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.SubscribeToShard" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : subscribe_to_shard_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "data");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ConsumerARN", Smaws_Lib.Endpoints.String request.consumer_ar_n);
+          ])
+      ~input_serializer:(fun (request : subscribe_to_shard_input) ->
+        Json_serializers.subscribe_to_shard_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.SubscribeToShard" ~service
       ~output_deserializer:Json_deserializers.subscribe_to_shard_output_of_yojson
       ~error_deserializer
 
+  let request context (request : subscribe_to_shard_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : subscribe_to_shard_input) =
-    let input = Json_serializers.subscribe_to_shard_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "data");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ConsumerARN", Smaws_Lib.Endpoints.String request.consumer_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.SubscribeToShard" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.subscribe_to_shard_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1840,33 +1649,26 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : tag_resource_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
+          ])
+      ~input_serializer:(fun (request : tag_resource_input) ->
+        Json_serializers.tag_resource_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_input) =
-    let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.TagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1897,33 +1699,26 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : untag_resource_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
+          ])
+      ~input_serializer:(fun (request : untag_resource_input) ->
+        Json_serializers.untag_resource_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_input) =
-    let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("ResourceARN", Smaws_Lib.Endpoints.String request.resource_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAccountSettings = struct
@@ -1947,19 +1742,20 @@ module UpdateAccountSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_account_settings_input) =
-    let input = Json_serializers.update_account_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.UpdateAccountSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_account_settings_input) -> [])
+      ~input_serializer:(fun (request : update_account_settings_input) ->
+        Json_serializers.update_account_settings_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.UpdateAccountSettings" ~service
       ~output_deserializer:Json_deserializers.update_account_settings_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_account_settings_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_account_settings_input) =
-    let input = Json_serializers.update_account_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"Kinesis_20131202.UpdateAccountSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_account_settings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateMaxRecordSize = struct
@@ -1993,33 +1789,26 @@ module UpdateMaxRecordSize = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_max_record_size_input) =
-    let input = Json_serializers.update_max_record_size_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateMaxRecordSize" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_max_record_size_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : update_max_record_size_input) ->
+        Json_serializers.update_max_record_size_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.UpdateMaxRecordSize" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_max_record_size_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_max_record_size_input) =
-    let input = Json_serializers.update_max_record_size_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateMaxRecordSize" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateShardCount = struct
@@ -2053,33 +1842,26 @@ module UpdateShardCount = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_shard_count_input) =
-    let input = Json_serializers.update_shard_count_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateShardCount" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_shard_count_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : update_shard_count_input) ->
+        Json_serializers.update_shard_count_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.UpdateShardCount" ~service
       ~output_deserializer:Json_deserializers.update_shard_count_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_shard_count_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_shard_count_input) =
-    let input = Json_serializers.update_shard_count_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateShardCount" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_shard_count_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateStreamMode = struct
@@ -2110,33 +1892,26 @@ module UpdateStreamMode = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_stream_mode_input) =
-    let input = Json_serializers.update_stream_mode_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateStreamMode" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_stream_mode_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
+          ])
+      ~input_serializer:(fun (request : update_stream_mode_input) ->
+        Json_serializers.update_stream_mode_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.UpdateStreamMode" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_stream_mode_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_stream_mode_input) =
-    let input = Json_serializers.update_stream_mode_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Some ("StreamARN", Smaws_Lib.Endpoints.String request.stream_ar_n);
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateStreamMode" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateStreamWarmThroughput = struct
@@ -2170,31 +1945,24 @@ module UpdateStreamWarmThroughput = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_stream_warm_throughput_input) =
-    let input = Json_serializers.update_stream_warm_throughput_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateStreamWarmThroughput" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_stream_warm_throughput_input) ->
+        List.filter_map Fun.id
+          [
+            Some ("OperationType", Smaws_Lib.Endpoints.String "control");
+            Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
+            Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
+          ])
+      ~input_serializer:(fun (request : update_stream_warm_throughput_input) ->
+        Json_serializers.update_stream_warm_throughput_input_to_yojson request)
+      ~shape_name:"Kinesis_20131202.UpdateStreamWarmThroughput" ~service
       ~output_deserializer:Json_deserializers.update_stream_warm_throughput_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_stream_warm_throughput_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_stream_warm_throughput_input) =
-    let input = Json_serializers.update_stream_warm_throughput_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:
-        (List.filter_map Fun.id
-           [
-             Some ("OperationType", Smaws_Lib.Endpoints.String "control");
-             Option.map (fun v -> ("StreamId", Smaws_Lib.Endpoints.String v)) request.stream_id;
-             Option.map (fun v -> ("StreamARN", Smaws_Lib.Endpoints.String v)) request.stream_ar_n;
-           ])
-      ~shape_name:"Kinesis_20131202.UpdateStreamWarmThroughput" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_stream_warm_throughput_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

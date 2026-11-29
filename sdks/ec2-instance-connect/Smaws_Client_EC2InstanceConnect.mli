@@ -52,6 +52,20 @@ module SendSSHPublicKey : sig
     | `ThrottlingException of throttling_exception ] ->
     string
 
+  val operation :
+    ( send_ssh_public_key_request,
+      send_ssh_public_key_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthException of auth_exception
+      | `EC2InstanceNotFoundException of ec2_instance_not_found_exception
+      | `EC2InstanceStateInvalidException of ec2_instance_state_invalid_exception
+      | `EC2InstanceUnavailableException of ec2_instance_unavailable_exception
+      | `InvalidArgsException of invalid_args_exception
+      | `ServiceException of service_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_ssh_public_key_request ->
@@ -104,6 +118,26 @@ module SendSerialConsoleSSHPublicKey : sig
     | `ServiceException of service_exception
     | `ThrottlingException of throttling_exception ] ->
     string
+
+  val operation :
+    ( send_serial_console_ssh_public_key_request,
+      send_serial_console_ssh_public_key_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthException of auth_exception
+      | `EC2InstanceNotFoundException of ec2_instance_not_found_exception
+      | `EC2InstanceStateInvalidException of ec2_instance_state_invalid_exception
+      | `EC2InstanceTypeInvalidException of ec2_instance_type_invalid_exception
+      | `EC2InstanceUnavailableException of ec2_instance_unavailable_exception
+      | `InvalidArgsException of invalid_args_exception
+      | `SerialConsoleAccessDisabledException of serial_console_access_disabled_exception
+      | `SerialConsoleSessionLimitExceededException of
+        serial_console_session_limit_exceeded_exception
+      | `SerialConsoleSessionUnavailableException of serial_console_session_unavailable_exception
+      | `SerialConsoleSessionUnsupportedException of serial_console_session_unsupported_exception
+      | `ServiceException of service_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

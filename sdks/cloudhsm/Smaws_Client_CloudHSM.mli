@@ -188,6 +188,16 @@ module AddTagsToResource : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( add_tags_to_resource_request,
+      add_tags_to_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_resource_request ->
@@ -230,6 +240,16 @@ module CreateHapg : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_hapg_request,
+      create_hapg_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_hapg_request ->
@@ -271,6 +291,16 @@ module CreateHsm : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( create_hsm_request,
+      create_hsm_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -321,6 +351,16 @@ module CreateLunaClient : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( create_luna_client_request,
+      create_luna_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_luna_client_request ->
@@ -362,6 +402,16 @@ module DeleteHapg : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_hapg_request,
+      delete_hapg_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_hapg_request ->
@@ -402,6 +452,16 @@ module DeleteHsm : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( delete_hsm_request,
+      delete_hsm_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -445,6 +505,16 @@ module DeleteLunaClient : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( delete_luna_client_request,
+      delete_luna_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_luna_client_request ->
@@ -485,6 +555,16 @@ module DescribeHapg : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( describe_hapg_request,
+      describe_hapg_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -527,6 +607,16 @@ module DescribeHsm : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_hsm_request,
+      describe_hsm_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_hsm_request ->
@@ -568,6 +658,16 @@ module DescribeLunaClient : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( describe_luna_client_request,
+      describe_luna_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_luna_client_request ->
@@ -608,6 +708,16 @@ module GetConfig : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( get_config_request,
+      get_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -651,6 +761,16 @@ module ListAvailableZones : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_available_zones_request,
+      list_available_zones_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_available_zones_request ->
@@ -691,6 +811,16 @@ module ListHapgs : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( list_hapgs_request,
+      list_hapgs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -737,6 +867,16 @@ module ListHsms : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_hsms_request,
+      list_hsms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_hsms_request ->
@@ -781,6 +921,16 @@ module ListLunaClients : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( list_luna_clients_request,
+      list_luna_clients_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -827,6 +977,16 @@ module ListTagsForResource : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -868,6 +1028,16 @@ module ModifyHapg : sig
     | `InvalidRequestException of invalid_request_exception ] ->
     string
 
+  val operation :
+    ( modify_hapg_request,
+      modify_hapg_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_hapg_request ->
@@ -908,6 +1078,16 @@ module ModifyHsm : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( modify_hsm_request,
+      modify_hsm_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -951,6 +1131,14 @@ module ModifyLunaClient : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `CloudHsmServiceException of cloud_hsm_service_exception ] ->
     string
 
+  val operation :
+    ( modify_luna_client_request,
+      modify_luna_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmServiceException of cloud_hsm_service_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_luna_client_request ->
@@ -990,6 +1178,16 @@ module RemoveTagsFromResource : sig
     | `CloudHsmServiceException of cloud_hsm_service_exception
     | `InvalidRequestException of invalid_request_exception ] ->
     string
+
+  val operation :
+    ( remove_tags_from_resource_request,
+      remove_tags_from_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmInternalException of cloud_hsm_internal_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

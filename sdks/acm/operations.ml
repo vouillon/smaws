@@ -38,21 +38,21 @@ module AddTagsToCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : add_tags_to_certificate_request) =
-    let input = Json_serializers.add_tags_to_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.AddTagsToCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : add_tags_to_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : add_tags_to_certificate_request) ->
+        Json_serializers.add_tags_to_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.AddTagsToCertificate" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : add_tags_to_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : add_tags_to_certificate_request) =
-    let input = Json_serializers.add_tags_to_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.AddTagsToCertificate" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAcmeDomainValidation = struct
@@ -90,21 +90,21 @@ module CreateAcmeDomainValidation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_acme_domain_validation_request) =
-    let input = Json_serializers.create_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.CreateAcmeDomainValidation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_acme_domain_validation_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : create_acme_domain_validation_request) ->
+        Json_serializers.create_acme_domain_validation_request_to_yojson request)
+      ~shape_name:"CertificateManager.CreateAcmeDomainValidation" ~service
       ~output_deserializer:Json_deserializers.create_acme_domain_validation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_acme_domain_validation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_acme_domain_validation_request) =
-    let input = Json_serializers.create_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.CreateAcmeDomainValidation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_acme_domain_validation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAcmeEndpoint = struct
@@ -138,21 +138,21 @@ module CreateAcmeEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_acme_endpoint_request) =
-    let input = Json_serializers.create_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.CreateAcmeEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_acme_endpoint_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : create_acme_endpoint_request) ->
+        Json_serializers.create_acme_endpoint_request_to_yojson request)
+      ~shape_name:"CertificateManager.CreateAcmeEndpoint" ~service
       ~output_deserializer:Json_deserializers.create_acme_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_acme_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_acme_endpoint_request) =
-    let input = Json_serializers.create_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.CreateAcmeEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_acme_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAcmeExternalAccountBinding = struct
@@ -190,23 +190,22 @@ module CreateAcmeExternalAccountBinding = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_acme_external_account_binding_request) =
-    let input = Json_serializers.create_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.CreateAcmeExternalAccountBinding" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : create_acme_external_account_binding_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : create_acme_external_account_binding_request) ->
+        Json_serializers.create_acme_external_account_binding_request_to_yojson request)
+      ~shape_name:"CertificateManager.CreateAcmeExternalAccountBinding" ~service
       ~output_deserializer:
         Json_deserializers.create_acme_external_account_binding_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_acme_external_account_binding_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_acme_external_account_binding_request) =
-    let input = Json_serializers.create_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.CreateAcmeExternalAccountBinding" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.create_acme_external_account_binding_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAcmeDomainValidation = struct
@@ -236,21 +235,21 @@ module DeleteAcmeDomainValidation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_acme_domain_validation_request) =
-    let input = Json_serializers.delete_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DeleteAcmeDomainValidation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_acme_domain_validation_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : delete_acme_domain_validation_request) ->
+        Json_serializers.delete_acme_domain_validation_request_to_yojson request)
+      ~shape_name:"CertificateManager.DeleteAcmeDomainValidation" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_acme_domain_validation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_acme_domain_validation_request) =
-    let input = Json_serializers.delete_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DeleteAcmeDomainValidation" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAcmeEndpoint = struct
@@ -280,21 +279,21 @@ module DeleteAcmeEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_acme_endpoint_request) =
-    let input = Json_serializers.delete_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DeleteAcmeEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_acme_endpoint_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : delete_acme_endpoint_request) ->
+        Json_serializers.delete_acme_endpoint_request_to_yojson request)
+      ~shape_name:"CertificateManager.DeleteAcmeEndpoint" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_acme_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_acme_endpoint_request) =
-    let input = Json_serializers.delete_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DeleteAcmeEndpoint" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAcmeExternalAccountBinding = struct
@@ -321,21 +320,21 @@ module DeleteAcmeExternalAccountBinding = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_acme_external_account_binding_request) =
-    let input = Json_serializers.delete_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DeleteAcmeExternalAccountBinding" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_acme_external_account_binding_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : delete_acme_external_account_binding_request) ->
+        Json_serializers.delete_acme_external_account_binding_request_to_yojson request)
+      ~shape_name:"CertificateManager.DeleteAcmeExternalAccountBinding" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_acme_external_account_binding_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_acme_external_account_binding_request) =
-    let input = Json_serializers.delete_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DeleteAcmeExternalAccountBinding" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCertificate = struct
@@ -371,21 +370,21 @@ module DeleteCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_certificate_request) =
-    let input = Json_serializers.delete_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.DeleteCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : delete_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : delete_certificate_request) ->
+        Json_serializers.delete_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.DeleteCertificate" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : delete_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_certificate_request) =
-    let input = Json_serializers.delete_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.DeleteCertificate" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAcmeAccount = struct
@@ -416,21 +415,21 @@ module DescribeAcmeAccount = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_acme_account_request) =
-    let input = Json_serializers.describe_acme_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeAccount" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_acme_account_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : describe_acme_account_request) ->
+        Json_serializers.describe_acme_account_request_to_yojson request)
+      ~shape_name:"CertificateManager.DescribeAcmeAccount" ~service
       ~output_deserializer:Json_deserializers.describe_acme_account_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_acme_account_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_acme_account_request) =
-    let input = Json_serializers.describe_acme_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeAccount" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_acme_account_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAcmeDomainValidation = struct
@@ -461,21 +460,21 @@ module DescribeAcmeDomainValidation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_acme_domain_validation_request) =
-    let input = Json_serializers.describe_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeDomainValidation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_acme_domain_validation_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : describe_acme_domain_validation_request) ->
+        Json_serializers.describe_acme_domain_validation_request_to_yojson request)
+      ~shape_name:"CertificateManager.DescribeAcmeDomainValidation" ~service
       ~output_deserializer:Json_deserializers.describe_acme_domain_validation_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_acme_domain_validation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_acme_domain_validation_request) =
-    let input = Json_serializers.describe_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeDomainValidation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_acme_domain_validation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAcmeEndpoint = struct
@@ -506,21 +505,21 @@ module DescribeAcmeEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_acme_endpoint_request) =
-    let input = Json_serializers.describe_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_acme_endpoint_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : describe_acme_endpoint_request) ->
+        Json_serializers.describe_acme_endpoint_request_to_yojson request)
+      ~shape_name:"CertificateManager.DescribeAcmeEndpoint" ~service
       ~output_deserializer:Json_deserializers.describe_acme_endpoint_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_acme_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_acme_endpoint_request) =
-    let input = Json_serializers.describe_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeEndpoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_acme_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAcmeExternalAccountBinding = struct
@@ -551,23 +550,22 @@ module DescribeAcmeExternalAccountBinding = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_acme_external_account_binding_request) =
-    let input = Json_serializers.describe_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeExternalAccountBinding" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_acme_external_account_binding_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : describe_acme_external_account_binding_request) ->
+        Json_serializers.describe_acme_external_account_binding_request_to_yojson request)
+      ~shape_name:"CertificateManager.DescribeAcmeExternalAccountBinding" ~service
       ~output_deserializer:
         Json_deserializers.describe_acme_external_account_binding_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_acme_external_account_binding_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_acme_external_account_binding_request) =
-    let input = Json_serializers.describe_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.DescribeAcmeExternalAccountBinding" ~service ~context ~input
-      ~output_deserializer:
-        Json_deserializers.describe_acme_external_account_binding_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeCertificate = struct
@@ -591,21 +589,21 @@ module DescribeCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_certificate_request) =
-    let input = Json_serializers.describe_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.DescribeCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : describe_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : describe_certificate_request) ->
+        Json_serializers.describe_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.DescribeCertificate" ~service
       ~output_deserializer:Json_deserializers.describe_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_certificate_request) =
-    let input = Json_serializers.describe_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.DescribeCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ExportCertificate = struct
@@ -636,21 +634,21 @@ module ExportCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : export_certificate_request) =
-    let input = Json_serializers.export_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ExportCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : export_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : export_certificate_request) ->
+        Json_serializers.export_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.ExportCertificate" ~service
       ~output_deserializer:Json_deserializers.export_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : export_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : export_certificate_request) =
-    let input = Json_serializers.export_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ExportCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.export_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccountConfiguration = struct
@@ -670,21 +668,21 @@ module GetAccountConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.GetAccountConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request)
+      ~shape_name:"CertificateManager.GetAccountConfiguration" ~service
       ~output_deserializer:Json_deserializers.get_account_configuration_response_of_yojson
       ~error_deserializer
 
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.GetAccountConfiguration" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_account_configuration_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAcmeExternalAccountBindingCredentials = struct
@@ -715,30 +713,23 @@ module GetAcmeExternalAccountBindingCredentials = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_acme_external_account_binding_credentials_request) =
-    let input =
-      Json_serializers.get_acme_external_account_binding_credentials_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.GetAcmeExternalAccountBindingCredentials" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_acme_external_account_binding_credentials_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : get_acme_external_account_binding_credentials_request) ->
+        Json_serializers.get_acme_external_account_binding_credentials_request_to_yojson request)
+      ~shape_name:"CertificateManager.GetAcmeExternalAccountBindingCredentials" ~service
       ~output_deserializer:
         Json_deserializers.get_acme_external_account_binding_credentials_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_acme_external_account_binding_credentials_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : get_acme_external_account_binding_credentials_request) =
-    let input =
-      Json_serializers.get_acme_external_account_binding_credentials_request_to_yojson request
-    in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.GetAcmeExternalAccountBindingCredentials" ~service ~context
-      ~input
-      ~output_deserializer:
-        Json_deserializers.get_acme_external_account_binding_credentials_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCertificate = struct
@@ -766,19 +757,20 @@ module GetCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_certificate_request) =
-    let input = Json_serializers.get_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.GetCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : get_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : get_certificate_request) ->
+        Json_serializers.get_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.GetCertificate" ~service
       ~output_deserializer:Json_deserializers.get_certificate_response_of_yojson ~error_deserializer
 
+  let request context (request : get_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_certificate_request) =
-    let input = Json_serializers.get_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.GetCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_certificate_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ImportCertificate = struct
@@ -821,21 +813,21 @@ module ImportCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : import_certificate_request) =
-    let input = Json_serializers.import_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ImportCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : import_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : import_certificate_request) ->
+        Json_serializers.import_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.ImportCertificate" ~service
       ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : import_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : import_certificate_request) =
-    let input = Json_serializers.import_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ImportCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAcmeAccounts = struct
@@ -866,21 +858,21 @@ module ListAcmeAccounts = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_acme_accounts_request) =
-    let input = Json_serializers.list_acme_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeAccounts" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_acme_accounts_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : list_acme_accounts_request) ->
+        Json_serializers.list_acme_accounts_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListAcmeAccounts" ~service
       ~output_deserializer:Json_deserializers.list_acme_accounts_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_acme_accounts_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_acme_accounts_request) =
-    let input = Json_serializers.list_acme_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeAccounts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_acme_accounts_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAcmeDomainValidations = struct
@@ -911,21 +903,21 @@ module ListAcmeDomainValidations = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_acme_domain_validations_request) =
-    let input = Json_serializers.list_acme_domain_validations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeDomainValidations" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_acme_domain_validations_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : list_acme_domain_validations_request) ->
+        Json_serializers.list_acme_domain_validations_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListAcmeDomainValidations" ~service
       ~output_deserializer:Json_deserializers.list_acme_domain_validations_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_acme_domain_validations_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_acme_domain_validations_request) =
-    let input = Json_serializers.list_acme_domain_validations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeDomainValidations" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_acme_domain_validations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAcmeEndpoints = struct
@@ -952,21 +944,21 @@ module ListAcmeEndpoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_acme_endpoints_request) =
-    let input = Json_serializers.list_acme_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeEndpoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_acme_endpoints_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : list_acme_endpoints_request) ->
+        Json_serializers.list_acme_endpoints_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListAcmeEndpoints" ~service
       ~output_deserializer:Json_deserializers.list_acme_endpoints_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_acme_endpoints_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_acme_endpoints_request) =
-    let input = Json_serializers.list_acme_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeEndpoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_acme_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAcmeExternalAccountBindings = struct
@@ -997,21 +989,21 @@ module ListAcmeExternalAccountBindings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_acme_external_account_bindings_request) =
-    let input = Json_serializers.list_acme_external_account_bindings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeExternalAccountBindings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_acme_external_account_bindings_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : list_acme_external_account_bindings_request) ->
+        Json_serializers.list_acme_external_account_bindings_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListAcmeExternalAccountBindings" ~service
       ~output_deserializer:Json_deserializers.list_acme_external_account_bindings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_acme_external_account_bindings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_acme_external_account_bindings_request) =
-    let input = Json_serializers.list_acme_external_account_bindings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.ListAcmeExternalAccountBindings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_acme_external_account_bindings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCertificates = struct
@@ -1031,21 +1023,21 @@ module ListCertificates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_certificates_request) =
-    let input = Json_serializers.list_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ListCertificates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_certificates_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : list_certificates_request) ->
+        Json_serializers.list_certificates_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListCertificates" ~service
       ~output_deserializer:Json_deserializers.list_certificates_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_certificates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_certificates_request) =
-    let input = Json_serializers.list_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ListCertificates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_certificates_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForCertificate = struct
@@ -1069,21 +1061,21 @@ module ListTagsForCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_certificate_request) =
-    let input = Json_serializers.list_tags_for_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ListTagsForCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_tags_for_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : list_tags_for_certificate_request) ->
+        Json_serializers.list_tags_for_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListTagsForCertificate" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_certificate_request) =
-    let input = Json_serializers.list_tags_for_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ListTagsForCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1104,21 +1096,21 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : list_tags_for_resource_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"CertificateManager.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutAccountConfiguration = struct
@@ -1144,21 +1136,21 @@ module PutAccountConfiguration = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : put_account_configuration_request) =
-    let input = Json_serializers.put_account_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.PutAccountConfiguration" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : put_account_configuration_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : put_account_configuration_request) ->
+        Json_serializers.put_account_configuration_request_to_yojson request)
+      ~shape_name:"CertificateManager.PutAccountConfiguration" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : put_account_configuration_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_account_configuration_request) =
-    let input = Json_serializers.put_account_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.PutAccountConfiguration" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RemoveTagsFromCertificate = struct
@@ -1195,21 +1187,21 @@ module RemoveTagsFromCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : remove_tags_from_certificate_request) =
-    let input = Json_serializers.remove_tags_from_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RemoveTagsFromCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : remove_tags_from_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : remove_tags_from_certificate_request) ->
+        Json_serializers.remove_tags_from_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.RemoveTagsFromCertificate" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : remove_tags_from_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : remove_tags_from_certificate_request) =
-    let input = Json_serializers.remove_tags_from_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RemoveTagsFromCertificate" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RenewCertificate = struct
@@ -1237,21 +1229,21 @@ module RenewCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : renew_certificate_request) =
-    let input = Json_serializers.renew_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RenewCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : renew_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : renew_certificate_request) ->
+        Json_serializers.renew_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.RenewCertificate" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : renew_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : renew_certificate_request) =
-    let input = Json_serializers.renew_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RenewCertificate" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RequestCertificate = struct
@@ -1289,21 +1281,21 @@ module RequestCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : request_certificate_request) =
-    let input = Json_serializers.request_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RequestCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : request_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : request_certificate_request) ->
+        Json_serializers.request_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.RequestCertificate" ~service
       ~output_deserializer:Json_deserializers.request_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : request_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : request_certificate_request) =
-    let input = Json_serializers.request_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RequestCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.request_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ResendValidationEmail = struct
@@ -1335,21 +1327,21 @@ module ResendValidationEmail = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : resend_validation_email_request) =
-    let input = Json_serializers.resend_validation_email_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ResendValidationEmail" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : resend_validation_email_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : resend_validation_email_request) ->
+        Json_serializers.resend_validation_email_request_to_yojson request)
+      ~shape_name:"CertificateManager.ResendValidationEmail" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : resend_validation_email_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : resend_validation_email_request) =
-    let input = Json_serializers.resend_validation_email_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.ResendValidationEmail" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RevokeAcmeAccount = struct
@@ -1383,21 +1375,21 @@ module RevokeAcmeAccount = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : revoke_acme_account_request) =
-    let input = Json_serializers.revoke_acme_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.RevokeAcmeAccount" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : revoke_acme_account_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : revoke_acme_account_request) ->
+        Json_serializers.revoke_acme_account_request_to_yojson request)
+      ~shape_name:"CertificateManager.RevokeAcmeAccount" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : revoke_acme_account_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : revoke_acme_account_request) =
-    let input = Json_serializers.revoke_acme_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.RevokeAcmeAccount" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RevokeAcmeExternalAccountBinding = struct
@@ -1431,21 +1423,21 @@ module RevokeAcmeExternalAccountBinding = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : revoke_acme_external_account_binding_request) =
-    let input = Json_serializers.revoke_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.RevokeAcmeExternalAccountBinding" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : revoke_acme_external_account_binding_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : revoke_acme_external_account_binding_request) ->
+        Json_serializers.revoke_acme_external_account_binding_request_to_yojson request)
+      ~shape_name:"CertificateManager.RevokeAcmeExternalAccountBinding" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : revoke_acme_external_account_binding_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : revoke_acme_external_account_binding_request) =
-    let input = Json_serializers.revoke_acme_external_account_binding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.RevokeAcmeExternalAccountBinding" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RevokeCertificate = struct
@@ -1481,21 +1473,21 @@ module RevokeCertificate = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : revoke_certificate_request) =
-    let input = Json_serializers.revoke_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RevokeCertificate" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : revoke_certificate_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : revoke_certificate_request) ->
+        Json_serializers.revoke_certificate_request_to_yojson request)
+      ~shape_name:"CertificateManager.RevokeCertificate" ~service
       ~output_deserializer:Json_deserializers.revoke_certificate_response_of_yojson
       ~error_deserializer
 
+  let request context (request : revoke_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : revoke_certificate_request) =
-    let input = Json_serializers.revoke_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.RevokeCertificate" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.revoke_certificate_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SearchCertificates = struct
@@ -1518,21 +1510,21 @@ module SearchCertificates = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : search_certificates_request) =
-    let input = Json_serializers.search_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.SearchCertificates" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : search_certificates_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : search_certificates_request) ->
+        Json_serializers.search_certificates_request_to_yojson request)
+      ~shape_name:"CertificateManager.SearchCertificates" ~service
       ~output_deserializer:Json_deserializers.search_certificates_response_of_yojson
       ~error_deserializer
 
+  let request context (request : search_certificates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : search_certificates_request) =
-    let input = Json_serializers.search_certificates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.SearchCertificates" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.search_certificates_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1557,21 +1549,21 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : tag_resource_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"CertificateManager.TagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.TagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1592,21 +1584,21 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : untag_resource_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"CertificateManager.UntagResource" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.UntagResource" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAcmeDomainValidation = struct
@@ -1640,21 +1632,21 @@ module UpdateAcmeDomainValidation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_acme_domain_validation_request) =
-    let input = Json_serializers.update_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.UpdateAcmeDomainValidation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_acme_domain_validation_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : update_acme_domain_validation_request) ->
+        Json_serializers.update_acme_domain_validation_request_to_yojson request)
+      ~shape_name:"CertificateManager.UpdateAcmeDomainValidation" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_acme_domain_validation_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_acme_domain_validation_request) =
-    let input = Json_serializers.update_acme_domain_validation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.UpdateAcmeDomainValidation" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAcmeEndpoint = struct
@@ -1688,21 +1680,21 @@ module UpdateAcmeEndpoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_acme_endpoint_request) =
-    let input = Json_serializers.update_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.UpdateAcmeEndpoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_acme_endpoint_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+      ~input_serializer:(fun (request : update_acme_endpoint_request) ->
+        Json_serializers.update_acme_endpoint_request_to_yojson request)
+      ~shape_name:"CertificateManager.UpdateAcmeEndpoint" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_acme_endpoint_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_acme_endpoint_request) =
-    let input = Json_serializers.update_acme_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ]
-      ~shape_name:"CertificateManager.UpdateAcmeEndpoint" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCertificateOptions = struct
@@ -1732,19 +1724,19 @@ module UpdateCertificateOptions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_certificate_options_request) =
-    let input = Json_serializers.update_certificate_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.UpdateCertificateOptions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (request : update_certificate_options_request) ->
+        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ])
+      ~input_serializer:(fun (request : update_certificate_options_request) ->
+        Json_serializers.update_certificate_options_request_to_yojson request)
+      ~shape_name:"CertificateManager.UpdateCertificateOptions" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
+  let request context (request : update_certificate_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_certificate_options_request) =
-    let input = Json_serializers.update_certificate_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
-      ~endpoint_params:[ ("ServiceType", Smaws_Lib.Endpoints.String "ACM") ]
-      ~shape_name:"CertificateManager.UpdateCertificateOptions" ~service ~context ~input
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

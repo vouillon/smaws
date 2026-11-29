@@ -12,6 +12,20 @@ module CreateEnvironmentEC2 : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_environment_ec2_request,
+      create_environment_ec2_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_environment_ec2_request ->
@@ -61,6 +75,20 @@ module CreateEnvironmentMembership : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_environment_membership_request,
+      create_environment_membership_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_environment_membership_request ->
@@ -108,6 +136,20 @@ module DeleteEnvironment : sig
     | `NotFoundException of not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( delete_environment_request,
+      delete_environment_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -158,6 +200,20 @@ module DeleteEnvironmentMembership : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_environment_membership_request,
+      delete_environment_membership_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_environment_membership_request ->
@@ -205,6 +261,20 @@ module DescribeEnvironmentMemberships : sig
     | `NotFoundException of not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_environment_memberships_request,
+      describe_environment_memberships_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -254,6 +324,20 @@ module DescribeEnvironmentStatus : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_environment_status_request,
+      describe_environment_status_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_status_request ->
@@ -301,6 +385,20 @@ module DescribeEnvironments : sig
     | `NotFoundException of not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_environments_request,
+      describe_environments_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -350,6 +448,20 @@ module ListEnvironments : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_environments_request,
+      list_environments_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_environments_request ->
@@ -398,6 +510,16 @@ module ListTagsForResource : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -434,6 +556,17 @@ module TagResource : sig
     | `InternalServerErrorException of internal_server_error_exception
     | `NotFoundException of not_found_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -476,6 +609,17 @@ module UntagResource : sig
     | `NotFoundException of not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConcurrentAccessException of concurrent_access_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -517,6 +661,20 @@ module UpdateEnvironment : sig
     | `NotFoundException of not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_environment_request,
+      update_environment_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -565,6 +723,20 @@ module UpdateEnvironmentMembership : sig
     | `NotFoundException of not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_environment_membership_request,
+      update_environment_membership_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `ConflictException of conflict_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerErrorException of internal_server_error_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

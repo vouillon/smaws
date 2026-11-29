@@ -30,19 +30,20 @@ module DescribeReportCreation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_report_creation_input) =
-    let input = Json_serializers.describe_report_creation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.DescribeReportCreation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_report_creation_output_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_report_creation_input) -> [])
+      ~input_serializer:(fun (request : describe_report_creation_input) ->
+        Json_serializers.describe_report_creation_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.DescribeReportCreation" ~service
+      ~output_deserializer:Json_deserializers.describe_report_creation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_report_creation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_report_creation_input) =
-    let input = Json_serializers.describe_report_creation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.DescribeReportCreation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_report_creation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetComplianceSummary = struct
@@ -74,19 +75,20 @@ module GetComplianceSummary = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_compliance_summary_input) =
-    let input = Json_serializers.get_compliance_summary_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetComplianceSummary" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_compliance_summary_input) -> [])
+      ~input_serializer:(fun (request : get_compliance_summary_input) ->
+        Json_serializers.get_compliance_summary_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetComplianceSummary" ~service
       ~output_deserializer:Json_deserializers.get_compliance_summary_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_compliance_summary_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_compliance_summary_input) =
-    let input = Json_serializers.get_compliance_summary_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetComplianceSummary" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_compliance_summary_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetResources = struct
@@ -118,17 +120,19 @@ module GetResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_resources_input) =
-    let input = Json_serializers.get_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resources_input) -> [])
+      ~input_serializer:(fun (request : get_resources_input) ->
+        Json_serializers.get_resources_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetResources" ~service
       ~output_deserializer:Json_deserializers.get_resources_output_of_yojson ~error_deserializer
 
+  let request context (request : get_resources_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_resources_input) =
-    let input = Json_serializers.get_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetResources" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_resources_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTagKeys = struct
@@ -160,17 +164,19 @@ module GetTagKeys = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_tag_keys_input) =
-    let input = Json_serializers.get_tag_keys_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetTagKeys" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_tag_keys_input) -> [])
+      ~input_serializer:(fun (request : get_tag_keys_input) ->
+        Json_serializers.get_tag_keys_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetTagKeys" ~service
       ~output_deserializer:Json_deserializers.get_tag_keys_output_of_yojson ~error_deserializer
 
+  let request context (request : get_tag_keys_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_tag_keys_input) =
-    let input = Json_serializers.get_tag_keys_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetTagKeys" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_tag_keys_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTagValues = struct
@@ -202,17 +208,19 @@ module GetTagValues = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_tag_values_input) =
-    let input = Json_serializers.get_tag_values_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetTagValues" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_tag_values_input) -> [])
+      ~input_serializer:(fun (request : get_tag_values_input) ->
+        Json_serializers.get_tag_values_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetTagValues" ~service
       ~output_deserializer:Json_deserializers.get_tag_values_output_of_yojson ~error_deserializer
 
+  let request context (request : get_tag_values_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_tag_values_input) =
-    let input = Json_serializers.get_tag_values_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.GetTagValues" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_tag_values_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRequiredTags = struct
@@ -244,19 +252,20 @@ module ListRequiredTags = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_required_tags_input) =
-    let input = Json_serializers.list_required_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.ListRequiredTags" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_required_tags_input) -> [])
+      ~input_serializer:(fun (request : list_required_tags_input) ->
+        Json_serializers.list_required_tags_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.ListRequiredTags" ~service
       ~output_deserializer:Json_deserializers.list_required_tags_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_required_tags_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_required_tags_input) =
-    let input = Json_serializers.list_required_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.ListRequiredTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_required_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartReportCreation = struct
@@ -293,19 +302,20 @@ module StartReportCreation = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_report_creation_input) =
-    let input = Json_serializers.start_report_creation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.StartReportCreation" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_report_creation_input) -> [])
+      ~input_serializer:(fun (request : start_report_creation_input) ->
+        Json_serializers.start_report_creation_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.StartReportCreation" ~service
       ~output_deserializer:Json_deserializers.start_report_creation_output_of_yojson
       ~error_deserializer
 
+  let request context (request : start_report_creation_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_report_creation_input) =
-    let input = Json_serializers.start_report_creation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.StartReportCreation" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_report_creation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResources = struct
@@ -332,17 +342,19 @@ module TagResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resources_input) =
-    let input = Json_serializers.tag_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.TagResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resources_input) -> [])
+      ~input_serializer:(fun (request : tag_resources_input) ->
+        Json_serializers.tag_resources_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.TagResources" ~service
       ~output_deserializer:Json_deserializers.tag_resources_output_of_yojson ~error_deserializer
 
+  let request context (request : tag_resources_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resources_input) =
-    let input = Json_serializers.tag_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.TagResources" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resources_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResources = struct
@@ -369,15 +381,17 @@ module UntagResources = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resources_input) =
-    let input = Json_serializers.untag_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.UntagResources" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resources_input) -> [])
+      ~input_serializer:(fun (request : untag_resources_input) ->
+        Json_serializers.untag_resources_input_to_yojson request)
+      ~shape_name:"ResourceGroupsTaggingAPI_20170126.UntagResources" ~service
       ~output_deserializer:Json_deserializers.untag_resources_output_of_yojson ~error_deserializer
 
+  let request context (request : untag_resources_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resources_input) =
-    let input = Json_serializers.untag_resources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"ResourceGroupsTaggingAPI_20170126.UntagResources" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resources_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

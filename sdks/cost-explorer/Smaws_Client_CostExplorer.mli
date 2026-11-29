@@ -1483,6 +1483,14 @@ module CreateAnomalyMonitor : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_anomaly_monitor_request,
+      create_anomaly_monitor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_anomaly_monitor_request ->
@@ -1508,6 +1516,15 @@ module CreateAnomalySubscription : sig
     | `LimitExceededException of limit_exceeded_exception
     | `UnknownMonitorException of unknown_monitor_exception ] ->
     string
+
+  val operation :
+    ( create_anomaly_subscription_request,
+      create_anomaly_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1540,6 +1557,15 @@ module CreateCostCategoryDefinition : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_cost_category_definition_request,
+      create_cost_category_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cost_category_definition_request ->
@@ -1567,6 +1593,15 @@ module DeleteAnomalyMonitor : sig
     | `LimitExceededException of limit_exceeded_exception
     | `UnknownMonitorException of unknown_monitor_exception ] ->
     string
+
+  val operation :
+    ( delete_anomaly_monitor_request,
+      delete_anomaly_monitor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1596,6 +1631,15 @@ module DeleteAnomalySubscription : sig
     | `UnknownSubscriptionException of unknown_subscription_exception ] ->
     string
 
+  val operation :
+    ( delete_anomaly_subscription_request,
+      delete_anomaly_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownSubscriptionException of unknown_subscription_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_anomaly_subscription_request ->
@@ -1623,6 +1667,15 @@ module DeleteCostCategoryDefinition : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_cost_category_definition_request,
+      delete_cost_category_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1653,6 +1706,15 @@ module DescribeCostCategoryDefinition : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_cost_category_definition_request,
+      describe_cost_category_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1690,6 +1752,15 @@ module GetAnomalies : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( get_anomalies_request,
+      get_anomalies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_anomalies_request ->
@@ -1721,6 +1792,16 @@ module GetAnomalyMonitors : sig
     | `LimitExceededException of limit_exceeded_exception
     | `UnknownMonitorException of unknown_monitor_exception ] ->
     string
+
+  val operation :
+    ( get_anomaly_monitors_request,
+      get_anomaly_monitors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1755,6 +1836,16 @@ module GetAnomalySubscriptions : sig
     | `UnknownSubscriptionException of unknown_subscription_exception ] ->
     string
 
+  val operation :
+    ( get_anomaly_subscriptions_request,
+      get_anomaly_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownSubscriptionException of unknown_subscription_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_anomaly_subscriptions_request ->
@@ -1787,6 +1878,15 @@ module GetApproximateUsageRecords : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( get_approximate_usage_records_request,
+      get_approximate_usage_records_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_approximate_usage_records_request ->
@@ -1817,6 +1917,16 @@ module GetCommitmentPurchaseAnalysis : sig
     | `DataUnavailableException of data_unavailable_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( get_commitment_purchase_analysis_request,
+      get_commitment_purchase_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AnalysisNotFoundException of analysis_not_found_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1854,6 +1964,20 @@ module GetCostAndUsage : sig
     | `RequestChangedException of request_changed_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_cost_and_usage_request,
+      get_cost_and_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillExpirationException of bill_expiration_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RequestChangedException of request_changed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1907,6 +2031,18 @@ module GetCostAndUsageComparisons : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_cost_and_usage_comparisons_request,
+      get_cost_and_usage_comparisons_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_cost_and_usage_comparisons_request ->
@@ -1948,6 +2084,20 @@ module GetCostAndUsageWithResources : sig
     | `RequestChangedException of request_changed_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_cost_and_usage_with_resources_request,
+      get_cost_and_usage_with_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillExpirationException of bill_expiration_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RequestChangedException of request_changed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2005,6 +2155,20 @@ module GetCostCategories : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_cost_categories_request,
+      get_cost_categories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillExpirationException of bill_expiration_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RequestChangedException of request_changed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_cost_categories_request ->
@@ -2049,6 +2213,18 @@ module GetCostComparisonDrivers : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_cost_comparison_drivers_request,
+      get_cost_comparison_drivers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_cost_comparison_drivers_request ->
@@ -2088,6 +2264,17 @@ module GetCostForecast : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_cost_forecast_request,
+      get_cost_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_cost_forecast_request ->
@@ -2126,6 +2313,20 @@ module GetDimensionValues : sig
     | `RequestChangedException of request_changed_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_dimension_values_request,
+      get_dimension_values_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillExpirationException of bill_expiration_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RequestChangedException of request_changed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2168,6 +2369,16 @@ module GetReservationCoverage : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( get_reservation_coverage_request,
+      get_reservation_coverage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_reservation_coverage_request ->
@@ -2208,6 +2419,16 @@ module GetReservationPurchaseRecommendation : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( get_reservation_purchase_recommendation_request,
+      get_reservation_purchase_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2256,6 +2477,16 @@ module GetReservationUtilization : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( get_reservation_utilization_request,
+      get_reservation_utilization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_reservation_utilization_request ->
@@ -2289,6 +2520,15 @@ module GetRightsizingRecommendation : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( get_rightsizing_recommendation_request,
+      get_rightsizing_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2324,6 +2564,15 @@ module GetSavingsPlanPurchaseRecommendationDetails : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( get_savings_plan_purchase_recommendation_details_request,
+      get_savings_plan_purchase_recommendation_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_savings_plan_purchase_recommendation_details_request ->
@@ -2354,6 +2603,16 @@ module GetSavingsPlansCoverage : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( get_savings_plans_coverage_request,
+      get_savings_plans_coverage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2393,6 +2652,15 @@ module GetSavingsPlansPurchaseRecommendation : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( get_savings_plans_purchase_recommendation_request,
+      get_savings_plans_purchase_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_savings_plans_purchase_recommendation_request ->
@@ -2423,6 +2691,15 @@ module GetSavingsPlansUtilization : sig
     | `DataUnavailableException of data_unavailable_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( get_savings_plans_utilization_request,
+      get_savings_plans_utilization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2457,6 +2734,16 @@ module GetSavingsPlansUtilizationDetails : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( get_savings_plans_utilization_details_request,
+      get_savings_plans_utilization_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2499,6 +2786,20 @@ module GetTags : sig
     | `RequestChangedException of request_changed_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_tags_request,
+      get_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillExpirationException of bill_expiration_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `RequestChangedException of request_changed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2543,6 +2844,18 @@ module GetUsageForecast : sig
     | `UnresolvableUsageUnitException of unresolvable_usage_unit_exception ] ->
     string
 
+  val operation :
+    ( get_usage_forecast_request,
+      get_usage_forecast_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UnresolvableUsageUnitException of unresolvable_usage_unit_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_usage_forecast_request ->
@@ -2580,6 +2893,16 @@ module ListCommitmentPurchaseAnalyses : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( list_commitment_purchase_analyses_request,
+      list_commitment_purchase_analyses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_commitment_purchase_analyses_request ->
@@ -2610,6 +2933,15 @@ module ListCostAllocationTagBackfillHistory : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( list_cost_allocation_tag_backfill_history_request,
+      list_cost_allocation_tag_backfill_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cost_allocation_tag_backfill_history_request ->
@@ -2638,6 +2970,15 @@ module ListCostAllocationTags : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( list_cost_allocation_tags_request,
+      list_cost_allocation_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cost_allocation_tags_request ->
@@ -2665,6 +3006,14 @@ module ListCostCategoryDefinitions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ] ->
     string
+
+  val operation :
+    ( list_cost_category_definitions_request,
+      list_cost_category_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2701,6 +3050,15 @@ module ListCostCategoryResourceAssociations : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_cost_category_resource_associations_request,
+      list_cost_category_resource_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cost_category_resource_associations_request ->
@@ -2735,6 +3093,16 @@ module ListSavingsPlansPurchaseRecommendationGeneration : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( list_savings_plans_purchase_recommendation_generation_request,
+      list_savings_plans_purchase_recommendation_generation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_savings_plans_purchase_recommendation_generation_request ->
@@ -2766,6 +3134,15 @@ module ListTagsForResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -2794,6 +3171,14 @@ module ProvideAnomalyFeedback : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( provide_anomaly_feedback_request,
+      provide_anomaly_feedback_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     provide_anomaly_feedback_request ->
@@ -2820,6 +3205,17 @@ module StartCommitmentPurchaseAnalysis : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( start_commitment_purchase_analysis_request,
+      start_commitment_purchase_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `GenerationExistsException of generation_exists_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2856,6 +3252,15 @@ module StartCostAllocationTagBackfill : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( start_cost_allocation_tag_backfill_request,
+      start_cost_allocation_tag_backfill_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackfillLimitExceededException of backfill_limit_exceeded_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_cost_allocation_tag_backfill_request ->
@@ -2889,6 +3294,17 @@ module StartSavingsPlansPurchaseRecommendationGeneration : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( start_savings_plans_purchase_recommendation_generation_request,
+      start_savings_plans_purchase_recommendation_generation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `GenerationExistsException of generation_exists_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2929,6 +3345,16 @@ module TagResource : sig
     | `TooManyTagsException of too_many_tags_exception ] ->
     string
 
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
@@ -2966,6 +3392,15 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -2995,6 +3430,15 @@ module UpdateAnomalyMonitor : sig
     | `LimitExceededException of limit_exceeded_exception
     | `UnknownMonitorException of unknown_monitor_exception ] ->
     string
+
+  val operation :
+    ( update_anomaly_monitor_request,
+      update_anomaly_monitor_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3026,6 +3470,16 @@ module UpdateAnomalySubscription : sig
     | `UnknownMonitorException of unknown_monitor_exception
     | `UnknownSubscriptionException of unknown_subscription_exception ] ->
     string
+
+  val operation :
+    ( update_anomaly_subscription_request,
+      update_anomaly_subscription_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception
+      | `UnknownSubscriptionException of unknown_subscription_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3060,6 +3514,14 @@ module UpdateCostAllocationTagsStatus : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( update_cost_allocation_tags_status_request,
+      update_cost_allocation_tags_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_cost_allocation_tags_status_request ->
@@ -3089,6 +3551,16 @@ module UpdateCostCategoryDefinition : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
     string
+
+  val operation :
+    ( update_cost_category_definition_request,
+      update_cost_category_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

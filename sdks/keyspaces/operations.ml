@@ -29,17 +29,19 @@ module CreateKeyspace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_keyspace_request) =
-    let input = Json_serializers.create_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.CreateKeyspace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_keyspace_request) -> [])
+      ~input_serializer:(fun (request : create_keyspace_request) ->
+        Json_serializers.create_keyspace_request_to_yojson request)
+      ~shape_name:"KeyspacesService.CreateKeyspace" ~service
       ~output_deserializer:Json_deserializers.create_keyspace_response_of_yojson ~error_deserializer
 
+  let request context (request : create_keyspace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_keyspace_request) =
-    let input = Json_serializers.create_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.CreateKeyspace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_keyspace_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTable = struct
@@ -74,17 +76,19 @@ module CreateTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_table_request) =
-    let input = Json_serializers.create_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.CreateTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_table_request) -> [])
+      ~input_serializer:(fun (request : create_table_request) ->
+        Json_serializers.create_table_request_to_yojson request)
+      ~shape_name:"KeyspacesService.CreateTable" ~service
       ~output_deserializer:Json_deserializers.create_table_response_of_yojson ~error_deserializer
 
+  let request context (request : create_table_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_table_request) =
-    let input = Json_serializers.create_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.CreateTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateType = struct
@@ -119,17 +123,19 @@ module CreateType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_type_request) =
-    let input = Json_serializers.create_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.CreateType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_type_request) -> [])
+      ~input_serializer:(fun (request : create_type_request) ->
+        Json_serializers.create_type_request_to_yojson request)
+      ~shape_name:"KeyspacesService.CreateType" ~service
       ~output_deserializer:Json_deserializers.create_type_response_of_yojson ~error_deserializer
 
+  let request context (request : create_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_type_request) =
-    let input = Json_serializers.create_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.CreateType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_type_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteKeyspace = struct
@@ -164,17 +170,19 @@ module DeleteKeyspace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_keyspace_request) =
-    let input = Json_serializers.delete_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.DeleteKeyspace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_keyspace_request) -> [])
+      ~input_serializer:(fun (request : delete_keyspace_request) ->
+        Json_serializers.delete_keyspace_request_to_yojson request)
+      ~shape_name:"KeyspacesService.DeleteKeyspace" ~service
       ~output_deserializer:Json_deserializers.delete_keyspace_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_keyspace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_keyspace_request) =
-    let input = Json_serializers.delete_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.DeleteKeyspace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_keyspace_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTable = struct
@@ -209,17 +217,19 @@ module DeleteTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_table_request) =
-    let input = Json_serializers.delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.DeleteTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_table_request) -> [])
+      ~input_serializer:(fun (request : delete_table_request) ->
+        Json_serializers.delete_table_request_to_yojson request)
+      ~shape_name:"KeyspacesService.DeleteTable" ~service
       ~output_deserializer:Json_deserializers.delete_table_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_table_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_table_request) =
-    let input = Json_serializers.delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.DeleteTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteType = struct
@@ -254,17 +264,19 @@ module DeleteType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_type_request) =
-    let input = Json_serializers.delete_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.DeleteType" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_type_request) -> [])
+      ~input_serializer:(fun (request : delete_type_request) ->
+        Json_serializers.delete_type_request_to_yojson request)
+      ~shape_name:"KeyspacesService.DeleteType" ~service
       ~output_deserializer:Json_deserializers.delete_type_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_type_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_type_request) =
-    let input = Json_serializers.delete_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.DeleteType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_type_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetKeyspace = struct
@@ -296,17 +308,19 @@ module GetKeyspace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_keyspace_request) =
-    let input = Json_serializers.get_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.GetKeyspace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_keyspace_request) -> [])
+      ~input_serializer:(fun (request : get_keyspace_request) ->
+        Json_serializers.get_keyspace_request_to_yojson request)
+      ~shape_name:"KeyspacesService.GetKeyspace" ~service
       ~output_deserializer:Json_deserializers.get_keyspace_response_of_yojson ~error_deserializer
 
+  let request context (request : get_keyspace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_keyspace_request) =
-    let input = Json_serializers.get_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.GetKeyspace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_keyspace_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTable = struct
@@ -338,17 +352,19 @@ module GetTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_table_request) -> [])
+      ~input_serializer:(fun (request : get_table_request) ->
+        Json_serializers.get_table_request_to_yojson request)
+      ~shape_name:"KeyspacesService.GetTable" ~service
+      ~output_deserializer:Json_deserializers.get_table_response_of_yojson ~error_deserializer
+
   let request context (request : get_table_request) =
-    let input = Json_serializers.get_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"KeyspacesService.GetTable"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_table_request) =
-    let input = Json_serializers.get_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.GetTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTableAutoScalingSettings = struct
@@ -380,19 +396,20 @@ module GetTableAutoScalingSettings = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_table_auto_scaling_settings_request) =
-    let input = Json_serializers.get_table_auto_scaling_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.GetTableAutoScalingSettings" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_table_auto_scaling_settings_request) -> [])
+      ~input_serializer:(fun (request : get_table_auto_scaling_settings_request) ->
+        Json_serializers.get_table_auto_scaling_settings_request_to_yojson request)
+      ~shape_name:"KeyspacesService.GetTableAutoScalingSettings" ~service
       ~output_deserializer:Json_deserializers.get_table_auto_scaling_settings_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_table_auto_scaling_settings_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_table_auto_scaling_settings_request) =
-    let input = Json_serializers.get_table_auto_scaling_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.GetTableAutoScalingSettings" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_table_auto_scaling_settings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetType = struct
@@ -424,17 +441,19 @@ module GetType = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_type_request) -> [])
+      ~input_serializer:(fun (request : get_type_request) ->
+        Json_serializers.get_type_request_to_yojson request)
+      ~shape_name:"KeyspacesService.GetType" ~service
+      ~output_deserializer:Json_deserializers.get_type_response_of_yojson ~error_deserializer
+
   let request context (request : get_type_request) =
-    let input = Json_serializers.get_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"KeyspacesService.GetType"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_type_request) =
-    let input = Json_serializers.get_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.GetType" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_type_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListKeyspaces = struct
@@ -466,17 +485,19 @@ module ListKeyspaces = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_keyspaces_request) =
-    let input = Json_serializers.list_keyspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListKeyspaces" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_keyspaces_request) -> [])
+      ~input_serializer:(fun (request : list_keyspaces_request) ->
+        Json_serializers.list_keyspaces_request_to_yojson request)
+      ~shape_name:"KeyspacesService.ListKeyspaces" ~service
       ~output_deserializer:Json_deserializers.list_keyspaces_response_of_yojson ~error_deserializer
 
+  let request context (request : list_keyspaces_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_keyspaces_request) =
-    let input = Json_serializers.list_keyspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListKeyspaces" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_keyspaces_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTables = struct
@@ -508,17 +529,19 @@ module ListTables = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tables_request) =
-    let input = Json_serializers.list_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListTables" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tables_request) -> [])
+      ~input_serializer:(fun (request : list_tables_request) ->
+        Json_serializers.list_tables_request_to_yojson request)
+      ~shape_name:"KeyspacesService.ListTables" ~service
       ~output_deserializer:Json_deserializers.list_tables_response_of_yojson ~error_deserializer
 
+  let request context (request : list_tables_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tables_request) =
-    let input = Json_serializers.list_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListTables" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tables_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -550,19 +573,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"KeyspacesService.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTypes = struct
@@ -594,17 +618,19 @@ module ListTypes = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_types_request) -> [])
+      ~input_serializer:(fun (request : list_types_request) ->
+        Json_serializers.list_types_request_to_yojson request)
+      ~shape_name:"KeyspacesService.ListTypes" ~service
+      ~output_deserializer:Json_deserializers.list_types_response_of_yojson ~error_deserializer
+
   let request context (request : list_types_request) =
-    let input = Json_serializers.list_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"KeyspacesService.ListTypes"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_types_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_types_request) =
-    let input = Json_serializers.list_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.ListTypes" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_types_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RestoreTable = struct
@@ -639,17 +665,19 @@ module RestoreTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : restore_table_request) =
-    let input = Json_serializers.restore_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.RestoreTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : restore_table_request) -> [])
+      ~input_serializer:(fun (request : restore_table_request) ->
+        Json_serializers.restore_table_request_to_yojson request)
+      ~shape_name:"KeyspacesService.RestoreTable" ~service
       ~output_deserializer:Json_deserializers.restore_table_response_of_yojson ~error_deserializer
 
+  let request context (request : restore_table_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : restore_table_request) =
-    let input = Json_serializers.restore_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.RestoreTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.restore_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -684,17 +712,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.TagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"KeyspacesService.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -729,17 +759,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"KeyspacesService.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateKeyspace = struct
@@ -774,17 +806,19 @@ module UpdateKeyspace = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_keyspace_request) =
-    let input = Json_serializers.update_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.UpdateKeyspace" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_keyspace_request) -> [])
+      ~input_serializer:(fun (request : update_keyspace_request) ->
+        Json_serializers.update_keyspace_request_to_yojson request)
+      ~shape_name:"KeyspacesService.UpdateKeyspace" ~service
       ~output_deserializer:Json_deserializers.update_keyspace_response_of_yojson ~error_deserializer
 
+  let request context (request : update_keyspace_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_keyspace_request) =
-    let input = Json_serializers.update_keyspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.UpdateKeyspace" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_keyspace_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTable = struct
@@ -819,15 +853,17 @@ module UpdateTable = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_table_request) =
-    let input = Json_serializers.update_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.UpdateTable" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_table_request) -> [])
+      ~input_serializer:(fun (request : update_table_request) ->
+        Json_serializers.update_table_request_to_yojson request)
+      ~shape_name:"KeyspacesService.UpdateTable" ~service
       ~output_deserializer:Json_deserializers.update_table_response_of_yojson ~error_deserializer
 
+  let request context (request : update_table_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_table_request) =
-    let input = Json_serializers.update_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"KeyspacesService.UpdateTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

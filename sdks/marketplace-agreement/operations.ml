@@ -32,21 +32,20 @@ module AcceptAgreementCancellationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_agreement_cancellation_request_input) =
-    let input = Json_serializers.accept_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_agreement_cancellation_request_input) -> [])
+      ~input_serializer:(fun (request : accept_agreement_cancellation_request_input) ->
+        Json_serializers.accept_agreement_cancellation_request_input_to_yojson request)
       ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementCancellationRequest" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.accept_agreement_cancellation_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_agreement_cancellation_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_agreement_cancellation_request_input) =
-    let input = Json_serializers.accept_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementCancellationRequest" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.accept_agreement_cancellation_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AcceptAgreementPaymentRequest = struct
@@ -80,21 +79,20 @@ module AcceptAgreementPaymentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_agreement_payment_request_input) =
-    let input = Json_serializers.accept_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementPaymentRequest" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_agreement_payment_request_input) -> [])
+      ~input_serializer:(fun (request : accept_agreement_payment_request_input) ->
+        Json_serializers.accept_agreement_payment_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementPaymentRequest" ~service
       ~output_deserializer:Json_deserializers.accept_agreement_payment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_agreement_payment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_agreement_payment_request_input) =
-    let input = Json_serializers.accept_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementPaymentRequest" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.accept_agreement_payment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AcceptAgreementRequest = struct
@@ -128,19 +126,20 @@ module AcceptAgreementRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : accept_agreement_request_input) =
-    let input = Json_serializers.accept_agreement_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementRequest" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : accept_agreement_request_input) -> [])
+      ~input_serializer:(fun (request : accept_agreement_request_input) ->
+        Json_serializers.accept_agreement_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementRequest" ~service
       ~output_deserializer:Json_deserializers.accept_agreement_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : accept_agreement_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : accept_agreement_request_input) =
-    let input = Json_serializers.accept_agreement_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.AcceptAgreementRequest" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.accept_agreement_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchCreateBillingAdjustmentRequest = struct
@@ -170,23 +169,21 @@ module BatchCreateBillingAdjustmentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : batch_create_billing_adjustment_request_input) =
-    let input = Json_serializers.batch_create_billing_adjustment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_create_billing_adjustment_request_input) -> [])
+      ~input_serializer:(fun (request : batch_create_billing_adjustment_request_input) ->
+        Json_serializers.batch_create_billing_adjustment_request_input_to_yojson request)
       ~shape_name:"AWSMPCommerceService_v20200301.BatchCreateBillingAdjustmentRequest" ~service
-      ~context ~input
       ~output_deserializer:
         Json_deserializers.batch_create_billing_adjustment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : batch_create_billing_adjustment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : batch_create_billing_adjustment_request_input) =
-    let input = Json_serializers.batch_create_billing_adjustment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.BatchCreateBillingAdjustmentRequest" ~service
-      ~context ~input
-      ~output_deserializer:
-        Json_deserializers.batch_create_billing_adjustment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelAgreement = struct
@@ -220,17 +217,19 @@ module CancelAgreement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_agreement_input) =
-    let input = Json_serializers.cancel_agreement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_agreement_input) -> [])
+      ~input_serializer:(fun (request : cancel_agreement_input) ->
+        Json_serializers.cancel_agreement_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreement" ~service
       ~output_deserializer:Json_deserializers.cancel_agreement_output_of_yojson ~error_deserializer
 
+  let request context (request : cancel_agreement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_agreement_input) =
-    let input = Json_serializers.cancel_agreement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_agreement_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelAgreementCancellationRequest = struct
@@ -264,21 +263,20 @@ module CancelAgreementCancellationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_agreement_cancellation_request_input) =
-    let input = Json_serializers.cancel_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_agreement_cancellation_request_input) -> [])
+      ~input_serializer:(fun (request : cancel_agreement_cancellation_request_input) ->
+        Json_serializers.cancel_agreement_cancellation_request_input_to_yojson request)
       ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreementCancellationRequest" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.cancel_agreement_cancellation_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_agreement_cancellation_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_agreement_cancellation_request_input) =
-    let input = Json_serializers.cancel_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreementCancellationRequest" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.cancel_agreement_cancellation_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CancelAgreementPaymentRequest = struct
@@ -312,21 +310,20 @@ module CancelAgreementPaymentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : cancel_agreement_payment_request_input) =
-    let input = Json_serializers.cancel_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreementPaymentRequest" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_agreement_payment_request_input) -> [])
+      ~input_serializer:(fun (request : cancel_agreement_payment_request_input) ->
+        Json_serializers.cancel_agreement_payment_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreementPaymentRequest" ~service
       ~output_deserializer:Json_deserializers.cancel_agreement_payment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : cancel_agreement_payment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : cancel_agreement_payment_request_input) =
-    let input = Json_serializers.cancel_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CancelAgreementPaymentRequest" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.cancel_agreement_payment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAgreementRequest = struct
@@ -365,19 +362,20 @@ module CreateAgreementRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_agreement_request_input) =
-    let input = Json_serializers.create_agreement_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CreateAgreementRequest" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_agreement_request_input) -> [])
+      ~input_serializer:(fun (request : create_agreement_request_input) ->
+        Json_serializers.create_agreement_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.CreateAgreementRequest" ~service
       ~output_deserializer:Json_deserializers.create_agreement_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : create_agreement_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_agreement_request_input) =
-    let input = Json_serializers.create_agreement_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.CreateAgreementRequest" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_agreement_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeAgreement = struct
@@ -408,19 +406,20 @@ module DescribeAgreement = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : describe_agreement_input) =
-    let input = Json_serializers.describe_agreement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.DescribeAgreement" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_agreement_input) -> [])
+      ~input_serializer:(fun (request : describe_agreement_input) ->
+        Json_serializers.describe_agreement_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.DescribeAgreement" ~service
       ~output_deserializer:Json_deserializers.describe_agreement_output_of_yojson
       ~error_deserializer
 
+  let request context (request : describe_agreement_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_agreement_input) =
-    let input = Json_serializers.describe_agreement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.DescribeAgreement" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.describe_agreement_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAgreementCancellationRequest = struct
@@ -451,21 +450,20 @@ module GetAgreementCancellationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_agreement_cancellation_request_input) =
-    let input = Json_serializers.get_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementCancellationRequest" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_agreement_cancellation_request_input) -> [])
+      ~input_serializer:(fun (request : get_agreement_cancellation_request_input) ->
+        Json_serializers.get_agreement_cancellation_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementCancellationRequest" ~service
       ~output_deserializer:Json_deserializers.get_agreement_cancellation_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_agreement_cancellation_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_agreement_cancellation_request_input) =
-    let input = Json_serializers.get_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementCancellationRequest" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.get_agreement_cancellation_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAgreementEntitlements = struct
@@ -496,19 +494,20 @@ module GetAgreementEntitlements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_agreement_entitlements_input) =
-    let input = Json_serializers.get_agreement_entitlements_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementEntitlements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_agreement_entitlements_input) -> [])
+      ~input_serializer:(fun (request : get_agreement_entitlements_input) ->
+        Json_serializers.get_agreement_entitlements_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementEntitlements" ~service
       ~output_deserializer:Json_deserializers.get_agreement_entitlements_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_agreement_entitlements_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_agreement_entitlements_input) =
-    let input = Json_serializers.get_agreement_entitlements_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementEntitlements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_agreement_entitlements_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAgreementPaymentRequest = struct
@@ -539,19 +538,20 @@ module GetAgreementPaymentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_agreement_payment_request_input) =
-    let input = Json_serializers.get_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementPaymentRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_agreement_payment_request_output_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_agreement_payment_request_input) -> [])
+      ~input_serializer:(fun (request : get_agreement_payment_request_input) ->
+        Json_serializers.get_agreement_payment_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementPaymentRequest" ~service
+      ~output_deserializer:Json_deserializers.get_agreement_payment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_agreement_payment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_agreement_payment_request_input) =
-    let input = Json_serializers.get_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementPaymentRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_agreement_payment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAgreementTerms = struct
@@ -582,19 +582,20 @@ module GetAgreementTerms = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_agreement_terms_input) =
-    let input = Json_serializers.get_agreement_terms_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementTerms" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_agreement_terms_input) -> [])
+      ~input_serializer:(fun (request : get_agreement_terms_input) ->
+        Json_serializers.get_agreement_terms_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementTerms" ~service
       ~output_deserializer:Json_deserializers.get_agreement_terms_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_agreement_terms_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_agreement_terms_input) =
-    let input = Json_serializers.get_agreement_terms_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetAgreementTerms" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_agreement_terms_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetBillingAdjustmentRequest = struct
@@ -625,19 +626,20 @@ module GetBillingAdjustmentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_billing_adjustment_request_input) =
-    let input = Json_serializers.get_billing_adjustment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetBillingAdjustmentRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_billing_adjustment_request_output_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_billing_adjustment_request_input) -> [])
+      ~input_serializer:(fun (request : get_billing_adjustment_request_input) ->
+        Json_serializers.get_billing_adjustment_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.GetBillingAdjustmentRequest" ~service
+      ~output_deserializer:Json_deserializers.get_billing_adjustment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : get_billing_adjustment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_billing_adjustment_request_input) =
-    let input = Json_serializers.get_billing_adjustment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.GetBillingAdjustmentRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_billing_adjustment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAgreementCancellationRequests = struct
@@ -664,21 +666,20 @@ module ListAgreementCancellationRequests = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_agreement_cancellation_requests_input) =
-    let input = Json_serializers.list_agreement_cancellation_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_agreement_cancellation_requests_input) -> [])
+      ~input_serializer:(fun (request : list_agreement_cancellation_requests_input) ->
+        Json_serializers.list_agreement_cancellation_requests_input_to_yojson request)
       ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementCancellationRequests" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.list_agreement_cancellation_requests_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_agreement_cancellation_requests_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_agreement_cancellation_requests_input) =
-    let input = Json_serializers.list_agreement_cancellation_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementCancellationRequests" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.list_agreement_cancellation_requests_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAgreementCharges = struct
@@ -705,19 +706,20 @@ module ListAgreementCharges = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_agreement_charges_input) =
-    let input = Json_serializers.list_agreement_charges_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementCharges" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_agreement_charges_input) -> [])
+      ~input_serializer:(fun (request : list_agreement_charges_input) ->
+        Json_serializers.list_agreement_charges_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementCharges" ~service
       ~output_deserializer:Json_deserializers.list_agreement_charges_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_agreement_charges_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_agreement_charges_input) =
-    let input = Json_serializers.list_agreement_charges_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementCharges" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_agreement_charges_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAgreementInvoiceLineItems = struct
@@ -748,21 +750,20 @@ module ListAgreementInvoiceLineItems = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_agreement_invoice_line_items_input) =
-    let input = Json_serializers.list_agreement_invoice_line_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementInvoiceLineItems" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_agreement_invoice_line_items_input) -> [])
+      ~input_serializer:(fun (request : list_agreement_invoice_line_items_input) ->
+        Json_serializers.list_agreement_invoice_line_items_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementInvoiceLineItems" ~service
       ~output_deserializer:Json_deserializers.list_agreement_invoice_line_items_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_agreement_invoice_line_items_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_agreement_invoice_line_items_input) =
-    let input = Json_serializers.list_agreement_invoice_line_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementInvoiceLineItems" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_agreement_invoice_line_items_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAgreementPaymentRequests = struct
@@ -789,21 +790,20 @@ module ListAgreementPaymentRequests = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_agreement_payment_requests_input) =
-    let input = Json_serializers.list_agreement_payment_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementPaymentRequests" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_agreement_payment_requests_input) -> [])
+      ~input_serializer:(fun (request : list_agreement_payment_requests_input) ->
+        Json_serializers.list_agreement_payment_requests_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementPaymentRequests" ~service
       ~output_deserializer:Json_deserializers.list_agreement_payment_requests_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_agreement_payment_requests_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_agreement_payment_requests_input) =
-    let input = Json_serializers.list_agreement_payment_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListAgreementPaymentRequests" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_agreement_payment_requests_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListBillingAdjustmentRequests = struct
@@ -830,21 +830,20 @@ module ListBillingAdjustmentRequests = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_billing_adjustment_requests_input) =
-    let input = Json_serializers.list_billing_adjustment_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListBillingAdjustmentRequests" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_billing_adjustment_requests_input) -> [])
+      ~input_serializer:(fun (request : list_billing_adjustment_requests_input) ->
+        Json_serializers.list_billing_adjustment_requests_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.ListBillingAdjustmentRequests" ~service
       ~output_deserializer:Json_deserializers.list_billing_adjustment_requests_output_of_yojson
       ~error_deserializer
 
+  let request context (request : list_billing_adjustment_requests_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_billing_adjustment_requests_input) =
-    let input = Json_serializers.list_billing_adjustment_requests_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.ListBillingAdjustmentRequests" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.list_billing_adjustment_requests_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectAgreementCancellationRequest = struct
@@ -878,21 +877,20 @@ module RejectAgreementCancellationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_agreement_cancellation_request_input) =
-    let input = Json_serializers.reject_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_agreement_cancellation_request_input) -> [])
+      ~input_serializer:(fun (request : reject_agreement_cancellation_request_input) ->
+        Json_serializers.reject_agreement_cancellation_request_input_to_yojson request)
       ~shape_name:"AWSMPCommerceService_v20200301.RejectAgreementCancellationRequest" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.reject_agreement_cancellation_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : reject_agreement_cancellation_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reject_agreement_cancellation_request_input) =
-    let input = Json_serializers.reject_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.RejectAgreementCancellationRequest" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.reject_agreement_cancellation_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RejectAgreementPaymentRequest = struct
@@ -926,21 +924,20 @@ module RejectAgreementPaymentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : reject_agreement_payment_request_input) =
-    let input = Json_serializers.reject_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.RejectAgreementPaymentRequest" ~service ~context
-      ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : reject_agreement_payment_request_input) -> [])
+      ~input_serializer:(fun (request : reject_agreement_payment_request_input) ->
+        Json_serializers.reject_agreement_payment_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.RejectAgreementPaymentRequest" ~service
       ~output_deserializer:Json_deserializers.reject_agreement_payment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : reject_agreement_payment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : reject_agreement_payment_request_input) =
-    let input = Json_serializers.reject_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.RejectAgreementPaymentRequest" ~service ~context
-      ~input
-      ~output_deserializer:Json_deserializers.reject_agreement_payment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SearchAgreements = struct
@@ -967,17 +964,19 @@ module SearchAgreements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : search_agreements_input) =
-    let input = Json_serializers.search_agreements_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.SearchAgreements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : search_agreements_input) -> [])
+      ~input_serializer:(fun (request : search_agreements_input) ->
+        Json_serializers.search_agreements_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.SearchAgreements" ~service
       ~output_deserializer:Json_deserializers.search_agreements_output_of_yojson ~error_deserializer
 
+  let request context (request : search_agreements_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : search_agreements_input) =
-    let input = Json_serializers.search_agreements_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.SearchAgreements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.search_agreements_output_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendAgreementCancellationRequest = struct
@@ -1011,21 +1010,20 @@ module SendAgreementCancellationRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_agreement_cancellation_request_input) =
-    let input = Json_serializers.send_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_agreement_cancellation_request_input) -> [])
+      ~input_serializer:(fun (request : send_agreement_cancellation_request_input) ->
+        Json_serializers.send_agreement_cancellation_request_input_to_yojson request)
       ~shape_name:"AWSMPCommerceService_v20200301.SendAgreementCancellationRequest" ~service
-      ~context ~input
       ~output_deserializer:Json_deserializers.send_agreement_cancellation_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : send_agreement_cancellation_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_agreement_cancellation_request_input) =
-    let input = Json_serializers.send_agreement_cancellation_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.SendAgreementCancellationRequest" ~service
-      ~context ~input
-      ~output_deserializer:Json_deserializers.send_agreement_cancellation_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendAgreementPaymentRequest = struct
@@ -1059,19 +1057,20 @@ module SendAgreementPaymentRequest = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : send_agreement_payment_request_input) =
-    let input = Json_serializers.send_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.SendAgreementPaymentRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.send_agreement_payment_request_output_of_yojson
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : send_agreement_payment_request_input) -> [])
+      ~input_serializer:(fun (request : send_agreement_payment_request_input) ->
+        Json_serializers.send_agreement_payment_request_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.SendAgreementPaymentRequest" ~service
+      ~output_deserializer:Json_deserializers.send_agreement_payment_request_output_of_yojson
       ~error_deserializer
 
+  let request context (request : send_agreement_payment_request_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_agreement_payment_request_input) =
-    let input = Json_serializers.send_agreement_payment_request_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.SendAgreementPaymentRequest" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.send_agreement_payment_request_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdatePurchaseOrders = struct
@@ -1105,17 +1104,18 @@ module UpdatePurchaseOrders = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_purchase_orders_input) =
-    let input = Json_serializers.update_purchase_orders_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.UpdatePurchaseOrders" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_purchase_orders_input) -> [])
+      ~input_serializer:(fun (request : update_purchase_orders_input) ->
+        Json_serializers.update_purchase_orders_input_to_yojson request)
+      ~shape_name:"AWSMPCommerceService_v20200301.UpdatePurchaseOrders" ~service
       ~output_deserializer:Json_deserializers.update_purchase_orders_output_of_yojson
       ~error_deserializer
 
+  let request context (request : update_purchase_orders_input) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_purchase_orders_input) =
-    let input = Json_serializers.update_purchase_orders_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPCommerceService_v20200301.UpdatePurchaseOrders" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_purchase_orders_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

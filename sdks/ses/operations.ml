@@ -35,18 +35,19 @@ module CloneReceiptRuleSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : clone_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : clone_receipt_rule_set_request) ->
+        clone_receipt_rule_set_request_to_query [] request)
+      ~action:"CloneReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:clone_receipt_rule_set_response_of_xml ~error_deserializer
+
   let request context (request : clone_receipt_rule_set_request) =
-    let fields = clone_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CloneReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:clone_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : clone_receipt_rule_set_request) =
-    let fields = clone_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CloneReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:clone_receipt_rule_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateConfigurationSet = struct
@@ -82,18 +83,19 @@ module CreateConfigurationSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_configuration_set_request) -> [])
+      ~input_serializer:(fun (request : create_configuration_set_request) ->
+        create_configuration_set_request_to_query [] request)
+      ~action:"CreateConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:create_configuration_set_response_of_xml ~error_deserializer
+
   let request context (request : create_configuration_set_request) =
-    let fields = create_configuration_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateConfigurationSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:create_configuration_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_configuration_set_request) =
-    let fields = create_configuration_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:create_configuration_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateConfigurationSetEventDestination = struct
@@ -156,21 +158,21 @@ module CreateConfigurationSetEventDestination = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_configuration_set_event_destination_request) =
-    let fields = create_configuration_set_event_destination_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_configuration_set_event_destination_request) -> [])
+      ~input_serializer:(fun (request : create_configuration_set_event_destination_request) ->
+        create_configuration_set_event_destination_request_to_query [] request)
       ~action:"CreateConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:create_configuration_set_event_destination_response_of_xml
       ~error_deserializer
 
+  let request context (request : create_configuration_set_event_destination_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_configuration_set_event_destination_request) =
-    let fields = create_configuration_set_event_destination_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:create_configuration_set_event_destination_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateConfigurationSetTrackingOptions = struct
@@ -207,21 +209,21 @@ module CreateConfigurationSetTrackingOptions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_configuration_set_tracking_options_request) =
-    let fields = create_configuration_set_tracking_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_configuration_set_tracking_options_request) -> [])
+      ~input_serializer:(fun (request : create_configuration_set_tracking_options_request) ->
+        create_configuration_set_tracking_options_request_to_query [] request)
       ~action:"CreateConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:create_configuration_set_tracking_options_response_of_xml
       ~error_deserializer
 
+  let request context (request : create_configuration_set_tracking_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_configuration_set_tracking_options_request) =
-    let fields = create_configuration_set_tracking_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:create_configuration_set_tracking_options_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateCustomVerificationEmailTemplate = struct
@@ -267,19 +269,20 @@ module CreateCustomVerificationEmailTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_custom_verification_email_template_request) =
-    let fields = create_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_custom_verification_email_template_request) -> [])
+      ~input_serializer:(fun (request : create_custom_verification_email_template_request) ->
+        create_custom_verification_email_template_request_to_query [] request)
       ~action:"CreateCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : create_custom_verification_email_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_custom_verification_email_template_request) =
-    let fields = create_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateReceiptFilter = struct
@@ -306,18 +309,19 @@ module CreateReceiptFilter = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_receipt_filter_request) -> [])
+      ~input_serializer:(fun (request : create_receipt_filter_request) ->
+        create_receipt_filter_request_to_query [] request)
+      ~action:"CreateReceiptFilter" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:create_receipt_filter_response_of_xml ~error_deserializer
+
   let request context (request : create_receipt_filter_request) =
-    let fields = create_receipt_filter_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateReceiptFilter"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:create_receipt_filter_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_receipt_filter_request) =
-    let fields = create_receipt_filter_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateReceiptFilter" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:create_receipt_filter_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateReceiptRule = struct
@@ -384,17 +388,19 @@ module CreateReceiptRule = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_receipt_rule_request) =
-    let fields = create_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateReceiptRule"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_receipt_rule_request) -> [])
+      ~input_serializer:(fun (request : create_receipt_rule_request) ->
+        create_receipt_rule_request_to_query [] request)
+      ~action:"CreateReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:create_receipt_rule_response_of_xml ~error_deserializer
 
+  let request context (request : create_receipt_rule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_receipt_rule_request) =
-    let fields = create_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:create_receipt_rule_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateReceiptRuleSet = struct
@@ -421,18 +427,19 @@ module CreateReceiptRuleSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : create_receipt_rule_set_request) ->
+        create_receipt_rule_set_request_to_query [] request)
+      ~action:"CreateReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:create_receipt_rule_set_response_of_xml ~error_deserializer
+
   let request context (request : create_receipt_rule_set_request) =
-    let fields = create_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:create_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_receipt_rule_set_request) =
-    let fields = create_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"CreateReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:create_receipt_rule_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTemplate = struct
@@ -467,17 +474,19 @@ module CreateTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : create_template_request) =
-    let fields = create_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_template_request) -> [])
+      ~input_serializer:(fun (request : create_template_request) ->
+        create_template_request_to_query [] request)
+      ~action:"CreateTemplate" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:create_template_response_of_xml ~error_deserializer
 
+  let request context (request : create_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_template_request) =
-    let fields = create_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:create_template_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteConfigurationSet = struct
@@ -497,18 +506,19 @@ module DeleteConfigurationSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_configuration_set_request) -> [])
+      ~input_serializer:(fun (request : delete_configuration_set_request) ->
+        delete_configuration_set_request_to_query [] request)
+      ~action:"DeleteConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:delete_configuration_set_response_of_xml ~error_deserializer
+
   let request context (request : delete_configuration_set_request) =
-    let fields = delete_configuration_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteConfigurationSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_configuration_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_configuration_set_request) =
-    let fields = delete_configuration_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:delete_configuration_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteConfigurationSetEventDestination = struct
@@ -537,21 +547,21 @@ module DeleteConfigurationSetEventDestination = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_configuration_set_event_destination_request) =
-    let fields = delete_configuration_set_event_destination_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_configuration_set_event_destination_request) -> [])
+      ~input_serializer:(fun (request : delete_configuration_set_event_destination_request) ->
+        delete_configuration_set_event_destination_request_to_query [] request)
       ~action:"DeleteConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:delete_configuration_set_event_destination_response_of_xml
       ~error_deserializer
 
+  let request context (request : delete_configuration_set_event_destination_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_configuration_set_event_destination_request) =
-    let fields = delete_configuration_set_event_destination_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_configuration_set_event_destination_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteConfigurationSetTrackingOptions = struct
@@ -580,21 +590,21 @@ module DeleteConfigurationSetTrackingOptions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_configuration_set_tracking_options_request) =
-    let fields = delete_configuration_set_tracking_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_configuration_set_tracking_options_request) -> [])
+      ~input_serializer:(fun (request : delete_configuration_set_tracking_options_request) ->
+        delete_configuration_set_tracking_options_request_to_query [] request)
       ~action:"DeleteConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:delete_configuration_set_tracking_options_response_of_xml
       ~error_deserializer
 
+  let request context (request : delete_configuration_set_tracking_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_configuration_set_tracking_options_request) =
-    let fields = delete_configuration_set_tracking_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_configuration_set_tracking_options_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteCustomVerificationEmailTemplate = struct
@@ -603,19 +613,20 @@ module DeleteCustomVerificationEmailTemplate = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_custom_verification_email_template_request) =
-    let fields = delete_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_custom_verification_email_template_request) -> [])
+      ~input_serializer:(fun (request : delete_custom_verification_email_template_request) ->
+        delete_custom_verification_email_template_request_to_query [] request)
       ~action:"DeleteCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : delete_custom_verification_email_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_custom_verification_email_template_request) =
-    let fields = delete_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteIdentity = struct
@@ -624,17 +635,19 @@ module DeleteIdentity = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_identity_request) =
-    let fields = delete_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteIdentity"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_identity_request) -> [])
+      ~input_serializer:(fun (request : delete_identity_request) ->
+        delete_identity_request_to_query [] request)
+      ~action:"DeleteIdentity" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:delete_identity_response_of_xml ~error_deserializer
 
+  let request context (request : delete_identity_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_identity_request) =
-    let fields = delete_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteIdentity"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_identity_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteIdentityPolicy = struct
@@ -643,18 +656,19 @@ module DeleteIdentityPolicy = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_identity_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_identity_policy_request) ->
+        delete_identity_policy_request_to_query [] request)
+      ~action:"DeleteIdentityPolicy" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:delete_identity_policy_response_of_xml ~error_deserializer
+
   let request context (request : delete_identity_policy_request) =
-    let fields = delete_identity_policy_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteIdentityPolicy"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_identity_policy_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_identity_policy_request) =
-    let fields = delete_identity_policy_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteIdentityPolicy" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:delete_identity_policy_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteReceiptFilter = struct
@@ -663,18 +677,19 @@ module DeleteReceiptFilter = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_receipt_filter_request) -> [])
+      ~input_serializer:(fun (request : delete_receipt_filter_request) ->
+        delete_receipt_filter_request_to_query [] request)
+      ~action:"DeleteReceiptFilter" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:delete_receipt_filter_response_of_xml ~error_deserializer
+
   let request context (request : delete_receipt_filter_request) =
-    let fields = delete_receipt_filter_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteReceiptFilter"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_receipt_filter_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_receipt_filter_request) =
-    let fields = delete_receipt_filter_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteReceiptFilter" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:delete_receipt_filter_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteReceiptRule = struct
@@ -693,17 +708,19 @@ module DeleteReceiptRule = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_receipt_rule_request) =
-    let fields = delete_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteReceiptRule"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_receipt_rule_request) -> [])
+      ~input_serializer:(fun (request : delete_receipt_rule_request) ->
+        delete_receipt_rule_request_to_query [] request)
+      ~action:"DeleteReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:delete_receipt_rule_response_of_xml ~error_deserializer
 
+  let request context (request : delete_receipt_rule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_receipt_rule_request) =
-    let fields = delete_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:delete_receipt_rule_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteReceiptRuleSet = struct
@@ -722,18 +739,19 @@ module DeleteReceiptRuleSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : delete_receipt_rule_set_request) ->
+        delete_receipt_rule_set_request_to_query [] request)
+      ~action:"DeleteReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:delete_receipt_rule_set_response_of_xml ~error_deserializer
+
   let request context (request : delete_receipt_rule_set_request) =
-    let fields = delete_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_receipt_rule_set_request) =
-    let fields = delete_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:delete_receipt_rule_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTemplate = struct
@@ -742,17 +760,19 @@ module DeleteTemplate = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : delete_template_request) =
-    let fields = delete_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_template_request) -> [])
+      ~input_serializer:(fun (request : delete_template_request) ->
+        delete_template_request_to_query [] request)
+      ~action:"DeleteTemplate" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:delete_template_response_of_xml ~error_deserializer
 
+  let request context (request : delete_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_template_request) =
-    let fields = delete_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:delete_template_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteVerifiedEmailAddress = struct
@@ -761,18 +781,20 @@ module DeleteVerifiedEmailAddress = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_verified_email_address_request) -> [])
+      ~input_serializer:(fun (request : delete_verified_email_address_request) ->
+        delete_verified_email_address_request_to_query [] request)
+      ~action:"DeleteVerifiedEmailAddress" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : delete_verified_email_address_request) =
-    let fields = delete_verified_email_address_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteVerifiedEmailAddress"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_verified_email_address_request) =
-    let fields = delete_verified_email_address_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DeleteVerifiedEmailAddress" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeActiveReceiptRuleSet = struct
@@ -781,18 +803,20 @@ module DescribeActiveReceiptRuleSet = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : describe_active_receipt_rule_set_request) =
-    let fields = describe_active_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeActiveReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_active_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : describe_active_receipt_rule_set_request) ->
+        describe_active_receipt_rule_set_request_to_query [] request)
+      ~action:"DescribeActiveReceiptRuleSet"
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:describe_active_receipt_rule_set_response_of_xml ~error_deserializer
 
+  let request context (request : describe_active_receipt_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : describe_active_receipt_rule_set_request) =
-    let fields = describe_active_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeActiveReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:describe_active_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeConfigurationSet = struct
@@ -812,18 +836,19 @@ module DescribeConfigurationSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_configuration_set_request) -> [])
+      ~input_serializer:(fun (request : describe_configuration_set_request) ->
+        describe_configuration_set_request_to_query [] request)
+      ~action:"DescribeConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:describe_configuration_set_response_of_xml ~error_deserializer
+
   let request context (request : describe_configuration_set_request) =
-    let fields = describe_configuration_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeConfigurationSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:describe_configuration_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_configuration_set_request) =
-    let fields = describe_configuration_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:describe_configuration_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeReceiptRule = struct
@@ -850,18 +875,19 @@ module DescribeReceiptRule = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_receipt_rule_request) -> [])
+      ~input_serializer:(fun (request : describe_receipt_rule_request) ->
+        describe_receipt_rule_request_to_query [] request)
+      ~action:"DescribeReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:describe_receipt_rule_response_of_xml ~error_deserializer
+
   let request context (request : describe_receipt_rule_request) =
-    let fields = describe_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeReceiptRule"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:describe_receipt_rule_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_receipt_rule_request) =
-    let fields = describe_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:describe_receipt_rule_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DescribeReceiptRuleSet = struct
@@ -880,18 +906,19 @@ module DescribeReceiptRuleSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : describe_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : describe_receipt_rule_set_request) ->
+        describe_receipt_rule_set_request_to_query [] request)
+      ~action:"DescribeReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:describe_receipt_rule_set_response_of_xml ~error_deserializer
+
   let request context (request : describe_receipt_rule_set_request) =
-    let fields = describe_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:describe_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_receipt_rule_set_request) =
-    let fields = describe_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"DescribeReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:describe_receipt_rule_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAccountSendingEnabled = struct
@@ -900,18 +927,19 @@ module GetAccountSendingEnabled = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"GetAccountSendingEnabled" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:get_account_sending_enabled_response_of_xml ~error_deserializer
+
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetAccountSendingEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_account_sending_enabled_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetAccountSendingEnabled" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:get_account_sending_enabled_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetCustomVerificationEmailTemplate = struct
@@ -931,21 +959,21 @@ module GetCustomVerificationEmailTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_custom_verification_email_template_request) =
-    let fields = get_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_custom_verification_email_template_request) -> [])
+      ~input_serializer:(fun (request : get_custom_verification_email_template_request) ->
+        get_custom_verification_email_template_request_to_query [] request)
       ~action:"GetCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_custom_verification_email_template_response_of_xml
       ~error_deserializer
 
+  let request context (request : get_custom_verification_email_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_custom_verification_email_template_request) =
-    let fields = get_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_custom_verification_email_template_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIdentityDkimAttributes = struct
@@ -954,18 +982,19 @@ module GetIdentityDkimAttributes = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_identity_dkim_attributes_request) -> [])
+      ~input_serializer:(fun (request : get_identity_dkim_attributes_request) ->
+        get_identity_dkim_attributes_request_to_query [] request)
+      ~action:"GetIdentityDkimAttributes" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:get_identity_dkim_attributes_response_of_xml ~error_deserializer
+
   let request context (request : get_identity_dkim_attributes_request) =
-    let fields = get_identity_dkim_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetIdentityDkimAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_identity_dkim_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_identity_dkim_attributes_request) =
-    let fields = get_identity_dkim_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetIdentityDkimAttributes" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:get_identity_dkim_attributes_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIdentityMailFromDomainAttributes = struct
@@ -974,21 +1003,21 @@ module GetIdentityMailFromDomainAttributes = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_identity_mail_from_domain_attributes_request) =
-    let fields = get_identity_mail_from_domain_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_identity_mail_from_domain_attributes_request) -> [])
+      ~input_serializer:(fun (request : get_identity_mail_from_domain_attributes_request) ->
+        get_identity_mail_from_domain_attributes_request_to_query [] request)
       ~action:"GetIdentityMailFromDomainAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_identity_mail_from_domain_attributes_response_of_xml
       ~error_deserializer
 
+  let request context (request : get_identity_mail_from_domain_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_identity_mail_from_domain_attributes_request) =
-    let fields = get_identity_mail_from_domain_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetIdentityMailFromDomainAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_identity_mail_from_domain_attributes_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIdentityNotificationAttributes = struct
@@ -997,19 +1026,20 @@ module GetIdentityNotificationAttributes = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_identity_notification_attributes_request) =
-    let fields = get_identity_notification_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_identity_notification_attributes_request) -> [])
+      ~input_serializer:(fun (request : get_identity_notification_attributes_request) ->
+        get_identity_notification_attributes_request_to_query [] request)
       ~action:"GetIdentityNotificationAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_identity_notification_attributes_response_of_xml ~error_deserializer
 
+  let request context (request : get_identity_notification_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_identity_notification_attributes_request) =
-    let fields = get_identity_notification_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetIdentityNotificationAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_identity_notification_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIdentityPolicies = struct
@@ -1018,18 +1048,19 @@ module GetIdentityPolicies = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_identity_policies_request) -> [])
+      ~input_serializer:(fun (request : get_identity_policies_request) ->
+        get_identity_policies_request_to_query [] request)
+      ~action:"GetIdentityPolicies" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:get_identity_policies_response_of_xml ~error_deserializer
+
   let request context (request : get_identity_policies_request) =
-    let fields = get_identity_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetIdentityPolicies"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_identity_policies_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_identity_policies_request) =
-    let fields = get_identity_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetIdentityPolicies" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:get_identity_policies_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIdentityVerificationAttributes = struct
@@ -1038,19 +1069,20 @@ module GetIdentityVerificationAttributes = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_identity_verification_attributes_request) =
-    let fields = get_identity_verification_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_identity_verification_attributes_request) -> [])
+      ~input_serializer:(fun (request : get_identity_verification_attributes_request) ->
+        get_identity_verification_attributes_request_to_query [] request)
       ~action:"GetIdentityVerificationAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_identity_verification_attributes_response_of_xml ~error_deserializer
 
+  let request context (request : get_identity_verification_attributes_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_identity_verification_attributes_request) =
-    let fields = get_identity_verification_attributes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetIdentityVerificationAttributes"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_identity_verification_attributes_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSendQuota = struct
@@ -1059,17 +1091,19 @@ module GetSendQuota = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetSendQuota"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"GetSendQuota" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_send_quota_response_of_xml ~error_deserializer
 
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetSendQuota"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_send_quota_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetSendStatistics = struct
@@ -1078,17 +1112,19 @@ module GetSendStatistics = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetSendStatistics"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"GetSendStatistics" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_send_statistics_response_of_xml ~error_deserializer
 
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"GetSendStatistics" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:get_send_statistics_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTemplate = struct
@@ -1107,17 +1143,19 @@ module GetTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : get_template_request) =
-    let fields = get_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : get_template_request) -> [])
+      ~input_serializer:(fun (request : get_template_request) ->
+        get_template_request_to_query [] request)
+      ~action:"GetTemplate" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:get_template_response_of_xml ~error_deserializer
 
+  let request context (request : get_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_template_request) =
-    let fields = get_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:get_template_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListConfigurationSets = struct
@@ -1126,18 +1164,19 @@ module ListConfigurationSets = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_configuration_sets_request) -> [])
+      ~input_serializer:(fun (request : list_configuration_sets_request) ->
+        list_configuration_sets_request_to_query [] request)
+      ~action:"ListConfigurationSets" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:list_configuration_sets_response_of_xml ~error_deserializer
+
   let request context (request : list_configuration_sets_request) =
-    let fields = list_configuration_sets_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListConfigurationSets"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_configuration_sets_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_configuration_sets_request) =
-    let fields = list_configuration_sets_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListConfigurationSets" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:list_configuration_sets_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCustomVerificationEmailTemplates = struct
@@ -1146,21 +1185,21 @@ module ListCustomVerificationEmailTemplates = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_custom_verification_email_templates_request) =
-    let fields = list_custom_verification_email_templates_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_custom_verification_email_templates_request) -> [])
+      ~input_serializer:(fun (request : list_custom_verification_email_templates_request) ->
+        list_custom_verification_email_templates_request_to_query [] request)
       ~action:"ListCustomVerificationEmailTemplates"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:list_custom_verification_email_templates_response_of_xml
       ~error_deserializer
 
+  let request context (request : list_custom_verification_email_templates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_custom_verification_email_templates_request) =
-    let fields = list_custom_verification_email_templates_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListCustomVerificationEmailTemplates"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_custom_verification_email_templates_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListIdentities = struct
@@ -1169,17 +1208,19 @@ module ListIdentities = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_identities_request) =
-    let fields = list_identities_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListIdentities"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_identities_request) -> [])
+      ~input_serializer:(fun (request : list_identities_request) ->
+        list_identities_request_to_query [] request)
+      ~action:"ListIdentities" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:list_identities_response_of_xml ~error_deserializer
 
+  let request context (request : list_identities_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_identities_request) =
-    let fields = list_identities_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListIdentities"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_identities_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListIdentityPolicies = struct
@@ -1188,18 +1229,19 @@ module ListIdentityPolicies = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_identity_policies_request) -> [])
+      ~input_serializer:(fun (request : list_identity_policies_request) ->
+        list_identity_policies_request_to_query [] request)
+      ~action:"ListIdentityPolicies" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:list_identity_policies_response_of_xml ~error_deserializer
+
   let request context (request : list_identity_policies_request) =
-    let fields = list_identity_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListIdentityPolicies"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_identity_policies_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_identity_policies_request) =
-    let fields = list_identity_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListIdentityPolicies" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:list_identity_policies_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReceiptFilters = struct
@@ -1208,17 +1250,19 @@ module ListReceiptFilters = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_receipt_filters_request) =
-    let fields = list_receipt_filters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListReceiptFilters"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_receipt_filters_request) -> [])
+      ~input_serializer:(fun (request : list_receipt_filters_request) ->
+        list_receipt_filters_request_to_query [] request)
+      ~action:"ListReceiptFilters" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:list_receipt_filters_response_of_xml ~error_deserializer
 
+  let request context (request : list_receipt_filters_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_receipt_filters_request) =
-    let fields = list_receipt_filters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListReceiptFilters" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:list_receipt_filters_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListReceiptRuleSets = struct
@@ -1227,18 +1271,19 @@ module ListReceiptRuleSets = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_receipt_rule_sets_request) -> [])
+      ~input_serializer:(fun (request : list_receipt_rule_sets_request) ->
+        list_receipt_rule_sets_request_to_query [] request)
+      ~action:"ListReceiptRuleSets" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:list_receipt_rule_sets_response_of_xml ~error_deserializer
+
   let request context (request : list_receipt_rule_sets_request) =
-    let fields = list_receipt_rule_sets_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListReceiptRuleSets"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_receipt_rule_sets_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : list_receipt_rule_sets_request) =
-    let fields = list_receipt_rule_sets_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListReceiptRuleSets" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:list_receipt_rule_sets_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTemplates = struct
@@ -1247,17 +1292,19 @@ module ListTemplates = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : list_templates_request) =
-    let fields = list_templates_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTemplates"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : list_templates_request) -> [])
+      ~input_serializer:(fun (request : list_templates_request) ->
+        list_templates_request_to_query [] request)
+      ~action:"ListTemplates" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:list_templates_response_of_xml ~error_deserializer
 
+  let request context (request : list_templates_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_templates_request) =
-    let fields = list_templates_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListTemplates"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_templates_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListVerifiedEmailAddresses = struct
@@ -1266,18 +1313,20 @@ module ListVerifiedEmailAddresses = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"ListVerifiedEmailAddresses" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:list_verified_email_addresses_response_of_xml
+      ~error_deserializer
+
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListVerifiedEmailAddresses"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:list_verified_email_addresses_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ListVerifiedEmailAddresses" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:list_verified_email_addresses_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutConfigurationSetDeliveryOptions = struct
@@ -1305,21 +1354,21 @@ module PutConfigurationSetDeliveryOptions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : put_configuration_set_delivery_options_request) =
-    let fields = put_configuration_set_delivery_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : put_configuration_set_delivery_options_request) -> [])
+      ~input_serializer:(fun (request : put_configuration_set_delivery_options_request) ->
+        put_configuration_set_delivery_options_request_to_query [] request)
       ~action:"PutConfigurationSetDeliveryOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:put_configuration_set_delivery_options_response_of_xml
       ~error_deserializer
 
+  let request context (request : put_configuration_set_delivery_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_configuration_set_delivery_options_request) =
-    let fields = put_configuration_set_delivery_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"PutConfigurationSetDeliveryOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:put_configuration_set_delivery_options_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutIdentityPolicy = struct
@@ -1338,17 +1387,19 @@ module PutIdentityPolicy = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : put_identity_policy_request) =
-    let fields = put_identity_policy_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutIdentityPolicy"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : put_identity_policy_request) -> [])
+      ~input_serializer:(fun (request : put_identity_policy_request) ->
+        put_identity_policy_request_to_query [] request)
+      ~action:"PutIdentityPolicy" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:put_identity_policy_response_of_xml ~error_deserializer
 
+  let request context (request : put_identity_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : put_identity_policy_request) =
-    let fields = put_identity_policy_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"PutIdentityPolicy" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:put_identity_policy_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ReorderReceiptRuleSet = struct
@@ -1375,18 +1426,19 @@ module ReorderReceiptRuleSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : reorder_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : reorder_receipt_rule_set_request) ->
+        reorder_receipt_rule_set_request_to_query [] request)
+      ~action:"ReorderReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:reorder_receipt_rule_set_response_of_xml ~error_deserializer
+
   let request context (request : reorder_receipt_rule_set_request) =
-    let fields = reorder_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ReorderReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:reorder_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : reorder_receipt_rule_set_request) =
-    let fields = reorder_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"ReorderReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:reorder_receipt_rule_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendBounce = struct
@@ -1405,17 +1457,19 @@ module SendBounce = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : send_bounce_request) =
-    let fields = send_bounce_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SendBounce"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : send_bounce_request) -> [])
+      ~input_serializer:(fun (request : send_bounce_request) ->
+        send_bounce_request_to_query [] request)
+      ~action:"SendBounce" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:send_bounce_response_of_xml ~error_deserializer
 
+  let request context (request : send_bounce_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_bounce_request) =
-    let fields = send_bounce_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"SendBounce"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:send_bounce_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendBulkTemplatedEmail = struct
@@ -1477,18 +1531,19 @@ module SendBulkTemplatedEmail = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : send_bulk_templated_email_request) -> [])
+      ~input_serializer:(fun (request : send_bulk_templated_email_request) ->
+        send_bulk_templated_email_request_to_query [] request)
+      ~action:"SendBulkTemplatedEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:send_bulk_templated_email_response_of_xml ~error_deserializer
+
   let request context (request : send_bulk_templated_email_request) =
-    let fields = send_bulk_templated_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SendBulkTemplatedEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:send_bulk_templated_email_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : send_bulk_templated_email_request) =
-    let fields = send_bulk_templated_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SendBulkTemplatedEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:send_bulk_templated_email_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendCustomVerificationEmail = struct
@@ -1543,18 +1598,20 @@ module SendCustomVerificationEmail = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : send_custom_verification_email_request) -> [])
+      ~input_serializer:(fun (request : send_custom_verification_email_request) ->
+        send_custom_verification_email_request_to_query [] request)
+      ~action:"SendCustomVerificationEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:send_custom_verification_email_response_of_xml
+      ~error_deserializer
+
   let request context (request : send_custom_verification_email_request) =
-    let fields = send_custom_verification_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SendCustomVerificationEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:send_custom_verification_email_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : send_custom_verification_email_request) =
-    let fields = send_custom_verification_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SendCustomVerificationEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:send_custom_verification_email_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendEmail = struct
@@ -1608,17 +1665,19 @@ module SendEmail = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : send_email_request) =
-    let fields = send_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SendEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : send_email_request) -> [])
+      ~input_serializer:(fun (request : send_email_request) ->
+        send_email_request_to_query [] request)
+      ~action:"SendEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:send_email_response_of_xml ~error_deserializer
 
+  let request context (request : send_email_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_email_request) =
-    let fields = send_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"SendEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:send_email_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendRawEmail = struct
@@ -1672,17 +1731,19 @@ module SendRawEmail = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : send_raw_email_request) =
-    let fields = send_raw_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SendRawEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : send_raw_email_request) -> [])
+      ~input_serializer:(fun (request : send_raw_email_request) ->
+        send_raw_email_request_to_query [] request)
+      ~action:"SendRawEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:send_raw_email_response_of_xml ~error_deserializer
 
+  let request context (request : send_raw_email_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_raw_email_request) =
-    let fields = send_raw_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"SendRawEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:send_raw_email_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SendTemplatedEmail = struct
@@ -1744,17 +1805,19 @@ module SendTemplatedEmail = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : send_templated_email_request) =
-    let fields = send_templated_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SendTemplatedEmail"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : send_templated_email_request) -> [])
+      ~input_serializer:(fun (request : send_templated_email_request) ->
+        send_templated_email_request_to_query [] request)
+      ~action:"SendTemplatedEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:send_templated_email_response_of_xml ~error_deserializer
 
+  let request context (request : send_templated_email_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : send_templated_email_request) =
-    let fields = send_templated_email_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SendTemplatedEmail" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:send_templated_email_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetActiveReceiptRuleSet = struct
@@ -1773,18 +1836,19 @@ module SetActiveReceiptRuleSet = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_active_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : set_active_receipt_rule_set_request) ->
+        set_active_receipt_rule_set_request_to_query [] request)
+      ~action:"SetActiveReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:set_active_receipt_rule_set_response_of_xml ~error_deserializer
+
   let request context (request : set_active_receipt_rule_set_request) =
-    let fields = set_active_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetActiveReceiptRuleSet"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_active_receipt_rule_set_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : set_active_receipt_rule_set_request) =
-    let fields = set_active_receipt_rule_set_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetActiveReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:set_active_receipt_rule_set_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetIdentityDkimEnabled = struct
@@ -1793,18 +1857,19 @@ module SetIdentityDkimEnabled = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_identity_dkim_enabled_request) -> [])
+      ~input_serializer:(fun (request : set_identity_dkim_enabled_request) ->
+        set_identity_dkim_enabled_request_to_query [] request)
+      ~action:"SetIdentityDkimEnabled" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:set_identity_dkim_enabled_response_of_xml ~error_deserializer
+
   let request context (request : set_identity_dkim_enabled_request) =
-    let fields = set_identity_dkim_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetIdentityDkimEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_identity_dkim_enabled_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : set_identity_dkim_enabled_request) =
-    let fields = set_identity_dkim_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetIdentityDkimEnabled" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:set_identity_dkim_enabled_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetIdentityFeedbackForwardingEnabled = struct
@@ -1813,21 +1878,21 @@ module SetIdentityFeedbackForwardingEnabled = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : set_identity_feedback_forwarding_enabled_request) =
-    let fields = set_identity_feedback_forwarding_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_identity_feedback_forwarding_enabled_request) -> [])
+      ~input_serializer:(fun (request : set_identity_feedback_forwarding_enabled_request) ->
+        set_identity_feedback_forwarding_enabled_request_to_query [] request)
       ~action:"SetIdentityFeedbackForwardingEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:set_identity_feedback_forwarding_enabled_response_of_xml
       ~error_deserializer
 
+  let request context (request : set_identity_feedback_forwarding_enabled_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_identity_feedback_forwarding_enabled_request) =
-    let fields = set_identity_feedback_forwarding_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetIdentityFeedbackForwardingEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_identity_feedback_forwarding_enabled_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetIdentityHeadersInNotificationsEnabled = struct
@@ -1836,22 +1901,22 @@ module SetIdentityHeadersInNotificationsEnabled = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : set_identity_headers_in_notifications_enabled_request) =
-    let fields = set_identity_headers_in_notifications_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_identity_headers_in_notifications_enabled_request) -> [])
+      ~input_serializer:(fun (request : set_identity_headers_in_notifications_enabled_request) ->
+        set_identity_headers_in_notifications_enabled_request_to_query [] request)
       ~action:"SetIdentityHeadersInNotificationsEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:set_identity_headers_in_notifications_enabled_response_of_xml
       ~error_deserializer
 
+  let request context (request : set_identity_headers_in_notifications_enabled_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context
       (request : set_identity_headers_in_notifications_enabled_request) =
-    let fields = set_identity_headers_in_notifications_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetIdentityHeadersInNotificationsEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_identity_headers_in_notifications_enabled_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetIdentityMailFromDomain = struct
@@ -1860,18 +1925,20 @@ module SetIdentityMailFromDomain = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_identity_mail_from_domain_request) -> [])
+      ~input_serializer:(fun (request : set_identity_mail_from_domain_request) ->
+        set_identity_mail_from_domain_request_to_query [] request)
+      ~action:"SetIdentityMailFromDomain" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:set_identity_mail_from_domain_response_of_xml
+      ~error_deserializer
+
   let request context (request : set_identity_mail_from_domain_request) =
-    let fields = set_identity_mail_from_domain_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetIdentityMailFromDomain"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_identity_mail_from_domain_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : set_identity_mail_from_domain_request) =
-    let fields = set_identity_mail_from_domain_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetIdentityMailFromDomain" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:set_identity_mail_from_domain_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetIdentityNotificationTopic = struct
@@ -1880,18 +1947,20 @@ module SetIdentityNotificationTopic = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : set_identity_notification_topic_request) =
-    let fields = set_identity_notification_topic_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetIdentityNotificationTopic"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_identity_notification_topic_request) -> [])
+      ~input_serializer:(fun (request : set_identity_notification_topic_request) ->
+        set_identity_notification_topic_request_to_query [] request)
+      ~action:"SetIdentityNotificationTopic"
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:set_identity_notification_topic_response_of_xml ~error_deserializer
 
+  let request context (request : set_identity_notification_topic_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : set_identity_notification_topic_request) =
-    let fields = set_identity_notification_topic_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetIdentityNotificationTopic"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_identity_notification_topic_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module SetReceiptRulePosition = struct
@@ -1918,18 +1987,19 @@ module SetReceiptRulePosition = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : set_receipt_rule_position_request) -> [])
+      ~input_serializer:(fun (request : set_receipt_rule_position_request) ->
+        set_receipt_rule_position_request_to_query [] request)
+      ~action:"SetReceiptRulePosition" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:set_receipt_rule_position_response_of_xml ~error_deserializer
+
   let request context (request : set_receipt_rule_position_request) =
-    let fields = set_receipt_rule_position_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetReceiptRulePosition"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:set_receipt_rule_position_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : set_receipt_rule_position_request) =
-    let fields = set_receipt_rule_position_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"SetReceiptRulePosition" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:set_receipt_rule_position_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TestRenderTemplate = struct
@@ -1966,17 +2036,19 @@ module TestRenderTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : test_render_template_request) =
-    let fields = test_render_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TestRenderTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : test_render_template_request) -> [])
+      ~input_serializer:(fun (request : test_render_template_request) ->
+        test_render_template_request_to_query [] request)
+      ~action:"TestRenderTemplate" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:test_render_template_response_of_xml ~error_deserializer
 
+  let request context (request : test_render_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : test_render_template_request) =
-    let fields = test_render_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"TestRenderTemplate" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:test_render_template_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateAccountSendingEnabled = struct
@@ -1985,18 +2057,20 @@ module UpdateAccountSendingEnabled = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_account_sending_enabled_request) -> [])
+      ~input_serializer:(fun (request : update_account_sending_enabled_request) ->
+        update_account_sending_enabled_request_to_query [] request)
+      ~action:"UpdateAccountSendingEnabled" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
   let request context (request : update_account_sending_enabled_request) =
-    let fields = update_account_sending_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateAccountSendingEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : update_account_sending_enabled_request) =
-    let fields = update_account_sending_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateAccountSendingEnabled" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateConfigurationSetEventDestination = struct
@@ -2051,21 +2125,21 @@ module UpdateConfigurationSetEventDestination = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_configuration_set_event_destination_request) =
-    let fields = update_configuration_set_event_destination_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_configuration_set_event_destination_request) -> [])
+      ~input_serializer:(fun (request : update_configuration_set_event_destination_request) ->
+        update_configuration_set_event_destination_request_to_query [] request)
       ~action:"UpdateConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:update_configuration_set_event_destination_response_of_xml
       ~error_deserializer
 
+  let request context (request : update_configuration_set_event_destination_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_configuration_set_event_destination_request) =
-    let fields = update_configuration_set_event_destination_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:update_configuration_set_event_destination_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateConfigurationSetReputationMetricsEnabled = struct
@@ -2085,20 +2159,22 @@ module UpdateConfigurationSetReputationMetricsEnabled = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_configuration_set_reputation_metrics_enabled_request) =
-    let fields = update_configuration_set_reputation_metrics_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_configuration_set_reputation_metrics_enabled_request) -> [])
+      ~input_serializer:(fun
+          (request : update_configuration_set_reputation_metrics_enabled_request) ->
+        update_configuration_set_reputation_metrics_enabled_request_to_query [] request)
       ~action:"UpdateConfigurationSetReputationMetricsEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : update_configuration_set_reputation_metrics_enabled_request) =
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context
       (request : update_configuration_set_reputation_metrics_enabled_request) =
-    let fields = update_configuration_set_reputation_metrics_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateConfigurationSetReputationMetricsEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateConfigurationSetSendingEnabled = struct
@@ -2118,19 +2194,20 @@ module UpdateConfigurationSetSendingEnabled = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_configuration_set_sending_enabled_request) =
-    let fields = update_configuration_set_sending_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_configuration_set_sending_enabled_request) -> [])
+      ~input_serializer:(fun (request : update_configuration_set_sending_enabled_request) ->
+        update_configuration_set_sending_enabled_request_to_query [] request)
       ~action:"UpdateConfigurationSetSendingEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : update_configuration_set_sending_enabled_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_configuration_set_sending_enabled_request) =
-    let fields = update_configuration_set_sending_enabled_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateConfigurationSetSendingEnabled"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateConfigurationSetTrackingOptions = struct
@@ -2167,21 +2244,21 @@ module UpdateConfigurationSetTrackingOptions = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_configuration_set_tracking_options_request) =
-    let fields = update_configuration_set_tracking_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_configuration_set_tracking_options_request) -> [])
+      ~input_serializer:(fun (request : update_configuration_set_tracking_options_request) ->
+        update_configuration_set_tracking_options_request_to_query [] request)
       ~action:"UpdateConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:update_configuration_set_tracking_options_response_of_xml
       ~error_deserializer
 
+  let request context (request : update_configuration_set_tracking_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_configuration_set_tracking_options_request) =
-    let fields = update_configuration_set_tracking_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:update_configuration_set_tracking_options_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateCustomVerificationEmailTemplate = struct
@@ -2219,19 +2296,20 @@ module UpdateCustomVerificationEmailTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_custom_verification_email_template_request) =
-    let fields = update_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_custom_verification_email_template_request) -> [])
+      ~input_serializer:(fun (request : update_custom_verification_email_template_request) ->
+        update_custom_verification_email_template_request_to_query [] request)
       ~action:"UpdateCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : update_custom_verification_email_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_custom_verification_email_template_request) =
-    let fields = update_custom_verification_email_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateReceiptRule = struct
@@ -2290,17 +2368,19 @@ module UpdateReceiptRule = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_receipt_rule_request) =
-    let fields = update_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateReceiptRule"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_receipt_rule_request) -> [])
+      ~input_serializer:(fun (request : update_receipt_rule_request) ->
+        update_receipt_rule_request_to_query [] request)
+      ~action:"UpdateReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:update_receipt_rule_response_of_xml ~error_deserializer
 
+  let request context (request : update_receipt_rule_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_receipt_rule_request) =
-    let fields = update_receipt_rule_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"UpdateReceiptRule" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:update_receipt_rule_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTemplate = struct
@@ -2327,17 +2407,19 @@ module UpdateTemplate = struct
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : update_template_request) =
-    let fields = update_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : update_template_request) -> [])
+      ~input_serializer:(fun (request : update_template_request) ->
+        update_template_request_to_query [] request)
+      ~action:"UpdateTemplate" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:update_template_response_of_xml ~error_deserializer
 
+  let request context (request : update_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_template_request) =
-    let fields = update_template_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"UpdateTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:update_template_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifyDomainDkim = struct
@@ -2346,17 +2428,19 @@ module VerifyDomainDkim = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : verify_domain_dkim_request) =
-    let fields = verify_domain_dkim_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"VerifyDomainDkim"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : verify_domain_dkim_request) -> [])
+      ~input_serializer:(fun (request : verify_domain_dkim_request) ->
+        verify_domain_dkim_request_to_query [] request)
+      ~action:"VerifyDomainDkim" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:verify_domain_dkim_response_of_xml ~error_deserializer
 
+  let request context (request : verify_domain_dkim_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : verify_domain_dkim_request) =
-    let fields = verify_domain_dkim_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"VerifyDomainDkim" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:verify_domain_dkim_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifyDomainIdentity = struct
@@ -2365,18 +2449,19 @@ module VerifyDomainIdentity = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : verify_domain_identity_request) -> [])
+      ~input_serializer:(fun (request : verify_domain_identity_request) ->
+        verify_domain_identity_request_to_query [] request)
+      ~action:"VerifyDomainIdentity" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:verify_domain_identity_response_of_xml ~error_deserializer
+
   let request context (request : verify_domain_identity_request) =
-    let fields = verify_domain_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"VerifyDomainIdentity"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:verify_domain_identity_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : verify_domain_identity_request) =
-    let fields = verify_domain_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"VerifyDomainIdentity" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:verify_domain_identity_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifyEmailAddress = struct
@@ -2385,18 +2470,19 @@ module VerifyEmailAddress = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
-  let request context (request : verify_email_address_request) =
-    let fields = verify_email_address_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"VerifyEmailAddress"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : verify_email_address_request) -> [])
+      ~input_serializer:(fun (request : verify_email_address_request) ->
+        verify_email_address_request_to_query [] request)
+      ~action:"VerifyEmailAddress" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
+  let request context (request : verify_email_address_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : verify_email_address_request) =
-    let fields = verify_email_address_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"VerifyEmailAddress" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~context ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module VerifyEmailIdentity = struct
@@ -2405,16 +2491,17 @@ module VerifyEmailIdentity = struct
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : verify_email_identity_request) -> [])
+      ~input_serializer:(fun (request : verify_email_identity_request) ->
+        verify_email_identity_request_to_query [] request)
+      ~action:"VerifyEmailIdentity" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:verify_email_identity_response_of_xml ~error_deserializer
+
   let request context (request : verify_email_identity_request) =
-    let fields = verify_email_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"VerifyEmailIdentity"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service ~context ~fields
-      ~output_deserializer:verify_email_identity_response_of_xml ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : verify_email_identity_request) =
-    let fields = verify_email_identity_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
-      ~action:"VerifyEmailIdentity" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~context ~fields ~output_deserializer:verify_email_identity_response_of_xml
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

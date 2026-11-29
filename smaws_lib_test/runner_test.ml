@@ -44,7 +44,9 @@ let config =
     ()
 
 let operation =
-  Protocols.AwsJson.operation ~endpoint_params:[] ~shape_name:"Example.Greet" ~service
+  Protocols.AwsJson.operation
+    ~endpoint_params:(fun _ -> [])
+    ~input_serializer:Fun.id ~shape_name:"Example.Greet" ~service
     ~output_deserializer:(fun json _ ->
       match json with
       | `Assoc fields -> (
@@ -116,6 +118,33 @@ let instance_metadata_deferred () =
     (List.rev_map (fun (r : Operation.request) -> Uri.path r.uri) !sent);
   respond := fun _ -> !next_response
 
+(* A generated operation, unchanged, on the non-identity backend. *)
+let generated_operation () =
+  sent := [];
+  (respond := fun _ -> reply 200 {|{"Item":{"id":{"S":"42"}}}|});
+  let module DynamoDB = Smaws_Client_DynamoDB in
+  let input = DynamoDB.make_get_item_input ~table_name:"Things" ~key:[ ("id", S "42") ] () in
+  let computation =
+    Deferred.call () ~config
+      ~credentials:(fun () () -> Ok (config.resolveAuth ()))
+      ~now:(fun () -> 1440938160.)
+      DynamoDB.GetItem.operation input
+  in
+  Alcotest.(check int) "nothing sent before forcing" 0 (List.length !sent);
+  (match computation () with
+  | Ok { response; _ } ->
+      Alcotest.(check bool)
+        "item parsed" true
+        (match response.item with Some [ ("id", S "42") ] -> true | _ -> false)
+  | Error _ -> Alcotest.fail "expected an item");
+  let request = List.hd !sent in
+  Alcotest.(check string)
+    "regional endpoint from the compiled rule set" "https://dynamodb.eu-west-1.amazonaws.com/"
+    (Uri.to_string request.uri);
+  Alcotest.(check (option string))
+    "target" (Some "DynamoDB_20120810.GetItem") (header "X-Amz-Target" request);
+  respond := fun _ -> !next_response
+
 let () =
   Alcotest.run "Runner"
     [
@@ -124,5 +153,6 @@ let () =
           Alcotest.test_case "deferred until forced" `Quick deferred_until_forced;
           Alcotest.test_case "errors go through parse" `Quick errors_go_through_parse;
           Alcotest.test_case "instance metadata, deferred" `Quick instance_metadata_deferred;
+          Alcotest.test_case "generated DynamoDB operation" `Quick generated_operation;
         ] );
     ]

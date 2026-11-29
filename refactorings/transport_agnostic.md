@@ -11,6 +11,12 @@ Status: in progress.
 
   Still to do: the RNG injection for `Uuid`, and removing the Eio-based `Auth.Profile` from the
   core.
+- **Step 4 (done):** every generated operation module exposes
+  `operation : (input, output, [> errors]) Smaws_Lib.Operation.t`. `request` and
+  `request_with_metadata` are thin `Smaws_Lib.Direct` wrappers with unchanged signatures. A test
+  runs `Smaws_Client_DynamoDB.GetItem.operation` on a non-identity backend. The protocol tests
+  still go through `request` with the mock HTTP client; testing the serialise and parse stages
+  directly is a possible follow-up.
 
 ## Goal
 

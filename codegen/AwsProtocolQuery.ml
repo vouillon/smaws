@@ -1108,32 +1108,24 @@ module Operations = struct
              in
              B.pexp_ident (Location.mknoloc func_ident))
     in
-    let request_func ~with_metadata =
-      B.pexp_ident
-        (Location.mknoloc
-           (make_lident
-              ~names:
-                (awsquery_mod @ [ (if with_metadata then "request_with_metadata" else "request") ])))
-    in
-    let shape_func_body ~with_metadata =
-      [%expr
-        let fields = [%e input_serializer] in
-        [%e request_func ~with_metadata] ~endpoint_params:[%e endpoint_params]
-          ~action:[%e const_str action_name] ~xmlNamespace:[%e const_str xml_namespace] ~service
-          ~context ~fields ~output_deserializer:[%e output_deserializer] ~error_deserializer]
-    in
-    let shape_func ~with_metadata =
-      Option.value_map operation_shape.input ~default:(shape_func_body ~with_metadata)
-        ~f:(fun input_name ->
-          B.pexp_fun Nolabel None
-            (B.ppat_constraint
-               (B.ppat_var (Location.mknoloc "request"))
-               (Types.resolve alias_context ~name:input_name ~namespace_resolver ()))
-            (shape_func_body ~with_metadata))
+    let input_type =
+      Option.value_map operation_shape.input ~default:[%type: unit] ~f:(fun input ->
+          Types.resolve alias_context ~name:input ~namespace_resolver ())
     in
     [
-      [%stri let request = fun context -> [%e shape_func ~with_metadata:false]];
-      [%stri let request_with_metadata = fun context -> [%e shape_func ~with_metadata:true]];
+      [%stri
+        let operation =
+          Smaws_Lib.Protocols.AwsQuery.operation
+            ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
+            ~input_serializer:[%e Ppx_util.request_fun ~input_type input_serializer]
+            ~action:[%e const_str action_name] ~xmlNamespace:[%e const_str xml_namespace] ~service
+            ~output_deserializer:[%e output_deserializer] ~error_deserializer];
+      [%stri
+        let request context (request : [%t input_type]) =
+          Smaws_Lib.Direct.request context operation request];
+      [%stri
+        let request_with_metadata context (request : [%t input_type]) =
+          Smaws_Lib.Direct.call context operation request];
     ]
 
   let generate_operation_module ~name ~operation_name ~operation_shape ~dependencies ~alias_context
@@ -1209,6 +1201,10 @@ module Operations = struct
                     generate_error_to_string_type alias_context operation_shape.errors
                       ~namespace_resolver ()] ->
                   string
+
+                val operation :
+                  ([%t input_type], [%t output_type], [%t exception_type]) Smaws_Lib.Operation.t
+                (** The operation as data, runnable by any [Smaws_Lib.Runner] backend *)
 
                 val request :
                   'http_type Smaws_Lib.Context.t ->

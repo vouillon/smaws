@@ -7,6 +7,15 @@ module AddAssociation : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( add_association_request,
+      add_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_association_request ->
@@ -35,6 +44,10 @@ end
 
 module AddTags : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    (add_tags_input, add_tags_output, [> Smaws_Lib.Protocols.AwsJson.error ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -81,6 +94,15 @@ module AssociateTrialComponent : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( associate_trial_component_request,
+      associate_trial_component_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_trial_component_request ->
@@ -110,6 +132,13 @@ module AttachClusterNodeVolume : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( attach_cluster_node_volume_request,
+      attach_cluster_node_volume_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_cluster_node_volume_request ->
@@ -137,6 +166,15 @@ module BatchAddClusterNodes : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( batch_add_cluster_nodes_request,
+      batch_add_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -167,6 +205,13 @@ end
 module BatchDeleteClusterNodes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( batch_delete_cluster_nodes_request,
+      batch_delete_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -201,6 +246,13 @@ end
 module BatchDescribeModelPackage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( batch_describe_model_package_input,
+      batch_describe_model_package_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_describe_model_package_input ->
@@ -218,6 +270,13 @@ end
 module BatchRebootClusterNodes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( batch_reboot_cluster_nodes_request,
+      batch_reboot_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -251,6 +310,13 @@ end
 module BatchReplaceClusterNodes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( batch_replace_cluster_nodes_request,
+      batch_replace_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -294,6 +360,13 @@ module CreateAction : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_action_request,
+      create_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_action_request ->
@@ -323,6 +396,16 @@ module CreateAIBenchmarkJob : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( create_ai_benchmark_job_request,
+      create_ai_benchmark_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -358,6 +441,16 @@ module CreateAIRecommendationJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_ai_recommendation_job_request,
+      create_ai_recommendation_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_ai_recommendation_job_request ->
@@ -392,6 +485,15 @@ module CreateAIWorkloadConfig : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_ai_workload_config_request,
+      create_ai_workload_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_ai_workload_config_request ->
@@ -419,6 +521,13 @@ end
 module CreateAlgorithm : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( create_algorithm_input,
+      create_algorithm_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_algorithm_input ->
@@ -441,6 +550,15 @@ module CreateApp : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_app_request,
+      create_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -470,6 +588,13 @@ module CreateAppImageConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
 
+  val operation :
+    ( create_app_image_config_request,
+      create_app_image_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_app_image_config_request ->
@@ -494,6 +619,13 @@ module CreateArtifact : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_artifact_request,
+      create_artifact_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -523,6 +655,15 @@ module CreateAutoMLJob : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_auto_ml_job_request,
+      create_auto_ml_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -583,6 +724,15 @@ module CreateAutoMLJobV2 : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_auto_ml_job_v2_request,
+      create_auto_ml_job_v2_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -651,6 +801,15 @@ module CreateCluster : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_cluster_request,
+      create_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cluster_request ->
@@ -684,6 +843,15 @@ module CreateClusterSchedulerConfig : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_cluster_scheduler_config_request,
+      create_cluster_scheduler_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cluster_scheduler_config_request ->
@@ -710,6 +878,13 @@ end
 
 module CreateCodeRepository : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( create_code_repository_input,
+      create_code_repository_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -739,6 +914,15 @@ module CreateCompilationJob : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_compilation_job_request,
+      create_compilation_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -790,6 +974,15 @@ module CreateComputeQuota : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_compute_quota_request,
+      create_compute_quota_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_compute_quota_request ->
@@ -819,6 +1012,13 @@ module CreateContext : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_context_request,
+      create_context_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_context_request ->
@@ -847,6 +1047,15 @@ module CreateDataQualityJobDefinition : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_data_quality_job_definition_request,
+      create_data_quality_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -879,6 +1088,15 @@ module CreateDeviceFleet : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_device_fleet_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_device_fleet_request ->
@@ -906,6 +1124,15 @@ module CreateDomain : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_domain_request,
+      create_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -965,6 +1192,13 @@ module CreateEdgeDeploymentPlan : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_edge_deployment_plan_request,
+      create_edge_deployment_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_edge_deployment_plan_request ->
@@ -989,6 +1223,13 @@ module CreateEdgeDeploymentStage : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_edge_deployment_stage_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_edge_deployment_stage_request ->
@@ -1010,6 +1251,13 @@ module CreateEdgePackagingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_edge_packaging_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1035,6 +1283,13 @@ module CreateEndpoint : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_endpoint_input,
+      create_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1117,6 +1372,13 @@ module CreateEndpointConfig : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_endpoint_config_input,
+      create_endpoint_config_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_endpoint_config_input ->
@@ -1167,6 +1429,13 @@ module CreateExperiment : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_experiment_request,
+      create_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1220,6 +1489,15 @@ module CreateFeatureGroup : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_feature_group_request,
+      create_feature_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_feature_group_request ->
@@ -1264,6 +1542,15 @@ module CreateFlowDefinition : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_flow_definition_request,
+      create_flow_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_flow_definition_request ->
@@ -1292,6 +1579,15 @@ module CreateHub : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_hub_request,
+      create_hub_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_hub_request ->
@@ -1315,6 +1611,13 @@ end
 
 module CreateHubContentPresignedUrls : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( create_hub_content_presigned_urls_request,
+      create_hub_content_presigned_urls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1341,6 +1644,16 @@ module CreateHubContentReference : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( create_hub_content_reference_request,
+      create_hub_content_reference_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1374,6 +1687,15 @@ module CreateHumanTaskUi : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_human_task_ui_request,
+      create_human_task_ui_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_human_task_ui_request ->
@@ -1403,6 +1725,15 @@ module CreateHyperParameterTuningJob : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_hyper_parameter_tuning_job_request,
+      create_hyper_parameter_tuning_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1447,6 +1778,15 @@ module CreateImage : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_image_request,
+      create_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_image_request ->
@@ -1480,6 +1820,16 @@ module CreateImageVersion : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_image_version_request,
+      create_image_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_image_version_request ->
@@ -1510,6 +1860,13 @@ module CreateInferenceComponent : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_inference_component_input,
+      create_inference_component_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1542,6 +1899,15 @@ module CreateInferenceExperiment : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_inference_experiment_request,
+      create_inference_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1581,6 +1947,15 @@ module CreateInferenceRecommendationsJob : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_inference_recommendations_job_request,
+      create_inference_recommendations_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_inference_recommendations_job_request ->
@@ -1610,6 +1985,16 @@ module CreateJob : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( create_job_request,
+      create_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1657,6 +2042,15 @@ module CreateLabelingJob : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_labeling_job_request,
+      create_labeling_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1715,6 +2109,13 @@ module CreateMlflowApp : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_mlflow_app_request,
+      create_mlflow_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_mlflow_app_request ->
@@ -1738,6 +2139,13 @@ module CreateMlflowTrackingServer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_mlflow_tracking_server_request,
+      create_mlflow_tracking_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1764,6 +2172,13 @@ module CreateModel : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_model_input,
+      create_model_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1807,6 +2222,15 @@ module CreateModelBiasJobDefinition : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_model_bias_job_definition_request,
+      create_model_bias_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_model_bias_job_definition_request ->
@@ -1834,6 +2258,15 @@ module CreateModelCard : sig
     | `ConflictException of conflict_exception
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_model_card_request,
+      create_model_card_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1867,6 +2300,16 @@ module CreateModelCardExportJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_model_card_export_job_request,
+      create_model_card_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_model_card_export_job_request ->
@@ -1897,6 +2340,15 @@ module CreateModelExplainabilityJobDefinition : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_model_explainability_job_definition_request,
+      create_model_explainability_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_model_explainability_job_definition_request ->
@@ -1924,6 +2376,15 @@ module CreateModelPackage : sig
     | `ConflictException of conflict_exception
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_model_package_input,
+      create_model_package_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1963,6 +2424,13 @@ module CreateModelPackageGroup : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_model_package_group_input,
+      create_model_package_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_model_package_group_input ->
@@ -1986,6 +2454,15 @@ module CreateModelQualityJobDefinition : sig
     | `ResourceInUse of resource_in_use
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_model_quality_job_definition_request,
+      create_model_quality_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2018,6 +2495,15 @@ module CreateMonitoringSchedule : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_monitoring_schedule_request,
+      create_monitoring_schedule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_monitoring_schedule_request ->
@@ -2045,6 +2531,13 @@ module CreateNotebookInstance : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_notebook_instance_input,
+      create_notebook_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2095,6 +2588,13 @@ module CreateNotebookInstanceLifecycleConfig : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_notebook_instance_lifecycle_config_input,
+      create_notebook_instance_lifecycle_config_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_notebook_instance_lifecycle_config_input ->
@@ -2137,6 +2637,15 @@ module CreateOptimizationJob : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_optimization_job_request,
+      create_optimization_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_optimization_job_request ->
@@ -2172,6 +2681,15 @@ module CreatePartnerApp : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_partner_app_request,
+      create_partner_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_partner_app_request ->
@@ -2197,6 +2715,13 @@ module CreatePartnerAppPresignedUrl : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( create_partner_app_presigned_url_request,
+      create_partner_app_presigned_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_partner_app_presigned_url_request ->
@@ -2221,6 +2746,16 @@ module CreatePipeline : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( create_pipeline_request,
+      create_pipeline_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2248,6 +2783,13 @@ end
 module CreatePresignedDomainUrl : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( create_presigned_domain_url_request,
+      create_presigned_domain_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2289,6 +2831,13 @@ module CreatePresignedMlflowAppUrl : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( create_presigned_mlflow_app_url_request,
+      create_presigned_mlflow_app_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_presigned_mlflow_app_url_request ->
@@ -2314,6 +2863,13 @@ module CreatePresignedMlflowTrackingServerUrl : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( create_presigned_mlflow_tracking_server_url_request,
+      create_presigned_mlflow_tracking_server_url_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_presigned_mlflow_tracking_server_url_request ->
@@ -2337,6 +2893,13 @@ end
 
 module CreatePresignedNotebookInstanceUrl : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( create_presigned_notebook_instance_url_input,
+      create_presigned_notebook_instance_url_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2379,6 +2942,16 @@ module CreateProcessingJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_processing_job_request,
+      create_processing_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_processing_job_request ->
@@ -2407,6 +2980,13 @@ module CreateProject : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_project_input,
+      create_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_project_input ->
@@ -2433,6 +3013,15 @@ module CreateSpace : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_space_request,
+      create_space_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_space_request ->
@@ -2458,6 +3047,13 @@ module CreateStudioLifecycleConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
 
+  val operation :
+    ( create_studio_lifecycle_config_request,
+      create_studio_lifecycle_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_studio_lifecycle_config_request ->
@@ -2482,6 +3078,16 @@ module CreateTrainingJob : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( create_training_job_request,
+      create_training_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2558,6 +3164,16 @@ module CreateTrainingPlan : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_training_plan_request,
+      create_training_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_training_plan_request ->
@@ -2615,6 +3231,16 @@ module CreateTransformJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_transform_job_request,
+      create_transform_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_transform_job_request ->
@@ -2666,6 +3292,15 @@ module CreateTrial : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( create_trial_request,
+      create_trial_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_trial_request ->
@@ -2707,6 +3342,13 @@ module CreateTrialComponent : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_trial_component_request,
+      create_trial_component_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_trial_component_request ->
@@ -2740,6 +3382,15 @@ module CreateUserProfile : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_user_profile_request,
+      create_user_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_profile_request ->
@@ -2770,6 +3421,13 @@ end
 
 module CreateWorkforce : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( create_workforce_request,
+      create_workforce_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2811,6 +3469,15 @@ module CreateWorkteam : sig
     | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_workteam_request,
+      create_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_workteam_request ->
@@ -2839,6 +3506,13 @@ module DeleteAction : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_action_request,
+      delete_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_action_request ->
@@ -2860,6 +3534,13 @@ module DeleteAIBenchmarkJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_ai_benchmark_job_request,
+      delete_ai_benchmark_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_ai_benchmark_job_request ->
@@ -2880,6 +3561,13 @@ end
 module DeleteAIRecommendationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_ai_recommendation_job_request,
+      delete_ai_recommendation_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2904,6 +3592,15 @@ module DeleteAIWorkloadConfig : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_ai_workload_config_request,
+      delete_ai_workload_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2932,6 +3629,13 @@ module DeleteAlgorithm : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
 
+  val operation :
+    ( delete_algorithm_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_algorithm_input ->
@@ -2955,6 +3659,15 @@ module DeleteApp : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_app_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2981,6 +3694,13 @@ module DeleteAppImageConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_app_image_config_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_app_image_config_request ->
@@ -3001,6 +3721,13 @@ end
 module DeleteArtifact : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_artifact_request,
+      delete_artifact_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3025,6 +3752,13 @@ module DeleteAssociation : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_association_request,
+      delete_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_association_request ->
@@ -3048,6 +3782,15 @@ module DeleteCluster : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_cluster_request,
+      delete_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3074,6 +3817,13 @@ module DeleteClusterSchedulerConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_cluster_scheduler_config_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cluster_scheduler_config_request ->
@@ -3094,6 +3844,13 @@ end
 module DeleteCodeRepository : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_code_repository_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_code_repository_input ->
@@ -3111,6 +3868,13 @@ end
 module DeleteCompilationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_compilation_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3140,6 +3904,13 @@ module DeleteComputeQuota : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_compute_quota_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_compute_quota_request ->
@@ -3160,6 +3931,13 @@ end
 module DeleteContext : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_context_request,
+      delete_context_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3182,6 +3960,13 @@ module DeleteDataQualityJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_data_quality_job_definition_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_quality_job_definition_request ->
@@ -3202,6 +3987,13 @@ end
 module DeleteDeviceFleet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
+
+  val operation :
+    ( delete_device_fleet_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3226,6 +4018,15 @@ module DeleteDomain : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_domain_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3255,6 +4056,13 @@ module DeleteEdgeDeploymentPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
 
+  val operation :
+    ( delete_edge_deployment_plan_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_edge_deployment_plan_request ->
@@ -3278,6 +4086,13 @@ module DeleteEdgeDeploymentStage : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
 
+  val operation :
+    ( delete_edge_deployment_stage_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_edge_deployment_stage_request ->
@@ -3297,6 +4112,13 @@ end
 
 module DeleteEndpoint : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( delete_endpoint_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3324,6 +4146,13 @@ end
 module DeleteEndpointConfig : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_endpoint_config_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_endpoint_config_input ->
@@ -3349,6 +4178,13 @@ module DeleteExperiment : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_experiment_request,
+      delete_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_experiment_request ->
@@ -3373,6 +4209,13 @@ end
 module DeleteFeatureGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_feature_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3405,6 +4248,15 @@ module DeleteFlowDefinition : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_flow_definition_request,
+      delete_flow_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_flow_definition_request ->
@@ -3432,6 +4284,15 @@ module DeleteHub : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_hub_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3461,6 +4322,15 @@ module DeleteHubContent : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_hub_content_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_hub_content_request ->
@@ -3486,6 +4356,13 @@ module DeleteHubContentReference : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_hub_content_reference_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_hub_content_reference_request ->
@@ -3506,6 +4383,13 @@ end
 module DeleteHumanTaskUi : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_human_task_ui_request,
+      delete_human_task_ui_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3532,6 +4416,13 @@ end
 module DeleteHyperParameterTuningJob : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_hyper_parameter_tuning_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_hyper_parameter_tuning_job_request ->
@@ -3556,6 +4447,15 @@ module DeleteImage : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_image_request,
+      delete_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3586,6 +4486,15 @@ module DeleteImageVersion : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_image_version_request,
+      delete_image_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_image_version_request ->
@@ -3612,6 +4521,13 @@ end
 module DeleteInferenceComponent : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_inference_component_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_inference_component_input ->
@@ -3632,6 +4548,15 @@ module DeleteInferenceExperiment : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_inference_experiment_request,
+      delete_inference_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3664,6 +4589,15 @@ module DeleteJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_job_request,
+      delete_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_job_request ->
@@ -3694,6 +4628,13 @@ module DeleteMlflowApp : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_mlflow_app_request,
+      delete_mlflow_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_mlflow_app_request ->
@@ -3714,6 +4655,13 @@ end
 module DeleteMlflowTrackingServer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_mlflow_tracking_server_request,
+      delete_mlflow_tracking_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3738,6 +4686,13 @@ end
 module DeleteModel : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_model_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_model_input ->
@@ -3758,6 +4713,13 @@ end
 module DeleteModelBiasJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_model_bias_job_definition_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3782,6 +4744,15 @@ module DeleteModelCard : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_model_card_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3808,6 +4779,13 @@ module DeleteModelExplainabilityJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_model_explainability_job_definition_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_model_explainability_job_definition_request ->
@@ -3828,6 +4806,13 @@ end
 module DeleteModelPackage : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
+
+  val operation :
+    ( delete_model_package_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3854,6 +4839,13 @@ module DeleteModelPackageGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
 
+  val operation :
+    ( delete_model_package_group_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_model_package_group_input ->
@@ -3874,6 +4866,13 @@ end
 module DeleteModelPackageGroupPolicy : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_model_package_group_policy_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_model_package_group_policy_input ->
@@ -3891,6 +4890,13 @@ end
 module DeleteModelQualityJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_model_quality_job_definition_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3912,6 +4918,13 @@ end
 module DeleteMonitoringSchedule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_monitoring_schedule_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3935,6 +4948,13 @@ end
 module DeleteNotebookInstance : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_notebook_instance_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_notebook_instance_input ->
@@ -3957,6 +4977,13 @@ end
 module DeleteNotebookInstanceLifecycleConfig : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( delete_notebook_instance_lifecycle_config_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_notebook_instance_lifecycle_config_input ->
@@ -3974,6 +5001,13 @@ end
 module DeleteOptimizationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_optimization_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3998,6 +5032,15 @@ module DeletePartnerApp : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_partner_app_request,
+      delete_partner_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4026,6 +5069,15 @@ module DeletePipeline : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_pipeline_request,
+      delete_pipeline_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4058,6 +5110,15 @@ module DeleteProcessingJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_processing_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_processing_job_request ->
@@ -4088,6 +5149,13 @@ module DeleteProject : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
 
+  val operation :
+    ( delete_project_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_project_input ->
@@ -4111,6 +5179,15 @@ module DeleteSpace : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_space_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4140,6 +5217,15 @@ module DeleteStudioLifecycleConfig : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_studio_lifecycle_config_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_studio_lifecycle_config_request ->
@@ -4166,6 +5252,13 @@ end
 
 module DeleteTags : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( delete_tags_input,
+      delete_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4195,6 +5288,15 @@ module DeleteTrainingJob : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( delete_training_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4227,6 +5329,13 @@ module DeleteTrial : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( delete_trial_request,
+      delete_trial_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_trial_request ->
@@ -4251,6 +5360,13 @@ end
 module DeleteTrialComponent : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( delete_trial_component_request,
+      delete_trial_component_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4281,6 +5397,15 @@ module DeleteUserProfile : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( delete_user_profile_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_profile_request ->
@@ -4306,6 +5431,13 @@ end
 
 module DeleteWorkforce : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( delete_workforce_request,
+      delete_workforce_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4336,6 +5468,13 @@ module DeleteWorkteam : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( delete_workteam_request,
+      delete_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_workteam_request ->
@@ -4355,6 +5494,13 @@ end
 
 module DeregisterDevices : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( deregister_devices_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4376,6 +5522,13 @@ module DescribeAction : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_action_request,
+      describe_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_action_request ->
@@ -4396,6 +5549,13 @@ end
 module DescribeAIBenchmarkJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_ai_benchmark_job_request,
+      describe_ai_benchmark_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4420,6 +5580,13 @@ module DescribeAIRecommendationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_ai_recommendation_job_request,
+      describe_ai_recommendation_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ai_recommendation_job_request ->
@@ -4443,6 +5610,13 @@ module DescribeAIWorkloadConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_ai_workload_config_request,
+      describe_ai_workload_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ai_workload_config_request ->
@@ -4465,6 +5639,13 @@ end
 module DescribeAlgorithm : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_algorithm_input,
+      describe_algorithm_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_algorithm_input ->
@@ -4482,6 +5663,13 @@ end
 module DescribeApp : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_app_request,
+      describe_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4504,6 +5692,13 @@ module DescribeAppImageConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_app_image_config_request,
+      describe_app_image_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_app_image_config_request ->
@@ -4525,6 +5720,13 @@ module DescribeArtifact : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_artifact_request,
+      describe_artifact_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_artifact_request ->
@@ -4545,6 +5747,13 @@ end
 module DescribeAutoMLJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_auto_ml_job_request,
+      describe_auto_ml_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4573,6 +5782,13 @@ module DescribeAutoMLJobV2 : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_auto_ml_job_v2_request,
+      describe_auto_ml_job_v2_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_auto_ml_job_v2_request ->
@@ -4599,6 +5815,13 @@ module DescribeCluster : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_cluster_request,
+      describe_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cluster_request ->
@@ -4619,6 +5842,13 @@ end
 module DescribeClusterEvent : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_cluster_event_request,
+      describe_cluster_event_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4643,6 +5873,13 @@ module DescribeClusterNode : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_cluster_node_request,
+      describe_cluster_node_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cluster_node_request ->
@@ -4665,6 +5902,13 @@ end
 module DescribeClusterSchedulerConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_cluster_scheduler_config_request,
+      describe_cluster_scheduler_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4689,6 +5933,13 @@ end
 module DescribeCodeRepository : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_code_repository_input,
+      describe_code_repository_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_code_repository_input ->
@@ -4706,6 +5957,13 @@ end
 module DescribeCompilationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_compilation_job_request,
+      describe_compilation_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4734,6 +5992,13 @@ module DescribeComputeQuota : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_compute_quota_request,
+      describe_compute_quota_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_compute_quota_request ->
@@ -4754,6 +6019,13 @@ end
 module DescribeContext : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_context_request,
+      describe_context_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4776,6 +6048,13 @@ module DescribeDataQualityJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_data_quality_job_definition_request,
+      describe_data_quality_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_data_quality_job_definition_request ->
@@ -4796,6 +6075,13 @@ end
 module DescribeDevice : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_device_request,
+      describe_device_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4818,6 +6104,13 @@ module DescribeDeviceFleet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_device_fleet_request,
+      describe_device_fleet_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_device_fleet_request ->
@@ -4838,6 +6131,13 @@ end
 module DescribeDomain : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_domain_request,
+      describe_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4860,6 +6160,13 @@ module DescribeEdgeDeploymentPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_edge_deployment_plan_request,
+      describe_edge_deployment_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_edge_deployment_plan_request ->
@@ -4881,6 +6188,13 @@ module DescribeEdgePackagingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_edge_packaging_job_request,
+      describe_edge_packaging_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_edge_packaging_job_request ->
@@ -4901,6 +6215,13 @@ end
 module DescribeEndpoint : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_endpoint_input,
+      describe_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoint_input ->
@@ -4917,6 +6238,13 @@ end
 
 module DescribeEndpointConfig : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( describe_endpoint_config_input,
+      describe_endpoint_config_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4938,6 +6266,13 @@ module DescribeExperiment : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_experiment_request,
+      describe_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_experiment_request ->
@@ -4958,6 +6293,13 @@ end
 module DescribeFeatureGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_feature_group_request,
+      describe_feature_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4983,6 +6325,13 @@ module DescribeFeatureMetadata : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_feature_metadata_request,
+      describe_feature_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_feature_metadata_request ->
@@ -5003,6 +6352,13 @@ end
 module DescribeFlowDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_flow_definition_request,
+      describe_flow_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5025,6 +6381,13 @@ module DescribeHub : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_hub_request,
+      describe_hub_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_hub_request ->
@@ -5045,6 +6408,13 @@ end
 module DescribeHubContent : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_hub_content_request,
+      describe_hub_content_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5067,6 +6437,13 @@ module DescribeHumanTaskUi : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_human_task_ui_request,
+      describe_human_task_ui_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_human_task_ui_request ->
@@ -5088,6 +6465,13 @@ end
 module DescribeHyperParameterTuningJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_hyper_parameter_tuning_job_request,
+      describe_hyper_parameter_tuning_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5113,6 +6497,13 @@ module DescribeImage : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_image_request,
+      describe_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_image_request ->
@@ -5134,6 +6525,13 @@ module DescribeImageVersion : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_image_version_request,
+      describe_image_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_image_version_request ->
@@ -5154,6 +6552,13 @@ end
 module DescribeInferenceComponent : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_inference_component_input,
+      describe_inference_component_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_inference_component_input ->
@@ -5171,6 +6576,13 @@ end
 module DescribeInferenceExperiment : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_inference_experiment_request,
+      describe_inference_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5192,6 +6604,13 @@ end
 module DescribeInferenceRecommendationsJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_inference_recommendations_job_request,
+      describe_inference_recommendations_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5215,6 +6634,13 @@ end
 module DescribeJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_job_request,
+      describe_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5245,6 +6671,13 @@ module DescribeJobSchemaVersion : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_job_schema_version_request,
+      describe_job_schema_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_job_schema_version_request ->
@@ -5273,6 +6706,13 @@ module DescribeLabelingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_labeling_job_request,
+      describe_labeling_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_labeling_job_request ->
@@ -5293,6 +6733,13 @@ end
 module DescribeLineageGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_lineage_group_request,
+      describe_lineage_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5318,6 +6765,13 @@ module DescribeMlflowApp : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_mlflow_app_request,
+      describe_mlflow_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_mlflow_app_request ->
@@ -5339,6 +6793,13 @@ module DescribeMlflowTrackingServer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_mlflow_tracking_server_request,
+      describe_mlflow_tracking_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_mlflow_tracking_server_request ->
@@ -5359,6 +6820,13 @@ end
 module DescribeModel : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_model_input,
+      describe_model_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_model_input ->
@@ -5376,6 +6844,13 @@ end
 module DescribeModelBiasJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_model_bias_job_definition_request,
+      describe_model_bias_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5397,6 +6872,13 @@ end
 module DescribeModelCard : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_model_card_request,
+      describe_model_card_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5426,6 +6908,13 @@ module DescribeModelCardExportJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_model_card_export_job_request,
+      describe_model_card_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_model_card_export_job_request ->
@@ -5447,6 +6936,13 @@ module DescribeModelExplainabilityJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_model_explainability_job_definition_request,
+      describe_model_explainability_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_model_explainability_job_definition_request ->
@@ -5466,6 +6962,13 @@ end
 
 module DescribeModelPackage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( describe_model_package_input,
+      describe_model_package_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5494,6 +6997,13 @@ end
 module DescribeModelPackageGroup : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_model_package_group_input,
+      describe_model_package_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_model_package_group_input ->
@@ -5511,6 +7021,13 @@ end
 module DescribeModelQualityJobDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_model_quality_job_definition_request,
+      describe_model_quality_job_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5533,6 +7050,13 @@ module DescribeMonitoringSchedule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_monitoring_schedule_request,
+      describe_monitoring_schedule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_monitoring_schedule_request ->
@@ -5553,6 +7077,13 @@ end
 module DescribeNotebookInstance : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_notebook_instance_input,
+      describe_notebook_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_notebook_instance_input ->
@@ -5569,6 +7100,13 @@ end
 
 module DescribeNotebookInstanceLifecycleConfig : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( describe_notebook_instance_lifecycle_config_input,
+      describe_notebook_instance_lifecycle_config_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5594,6 +7132,13 @@ module DescribeOptimizationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_optimization_job_request,
+      describe_optimization_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_optimization_job_request ->
@@ -5614,6 +7159,13 @@ end
 module DescribePartnerApp : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_partner_app_request,
+      describe_partner_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5636,6 +7188,13 @@ module DescribePipeline : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_pipeline_request,
+      describe_pipeline_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_pipeline_request ->
@@ -5656,6 +7215,13 @@ end
 module DescribePipelineDefinitionForExecution : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_pipeline_definition_for_execution_request,
+      describe_pipeline_definition_for_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5678,6 +7244,13 @@ module DescribePipelineExecution : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_pipeline_execution_request,
+      describe_pipeline_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_pipeline_execution_request ->
@@ -5699,6 +7272,13 @@ module DescribeProcessingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_processing_job_request,
+      describe_processing_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_processing_job_request ->
@@ -5719,6 +7299,13 @@ end
 module DescribeProject : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_project_input,
+      describe_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_project_input ->
@@ -5736,6 +7323,13 @@ end
 module DescribeReservedCapacity : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_reserved_capacity_request,
+      describe_reserved_capacity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5758,6 +7352,13 @@ module DescribeSpace : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_space_request,
+      describe_space_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_space_request ->
@@ -5779,6 +7380,13 @@ module DescribeStudioLifecycleConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_studio_lifecycle_config_request,
+      describe_studio_lifecycle_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_studio_lifecycle_config_request ->
@@ -5799,6 +7407,13 @@ end
 module DescribeSubscribedWorkteam : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_subscribed_workteam_request,
+      describe_subscribed_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_subscribed_workteam_request ->
@@ -5818,6 +7433,13 @@ end
 module DescribeTrainingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_training_job_request,
+      describe_training_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5849,6 +7471,13 @@ module DescribeTrainingPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_training_plan_request,
+      describe_training_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_training_plan_request ->
@@ -5869,6 +7498,13 @@ end
 module DescribeTrainingPlanExtensionHistory : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_training_plan_extension_history_request,
+      describe_training_plan_extension_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5894,6 +7530,13 @@ module DescribeTransformJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_transform_job_request,
+      describe_transform_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_transform_job_request ->
@@ -5915,6 +7558,13 @@ module DescribeTrial : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( describe_trial_request,
+      describe_trial_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trial_request ->
@@ -5935,6 +7585,13 @@ end
 module DescribeTrialComponent : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( describe_trial_component_request,
+      describe_trial_component_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5960,6 +7617,15 @@ module DescribeUserProfile : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( describe_user_profile_request,
+      describe_user_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_user_profile_request ->
@@ -5984,6 +7650,13 @@ end
 module DescribeWorkforce : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_workforce_request,
+      describe_workforce_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_workforce_request ->
@@ -6006,6 +7679,13 @@ end
 module DescribeWorkteam : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( describe_workteam_request,
+      describe_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_workteam_request ->
@@ -6025,6 +7705,13 @@ end
 module DetachClusterNodeVolume : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( detach_cluster_node_volume_request,
+      detach_cluster_node_volume_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6050,6 +7737,13 @@ end
 module DisableSagemakerServicecatalogPortfolio : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( disable_sagemaker_servicecatalog_portfolio_input,
+      disable_sagemaker_servicecatalog_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_sagemaker_servicecatalog_portfolio_input ->
@@ -6071,6 +7765,13 @@ end
 module DisassociateTrialComponent : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( disassociate_trial_component_request,
+      disassociate_trial_component_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6101,6 +7802,13 @@ end
 module EnableSagemakerServicecatalogPortfolio : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( enable_sagemaker_servicecatalog_portfolio_input,
+      enable_sagemaker_servicecatalog_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_sagemaker_servicecatalog_portfolio_input ->
@@ -6122,6 +7830,13 @@ end
 module ExtendTrainingPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( extend_training_plan_request,
+      extend_training_plan_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6150,6 +7865,13 @@ end
 module GetDeviceFleetReport : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( get_device_fleet_report_request,
+      get_device_fleet_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_device_fleet_report_request ->
@@ -6167,6 +7889,13 @@ end
 module GetLineageGroupPolicy : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( get_lineage_group_policy_request,
+      get_lineage_group_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6187,6 +7916,13 @@ end
 
 module GetModelPackageGroupPolicy : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( get_model_package_group_policy_input,
+      get_model_package_group_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6210,6 +7946,13 @@ end
 module GetSagemakerServicecatalogPortfolioStatus : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( get_sagemaker_servicecatalog_portfolio_status_input,
+      get_sagemaker_servicecatalog_portfolio_status_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_sagemaker_servicecatalog_portfolio_status_input ->
@@ -6232,6 +7975,13 @@ module GetScalingConfigurationRecommendation : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( get_scaling_configuration_recommendation_request,
+      get_scaling_configuration_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_scaling_configuration_recommendation_request ->
@@ -6253,6 +8003,13 @@ end
 
 module GetSearchSuggestions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( get_search_suggestions_request,
+      get_search_suggestions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6278,6 +8035,16 @@ module ImportHubContent : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( import_hub_content_request,
+      import_hub_content_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6306,6 +8073,13 @@ module ListActions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_actions_request,
+      list_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_actions_request ->
@@ -6326,6 +8100,13 @@ end
 module ListAIBenchmarkJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_ai_benchmark_jobs_request,
+      list_ai_benchmark_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ai_benchmark_jobs_request ->
@@ -6344,6 +8125,13 @@ end
 
 module ListAIRecommendationJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_ai_recommendation_jobs_request,
+      list_ai_recommendation_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6364,6 +8152,13 @@ end
 module ListAIWorkloadConfigs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_ai_workload_configs_request,
+      list_ai_workload_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ai_workload_configs_request ->
@@ -6383,6 +8178,13 @@ end
 module ListAlgorithms : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_algorithms_input,
+      list_algorithms_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_algorithms_input ->
@@ -6400,6 +8202,13 @@ end
 module ListAliases : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_aliases_request,
+      list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6421,6 +8230,13 @@ end
 module ListAppImageConfigs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_app_image_configs_request,
+      list_app_image_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_app_image_configs_request ->
@@ -6441,6 +8257,13 @@ end
 module ListApps : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_apps_request,
+      list_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_apps_request ->
@@ -6458,6 +8281,13 @@ end
 module ListArtifacts : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_artifacts_request,
+      list_artifacts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6480,6 +8310,13 @@ module ListAssociations : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_associations_request,
+      list_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_associations_request ->
@@ -6500,6 +8337,13 @@ end
 module ListAutoMLJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_auto_ml_jobs_request,
+      list_auto_ml_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_auto_ml_jobs_request ->
@@ -6517,6 +8361,13 @@ end
 module ListCandidatesForAutoMLJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_candidates_for_auto_ml_job_request,
+      list_candidates_for_auto_ml_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6538,6 +8389,13 @@ end
 module ListClusterEvents : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_cluster_events_request,
+      list_cluster_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6563,6 +8421,13 @@ module ListClusterNodes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_cluster_nodes_request,
+      list_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cluster_nodes_request ->
@@ -6585,6 +8450,13 @@ end
 module ListClusters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_clusters_request,
+      list_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_clusters_request ->
@@ -6601,6 +8473,13 @@ end
 
 module ListClusterSchedulerConfigs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_cluster_scheduler_configs_request,
+      list_cluster_scheduler_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6619,6 +8498,13 @@ end
 module ListCodeRepositories : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_code_repositories_input,
+      list_code_repositories_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_code_repositories_input ->
@@ -6635,6 +8521,13 @@ end
 
 module ListCompilationJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_compilation_jobs_request,
+      list_compilation_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6660,6 +8553,13 @@ end
 module ListComputeQuotas : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_compute_quotas_request,
+      list_compute_quotas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_compute_quotas_request ->
@@ -6677,6 +8577,13 @@ end
 module ListContexts : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_contexts_request,
+      list_contexts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6698,6 +8605,13 @@ end
 module ListDataQualityJobDefinitions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_data_quality_job_definitions_request,
+      list_data_quality_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_job_definitions_request ->
@@ -6714,6 +8628,13 @@ end
 
 module ListDeviceFleets : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_device_fleets_request,
+      list_device_fleets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6732,6 +8653,13 @@ end
 module ListDevices : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_devices_request,
+      list_devices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_devices_request ->
@@ -6748,6 +8676,13 @@ end
 
 module ListDomains : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_domains_request,
+      list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6766,6 +8701,13 @@ end
 module ListEdgeDeploymentPlans : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_edge_deployment_plans_request,
+      list_edge_deployment_plans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_edge_deployment_plans_request ->
@@ -6782,6 +8724,13 @@ end
 
 module ListEdgePackagingJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_edge_packaging_jobs_request,
+      list_edge_packaging_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6800,6 +8749,13 @@ end
 module ListEndpointConfigs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_endpoint_configs_input,
+      list_endpoint_configs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_endpoint_configs_input ->
@@ -6817,6 +8773,13 @@ end
 module ListEndpoints : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_endpoints_input,
+      list_endpoints_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_endpoints_input ->
@@ -6833,6 +8796,13 @@ end
 
 module ListExperiments : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_experiments_request,
+      list_experiments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6854,6 +8824,13 @@ end
 module ListFeatureGroups : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_feature_groups_request,
+      list_feature_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_feature_groups_request ->
@@ -6870,6 +8847,13 @@ end
 
 module ListFlowDefinitions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_flow_definitions_request,
+      list_flow_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6888,6 +8872,13 @@ end
 module ListHubContents : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_hub_contents_request,
+      list_hub_contents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6910,6 +8901,13 @@ module ListHubContentVersions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_hub_content_versions_request,
+      list_hub_content_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_hub_content_versions_request ->
@@ -6930,6 +8928,13 @@ end
 module ListHubs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_hubs_request,
+      list_hubs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_hubs_request ->
@@ -6947,6 +8952,13 @@ end
 module ListHumanTaskUis : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_human_task_uis_request,
+      list_human_task_uis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_human_task_uis_request ->
@@ -6963,6 +8975,13 @@ end
 
 module ListHyperParameterTuningJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_hyper_parameter_tuning_jobs_request,
+      list_hyper_parameter_tuning_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6985,6 +9004,13 @@ end
 module ListImages : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_images_request,
+      list_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_images_request ->
@@ -7004,6 +9030,13 @@ end
 module ListImageVersions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_image_versions_request,
+      list_image_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7027,6 +9060,13 @@ end
 module ListInferenceComponents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_inference_components_input,
+      list_inference_components_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_inference_components_input ->
@@ -7043,6 +9083,13 @@ end
 
 module ListInferenceExperiments : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_inference_experiments_request,
+      list_inference_experiments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7061,6 +9108,13 @@ end
 module ListInferenceRecommendationsJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_inference_recommendations_jobs_request,
+      list_inference_recommendations_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_inference_recommendations_jobs_request ->
@@ -7078,6 +9132,13 @@ end
 module ListInferenceRecommendationsJobSteps : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_inference_recommendations_job_steps_request,
+      list_inference_recommendations_job_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7101,6 +9162,13 @@ end
 
 module ListJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_jobs_request,
+      list_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7127,6 +9195,13 @@ module ListJobSchemaVersions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_job_schema_versions_request,
+      list_job_schema_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_job_schema_versions_request ->
@@ -7152,6 +9227,13 @@ end
 module ListLabelingJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_labeling_jobs_request,
+      list_labeling_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_labeling_jobs_request ->
@@ -7169,6 +9251,13 @@ end
 module ListLabelingJobsForWorkteam : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_labeling_jobs_for_workteam_request,
+      list_labeling_jobs_for_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7190,6 +9279,13 @@ end
 module ListLineageGroups : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_lineage_groups_request,
+      list_lineage_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_lineage_groups_request ->
@@ -7210,6 +9306,13 @@ end
 module ListMlflowApps : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_mlflow_apps_request,
+      list_mlflow_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mlflow_apps_request ->
@@ -7226,6 +9329,13 @@ end
 
 module ListMlflowTrackingServers : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_mlflow_tracking_servers_request,
+      list_mlflow_tracking_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7244,6 +9354,13 @@ end
 module ListModelBiasJobDefinitions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_model_bias_job_definitions_request,
+      list_model_bias_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_model_bias_job_definitions_request ->
@@ -7260,6 +9377,13 @@ end
 
 module ListModelCardExportJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_model_card_export_jobs_request,
+      list_model_card_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7278,6 +9402,13 @@ end
 module ListModelCards : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_model_cards_request,
+      list_model_cards_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_model_cards_request ->
@@ -7295,6 +9426,13 @@ end
 module ListModelCardVersions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_model_card_versions_request,
+      list_model_card_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7316,6 +9454,13 @@ end
 module ListModelExplainabilityJobDefinitions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_model_explainability_job_definitions_request,
+      list_model_explainability_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_model_explainability_job_definitions_request ->
@@ -7334,6 +9479,13 @@ end
 
 module ListModelMetadata : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_model_metadata_request,
+      list_model_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7354,6 +9506,13 @@ end
 module ListModelPackageGroups : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_model_package_groups_input,
+      list_model_package_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_model_package_groups_input ->
@@ -7370,6 +9529,13 @@ end
 
 module ListModelPackages : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_model_packages_input,
+      list_model_packages_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7388,6 +9554,13 @@ end
 module ListModelQualityJobDefinitions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_model_quality_job_definitions_request,
+      list_model_quality_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_model_quality_job_definitions_request ->
@@ -7404,6 +9577,13 @@ end
 
 module ListModels : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_models_input,
+      list_models_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7422,6 +9602,13 @@ end
 module ListMonitoringAlertHistory : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_monitoring_alert_history_request,
+      list_monitoring_alert_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7444,6 +9631,13 @@ module ListMonitoringAlerts : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_monitoring_alerts_request,
+      list_monitoring_alerts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_monitoring_alerts_request ->
@@ -7464,6 +9658,13 @@ end
 module ListMonitoringExecutions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_monitoring_executions_request,
+      list_monitoring_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_monitoring_executions_request ->
@@ -7481,6 +9682,13 @@ end
 module ListMonitoringSchedules : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_monitoring_schedules_request,
+      list_monitoring_schedules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_monitoring_schedules_request ->
@@ -7497,6 +9705,13 @@ end
 
 module ListNotebookInstanceLifecycleConfigs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_notebook_instance_lifecycle_configs_input,
+      list_notebook_instance_lifecycle_configs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7518,6 +9733,13 @@ end
 module ListNotebookInstances : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_notebook_instances_input,
+      list_notebook_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_notebook_instances_input ->
@@ -7537,6 +9759,13 @@ end
 module ListOptimizationJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_optimization_jobs_request,
+      list_optimization_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_optimization_jobs_request ->
@@ -7553,6 +9782,13 @@ end
 
 module ListPartnerApps : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_partner_apps_request,
+      list_partner_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7571,6 +9807,13 @@ end
 module ListPipelineExecutions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_pipeline_executions_request,
+      list_pipeline_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7593,6 +9836,13 @@ module ListPipelineExecutionSteps : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_pipeline_execution_steps_request,
+      list_pipeline_execution_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pipeline_execution_steps_request ->
@@ -7614,6 +9864,13 @@ module ListPipelineParametersForExecution : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_pipeline_parameters_for_execution_request,
+      list_pipeline_parameters_for_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pipeline_parameters_for_execution_request ->
@@ -7634,6 +9891,13 @@ end
 module ListPipelines : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_pipelines_request,
+      list_pipelines_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pipelines_request ->
@@ -7651,6 +9915,13 @@ end
 module ListPipelineVersions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_pipeline_versions_request,
+      list_pipeline_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7672,6 +9943,13 @@ end
 module ListProcessingJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_processing_jobs_request,
+      list_processing_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_processing_jobs_request ->
@@ -7689,6 +9967,13 @@ end
 module ListProjects : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_projects_input,
+      list_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_projects_input ->
@@ -7705,6 +9990,13 @@ end
 
 module ListResourceCatalogs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_resource_catalogs_request,
+      list_resource_catalogs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7725,6 +10017,13 @@ end
 module ListSpaces : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_spaces_request,
+      list_spaces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_spaces_request ->
@@ -7741,6 +10040,13 @@ end
 
 module ListStageDevices : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_stage_devices_request,
+      list_stage_devices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7761,6 +10067,13 @@ end
 module ListStudioLifecycleConfigs : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
+
+  val operation :
+    ( list_studio_lifecycle_configs_request,
+      list_studio_lifecycle_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7784,6 +10097,13 @@ end
 module ListSubscribedWorkteams : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_subscribed_workteams_request,
+      list_subscribed_workteams_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_subscribed_workteams_request ->
@@ -7804,6 +10124,13 @@ end
 module ListTags : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_tags_input,
+      list_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_input ->
@@ -7820,6 +10147,13 @@ end
 
 module ListTrainingJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_training_jobs_request,
+      list_training_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7853,6 +10187,13 @@ module ListTrainingJobsForHyperParameterTuningJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_training_jobs_for_hyper_parameter_tuning_job_request,
+      list_training_jobs_for_hyper_parameter_tuning_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_training_jobs_for_hyper_parameter_tuning_job_request ->
@@ -7877,6 +10218,13 @@ end
 module ListTrainingPlans : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_training_plans_request,
+      list_training_plans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_training_plans_request ->
@@ -7893,6 +10241,13 @@ end
 
 module ListTransformJobs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_transform_jobs_request,
+      list_transform_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7911,6 +10266,13 @@ end
 module ListTrialComponents : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( list_trial_components_request,
+      list_trial_components_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7940,6 +10302,13 @@ module ListTrials : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_trials_request,
+      list_trials_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_trials_request ->
@@ -7966,6 +10335,13 @@ module ListUltraServersByReservedCapacity : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( list_ultra_servers_by_reserved_capacity_request,
+      list_ultra_servers_by_reserved_capacity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ultra_servers_by_reserved_capacity_request ->
@@ -7986,6 +10362,13 @@ end
 module ListUserProfiles : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_user_profiles_request,
+      list_user_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_user_profiles_request ->
@@ -8002,6 +10385,13 @@ end
 
 module ListWorkforces : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_workforces_request,
+      list_workforces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8021,6 +10411,13 @@ end
 
 module ListWorkteams : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_workteams_request,
+      list_workteams_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8042,6 +10439,13 @@ end
 module PutModelPackageGroupPolicy : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
+
+  val operation :
+    ( put_model_package_group_policy_input,
+      put_model_package_group_policy_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8069,6 +10473,13 @@ module QueryLineage : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( query_lineage_request,
+      query_lineage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     query_lineage_request ->
@@ -8095,6 +10506,13 @@ module RegisterDevices : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( register_devices_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_devices_request ->
@@ -8115,6 +10533,13 @@ end
 module RenderUiTemplate : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( render_ui_template_request,
+      render_ui_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8140,6 +10565,16 @@ module RetryPipelineExecution : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( retry_pipeline_execution_request,
+      retry_pipeline_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8167,6 +10602,10 @@ end
 module Search : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    (search_request, search_response, [> Smaws_Lib.Protocols.AwsJson.error ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_request ->
@@ -8192,6 +10631,13 @@ module SearchTrainingPlanOfferings : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( search_training_plan_offerings_request,
+      search_training_plan_offerings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8225,6 +10671,16 @@ module SendPipelineExecutionStepFailure : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( send_pipeline_execution_step_failure_request,
+      send_pipeline_execution_step_failure_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8260,6 +10716,16 @@ module SendPipelineExecutionStepSuccess : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( send_pipeline_execution_step_success_request,
+      send_pipeline_execution_step_success_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_pipeline_execution_step_success_request ->
@@ -8290,6 +10756,13 @@ module StartClusterHealthCheck : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( start_cluster_health_check_request,
+      start_cluster_health_check_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_cluster_health_check_request ->
@@ -8316,6 +10789,13 @@ end
 module StartEdgeDeploymentStage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( start_edge_deployment_stage_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_edge_deployment_stage_request ->
@@ -8336,6 +10816,15 @@ module StartInferenceExperiment : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( start_inference_experiment_request,
+      start_inference_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8365,6 +10854,15 @@ module StartMlflowTrackingServer : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( start_mlflow_tracking_server_request,
+      start_mlflow_tracking_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_mlflow_tracking_server_request ->
@@ -8390,6 +10888,13 @@ module StartMonitoringSchedule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( start_monitoring_schedule_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_monitoring_schedule_request ->
@@ -8414,6 +10919,13 @@ module StartNotebookInstance : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( start_notebook_instance_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8443,6 +10955,16 @@ module StartPipelineExecution : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( start_pipeline_execution_request,
+      start_pipeline_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8474,6 +10996,15 @@ module StartSession : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( start_session_request,
+      start_session_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_session_request ->
@@ -8501,6 +11032,13 @@ module StopAIBenchmarkJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_ai_benchmark_job_request,
+      stop_ai_benchmark_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_ai_benchmark_job_request ->
@@ -8521,6 +11059,13 @@ end
 module StopAIRecommendationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( stop_ai_recommendation_job_request,
+      stop_ai_recommendation_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8543,6 +11088,13 @@ module StopAutoMLJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_auto_ml_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_auto_ml_job_request ->
@@ -8563,6 +11115,13 @@ end
 module StopCompilationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( stop_compilation_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8590,6 +11149,13 @@ end
 module StopEdgeDeploymentStage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( stop_edge_deployment_stage_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_edge_deployment_stage_request ->
@@ -8606,6 +11172,13 @@ end
 
 module StopEdgePackagingJob : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( stop_edge_packaging_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8624,6 +11197,13 @@ end
 module StopHyperParameterTuningJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( stop_hyper_parameter_tuning_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8655,6 +11235,15 @@ module StopInferenceExperiment : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( stop_inference_experiment_request,
+      stop_inference_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_inference_experiment_request ->
@@ -8680,6 +11269,13 @@ module StopInferenceRecommendationsJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_inference_recommendations_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_inference_recommendations_job_request ->
@@ -8700,6 +11296,13 @@ end
 module StopJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( stop_job_request,
+      stop_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8729,6 +11332,13 @@ module StopLabelingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_labeling_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_labeling_job_request ->
@@ -8755,6 +11365,15 @@ module StopMlflowTrackingServer : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( stop_mlflow_tracking_server_request,
+      stop_mlflow_tracking_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_mlflow_tracking_server_request ->
@@ -8780,6 +11399,13 @@ module StopMonitoringSchedule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_monitoring_schedule_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_monitoring_schedule_request ->
@@ -8799,6 +11425,13 @@ end
 
 module StopNotebookInstance : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( stop_notebook_instance_input,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8825,6 +11458,13 @@ module StopOptimizationJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_optimization_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_optimization_job_request ->
@@ -8848,6 +11488,15 @@ module StopPipelineExecution : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( stop_pipeline_execution_request,
+      stop_pipeline_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8891,6 +11540,13 @@ module StopProcessingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( stop_processing_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_processing_job_request ->
@@ -8911,6 +11567,13 @@ end
 module StopTrainingJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( stop_training_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8937,6 +11600,13 @@ end
 module StopTransformJob : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( stop_transform_job_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -8967,6 +11637,15 @@ module UpdateAction : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_action_request,
+      update_action_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_action_request ->
@@ -8992,6 +11671,13 @@ module UpdateAppImageConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( update_app_image_config_request,
+      update_app_image_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_app_image_config_request ->
@@ -9015,6 +11701,15 @@ module UpdateArtifact : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_artifact_request,
+      update_artifact_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9044,6 +11739,16 @@ module UpdateCluster : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_cluster_request,
+      update_cluster_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9076,6 +11781,16 @@ module UpdateClusterSchedulerConfig : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_cluster_scheduler_config_request,
+      update_cluster_scheduler_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_cluster_scheduler_config_request ->
@@ -9105,6 +11820,15 @@ module UpdateClusterSoftware : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_cluster_software_request,
+      update_cluster_software_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9137,6 +11861,13 @@ module UpdateCodeRepository : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
 
+  val operation :
+    ( update_code_repository_input,
+      update_code_repository_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_code_repository_input ->
@@ -9161,6 +11892,16 @@ module UpdateComputeQuota : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_compute_quota_request,
+      update_compute_quota_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9192,6 +11933,15 @@ module UpdateContext : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_context_request,
+      update_context_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_context_request ->
@@ -9217,6 +11967,13 @@ module UpdateDeviceFleet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] -> string
 
+  val operation :
+    ( update_device_fleet_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_device_fleet_request ->
@@ -9236,6 +11993,13 @@ end
 
 module UpdateDevices : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( update_devices_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9258,6 +12022,16 @@ module UpdateDomain : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_domain_request,
+      update_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9286,6 +12060,13 @@ module UpdateEndpoint : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( update_endpoint_input,
+      update_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9325,6 +12106,13 @@ module UpdateEndpointWeightsAndCapacities : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( update_endpoint_weights_and_capacities_input,
+      update_endpoint_weights_and_capacities_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_endpoint_weights_and_capacities_input ->
@@ -9355,6 +12143,15 @@ module UpdateExperiment : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_experiment_request,
+      update_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_experiment_request ->
@@ -9384,6 +12181,15 @@ module UpdateFeatureGroup : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_feature_group_request,
+      update_feature_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9425,6 +12231,13 @@ module UpdateFeatureMetadata : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
 
+  val operation :
+    ( update_feature_metadata_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_feature_metadata_request ->
@@ -9445,6 +12258,13 @@ end
 module UpdateHub : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] -> string
+
+  val operation :
+    ( update_hub_request,
+      update_hub_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9469,6 +12289,15 @@ module UpdateHubContent : sig
     | `ResourceInUse of resource_in_use
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_hub_content_request,
+      update_hub_content_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9512,6 +12341,15 @@ module UpdateHubContentReference : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_hub_content_reference_request,
+      update_hub_content_reference_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_hub_content_reference_request ->
@@ -9551,6 +12389,15 @@ module UpdateImage : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_image_request,
+      update_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_image_request ->
@@ -9583,6 +12430,15 @@ module UpdateImageVersion : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_image_version_request,
+      update_image_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_image_version_request ->
@@ -9609,6 +12465,13 @@ module UpdateInferenceComponent : sig
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
 
+  val operation :
+    ( update_inference_component_input,
+      update_inference_component_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_inference_component_input ->
@@ -9630,6 +12493,13 @@ module UpdateInferenceComponentRuntimeConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( update_inference_component_runtime_config_input,
+      update_inference_component_runtime_config_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9654,6 +12524,15 @@ module UpdateInferenceExperiment : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_inference_experiment_request,
+      update_inference_experiment_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9688,6 +12567,15 @@ module UpdateMlflowApp : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_mlflow_app_request,
+      update_mlflow_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_mlflow_app_request ->
@@ -9716,6 +12604,16 @@ module UpdateMlflowTrackingServer : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_mlflow_tracking_server_request,
+      update_mlflow_tracking_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9748,6 +12646,16 @@ module UpdateModelCard : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_model_card_request,
+      update_model_card_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_model_card_request ->
@@ -9777,6 +12685,13 @@ module UpdateModelPackage : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
 
+  val operation :
+    ( update_model_package_input,
+      update_model_package_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_model_package_input ->
@@ -9800,6 +12715,15 @@ module UpdateMonitoringAlert : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_monitoring_alert_request,
+      update_monitoring_alert_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9829,6 +12753,15 @@ module UpdateMonitoringSchedule : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_monitoring_schedule_request,
+      update_monitoring_schedule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_monitoring_schedule_request ->
@@ -9854,6 +12787,13 @@ module UpdateNotebookInstance : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( update_notebook_instance_input,
+      update_notebook_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9885,6 +12825,13 @@ module UpdateNotebookInstanceLifecycleConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( update_notebook_instance_lifecycle_config_input,
+      update_notebook_instance_lifecycle_config_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9919,6 +12866,15 @@ module UpdatePartnerApp : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_partner_app_request,
+      update_partner_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_partner_app_request ->
@@ -9946,6 +12902,15 @@ module UpdatePipeline : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_pipeline_request,
+      update_pipeline_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -9975,6 +12940,15 @@ module UpdatePipelineExecution : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_pipeline_execution_request,
+      update_pipeline_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pipeline_execution_request ->
@@ -10003,6 +12977,15 @@ module UpdatePipelineVersion : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_pipeline_version_request,
+      update_pipeline_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pipeline_version_request ->
@@ -10027,6 +13010,13 @@ end
 module UpdateProject : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
+
+  val operation :
+    ( update_project_input,
+      update_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10058,6 +13048,16 @@ module UpdateSpace : sig
     | `ResourceLimitExceeded of resource_limit_exceeded
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_space_request,
+      update_space_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10092,6 +13092,15 @@ module UpdateTrainingJob : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_training_job_request,
+      update_training_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_training_job_request ->
@@ -10122,6 +13131,15 @@ module UpdateTrial : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_trial_request,
+      update_trial_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_trial_request ->
@@ -10149,6 +13167,15 @@ module UpdateTrialComponent : sig
     | `ConflictException of conflict_exception
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( update_trial_component_request,
+      update_trial_component_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10179,6 +13206,16 @@ module UpdateUserProfile : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( update_user_profile_request,
+      update_user_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUse of resource_in_use
+      | `ResourceLimitExceeded of resource_limit_exceeded
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_user_profile_request ->
@@ -10205,6 +13242,13 @@ end
 module UpdateWorkforce : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] -> string
+
+  val operation :
+    ( update_workforce_request,
+      update_workforce_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -10257,6 +13301,13 @@ module UpdateWorkteam : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
     string
+
+  val operation :
+    ( update_workteam_request,
+      update_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

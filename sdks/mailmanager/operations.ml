@@ -26,19 +26,20 @@ module CreateAddonInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_addon_instance_request) =
-    let input = Json_serializers.create_addon_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddonInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_addon_instance_request) -> [])
+      ~input_serializer:(fun (request : create_addon_instance_request) ->
+        Json_serializers.create_addon_instance_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddonInstance" ~service
       ~output_deserializer:Json_deserializers.create_addon_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_addon_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_addon_instance_request) =
-    let input = Json_serializers.create_addon_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddonInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_addon_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAddonSubscription = struct
@@ -65,19 +66,20 @@ module CreateAddonSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_addon_subscription_request) =
-    let input = Json_serializers.create_addon_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddonSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_addon_subscription_request) -> [])
+      ~input_serializer:(fun (request : create_addon_subscription_request) ->
+        Json_serializers.create_addon_subscription_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddonSubscription" ~service
       ~output_deserializer:Json_deserializers.create_addon_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_addon_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_addon_subscription_request) =
-    let input = Json_serializers.create_addon_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddonSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_addon_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAddressList = struct
@@ -107,19 +109,20 @@ module CreateAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_address_list_request) =
-    let input = Json_serializers.create_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_address_list_request) -> [])
+      ~input_serializer:(fun (request : create_address_list_request) ->
+        Json_serializers.create_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddressList" ~service
       ~output_deserializer:Json_deserializers.create_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_address_list_request) =
-    let input = Json_serializers.create_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateArchive = struct
@@ -149,17 +152,19 @@ module CreateArchive = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_archive_request) =
-    let input = Json_serializers.create_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateArchive" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_archive_request) -> [])
+      ~input_serializer:(fun (request : create_archive_request) ->
+        Json_serializers.create_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateArchive" ~service
       ~output_deserializer:Json_deserializers.create_archive_response_of_yojson ~error_deserializer
 
+  let request context (request : create_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_archive_request) =
-    let input = Json_serializers.create_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateArchive" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_archive_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateIngressPoint = struct
@@ -183,19 +188,20 @@ module CreateIngressPoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_ingress_point_request) =
-    let input = Json_serializers.create_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateIngressPoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : create_ingress_point_request) ->
+        Json_serializers.create_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateIngressPoint" ~service
       ~output_deserializer:Json_deserializers.create_ingress_point_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_ingress_point_request) =
-    let input = Json_serializers.create_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateIngressPoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_ingress_point_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRelay = struct
@@ -219,17 +225,19 @@ module CreateRelay = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_relay_request) =
-    let input = Json_serializers.create_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.CreateRelay"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_relay_request) -> [])
+      ~input_serializer:(fun (request : create_relay_request) ->
+        Json_serializers.create_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateRelay" ~service
       ~output_deserializer:Json_deserializers.create_relay_response_of_yojson ~error_deserializer
 
+  let request context (request : create_relay_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_relay_request) =
-    let input = Json_serializers.create_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateRelay" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_relay_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateRuleSet = struct
@@ -253,17 +261,19 @@ module CreateRuleSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_rule_set_request) =
-    let input = Json_serializers.create_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateRuleSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_rule_set_request) -> [])
+      ~input_serializer:(fun (request : create_rule_set_request) ->
+        Json_serializers.create_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateRuleSet" ~service
       ~output_deserializer:Json_deserializers.create_rule_set_response_of_yojson ~error_deserializer
 
+  let request context (request : create_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_rule_set_request) =
-    let input = Json_serializers.create_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateRuleSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_rule_set_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateTrafficPolicy = struct
@@ -287,19 +297,20 @@ module CreateTrafficPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_traffic_policy_request) =
-    let input = Json_serializers.create_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateTrafficPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : create_traffic_policy_request) ->
+        Json_serializers.create_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateTrafficPolicy" ~service
       ~output_deserializer:Json_deserializers.create_traffic_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_traffic_policy_request) =
-    let input = Json_serializers.create_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateTrafficPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_traffic_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAddonInstance = struct
@@ -319,19 +330,20 @@ module DeleteAddonInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_addon_instance_request) =
-    let input = Json_serializers.delete_addon_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteAddonInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_addon_instance_request) -> [])
+      ~input_serializer:(fun (request : delete_addon_instance_request) ->
+        Json_serializers.delete_addon_instance_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteAddonInstance" ~service
       ~output_deserializer:Json_deserializers.delete_addon_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_addon_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_addon_instance_request) =
-    let input = Json_serializers.delete_addon_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteAddonInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_addon_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAddonSubscription = struct
@@ -351,19 +363,20 @@ module DeleteAddonSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_addon_subscription_request) =
-    let input = Json_serializers.delete_addon_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteAddonSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_addon_subscription_request) -> [])
+      ~input_serializer:(fun (request : delete_addon_subscription_request) ->
+        Json_serializers.delete_addon_subscription_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteAddonSubscription" ~service
       ~output_deserializer:Json_deserializers.delete_addon_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_addon_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_addon_subscription_request) =
-    let input = Json_serializers.delete_addon_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteAddonSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_addon_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteAddressList = struct
@@ -389,19 +402,20 @@ module DeleteAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_address_list_request) =
-    let input = Json_serializers.delete_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_address_list_request) -> [])
+      ~input_serializer:(fun (request : delete_address_list_request) ->
+        Json_serializers.delete_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteAddressList" ~service
       ~output_deserializer:Json_deserializers.delete_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_address_list_request) =
-    let input = Json_serializers.delete_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteArchive = struct
@@ -427,17 +441,19 @@ module DeleteArchive = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_archive_request) =
-    let input = Json_serializers.delete_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteArchive" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_archive_request) -> [])
+      ~input_serializer:(fun (request : delete_archive_request) ->
+        Json_serializers.delete_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteArchive" ~service
       ~output_deserializer:Json_deserializers.delete_archive_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_archive_request) =
-    let input = Json_serializers.delete_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteArchive" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_archive_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteIngressPoint = struct
@@ -461,19 +477,20 @@ module DeleteIngressPoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_ingress_point_request) =
-    let input = Json_serializers.delete_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteIngressPoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : delete_ingress_point_request) ->
+        Json_serializers.delete_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteIngressPoint" ~service
       ~output_deserializer:Json_deserializers.delete_ingress_point_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_ingress_point_request) =
-    let input = Json_serializers.delete_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteIngressPoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_ingress_point_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRelay = struct
@@ -497,17 +514,19 @@ module DeleteRelay = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_relay_request) =
-    let input = Json_serializers.delete_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.DeleteRelay"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_relay_request) -> [])
+      ~input_serializer:(fun (request : delete_relay_request) ->
+        Json_serializers.delete_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteRelay" ~service
       ~output_deserializer:Json_deserializers.delete_relay_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_relay_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_relay_request) =
-    let input = Json_serializers.delete_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteRelay" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_relay_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteRuleSet = struct
@@ -527,17 +546,19 @@ module DeleteRuleSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_rule_set_request) =
-    let input = Json_serializers.delete_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteRuleSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_rule_set_request) -> [])
+      ~input_serializer:(fun (request : delete_rule_set_request) ->
+        Json_serializers.delete_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteRuleSet" ~service
       ~output_deserializer:Json_deserializers.delete_rule_set_response_of_yojson ~error_deserializer
 
+  let request context (request : delete_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_rule_set_request) =
-    let input = Json_serializers.delete_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteRuleSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_rule_set_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeleteTrafficPolicy = struct
@@ -561,19 +582,20 @@ module DeleteTrafficPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : delete_traffic_policy_request) =
-    let input = Json_serializers.delete_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteTrafficPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_traffic_policy_request) ->
+        Json_serializers.delete_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteTrafficPolicy" ~service
       ~output_deserializer:Json_deserializers.delete_traffic_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : delete_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : delete_traffic_policy_request) =
-    let input = Json_serializers.delete_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeleteTrafficPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_traffic_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAddonInstance = struct
@@ -594,19 +616,20 @@ module GetAddonInstance = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_addon_instance_request) =
-    let input = Json_serializers.get_addon_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddonInstance" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_addon_instance_request) -> [])
+      ~input_serializer:(fun (request : get_addon_instance_request) ->
+        Json_serializers.get_addon_instance_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddonInstance" ~service
       ~output_deserializer:Json_deserializers.get_addon_instance_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_addon_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_addon_instance_request) =
-    let input = Json_serializers.get_addon_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddonInstance" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_addon_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAddonSubscription = struct
@@ -627,19 +650,20 @@ module GetAddonSubscription = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_addon_subscription_request) =
-    let input = Json_serializers.get_addon_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddonSubscription" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_addon_subscription_request) -> [])
+      ~input_serializer:(fun (request : get_addon_subscription_request) ->
+        Json_serializers.get_addon_subscription_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddonSubscription" ~service
       ~output_deserializer:Json_deserializers.get_addon_subscription_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_addon_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_addon_subscription_request) =
-    let input = Json_serializers.get_addon_subscription_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddonSubscription" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_addon_subscription_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAddressList = struct
@@ -666,19 +690,20 @@ module GetAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_address_list_request) =
-    let input = Json_serializers.get_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_address_list_request) -> [])
+      ~input_serializer:(fun (request : get_address_list_request) ->
+        Json_serializers.get_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddressList" ~service
       ~output_deserializer:Json_deserializers.get_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_address_list_request) =
-    let input = Json_serializers.get_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetArchive = struct
@@ -705,17 +730,19 @@ module GetArchive = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_archive_request) =
-    let input = Json_serializers.get_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.GetArchive"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_request) -> [])
+      ~input_serializer:(fun (request : get_archive_request) ->
+        Json_serializers.get_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchive" ~service
       ~output_deserializer:Json_deserializers.get_archive_response_of_yojson ~error_deserializer
 
+  let request context (request : get_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_archive_request) =
-    let input = Json_serializers.get_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchive" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_archive_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetIngressPoint = struct
@@ -736,19 +763,20 @@ module GetIngressPoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_ingress_point_request) =
-    let input = Json_serializers.get_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetIngressPoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : get_ingress_point_request) ->
+        Json_serializers.get_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetIngressPoint" ~service
       ~output_deserializer:Json_deserializers.get_ingress_point_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_ingress_point_request) =
-    let input = Json_serializers.get_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetIngressPoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_ingress_point_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRelay = struct
@@ -769,17 +797,19 @@ module GetRelay = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relay_request) -> [])
+      ~input_serializer:(fun (request : get_relay_request) ->
+        Json_serializers.get_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetRelay" ~service
+      ~output_deserializer:Json_deserializers.get_relay_response_of_yojson ~error_deserializer
+
   let request context (request : get_relay_request) =
-    let input = Json_serializers.get_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.GetRelay"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_relay_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_relay_request) =
-    let input = Json_serializers.get_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetRelay" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_relay_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetRuleSet = struct
@@ -800,17 +830,19 @@ module GetRuleSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_rule_set_request) =
-    let input = Json_serializers.get_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.GetRuleSet"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_rule_set_request) -> [])
+      ~input_serializer:(fun (request : get_rule_set_request) ->
+        Json_serializers.get_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetRuleSet" ~service
       ~output_deserializer:Json_deserializers.get_rule_set_response_of_yojson ~error_deserializer
 
+  let request context (request : get_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_rule_set_request) =
-    let input = Json_serializers.get_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetRuleSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_rule_set_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetTrafficPolicy = struct
@@ -831,19 +863,20 @@ module GetTrafficPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_traffic_policy_request) =
-    let input = Json_serializers.get_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetTrafficPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : get_traffic_policy_request) ->
+        Json_serializers.get_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetTrafficPolicy" ~service
       ~output_deserializer:Json_deserializers.get_traffic_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_traffic_policy_request) =
-    let input = Json_serializers.get_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetTrafficPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_traffic_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAddonInstances = struct
@@ -860,19 +893,20 @@ module ListAddonInstances = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_addon_instances_request) =
-    let input = Json_serializers.list_addon_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddonInstances" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_addon_instances_request) -> [])
+      ~input_serializer:(fun (request : list_addon_instances_request) ->
+        Json_serializers.list_addon_instances_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddonInstances" ~service
       ~output_deserializer:Json_deserializers.list_addon_instances_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_addon_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_addon_instances_request) =
-    let input = Json_serializers.list_addon_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddonInstances" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_addon_instances_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAddonSubscriptions = struct
@@ -889,19 +923,20 @@ module ListAddonSubscriptions = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_addon_subscriptions_request) =
-    let input = Json_serializers.list_addon_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddonSubscriptions" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_addon_subscriptions_request) -> [])
+      ~input_serializer:(fun (request : list_addon_subscriptions_request) ->
+        Json_serializers.list_addon_subscriptions_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddonSubscriptions" ~service
       ~output_deserializer:Json_deserializers.list_addon_subscriptions_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_addon_subscriptions_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_addon_subscriptions_request) =
-    let input = Json_serializers.list_addon_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddonSubscriptions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_addon_subscriptions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAddressLists = struct
@@ -924,19 +959,20 @@ module ListAddressLists = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_address_lists_request) =
-    let input = Json_serializers.list_address_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddressLists" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_address_lists_request) -> [])
+      ~input_serializer:(fun (request : list_address_lists_request) ->
+        Json_serializers.list_address_lists_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddressLists" ~service
       ~output_deserializer:Json_deserializers.list_address_lists_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_address_lists_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_address_lists_request) =
-    let input = Json_serializers.list_address_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddressLists" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_address_lists_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListArchives = struct
@@ -959,17 +995,19 @@ module ListArchives = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_archives_request) =
-    let input = Json_serializers.list_archives_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListArchives" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_archives_request) -> [])
+      ~input_serializer:(fun (request : list_archives_request) ->
+        Json_serializers.list_archives_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListArchives" ~service
       ~output_deserializer:Json_deserializers.list_archives_response_of_yojson ~error_deserializer
 
+  let request context (request : list_archives_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_archives_request) =
-    let input = Json_serializers.list_archives_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListArchives" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_archives_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListIngressPoints = struct
@@ -986,19 +1024,20 @@ module ListIngressPoints = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_ingress_points_request) =
-    let input = Json_serializers.list_ingress_points_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListIngressPoints" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ingress_points_request) -> [])
+      ~input_serializer:(fun (request : list_ingress_points_request) ->
+        Json_serializers.list_ingress_points_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListIngressPoints" ~service
       ~output_deserializer:Json_deserializers.list_ingress_points_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_ingress_points_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_ingress_points_request) =
-    let input = Json_serializers.list_ingress_points_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListIngressPoints" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_ingress_points_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRelays = struct
@@ -1015,17 +1054,19 @@ module ListRelays = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_relays_request) =
-    let input = Json_serializers.list_relays_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.ListRelays"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_relays_request) -> [])
+      ~input_serializer:(fun (request : list_relays_request) ->
+        Json_serializers.list_relays_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListRelays" ~service
       ~output_deserializer:Json_deserializers.list_relays_response_of_yojson ~error_deserializer
 
+  let request context (request : list_relays_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_relays_request) =
-    let input = Json_serializers.list_relays_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListRelays" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_relays_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListRuleSets = struct
@@ -1042,17 +1083,19 @@ module ListRuleSets = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_rule_sets_request) =
-    let input = Json_serializers.list_rule_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListRuleSets" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_rule_sets_request) -> [])
+      ~input_serializer:(fun (request : list_rule_sets_request) ->
+        Json_serializers.list_rule_sets_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListRuleSets" ~service
       ~output_deserializer:Json_deserializers.list_rule_sets_response_of_yojson ~error_deserializer
 
+  let request context (request : list_rule_sets_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_rule_sets_request) =
-    let input = Json_serializers.list_rule_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListRuleSets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_rule_sets_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTrafficPolicies = struct
@@ -1069,19 +1112,20 @@ module ListTrafficPolicies = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_traffic_policies_request) =
-    let input = Json_serializers.list_traffic_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListTrafficPolicies" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_traffic_policies_request) -> [])
+      ~input_serializer:(fun (request : list_traffic_policies_request) ->
+        Json_serializers.list_traffic_policies_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListTrafficPolicies" ~service
       ~output_deserializer:Json_deserializers.list_traffic_policies_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_traffic_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_traffic_policies_request) =
-    let input = Json_serializers.list_traffic_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListTrafficPolicies" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_traffic_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateAddressListImportJob = struct
@@ -1108,19 +1152,20 @@ module CreateAddressListImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : create_address_list_import_job_request) =
-    let input = Json_serializers.create_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddressListImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_address_list_import_job_request) -> [])
+      ~input_serializer:(fun (request : create_address_list_import_job_request) ->
+        Json_serializers.create_address_list_import_job_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddressListImportJob" ~service
       ~output_deserializer:Json_deserializers.create_address_list_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : create_address_list_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : create_address_list_import_job_request) =
-    let input = Json_serializers.create_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.CreateAddressListImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_address_list_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module DeregisterMemberFromAddressList = struct
@@ -1150,19 +1195,20 @@ module DeregisterMemberFromAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : deregister_member_from_address_list_request) =
-    let input = Json_serializers.deregister_member_from_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeregisterMemberFromAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : deregister_member_from_address_list_request) -> [])
+      ~input_serializer:(fun (request : deregister_member_from_address_list_request) ->
+        Json_serializers.deregister_member_from_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeregisterMemberFromAddressList" ~service
       ~output_deserializer:Json_deserializers.deregister_member_from_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : deregister_member_from_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : deregister_member_from_address_list_request) =
-    let input = Json_serializers.deregister_member_from_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.DeregisterMemberFromAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.deregister_member_from_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetAddressListImportJob = struct
@@ -1189,19 +1235,20 @@ module GetAddressListImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_address_list_import_job_request) =
-    let input = Json_serializers.get_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddressListImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_address_list_import_job_request) -> [])
+      ~input_serializer:(fun (request : get_address_list_import_job_request) ->
+        Json_serializers.get_address_list_import_job_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddressListImportJob" ~service
       ~output_deserializer:Json_deserializers.get_address_list_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_address_list_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_address_list_import_job_request) =
-    let input = Json_serializers.get_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetAddressListImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_address_list_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetArchiveExport = struct
@@ -1224,19 +1271,20 @@ module GetArchiveExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_archive_export_request) =
-    let input = Json_serializers.get_archive_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_export_request) -> [])
+      ~input_serializer:(fun (request : get_archive_export_request) ->
+        Json_serializers.get_archive_export_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchiveExport" ~service
       ~output_deserializer:Json_deserializers.get_archive_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_archive_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_archive_export_request) =
-    let input = Json_serializers.get_archive_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_archive_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetArchiveMessage = struct
@@ -1259,19 +1307,20 @@ module GetArchiveMessage = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_archive_message_request) =
-    let input = Json_serializers.get_archive_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveMessage" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_message_request) -> [])
+      ~input_serializer:(fun (request : get_archive_message_request) ->
+        Json_serializers.get_archive_message_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchiveMessage" ~service
       ~output_deserializer:Json_deserializers.get_archive_message_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_archive_message_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_archive_message_request) =
-    let input = Json_serializers.get_archive_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveMessage" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_archive_message_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetArchiveMessageContent = struct
@@ -1294,19 +1343,20 @@ module GetArchiveMessageContent = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_archive_message_content_request) =
-    let input = Json_serializers.get_archive_message_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveMessageContent" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_message_content_request) -> [])
+      ~input_serializer:(fun (request : get_archive_message_content_request) ->
+        Json_serializers.get_archive_message_content_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchiveMessageContent" ~service
       ~output_deserializer:Json_deserializers.get_archive_message_content_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_archive_message_content_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_archive_message_content_request) =
-    let input = Json_serializers.get_archive_message_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveMessageContent" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_archive_message_content_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetArchiveSearch = struct
@@ -1329,19 +1379,20 @@ module GetArchiveSearch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_archive_search_request) =
-    let input = Json_serializers.get_archive_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveSearch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_search_request) -> [])
+      ~input_serializer:(fun (request : get_archive_search_request) ->
+        Json_serializers.get_archive_search_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchiveSearch" ~service
       ~output_deserializer:Json_deserializers.get_archive_search_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_archive_search_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_archive_search_request) =
-    let input = Json_serializers.get_archive_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveSearch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_archive_search_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetArchiveSearchResults = struct
@@ -1367,19 +1418,20 @@ module GetArchiveSearchResults = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_archive_search_results_request) =
-    let input = Json_serializers.get_archive_search_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveSearchResults" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_search_results_request) -> [])
+      ~input_serializer:(fun (request : get_archive_search_results_request) ->
+        Json_serializers.get_archive_search_results_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchiveSearchResults" ~service
       ~output_deserializer:Json_deserializers.get_archive_search_results_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_archive_search_results_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_archive_search_results_request) =
-    let input = Json_serializers.get_archive_search_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetArchiveSearchResults" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_archive_search_results_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module GetMemberOfAddressList = struct
@@ -1406,19 +1458,20 @@ module GetMemberOfAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_member_of_address_list_request) =
-    let input = Json_serializers.get_member_of_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetMemberOfAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_member_of_address_list_request) -> [])
+      ~input_serializer:(fun (request : get_member_of_address_list_request) ->
+        Json_serializers.get_member_of_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetMemberOfAddressList" ~service
       ~output_deserializer:Json_deserializers.get_member_of_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : get_member_of_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_member_of_address_list_request) =
-    let input = Json_serializers.get_member_of_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.GetMemberOfAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_member_of_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListAddressListImportJobs = struct
@@ -1445,19 +1498,20 @@ module ListAddressListImportJobs = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_address_list_import_jobs_request) =
-    let input = Json_serializers.list_address_list_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddressListImportJobs" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_address_list_import_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_address_list_import_jobs_request) ->
+        Json_serializers.list_address_list_import_jobs_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddressListImportJobs" ~service
       ~output_deserializer:Json_deserializers.list_address_list_import_jobs_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_address_list_import_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_address_list_import_jobs_request) =
-    let input = Json_serializers.list_address_list_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListAddressListImportJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_address_list_import_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListArchiveExports = struct
@@ -1484,19 +1538,20 @@ module ListArchiveExports = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_archive_exports_request) =
-    let input = Json_serializers.list_archive_exports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListArchiveExports" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_archive_exports_request) -> [])
+      ~input_serializer:(fun (request : list_archive_exports_request) ->
+        Json_serializers.list_archive_exports_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListArchiveExports" ~service
       ~output_deserializer:Json_deserializers.list_archive_exports_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_archive_exports_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_archive_exports_request) =
-    let input = Json_serializers.list_archive_exports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListArchiveExports" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_archive_exports_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListArchiveSearches = struct
@@ -1523,19 +1578,20 @@ module ListArchiveSearches = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_archive_searches_request) =
-    let input = Json_serializers.list_archive_searches_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListArchiveSearches" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_archive_searches_request) -> [])
+      ~input_serializer:(fun (request : list_archive_searches_request) ->
+        Json_serializers.list_archive_searches_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListArchiveSearches" ~service
       ~output_deserializer:Json_deserializers.list_archive_searches_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_archive_searches_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_archive_searches_request) =
-    let input = Json_serializers.list_archive_searches_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListArchiveSearches" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_archive_searches_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListMembersOfAddressList = struct
@@ -1562,19 +1618,20 @@ module ListMembersOfAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_members_of_address_list_request) =
-    let input = Json_serializers.list_members_of_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListMembersOfAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_members_of_address_list_request) -> [])
+      ~input_serializer:(fun (request : list_members_of_address_list_request) ->
+        Json_serializers.list_members_of_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListMembersOfAddressList" ~service
       ~output_deserializer:Json_deserializers.list_members_of_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_members_of_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_members_of_address_list_request) =
-    let input = Json_serializers.list_members_of_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListMembersOfAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_members_of_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListTagsForResource = struct
@@ -1595,19 +1652,20 @@ module ListTagsForResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListTagsForResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListTagsForResource" ~service
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : list_tags_for_resource_request) =
-    let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.ListTagsForResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterMemberToAddressList = struct
@@ -1641,19 +1699,20 @@ module RegisterMemberToAddressList = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : register_member_to_address_list_request) =
-    let input = Json_serializers.register_member_to_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.RegisterMemberToAddressList" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : register_member_to_address_list_request) -> [])
+      ~input_serializer:(fun (request : register_member_to_address_list_request) ->
+        Json_serializers.register_member_to_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.RegisterMemberToAddressList" ~service
       ~output_deserializer:Json_deserializers.register_member_to_address_list_response_of_yojson
       ~error_deserializer
 
+  let request context (request : register_member_to_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : register_member_to_address_list_request) =
-    let input = Json_serializers.register_member_to_address_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.RegisterMemberToAddressList" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.register_member_to_address_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartAddressListImportJob = struct
@@ -1687,19 +1746,20 @@ module StartAddressListImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_address_list_import_job_request) =
-    let input = Json_serializers.start_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StartAddressListImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_address_list_import_job_request) -> [])
+      ~input_serializer:(fun (request : start_address_list_import_job_request) ->
+        Json_serializers.start_address_list_import_job_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.StartAddressListImportJob" ~service
       ~output_deserializer:Json_deserializers.start_address_list_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_address_list_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_address_list_import_job_request) =
-    let input = Json_serializers.start_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StartAddressListImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_address_list_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartArchiveExport = struct
@@ -1730,19 +1790,20 @@ module StartArchiveExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_archive_export_request) =
-    let input = Json_serializers.start_archive_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StartArchiveExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_archive_export_request) -> [])
+      ~input_serializer:(fun (request : start_archive_export_request) ->
+        Json_serializers.start_archive_export_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.StartArchiveExport" ~service
       ~output_deserializer:Json_deserializers.start_archive_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_archive_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_archive_export_request) =
-    let input = Json_serializers.start_archive_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StartArchiveExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_archive_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StartArchiveSearch = struct
@@ -1776,19 +1837,20 @@ module StartArchiveSearch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : start_archive_search_request) =
-    let input = Json_serializers.start_archive_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StartArchiveSearch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : start_archive_search_request) -> [])
+      ~input_serializer:(fun (request : start_archive_search_request) ->
+        Json_serializers.start_archive_search_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.StartArchiveSearch" ~service
       ~output_deserializer:Json_deserializers.start_archive_search_response_of_yojson
       ~error_deserializer
 
+  let request context (request : start_archive_search_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : start_archive_search_request) =
-    let input = Json_serializers.start_archive_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StartArchiveSearch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.start_archive_search_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopAddressListImportJob = struct
@@ -1818,19 +1880,20 @@ module StopAddressListImportJob = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_address_list_import_job_request) =
-    let input = Json_serializers.stop_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StopAddressListImportJob" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_address_list_import_job_request) -> [])
+      ~input_serializer:(fun (request : stop_address_list_import_job_request) ->
+        Json_serializers.stop_address_list_import_job_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.StopAddressListImportJob" ~service
       ~output_deserializer:Json_deserializers.stop_address_list_import_job_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_address_list_import_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_address_list_import_job_request) =
-    let input = Json_serializers.stop_address_list_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StopAddressListImportJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_address_list_import_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopArchiveExport = struct
@@ -1853,19 +1916,20 @@ module StopArchiveExport = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_archive_export_request) =
-    let input = Json_serializers.stop_archive_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StopArchiveExport" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_archive_export_request) -> [])
+      ~input_serializer:(fun (request : stop_archive_export_request) ->
+        Json_serializers.stop_archive_export_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.StopArchiveExport" ~service
       ~output_deserializer:Json_deserializers.stop_archive_export_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_archive_export_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_archive_export_request) =
-    let input = Json_serializers.stop_archive_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StopArchiveExport" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_archive_export_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module StopArchiveSearch = struct
@@ -1888,19 +1952,20 @@ module StopArchiveSearch = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : stop_archive_search_request) =
-    let input = Json_serializers.stop_archive_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StopArchiveSearch" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : stop_archive_search_request) -> [])
+      ~input_serializer:(fun (request : stop_archive_search_request) ->
+        Json_serializers.stop_archive_search_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.StopArchiveSearch" ~service
       ~output_deserializer:Json_deserializers.stop_archive_search_response_of_yojson
       ~error_deserializer
 
+  let request context (request : stop_archive_search_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : stop_archive_search_request) =
-    let input = Json_serializers.stop_archive_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.StopArchiveSearch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.stop_archive_search_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module TagResource = struct
@@ -1928,17 +1993,19 @@ module TagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.TagResource"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+      ~input_serializer:(fun (request : tag_resource_request) ->
+        Json_serializers.tag_resource_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.TagResource" ~service
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : tag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : tag_resource_request) =
-    let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.TagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UntagResource = struct
@@ -1962,17 +2029,19 @@ module UntagResource = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UntagResource" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+      ~input_serializer:(fun (request : untag_resource_request) ->
+        Json_serializers.untag_resource_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.UntagResource" ~service
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
+  let request context (request : untag_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : untag_resource_request) =
-    let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UntagResource" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateArchive = struct
@@ -2006,17 +2075,19 @@ module UpdateArchive = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_archive_request) =
-    let input = Json_serializers.update_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateArchive" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_archive_request) -> [])
+      ~input_serializer:(fun (request : update_archive_request) ->
+        Json_serializers.update_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.UpdateArchive" ~service
       ~output_deserializer:Json_deserializers.update_archive_response_of_yojson ~error_deserializer
 
+  let request context (request : update_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_archive_request) =
-    let input = Json_serializers.update_archive_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateArchive" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_archive_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateIngressPoint = struct
@@ -2040,19 +2111,20 @@ module UpdateIngressPoint = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_ingress_point_request) =
-    let input = Json_serializers.update_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateIngressPoint" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : update_ingress_point_request) ->
+        Json_serializers.update_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.UpdateIngressPoint" ~service
       ~output_deserializer:Json_deserializers.update_ingress_point_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_ingress_point_request) =
-    let input = Json_serializers.update_ingress_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateIngressPoint" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_ingress_point_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRelay = struct
@@ -2076,17 +2148,19 @@ module UpdateRelay = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_relay_request) =
-    let input = Json_serializers.update_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"MailManagerSvc.UpdateRelay"
-      ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_relay_request) -> [])
+      ~input_serializer:(fun (request : update_relay_request) ->
+        Json_serializers.update_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.UpdateRelay" ~service
       ~output_deserializer:Json_deserializers.update_relay_response_of_yojson ~error_deserializer
 
+  let request context (request : update_relay_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_relay_request) =
-    let input = Json_serializers.update_relay_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateRelay" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_relay_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateRuleSet = struct
@@ -2110,17 +2184,19 @@ module UpdateRuleSet = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_rule_set_request) =
-    let input = Json_serializers.update_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateRuleSet" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_rule_set_request) -> [])
+      ~input_serializer:(fun (request : update_rule_set_request) ->
+        Json_serializers.update_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.UpdateRuleSet" ~service
       ~output_deserializer:Json_deserializers.update_rule_set_response_of_yojson ~error_deserializer
 
+  let request context (request : update_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_rule_set_request) =
-    let input = Json_serializers.update_rule_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateRuleSet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_rule_set_response_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end
 
 module UpdateTrafficPolicy = struct
@@ -2144,17 +2220,18 @@ module UpdateTrafficPolicy = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : update_traffic_policy_request) =
-    let input = Json_serializers.update_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateTrafficPolicy" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : update_traffic_policy_request) ->
+        Json_serializers.update_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.UpdateTrafficPolicy" ~service
       ~output_deserializer:Json_deserializers.update_traffic_policy_response_of_yojson
       ~error_deserializer
 
+  let request context (request : update_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : update_traffic_policy_request) =
-    let input = Json_serializers.update_traffic_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"MailManagerSvc.UpdateTrafficPolicy" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_traffic_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

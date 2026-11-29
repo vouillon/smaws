@@ -12,6 +12,20 @@ module AddCustomAttributes : sig
     | `UserImportInProgressException of user_import_in_progress_exception ] ->
     string
 
+  val operation :
+    ( add_custom_attributes_request,
+      add_custom_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserImportInProgressException of user_import_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_custom_attributes_request ->
@@ -67,6 +81,19 @@ module AddUserPoolClientSecret : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( add_user_pool_client_secret_request,
+      add_user_pool_client_secret_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_user_pool_client_secret_request ->
@@ -109,6 +136,20 @@ module AdminAddUserToGroup : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_add_user_to_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -168,6 +209,25 @@ module AdminConfirmSignUp : sig
     | `UserLambdaValidationException of user_lambda_validation_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_confirm_sign_up_request,
+      admin_confirm_sign_up_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -249,6 +309,30 @@ module AdminCreateUser : sig
     | `UsernameExistsException of username_exists_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_create_user_request,
+      admin_create_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PreconditionNotMetException of precondition_not_met_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UnsupportedUserStateException of unsupported_user_state_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UsernameExistsException of username_exists_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -350,6 +434,20 @@ module AdminDeleteUser : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_delete_user_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_delete_user_request ->
@@ -402,6 +500,20 @@ module AdminDeleteUserAttributes : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_delete_user_attributes_request,
+      admin_delete_user_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -457,6 +569,21 @@ module AdminDisableProviderForUser : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_disable_provider_for_user_request,
+      admin_disable_provider_for_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -531,6 +658,20 @@ module AdminDisableUser : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_disable_user_request,
+      admin_disable_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_disable_user_request ->
@@ -585,6 +726,20 @@ module AdminEnableUser : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_enable_user_request,
+      admin_enable_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_enable_user_request ->
@@ -638,6 +793,21 @@ module AdminForgetDevice : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_forget_device_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -698,6 +868,20 @@ module AdminGetDevice : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( admin_get_device_request,
+      admin_get_device_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_get_device_request ->
@@ -752,6 +936,20 @@ module AdminGetUser : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_get_user_request,
+      admin_get_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -818,6 +1016,31 @@ module AdminInitiateAuth : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_initiate_auth_request,
+      admin_initiate_auth_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `MFAMethodNotFoundException of mfa_method_not_found_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UnsupportedOperationException of unsupported_operation_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -914,6 +1137,22 @@ module AdminLinkProviderForUser : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_link_provider_for_user_request,
+      admin_link_provider_for_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_link_provider_for_user_request ->
@@ -985,6 +1224,20 @@ module AdminListDevices : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( admin_list_devices_request,
+      admin_list_devices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_list_devices_request ->
@@ -1042,6 +1295,20 @@ module AdminListGroupsForUser : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_list_groups_for_user_request,
+      admin_list_groups_for_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1101,6 +1368,21 @@ module AdminListUserAuthEvents : sig
     | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] ->
     string
 
+  val operation :
+    ( admin_list_user_auth_events_request,
+      admin_list_user_auth_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_list_user_auth_events_request ->
@@ -1158,6 +1440,20 @@ module AdminRemoveUserFromGroup : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_remove_user_from_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1222,6 +1518,27 @@ module AdminResetUserPassword : sig
     | `UserLambdaValidationException of user_lambda_validation_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_reset_user_password_request,
+      admin_reset_user_password_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1323,6 +1640,36 @@ module AdminRespondToAuthChallenge : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_respond_to_auth_challenge_request,
+      admin_respond_to_auth_challenge_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `CodeMismatchException of code_mismatch_exception
+      | `ExpiredCodeException of expired_code_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `MFAMethodNotFoundException of mfa_method_not_found_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1430,6 +1777,21 @@ module AdminSetUserMFAPreference : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_set_user_mfa_preference_request,
+      admin_set_user_mfa_preference_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_set_user_mfa_preference_request ->
@@ -1490,6 +1852,22 @@ module AdminSetUserPassword : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_set_user_password_request,
+      admin_set_user_password_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1570,6 +1948,19 @@ module AdminSetUserSettings : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_set_user_settings_request,
+      admin_set_user_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_set_user_settings_request ->
@@ -1622,6 +2013,21 @@ module AdminUpdateAuthEventFeedback : sig
     | `UserNotFoundException of user_not_found_exception
     | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] ->
     string
+
+  val operation :
+    ( admin_update_auth_event_feedback_request,
+      admin_update_auth_event_feedback_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1688,6 +2094,21 @@ module AdminUpdateDeviceStatus : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_update_device_status_request,
+      admin_update_device_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1756,6 +2177,27 @@ module AdminUpdateUserAttributes : sig
     | `UserLambdaValidationException of user_lambda_validation_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( admin_update_user_attributes_request,
+      admin_update_user_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1843,6 +2285,20 @@ module AdminUserGlobalSignOut : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( admin_user_global_sign_out_request,
+      admin_user_global_sign_out_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     admin_user_global_sign_out_request ->
@@ -1920,6 +2376,21 @@ module AssociateSoftwareToken : sig
     | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_software_token_request,
+      associate_software_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_software_token_request ->
@@ -1982,6 +2453,26 @@ module ChangePassword : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( change_password_request,
+      change_password_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2054,6 +2545,27 @@ module CompleteWebAuthnRegistration : sig
     | `WebAuthnRelyingPartyMismatchException of web_authn_relying_party_mismatch_exception ] ->
     string
 
+  val operation :
+    ( complete_web_authn_registration_request,
+      complete_web_authn_registration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `WebAuthnChallengeNotFoundException of web_authn_challenge_not_found_exception
+      | `WebAuthnClientMismatchException of web_authn_client_mismatch_exception
+      | `WebAuthnCredentialNotSupportedException of web_authn_credential_not_supported_exception
+      | `WebAuthnNotEnabledException of web_authn_not_enabled_exception
+      | `WebAuthnOriginNotAllowedException of web_authn_origin_not_allowed_exception
+      | `WebAuthnRelyingPartyMismatchException of web_authn_relying_party_mismatch_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     complete_web_authn_registration_request ->
@@ -2121,6 +2633,28 @@ module ConfirmDevice : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( confirm_device_request,
+      confirm_device_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DeviceKeyExistsException of device_key_exists_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UsernameExistsException of username_exists_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2206,6 +2740,31 @@ module ConfirmForgotPassword : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( confirm_forgot_password_request,
+      confirm_forgot_password_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeMismatchException of code_mismatch_exception
+      | `ExpiredCodeException of expired_code_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_forgot_password_request ->
@@ -2288,6 +2847,29 @@ module ConfirmSignUp : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( confirm_sign_up_request,
+      confirm_sign_up_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `CodeMismatchException of code_mismatch_exception
+      | `ExpiredCodeException of expired_code_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_sign_up_request ->
@@ -2364,6 +2946,21 @@ module CreateGroup : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_group_request,
+      create_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `GroupExistsException of group_exists_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_group_request ->
@@ -2421,6 +3018,20 @@ module CreateIdentityProvider : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( create_identity_provider_request,
+      create_identity_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateProviderException of duplicate_provider_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2480,6 +3091,22 @@ module CreateManagedLoginBranding : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( create_managed_login_branding_request,
+      create_managed_login_branding_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ManagedLoginBrandingExistsException of managed_login_branding_exists_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2553,6 +3180,20 @@ module CreateResourceServer : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_resource_server_request,
+      create_resource_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_resource_server_request ->
@@ -2611,6 +3252,22 @@ module CreateTerms : sig
     | `TermsExistsException of terms_exists_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( create_terms_request,
+      create_terms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TermsExistsException of terms_exists_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2682,6 +3339,21 @@ module CreateUserImportJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_user_import_job_request,
+      create_user_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PreconditionNotMetException of precondition_not_met_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_import_job_request ->
@@ -2741,6 +3413,24 @@ module CreateUserPool : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserPoolTaggingException of user_pool_tagging_exception ] ->
     string
+
+  val operation :
+    ( create_user_pool_request,
+      create_user_pool_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `TierChangeNotAllowedException of tier_change_not_allowed_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserPoolTaggingException of user_pool_tagging_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2821,6 +3511,23 @@ module CreateUserPoolClient : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( create_user_pool_client_request,
+      create_user_pool_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOAuthFlowException of invalid_o_auth_flow_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ScopeDoesNotExistException of scope_does_not_exist_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_pool_client_request ->
@@ -2886,6 +3593,21 @@ module CreateUserPoolDomain : sig
     | `OperationNotEnabledException of operation_not_enabled_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_user_pool_domain_request,
+      create_user_pool_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2953,6 +3675,22 @@ module CreateUserPoolReplica : sig
     | `UserPoolTaggingException of user_pool_tagging_exception ] ->
     string
 
+  val operation :
+    ( create_user_pool_replica_request,
+      create_user_pool_replica_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserPoolTaggingException of user_pool_tagging_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_pool_replica_request ->
@@ -3011,6 +3749,19 @@ module DeleteGroup : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_group_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_group_request ->
@@ -3066,6 +3817,20 @@ module DeleteIdentityProvider : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception ] ->
     string
+
+  val operation :
+    ( delete_identity_provider_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3123,6 +3888,20 @@ module DeleteManagedLoginBranding : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_managed_login_branding_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_managed_login_branding_request ->
@@ -3177,6 +3956,19 @@ module DeleteResourceServer : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( delete_resource_server_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3234,6 +4026,20 @@ module DeleteTerms : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_terms_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_terms_request ->
@@ -3289,6 +4095,23 @@ module DeleteUser : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_user_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3352,6 +4175,23 @@ module DeleteUserAttributes : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_user_attributes_request,
+      delete_user_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_attributes_request ->
@@ -3411,6 +4251,20 @@ module DeleteUserPool : sig
     | `UserImportInProgressException of user_import_in_progress_exception ] ->
     string
 
+  val operation :
+    ( delete_user_pool_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserImportInProgressException of user_import_in_progress_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_pool_request ->
@@ -3464,6 +4318,20 @@ module DeleteUserPoolClient : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_user_pool_client_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_pool_client_request ->
@@ -3507,6 +4375,18 @@ module DeleteUserPoolClientSecret : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_user_pool_client_secret_request,
+      delete_user_pool_client_secret_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_pool_client_secret_request ->
@@ -3546,6 +4426,19 @@ module DeleteUserPoolDomain : sig
     | `OperationNotEnabledException of operation_not_enabled_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_user_pool_domain_request,
+      delete_user_pool_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3588,6 +4481,19 @@ module DeleteUserPoolReplica : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( delete_user_pool_replica_request,
+      delete_user_pool_replica_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3643,6 +4549,22 @@ module DeleteWebAuthnCredential : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( delete_web_authn_credential_request,
+      delete_web_authn_credential_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_web_authn_credential_request ->
@@ -3697,6 +4619,18 @@ module DescribeIdentityProvider : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_identity_provider_request,
+      describe_identity_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_identity_provider_request ->
@@ -3735,6 +4669,19 @@ module DescribeManagedLoginBranding : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_managed_login_branding_request,
+      describe_managed_login_branding_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3777,6 +4724,19 @@ module DescribeManagedLoginBrandingByClient : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_managed_login_branding_by_client_request,
+      describe_managed_login_branding_by_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_managed_login_branding_by_client_request ->
@@ -3818,6 +4778,19 @@ module DescribeResourceServer : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_resource_server_request,
+      describe_resource_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3862,6 +4835,20 @@ module DescribeRiskConfiguration : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] ->
     string
+
+  val operation :
+    ( describe_risk_configuration_request,
+      describe_risk_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3910,6 +4897,19 @@ module DescribeTerms : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( describe_terms_request,
+      describe_terms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3963,6 +4963,19 @@ module DescribeUserImportJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_user_import_job_request,
+      describe_user_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_user_import_job_request ->
@@ -4006,6 +5019,20 @@ module DescribeUserPool : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserPoolTaggingException of user_pool_tagging_exception ] ->
     string
+
+  val operation :
+    ( describe_user_pool_request,
+      describe_user_pool_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserPoolTaggingException of user_pool_tagging_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4061,6 +5088,19 @@ module DescribeUserPoolClient : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( describe_user_pool_client_request,
+      describe_user_pool_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_user_pool_client_request ->
@@ -4114,6 +5154,18 @@ module DescribeUserPoolDomain : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_user_pool_domain_request,
+      describe_user_pool_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_user_pool_domain_request ->
@@ -4166,6 +5218,24 @@ module ForgetDevice : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( forget_device_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4238,6 +5308,29 @@ module ForgotPassword : sig
     | `UserLambdaValidationException of user_lambda_validation_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( forgot_password_request,
+      forgot_password_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4327,6 +5420,19 @@ module GetCSVHeader : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_csv_header_request,
+      get_csv_header_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_csv_header_request ->
@@ -4388,6 +5494,24 @@ module GetDevice : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_device_request,
+      get_device_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4451,6 +5575,19 @@ module GetGroup : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_group_request,
+      get_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_group_request ->
@@ -4503,6 +5640,18 @@ module GetIdentityProviderByIdentifier : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_identity_provider_by_identifier_request,
+      get_identity_provider_by_identifier_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_provider_by_identifier_request ->
@@ -4544,6 +5693,18 @@ module GetLogDeliveryConfiguration : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( get_log_delivery_configuration_request,
+      get_log_delivery_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4596,6 +5757,18 @@ module GetProvisionedLimit : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_provisioned_limit_request,
+      get_provisioned_limit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_provisioned_limit_request ->
@@ -4641,6 +5814,17 @@ module GetSigningCertificate : sig
     | `OperationNotEnabledException of operation_not_enabled_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_signing_certificate_request,
+      get_signing_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4700,6 +5884,25 @@ module GetTokensFromRefreshToken : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_tokens_from_refresh_token_request,
+      get_tokens_from_refresh_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `RefreshTokenReuseException of refresh_token_reuse_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_tokens_from_refresh_token_request ->
@@ -4756,6 +5959,19 @@ module GetUICustomization : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_ui_customization_request,
+      get_ui_customization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ui_customization_request ->
@@ -4805,6 +6021,23 @@ module GetUser : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_user_request,
+      get_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4874,6 +6107,31 @@ module GetUserAttributeVerificationCode : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_user_attribute_verification_code_request,
+      get_user_attribute_verification_code_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4966,6 +6224,23 @@ module GetUserAuthFactors : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( get_user_auth_factors_request,
+      get_user_auth_factors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_user_auth_factors_request ->
@@ -5025,6 +6300,18 @@ module GetUserPoolMfaConfig : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( get_user_pool_mfa_config_request,
+      get_user_pool_mfa_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_user_pool_mfa_config_request ->
@@ -5080,6 +6367,22 @@ module GlobalSignOut : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserNotConfirmedException of user_not_confirmed_exception ] ->
     string
+
+  val operation :
+    ( global_sign_out_request,
+      global_sign_out_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5169,6 +6472,31 @@ module InitiateAuth : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( initiate_auth_request,
+      initiate_auth_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UnsupportedOperationException of unsupported_operation_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5265,6 +6593,24 @@ module ListDevices : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( list_devices_request,
+      list_devices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_devices_request ->
@@ -5327,6 +6673,19 @@ module ListGroups : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_groups_request,
+      list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_groups_request ->
@@ -5375,6 +6734,18 @@ module ListIdentityProviders : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_identity_providers_request,
+      list_identity_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5426,6 +6797,19 @@ module ListResourceServers : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_resource_servers_request,
+      list_resource_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5480,6 +6864,19 @@ module ListTagsForResource : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
@@ -5521,6 +6918,19 @@ module ListTerms : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_terms_request,
+      list_terms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5571,6 +6981,19 @@ module ListUserImportJobs : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_user_import_jobs_request,
+      list_user_import_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5625,6 +7048,18 @@ module ListUserPoolClientSecrets : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_user_pool_client_secrets_request,
+      list_user_pool_client_secrets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_user_pool_client_secrets_request ->
@@ -5666,6 +7101,19 @@ module ListUserPoolClients : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_user_pool_clients_request,
+      list_user_pool_clients_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5720,6 +7168,19 @@ module ListUserPoolReplicas : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_user_pool_replicas_request,
+      list_user_pool_replicas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_user_pool_replicas_request ->
@@ -5769,6 +7230,17 @@ module ListUserPools : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( list_user_pools_request,
+      list_user_pools_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_user_pools_request ->
@@ -5814,6 +7286,19 @@ module ListUsers : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5867,6 +7352,19 @@ module ListUsersInGroup : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_users_in_group_request,
+      list_users_in_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5922,6 +7420,21 @@ module ListWebAuthnCredentials : sig
     | `PasswordResetRequiredException of password_reset_required_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( list_web_authn_credentials_request,
+      list_web_authn_credentials_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -5986,6 +7499,29 @@ module ResendConfirmationCode : sig
     | `UserLambdaValidationException of user_lambda_validation_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( resend_confirmation_code_request,
+      resend_confirmation_code_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6087,6 +7623,37 @@ module RespondToAuthChallenge : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( respond_to_auth_challenge_request,
+      respond_to_auth_challenge_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `CodeMismatchException of code_mismatch_exception
+      | `ExpiredCodeException of expired_code_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `MFAMethodNotFoundException of mfa_method_not_found_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6193,6 +7760,21 @@ module RevokeToken : sig
     | `UnsupportedTokenTypeException of unsupported_token_type_exception ] ->
     string
 
+  val operation :
+    ( revoke_token_request,
+      revoke_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedOperationException of unsupported_operation_exception
+      | `UnsupportedTokenTypeException of unsupported_token_type_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     revoke_token_request ->
@@ -6246,6 +7828,19 @@ module SetLogDeliveryConfiguration : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( set_log_delivery_configuration_request,
+      set_log_delivery_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_log_delivery_configuration_request ->
@@ -6293,6 +7888,22 @@ module SetRiskConfiguration : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] ->
     string
+
+  val operation :
+    ( set_risk_configuration_request,
+      set_risk_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6359,6 +7970,19 @@ module SetUICustomization : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( set_ui_customization_request,
+      set_ui_customization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_ui_customization_request ->
@@ -6417,6 +8041,22 @@ module SetUserMFAPreference : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( set_user_mfa_preference_request,
+      set_user_mfa_preference_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6483,6 +8123,23 @@ module SetUserPoolMfaConfig : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( set_user_pool_mfa_config_request,
+      set_user_pool_mfa_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6554,6 +8211,22 @@ module SetUserSettings : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( set_user_settings_request,
+      set_user_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_user_settings_request ->
@@ -6620,6 +8293,30 @@ module SignUp : sig
     | `UserLambdaValidationException of user_lambda_validation_exception
     | `UsernameExistsException of username_exists_exception ] ->
     string
+
+  val operation :
+    ( sign_up_request,
+      sign_up_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidPasswordException of invalid_password_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UsernameExistsException of username_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6709,6 +8406,20 @@ module StartUserImportJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( start_user_import_job_request,
+      start_user_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PreconditionNotMetException of precondition_not_met_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_user_import_job_request ->
@@ -6758,6 +8469,23 @@ module StartWebAuthnRegistration : sig
     | `WebAuthnConfigurationMissingException of web_authn_configuration_missing_exception
     | `WebAuthnNotEnabledException of web_authn_not_enabled_exception ] ->
     string
+
+  val operation :
+    ( start_web_authn_registration_request,
+      start_web_authn_registration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `WebAuthnConfigurationMissingException of web_authn_configuration_missing_exception
+      | `WebAuthnNotEnabledException of web_authn_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6814,6 +8542,20 @@ module StopUserImportJob : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( stop_user_import_job_request,
+      stop_user_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PreconditionNotMetException of precondition_not_met_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_user_import_job_request ->
@@ -6860,6 +8602,19 @@ module TagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -6914,6 +8669,19 @@ module UntagResource : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -6955,6 +8723,21 @@ module UpdateAuthEventFeedback : sig
     | `UserNotFoundException of user_not_found_exception
     | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] ->
     string
+
+  val operation :
+    ( update_auth_event_feedback_request,
+      update_auth_event_feedback_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7025,6 +8808,24 @@ module UpdateDeviceStatus : sig
     | `UserNotFoundException of user_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_device_status_request,
+      update_device_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_device_status_request ->
@@ -7091,6 +8892,19 @@ module UpdateGroup : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( update_group_request,
+      update_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_group_request ->
@@ -7144,6 +8958,20 @@ module UpdateIdentityProvider : sig
     | `TooManyRequestsException of too_many_requests_exception
     | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception ] ->
     string
+
+  val operation :
+    ( update_identity_provider_request,
+      update_identity_provider_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7201,6 +9029,20 @@ module UpdateManagedLoginBranding : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_managed_login_branding_request,
+      update_managed_login_branding_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7263,6 +9105,19 @@ module UpdateProvisionedLimit : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( update_provisioned_limit_request,
+      update_provisioned_limit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_provisioned_limit_request ->
@@ -7316,6 +9171,19 @@ module UpdateResourceServer : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_resource_server_request,
+      update_resource_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7372,6 +9240,21 @@ module UpdateTerms : sig
     | `TermsExistsException of terms_exists_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_terms_request,
+      update_terms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TermsExistsException of terms_exists_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7452,6 +9335,33 @@ module UpdateUserAttributes : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_user_attributes_request,
+      update_user_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `CodeDeliveryFailureException of code_delivery_failure_exception
+      | `CodeMismatchException of code_mismatch_exception
+      | `ExpiredCodeException of expired_code_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidLambdaResponseException of invalid_lambda_response_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnexpectedLambdaException of unexpected_lambda_exception
+      | `UserLambdaValidationException of user_lambda_validation_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7554,6 +9464,27 @@ module UpdateUserPool : sig
     | `UserPoolTaggingException of user_pool_tagging_exception ] ->
     string
 
+  val operation :
+    ( update_user_pool_request,
+      update_user_pool_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+      | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TierChangeNotAllowedException of tier_change_not_allowed_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserImportInProgressException of user_import_in_progress_exception
+      | `UserPoolTaggingException of user_pool_tagging_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_user_pool_request ->
@@ -7644,6 +9575,23 @@ module UpdateUserPoolClient : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( update_user_pool_client_request,
+      update_user_pool_client_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidOAuthFlowException of invalid_o_auth_flow_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ScopeDoesNotExistException of scope_does_not_exist_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_user_pool_client_request ->
@@ -7710,6 +9658,21 @@ module UpdateUserPoolDomain : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
+
+  val operation :
+    ( update_user_pool_domain_request,
+      update_user_pool_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7783,6 +9746,19 @@ module UpdateUserPoolReplica : sig
     | `TooManyRequestsException of too_many_requests_exception ] ->
     string
 
+  val operation :
+    ( update_user_pool_replica_request,
+      update_user_pool_replica_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_user_pool_replica_request ->
@@ -7842,6 +9818,27 @@ module VerifySoftwareToken : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( verify_software_token_request,
+      verify_software_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CodeMismatchException of code_mismatch_exception
+      | `EnableSoftwareTokenMFAException of enable_software_token_mfa_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -7916,6 +9913,27 @@ module VerifyUserAttribute : sig
     | `UserNotConfirmedException of user_not_confirmed_exception
     | `UserNotFoundException of user_not_found_exception ] ->
     string
+
+  val operation :
+    ( verify_user_attribute_request,
+      verify_user_attribute_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AliasExistsException of alias_exists_exception
+      | `CodeMismatchException of code_mismatch_exception
+      | `ExpiredCodeException of expired_code_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `PasswordResetRequiredException of password_reset_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotConfirmedException of user_not_confirmed_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

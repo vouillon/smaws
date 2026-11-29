@@ -801,51 +801,39 @@ module Operations = struct
     let endpoint_params =
       Endpoint_params.generate ~shape_resolver ~namespace_resolver ~operation_shape
     in
-    let shape_func_body ~with_metadata =
-      let input =
-        operation_shape.input
-        |> Option.value_map ~default:[%expr `Assoc ()] ~f:(fun input ->
-            B.pexp_apply
-              (B.pexp_ident
-                 (Location.mknoloc (Serialiser.external_func_name ~namespace_resolver input)))
-              [ (Nolabel, exp_ident "request") ])
-      in
-      let service_shape = Util.symbolName name ^ "." ^ Util.symbolName operation_name in
-      let response_shape_deserializer =
-        operation_shape.output
-        |> Option.map ~f:(fun output -> Deserialiser.external_func_name ~namespace_resolver output)
-        |> Option.value ~default:(Longident.Lident "base_unit_of_yojson")
-      in
-      let request_func_name =
-        B.pexp_ident
-          (Location.mknoloc
-             (make_lident
-                ~names:
-                  (let open Modules in
-                   [
-                     protocolAwsJson; (if with_metadata then "request_with_metadata" else "request");
-                   ])))
-      in
-      [%expr
-        let input = [%e input] in
-        [%e request_func_name] ~endpoint_params:[%e endpoint_params]
-          ~shape_name:[%e const_str service_shape] ~service ~context ~input
-          ~output_deserializer:[%e B.pexp_ident (Location.mknoloc response_shape_deserializer)]
-          ~error_deserializer]
+    let input_type =
+      Option.value_map operation_shape.input ~default:[%type: unit] ~f:(fun input ->
+          Types.resolve alias_context ~name:input ~namespace_resolver ())
     in
-
-    let shape_func ~with_metadata =
-      Option.value_map operation_shape.input ~default:(shape_func_body ~with_metadata)
-        ~f:(fun input_name ->
-          B.pexp_fun Nolabel None
-            (B.ppat_constraint
-               (B.ppat_var (Location.mknoloc "request"))
-               (Types.resolve alias_context ~name:input_name ~namespace_resolver ()))
-            (shape_func_body ~with_metadata))
+    let input =
+      operation_shape.input
+      |> Option.value_map ~default:[%expr `Assoc ()] ~f:(fun input ->
+          B.pexp_apply
+            (B.pexp_ident
+               (Location.mknoloc (Serialiser.external_func_name ~namespace_resolver input)))
+            [ (Nolabel, exp_ident "request") ])
+    in
+    let service_shape = Util.symbolName name ^ "." ^ Util.symbolName operation_name in
+    let response_shape_deserializer =
+      operation_shape.output
+      |> Option.map ~f:(fun output -> Deserialiser.external_func_name ~namespace_resolver output)
+      |> Option.value ~default:(Longident.Lident "base_unit_of_yojson")
     in
     [
-      [%stri let request = fun context -> [%e shape_func ~with_metadata:false]];
-      [%stri let request_with_metadata = fun context -> [%e shape_func ~with_metadata:true]];
+      [%stri
+        let operation =
+          Smaws_Lib.Protocols.AwsJson.operation
+            ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
+            ~input_serializer:[%e Ppx_util.request_fun ~input_type input]
+            ~shape_name:[%e const_str service_shape] ~service
+            ~output_deserializer:[%e B.pexp_ident (Location.mknoloc response_shape_deserializer)]
+            ~error_deserializer];
+      [%stri
+        let request context (request : [%t input_type]) =
+          Smaws_Lib.Direct.request context operation request];
+      [%stri
+        let request_with_metadata context (request : [%t input_type]) =
+          Smaws_Lib.Direct.call context operation request];
     ]
 
   let generate_operation_module ~name ~operation_name ~operation_shape ~dependencies ~alias_context
@@ -925,6 +913,10 @@ module Operations = struct
                     generate_error_to_string_type alias_context operation_shape.errors
                       ~namespace_resolver ()] ->
                   string
+
+                val operation :
+                  ([%t input_type], [%t output_type], [%t exception_type]) Smaws_Lib.Operation.t
+                (** The operation as data, runnable by any [Smaws_Lib.Runner] backend *)
 
                 val request :
                   'http_type Smaws_Lib.Context.t ->

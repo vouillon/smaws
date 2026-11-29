@@ -25,15 +25,17 @@ module GetEntitlements = struct
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
-  let request context (request : get_entitlements_request) =
-    let input = Json_serializers.get_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
-      ~shape_name:"AWSMPEntitlementService.GetEntitlements" ~service ~context ~input
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_entitlements_request) -> [])
+      ~input_serializer:(fun (request : get_entitlements_request) ->
+        Json_serializers.get_entitlements_request_to_yojson request)
+      ~shape_name:"AWSMPEntitlementService.GetEntitlements" ~service
       ~output_deserializer:Json_deserializers.get_entitlements_result_of_yojson ~error_deserializer
 
+  let request context (request : get_entitlements_request) =
+    Smaws_Lib.Direct.request context operation request
+
   let request_with_metadata context (request : get_entitlements_request) =
-    let input = Json_serializers.get_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
-      ~shape_name:"AWSMPEntitlementService.GetEntitlements" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_entitlements_result_of_yojson ~error_deserializer
+    Smaws_Lib.Direct.call context operation request
 end

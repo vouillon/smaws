@@ -440,6 +440,17 @@ module AcceptDomainTransferFromAnotherAwsAccount : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( accept_domain_transfer_from_another_aws_account_request,
+      accept_domain_transfer_from_another_aws_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DomainLimitExceeded of domain_limit_exceeded
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_domain_transfer_from_another_aws_account_request ->
@@ -493,6 +504,19 @@ module AssociateDelegationSignerToDomain : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( associate_delegation_signer_to_domain_request,
+      associate_delegation_signer_to_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DnssecLimitExceeded of dnssec_limit_exceeded
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_delegation_signer_to_domain_request ->
@@ -535,6 +559,16 @@ module CancelDomainTransferToAnotherAwsAccount : sig
     | `OperationLimitExceeded of operation_limit_exceeded
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( cancel_domain_transfer_to_another_aws_account_request,
+      cancel_domain_transfer_to_another_aws_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -583,6 +617,16 @@ module CheckDomainAvailability : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( check_domain_availability_request,
+      check_domain_availability_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `TLDInMaintenance of tld_in_maintenance
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     check_domain_availability_request ->
@@ -617,6 +661,16 @@ module CheckDomainTransferability : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( check_domain_transferability_request,
+      check_domain_transferability_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `TLDInMaintenance of tld_in_maintenance
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     check_domain_transferability_request ->
@@ -648,6 +702,17 @@ module DeleteDomain : sig
     | `TLDRulesViolation of tld_rules_violation
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( delete_domain_request,
+      delete_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -695,6 +760,16 @@ module DeleteTagsForDomain : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( delete_tags_for_domain_request,
+      delete_tags_for_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_tags_for_domain_request ->
@@ -728,6 +803,15 @@ module DisableDomainAutoRenew : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( disable_domain_auto_renew_request,
+      disable_domain_auto_renew_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_domain_auto_renew_request ->
@@ -759,6 +843,18 @@ module DisableDomainTransferLock : sig
     | `TLDRulesViolation of tld_rules_violation
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( disable_domain_transfer_lock_request,
+      disable_domain_transfer_lock_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -803,6 +899,18 @@ module DisassociateDelegationSignerFromDomain : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( disassociate_delegation_signer_from_domain_request,
+      disassociate_delegation_signer_from_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_delegation_signer_from_domain_request ->
@@ -837,6 +945,16 @@ module EnableDomainAutoRenew : sig
     | `TLDRulesViolation of tld_rules_violation
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( enable_domain_auto_renew_request,
+      enable_domain_auto_renew_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -880,6 +998,18 @@ module EnableDomainTransferLock : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( enable_domain_transfer_lock_request,
+      enable_domain_transfer_lock_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_domain_transfer_lock_request ->
@@ -919,6 +1049,16 @@ module GetContactReachabilityStatus : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( get_contact_reachability_status_request,
+      get_contact_reachability_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_contact_reachability_status_request ->
@@ -953,6 +1093,15 @@ module GetDomainDetail : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( get_domain_detail_request,
+      get_domain_detail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_domain_detail_request ->
@@ -985,6 +1134,16 @@ module GetDomainSuggestions : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( get_domain_suggestions_request,
+      get_domain_suggestions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `TLDInMaintenance of tld_in_maintenance
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_domain_suggestions_request ->
@@ -1012,6 +1171,13 @@ module GetOperationDetail : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
 
+  val operation :
+    ( get_operation_detail_request,
+      get_operation_detail_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_operation_detail_request ->
@@ -1032,6 +1198,13 @@ end
 module ListDomains : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
+
+  val operation :
+    ( list_domains_request,
+      list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1055,6 +1228,13 @@ end
 module ListOperations : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
+
+  val operation :
+    ( list_operations_request,
+      list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1082,6 +1262,15 @@ module ListPrices : sig
     | `InvalidInput of invalid_input
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( list_prices_request,
+      list_prices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1115,6 +1304,16 @@ module ListTagsForDomain : sig
     | `OperationLimitExceeded of operation_limit_exceeded
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( list_tags_for_domain_request,
+      list_tags_for_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1150,6 +1349,17 @@ module PushDomain : sig
     | `TLDInMaintenance of tld_in_maintenance
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( push_domain_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDInMaintenance of tld_in_maintenance
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1191,6 +1401,19 @@ module RegisterDomain : sig
     | `TLDRulesViolation of tld_rules_violation
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( register_domain_request,
+      register_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DomainLimitExceeded of domain_limit_exceeded
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1247,6 +1470,16 @@ module RejectDomainTransferFromAnotherAwsAccount : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( reject_domain_transfer_from_another_aws_account_request,
+      reject_domain_transfer_from_another_aws_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_domain_transfer_from_another_aws_account_request ->
@@ -1292,6 +1525,18 @@ module RenewDomain : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( renew_domain_request,
+      renew_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     renew_domain_request ->
@@ -1335,6 +1580,17 @@ module ResendContactReachabilityEmail : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( resend_contact_reachability_email_request,
+      resend_contact_reachability_email_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDInMaintenance of tld_in_maintenance
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     resend_contact_reachability_email_request ->
@@ -1370,6 +1626,15 @@ module ResendOperationAuthorization : sig
     | `TLDInMaintenance of tld_in_maintenance ] ->
     string
 
+  val operation :
+    ( resend_operation_authorization_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `TLDInMaintenance of tld_in_maintenance ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     resend_operation_authorization_request ->
@@ -1398,6 +1663,16 @@ module RetrieveDomainAuthCode : sig
     | `TLDInMaintenance of tld_in_maintenance
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( retrieve_domain_auth_code_request,
+      retrieve_domain_auth_code_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `TLDInMaintenance of tld_in_maintenance
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1434,6 +1709,19 @@ module TransferDomain : sig
     | `TLDRulesViolation of tld_rules_violation
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( transfer_domain_request,
+      transfer_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DomainLimitExceeded of domain_limit_exceeded
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1505,6 +1793,17 @@ module TransferDomainToAnotherAwsAccount : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( transfer_domain_to_another_aws_account_request,
+      transfer_domain_to_another_aws_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     transfer_domain_to_another_aws_account_request ->
@@ -1570,6 +1869,18 @@ module UpdateDomainContact : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( update_domain_contact_request,
+      update_domain_contact_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_domain_contact_request ->
@@ -1611,6 +1922,18 @@ module UpdateDomainContactPrivacy : sig
     | `TLDRulesViolation of tld_rules_violation
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
+
+  val operation :
+    ( update_domain_contact_privacy_request,
+      update_domain_contact_privacy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1668,6 +1991,18 @@ module UpdateDomainNameservers : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( update_domain_nameservers_request,
+      update_domain_nameservers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DuplicateRequest of duplicate_request
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `TLDRulesViolation of tld_rules_violation
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_domain_nameservers_request ->
@@ -1709,6 +2044,16 @@ module UpdateTagsForDomain : sig
     | `UnsupportedTLD of unsupported_tl_d ] ->
     string
 
+  val operation :
+    ( update_tags_for_domain_request,
+      update_tags_for_domain_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `OperationLimitExceeded of operation_limit_exceeded
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_tags_for_domain_request ->
@@ -1739,6 +2084,13 @@ end
 module ViewBilling : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
+
+  val operation :
+    ( view_billing_request,
+      view_billing_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

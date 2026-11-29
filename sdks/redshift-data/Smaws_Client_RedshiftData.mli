@@ -276,6 +276,19 @@ module BatchExecuteStatement : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( batch_execute_statement_input,
+      batch_execute_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
+      | `ActiveStatementsExceededException of active_statements_exceeded_exception
+      | `BatchExecuteStatementException of batch_execute_statement_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_execute_statement_input ->
@@ -340,6 +353,18 @@ module CancelStatement : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( cancel_statement_request,
+      cancel_statement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_statement_request ->
@@ -379,6 +404,16 @@ module DescribeStatement : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( describe_statement_request,
+      describe_statement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_statement_request ->
@@ -417,6 +452,18 @@ module DescribeTable : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( describe_table_request,
+      describe_table_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -481,6 +528,19 @@ module ExecuteStatement : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( execute_statement_input,
+      execute_statement_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
+      | `ActiveStatementsExceededException of active_statements_exceeded_exception
+      | `ExecuteStatementException of execute_statement_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_statement_input ->
@@ -543,6 +603,16 @@ module GetStatementResult : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_statement_result_request,
+      get_statement_result_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_request ->
@@ -580,6 +650,16 @@ module GetStatementResultV2 : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_statement_result_v2_request,
+      get_statement_result_v2_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -620,6 +700,18 @@ module ListDatabases : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_databases_request,
+      list_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -683,6 +775,18 @@ module ListSchemas : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_schemas_request,
+      list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
@@ -742,6 +846,16 @@ module ListStatements : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_statements_request,
+      list_statements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_statements_request ->
@@ -785,6 +899,18 @@ module ListTables : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_tables_request,
+      list_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -311,10 +311,13 @@ end
 let error_deserializer handler (error : Error.t) ~body:_ = handler error
 
 (** The operation as pure data (see {!Operation}); [request_with_metadata] runs it directly. *)
-let operation ~(endpoint_params : Endpoints.params) ~(action : string) ~(xmlNamespace : string)
-    ~(service : Service.descriptor) ~(output_deserializer : Xmlm.input -> 'out)
+let operation ~(endpoint_params : 'input -> Endpoints.params)
+    ~(input_serializer : 'input -> (string * string list) list) ~(action : string)
+    ~(xmlNamespace : string) ~(service : Service.descriptor)
+    ~(output_deserializer : Xmlm.input -> 'out)
     ~(error_deserializer : Error.t -> body:string -> 'err) =
-  let serialize fields : Operation.unsigned_request =
+  let serialize input : Operation.unsigned_request =
+    let fields = input_serializer input in
     let body =
       Uri.encoded_of_query (("Action", [ action ]) :: ("Version", [ service.version ]) :: fields)
     in
@@ -347,14 +350,16 @@ let operation ~(endpoint_params : Endpoints.params) ~(action : string) ~(xmlName
       | Error (Xml.Parse.XmlParseError msg) ->
           Error (`XmlParseError msg, Response_record.make_metadata None))
   in
-  Operation.{ service; endpoint_params = (fun _ -> endpoint_params); serialize; parse }
+  Operation.{ service; endpoint_params; serialize; parse }
 
 let request_with_metadata ~(endpoint_params : Endpoints.params) ~(action : string)
     ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : _ Context.t)
     ~(fields : (string * string list) list) ~(output_deserializer : Xmlm.input -> 'out)
     ~(error_deserializer : Error.t -> body:string -> 'err) =
   Direct.call context
-    (operation ~endpoint_params ~action ~xmlNamespace ~service ~output_deserializer
+    (operation
+       ~endpoint_params:(fun _ -> endpoint_params)
+       ~input_serializer:Fun.id ~action ~xmlNamespace ~service ~output_deserializer
        ~error_deserializer)
     fields
 

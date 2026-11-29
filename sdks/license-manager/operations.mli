@@ -12,6 +12,20 @@ module AcceptGrant : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( accept_grant_request,
+      accept_grant_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_grant_request ->
@@ -55,6 +69,21 @@ module CheckInLicense : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( check_in_license_request,
+      check_in_license_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -104,6 +133,25 @@ module CheckoutBorrowLicense : sig
     | `UnsupportedDigitalSignatureMethodException of unsupported_digital_signature_method_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( checkout_borrow_license_request,
+      checkout_borrow_license_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `EntitlementNotAllowedException of entitlement_not_allowed_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoEntitlementsAllowedException of no_entitlements_allowed_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `UnsupportedDigitalSignatureMethodException of
+        unsupported_digital_signature_method_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -161,6 +209,24 @@ module CheckoutLicense : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( checkout_license_request,
+      checkout_license_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoEntitlementsAllowedException of no_entitlements_allowed_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `UnsupportedDigitalSignatureMethodException of
+        unsupported_digital_signature_method_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     checkout_license_request ->
@@ -215,6 +281,20 @@ module CreateGrant : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_grant_request,
+      create_grant_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_grant_request ->
@@ -263,6 +343,20 @@ module CreateGrantVersion : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_grant_version_request,
+      create_grant_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_grant_version_request ->
@@ -309,6 +403,20 @@ module CreateLicense : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_license_request,
+      create_license_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_license_request ->
@@ -351,6 +459,19 @@ module CreateLicenseAssetGroup : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_license_asset_group_request,
+      create_license_asset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_license_asset_group_request ->
@@ -391,6 +512,19 @@ module CreateLicenseAssetRuleset : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_license_asset_ruleset_request,
+      create_license_asset_ruleset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_license_asset_ruleset_request ->
@@ -430,6 +564,19 @@ module CreateLicenseConfiguration : sig
     | `ResourceLimitExceededException of resource_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( create_license_configuration_request,
+      create_license_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -477,6 +624,19 @@ module CreateLicenseConversionTaskForResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_license_conversion_task_for_resource_request,
+      create_license_conversion_task_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_license_conversion_task_for_resource_request ->
@@ -518,6 +678,21 @@ module CreateLicenseManagerReportGenerator : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_license_manager_report_generator_request,
+      create_license_manager_report_generator_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -565,6 +740,21 @@ module CreateLicenseVersion : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( create_license_version_request,
+      create_license_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `ConflictException of conflict_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_license_version_request ->
@@ -610,6 +800,21 @@ module CreateToken : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( create_token_request,
+      create_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -660,6 +865,20 @@ module DeleteGrant : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_grant_request,
+      delete_grant_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_grant_request ->
@@ -703,6 +922,21 @@ module DeleteLicense : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_license_request,
+      delete_license_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -748,6 +982,19 @@ module DeleteLicenseAssetGroup : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_license_asset_group_request,
+      delete_license_asset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_license_asset_group_request ->
@@ -788,6 +1035,19 @@ module DeleteLicenseAssetRuleset : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_license_asset_ruleset_request,
+      delete_license_asset_ruleset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_license_asset_ruleset_request ->
@@ -826,6 +1086,18 @@ module DeleteLicenseConfiguration : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( delete_license_configuration_request,
+      delete_license_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -868,6 +1140,21 @@ module DeleteLicenseManagerReportGenerator : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( delete_license_manager_report_generator_request,
+      delete_license_manager_report_generator_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -917,6 +1204,20 @@ module DeleteToken : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( delete_token_request,
+      delete_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `RedirectException of redirect_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_token_request ->
@@ -960,6 +1261,20 @@ module ExtendLicenseConsumption : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( extend_license_consumption_request,
+      extend_license_consumption_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     extend_license_consumption_request ->
@@ -1001,6 +1316,18 @@ module GetAccessToken : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_access_token_request,
+      get_access_token_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_access_token_request ->
@@ -1041,6 +1368,20 @@ module GetGrant : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_grant_request,
+      get_grant_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1084,6 +1425,19 @@ module GetLicense : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_license_request,
+      get_license_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_license_request ->
@@ -1123,6 +1477,19 @@ module GetLicenseAssetGroup : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_license_asset_group_request,
+      get_license_asset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1164,6 +1531,19 @@ module GetLicenseAssetRuleset : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_license_asset_ruleset_request,
+      get_license_asset_ruleset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_license_asset_ruleset_request ->
@@ -1203,6 +1583,18 @@ module GetLicenseConfiguration : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( get_license_configuration_request,
+      get_license_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_license_configuration_request ->
@@ -1239,6 +1631,18 @@ module GetLicenseConversionTask : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( get_license_conversion_task_request,
+      get_license_conversion_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1279,6 +1683,21 @@ module GetLicenseManagerReportGenerator : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( get_license_manager_report_generator_request,
+      get_license_manager_report_generator_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1324,6 +1743,19 @@ module GetLicenseUsage : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( get_license_usage_request,
+      get_license_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_license_usage_request ->
@@ -1362,6 +1794,17 @@ module GetServiceSettings : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( get_service_settings_request,
+      get_service_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_settings_request ->
@@ -1397,6 +1840,19 @@ module ListAssetsForLicenseAssetGroup : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_assets_for_license_asset_group_request,
+      list_assets_for_license_asset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1437,6 +1893,19 @@ module ListAssociationsForLicenseConfiguration : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( list_associations_for_license_configuration_request,
+      list_associations_for_license_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `FilterLimitExceededException of filter_limit_exceeded_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1482,6 +1951,20 @@ module ListDistributedGrants : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_distributed_grants_request,
+      list_distributed_grants_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_distributed_grants_request ->
@@ -1523,6 +2006,18 @@ module ListFailuresForLicenseConfigurationOperations : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( list_failures_for_license_configuration_operations_request,
+      list_failures_for_license_configuration_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_failures_for_license_configuration_operations_request ->
@@ -1560,6 +2055,19 @@ module ListLicenseAssetGroups : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_license_asset_groups_request,
+      list_license_asset_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1601,6 +2109,19 @@ module ListLicenseAssetRulesets : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_license_asset_rulesets_request,
+      list_license_asset_rulesets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_license_asset_rulesets_request ->
@@ -1640,6 +2161,19 @@ module ListLicenseConfigurations : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( list_license_configurations_request,
+      list_license_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `FilterLimitExceededException of filter_limit_exceeded_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1681,6 +2215,19 @@ module ListLicenseConfigurationsForOrganization : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( list_license_configurations_for_organization_request,
+      list_license_configurations_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `FilterLimitExceededException of filter_limit_exceeded_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_license_configurations_for_organization_request ->
@@ -1719,6 +2266,18 @@ module ListLicenseConversionTasks : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( list_license_conversion_tasks_request,
+      list_license_conversion_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1759,6 +2318,21 @@ module ListLicenseManagerReportGenerators : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_license_manager_report_generators_request,
+      list_license_manager_report_generators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1803,6 +2377,18 @@ module ListLicenseSpecificationsForResource : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( list_license_specifications_for_resource_request,
+      list_license_specifications_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_license_specifications_for_resource_request ->
@@ -1839,6 +2425,18 @@ module ListLicenseVersions : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( list_license_versions_request,
+      list_license_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1877,6 +2475,19 @@ module ListLicenses : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_licenses_request,
+      list_licenses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1918,6 +2529,20 @@ module ListReceivedGrants : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_received_grants_request,
+      list_received_grants_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1965,6 +2590,20 @@ module ListReceivedGrantsForOrganization : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_received_grants_for_organization_request,
+      list_received_grants_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_received_grants_for_organization_request ->
@@ -2007,6 +2646,20 @@ module ListReceivedLicenses : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_received_licenses_request,
+      list_received_licenses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2051,6 +2704,20 @@ module ListReceivedLicensesForOrganization : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_received_licenses_for_organization_request,
+      list_received_licenses_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_received_licenses_for_organization_request ->
@@ -2094,6 +2761,20 @@ module ListResourceInventory : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( list_resource_inventory_request,
+      list_resource_inventory_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `FailedDependencyException of failed_dependency_exception
+      | `FilterLimitExceededException of filter_limit_exceeded_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_inventory_request ->
@@ -2135,6 +2816,19 @@ module ListTagsForResource : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2179,6 +2873,18 @@ module ListTokens : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( list_tokens_request,
+      list_tokens_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tokens_request ->
@@ -2216,6 +2922,19 @@ module ListUsageForLicenseConfiguration : sig
     | `RateLimitExceededException of rate_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( list_usage_for_license_configuration_request,
+      list_usage_for_license_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `FilterLimitExceededException of filter_limit_exceeded_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2261,6 +2980,20 @@ module RejectGrant : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( reject_grant_request,
+      reject_grant_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_grant_request ->
@@ -2302,6 +3035,19 @@ module TagResource : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2347,6 +3093,19 @@ module UntagResource : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -2386,6 +3145,19 @@ module UpdateLicenseAssetGroup : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_license_asset_group_request,
+      update_license_asset_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2427,6 +3199,19 @@ module UpdateLicenseAssetRuleset : sig
     | `ValidationException of validation_exception ] ->
     string
 
+  val operation :
+    ( update_license_asset_ruleset_request,
+      update_license_asset_ruleset_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_license_asset_ruleset_request ->
@@ -2467,6 +3252,20 @@ module UpdateLicenseConfiguration : sig
     | `ResourceLimitExceededException of resource_limit_exceeded_exception
     | `ServerInternalException of server_internal_exception ] ->
     string
+
+  val operation :
+    ( update_license_configuration_request,
+      update_license_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2511,6 +3310,21 @@ module UpdateLicenseManagerReportGenerator : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_license_manager_report_generator_request,
+      update_license_manager_report_generator_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ResourceLimitExceededException of resource_limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2561,6 +3375,21 @@ module UpdateLicenseSpecificationsForResource : sig
     | `ServerInternalException of server_internal_exception ] ->
     string
 
+  val operation :
+    ( update_license_specifications_for_resource_request,
+      update_license_specifications_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidResourceStateException of invalid_resource_state_exception
+      | `LicenseUsageException of license_usage_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_license_specifications_for_resource_request ->
@@ -2610,6 +3439,20 @@ module UpdateServiceSettings : sig
     | `ServerInternalException of server_internal_exception
     | `ValidationException of validation_exception ] ->
     string
+
+  val operation :
+    ( update_service_settings_request,
+      update_service_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AuthorizationException of authorization_exception
+      | `ConflictException of conflict_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `RateLimitExceededException of rate_limit_exceeded_exception
+      | `ServerInternalException of server_internal_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

@@ -1094,6 +1094,18 @@ module AssociateAppBlockBuilderAppBlock : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_app_block_builder_app_block_request,
+      associate_app_block_builder_app_block_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_app_block_builder_app_block_request ->
@@ -1130,6 +1142,18 @@ module AssociateApplicationFleet : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_application_fleet_request,
+      associate_application_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1169,6 +1193,17 @@ module AssociateApplicationToEntitlement : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_application_to_entitlement_request,
+      associate_application_to_entitlement_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntitlementNotFoundException of entitlement_not_found_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_application_to_entitlement_request ->
@@ -1204,6 +1239,19 @@ module AssociateFleet : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( associate_fleet_request,
+      associate_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1244,6 +1292,18 @@ module AssociateSoftwareToImageBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( associate_software_to_image_builder_request,
+      associate_software_to_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_software_to_image_builder_request ->
@@ -1278,6 +1338,15 @@ module BatchAssociateUserStack : sig
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
 
+  val operation :
+    ( batch_associate_user_stack_request,
+      batch_associate_user_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_user_stack_request ->
@@ -1307,6 +1376,15 @@ module BatchDisassociateUserStack : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
+
+  val operation :
+    ( batch_disassociate_user_stack_request,
+      batch_disassociate_user_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1339,6 +1417,19 @@ module CopyImage : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( copy_image_request,
+      copy_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1379,6 +1470,17 @@ module CreateAppBlock : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
+
+  val operation :
+    ( create_app_block_request,
+      create_app_block_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1427,6 +1529,23 @@ module CreateAppBlockBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_app_block_builder_request,
+      create_app_block_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_app_block_builder_request ->
@@ -1471,6 +1590,15 @@ module CreateAppBlockBuilderStreamingURL : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_app_block_builder_streaming_url_request,
+      create_app_block_builder_streaming_url_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_app_block_builder_streaming_url_request ->
@@ -1501,6 +1629,18 @@ module CreateApplication : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_application_request,
+      create_application_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1547,6 +1687,19 @@ module CreateDirectoryConfig : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_directory_config_request,
+      create_directory_config_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_directory_config_request ->
@@ -1587,6 +1740,17 @@ module CreateEntitlement : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_entitlement_request,
+      create_entitlement_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntitlementAlreadyExistsException of entitlement_already_exists_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1629,6 +1793,20 @@ module CreateExportImageTask : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_export_image_task_request,
+      create_export_image_task_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1678,6 +1856,24 @@ module CreateFleet : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_fleet_request,
+      create_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1736,6 +1932,24 @@ module CreateImageBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_image_builder_request,
+      create_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_image_builder_request ->
@@ -1785,6 +1999,15 @@ module CreateImageBuilderStreamingURL : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_image_builder_streaming_url_request,
+      create_image_builder_streaming_url_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_image_builder_streaming_url_request ->
@@ -1819,6 +2042,22 @@ module CreateImportedImage : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_imported_image_request,
+      create_imported_image_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DryRunOperationException of dry_run_operation_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1871,6 +2110,21 @@ module CreateStack : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_stack_request,
+      create_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_stack_request ->
@@ -1915,6 +2169,17 @@ module CreateStreamingURL : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( create_streaming_url_request,
+      create_streaming_url_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_streaming_url_request ->
@@ -1952,6 +2217,19 @@ module CreateThemeForStack : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_theme_for_stack_request,
+      create_theme_for_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1995,6 +2273,20 @@ module CreateUpdatedImage : sig
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( create_updated_image_request,
+      create_updated_image_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2042,6 +2334,16 @@ module CreateUsageReportSubscription : sig
     | `LimitExceededException of limit_exceeded_exception ] ->
     string
 
+  val operation :
+    ( create_usage_report_subscription_request,
+      create_usage_report_subscription_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_usage_report_subscription_request ->
@@ -2074,6 +2376,18 @@ module CreateUser : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
     string
+
+  val operation :
+    ( create_user_request,
+      create_user_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2110,6 +2424,16 @@ module DeleteAppBlock : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_app_block_request,
+      delete_app_block_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_app_block_request ->
@@ -2141,6 +2465,17 @@ module DeleteAppBlockBuilder : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_app_block_builder_request,
+      delete_app_block_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2178,6 +2513,17 @@ module DeleteApplication : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_application_request,
+      delete_application_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_request ->
@@ -2210,6 +2556,15 @@ module DeleteDirectoryConfig : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_directory_config_request,
+      delete_directory_config_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_directory_config_request ->
@@ -2241,6 +2596,17 @@ module DeleteEntitlement : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_entitlement_request,
+      delete_entitlement_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `EntitlementNotFoundException of entitlement_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2275,6 +2641,16 @@ module DeleteFleet : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_fleet_request,
+      delete_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_request ->
@@ -2306,6 +2682,17 @@ module DeleteImage : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_image_request,
+      delete_image_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2342,6 +2729,16 @@ module DeleteImageBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_image_builder_request,
+      delete_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_image_builder_request ->
@@ -2371,6 +2768,15 @@ module DeleteImagePermissions : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_image_permissions_request,
+      delete_image_permissions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2403,6 +2809,17 @@ module DeleteStack : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( delete_stack_request,
+      delete_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2440,6 +2857,16 @@ module DeleteThemeForStack : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_theme_for_stack_request,
+      delete_theme_for_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_theme_for_stack_request ->
@@ -2472,6 +2899,15 @@ module DeleteUsageReportSubscription : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_usage_report_subscription_request,
+      delete_usage_report_subscription_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_usage_report_subscription_request ->
@@ -2499,6 +2935,14 @@ module DeleteUser : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( delete_user_request,
+      delete_user_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_request ->
@@ -2524,6 +2968,15 @@ module DescribeAppBlockBuilderAppBlockAssociations : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
+
+  val operation :
+    ( describe_app_block_builder_app_block_associations_request,
+      describe_app_block_builder_app_block_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2553,6 +3006,15 @@ module DescribeAppBlockBuilders : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_app_block_builders_request,
+      describe_app_block_builders_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_app_block_builders_request ->
@@ -2581,6 +3043,15 @@ module DescribeAppBlocks : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_app_blocks_request,
+      describe_app_blocks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_app_blocks_request ->
@@ -2608,6 +3079,15 @@ module DescribeApplicationFleetAssociations : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
+
+  val operation :
+    ( describe_application_fleet_associations_request,
+      describe_application_fleet_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2639,6 +3119,15 @@ module DescribeApplications : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_applications_request,
+      describe_applications_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_applications_request ->
@@ -2668,6 +3157,16 @@ module DescribeAppLicenseUsage : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_app_license_usage_request,
+      describe_app_license_usage_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_app_license_usage_request ->
@@ -2696,6 +3195,14 @@ module DescribeDirectoryConfigs : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_directory_configs_request,
+      describe_directory_configs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2730,6 +3237,16 @@ module DescribeEntitlements : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_entitlements_request,
+      describe_entitlements_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntitlementNotFoundException of entitlement_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_entitlements_request ->
@@ -2759,6 +3276,14 @@ module DescribeFleets : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_fleets_request,
+      describe_fleets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleets_request ->
@@ -2786,6 +3311,14 @@ module DescribeImageBuilders : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_image_builders_request,
+      describe_image_builders_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_image_builders_request ->
@@ -2812,6 +3345,14 @@ module DescribeImagePermissions : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_image_permissions_request,
+      describe_image_permissions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2841,6 +3382,15 @@ module DescribeImages : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_images_request,
+      describe_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_images_request ->
@@ -2869,6 +3419,14 @@ module DescribeSessions : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception ] ->
     string
+
+  val operation :
+    ( describe_sessions_request,
+      describe_sessions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2900,6 +3458,15 @@ module DescribeSoftwareAssociations : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_software_associations_request,
+      describe_software_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_software_associations_request ->
@@ -2926,6 +3493,14 @@ module DescribeStacks : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_stacks_request,
+      describe_stacks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2954,6 +3529,15 @@ module DescribeThemeForStack : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_theme_for_stack_request,
+      describe_theme_for_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2985,6 +3569,15 @@ module DescribeUsageReportSubscriptions : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( describe_usage_report_subscriptions_request,
+      describe_usage_report_subscriptions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_usage_report_subscriptions_request ->
@@ -3013,6 +3606,16 @@ module DescribeUsers : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( describe_users_request,
+      describe_users_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3043,6 +3646,15 @@ module DescribeUserStackAssociations : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
+
+  val operation :
+    ( describe_user_stack_associations_request,
+      describe_user_stack_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3076,6 +3688,14 @@ module DisableUser : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disable_user_request,
+      disable_user_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_user_request ->
@@ -3105,6 +3725,17 @@ module DisassociateAppBlockBuilderAppBlock : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_app_block_builder_app_block_request,
+      disassociate_app_block_builder_app_block_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3139,6 +3770,16 @@ module DisassociateApplicationFleet : sig
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
 
+  val operation :
+    ( disassociate_application_fleet_request,
+      disassociate_application_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_application_fleet_request ->
@@ -3169,6 +3810,16 @@ module DisassociateApplicationFromEntitlement : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_application_from_entitlement_request,
+      disassociate_application_from_entitlement_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntitlementNotFoundException of entitlement_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3201,6 +3852,17 @@ module DisassociateFleet : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( disassociate_fleet_request,
+      disassociate_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3236,6 +3898,17 @@ module DisassociateSoftwareFromImageBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( disassociate_software_from_image_builder_request,
+      disassociate_software_from_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_software_from_image_builder_request ->
@@ -3270,6 +3943,16 @@ module DrainSessionInstance : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( drain_session_instance_request,
+      drain_session_instance_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     drain_session_instance_request ->
@@ -3303,6 +3986,15 @@ module EnableUser : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( enable_user_request,
+      enable_user_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_user_request ->
@@ -3329,6 +4021,13 @@ end
 module ExpireSession : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( expire_session_request,
+      expire_session_result,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     expire_session_request ->
@@ -3349,6 +4048,15 @@ module GetExportImageTask : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( get_export_image_task_request,
+      get_export_image_task_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3376,6 +4084,13 @@ end
 module ListAssociatedFleets : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
+  val operation :
+    ( list_associated_fleets_request,
+      list_associated_fleets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_associated_fleets_request ->
@@ -3392,6 +4107,13 @@ end
 
 module ListAssociatedStacks : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+
+  val operation :
+    ( list_associated_stacks_request,
+      list_associated_stacks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3414,6 +4136,16 @@ module ListEntitledApplications : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_entitled_applications_request,
+      list_entitled_applications_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntitlementNotFoundException of entitlement_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3444,6 +4176,14 @@ module ListExportImageTasks : sig
     | `OperationNotPermittedException of operation_not_permitted_exception ] ->
     string
 
+  val operation :
+    ( list_export_image_tasks_request,
+      list_export_image_tasks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_export_image_tasks_request ->
@@ -3470,6 +4210,14 @@ module ListTagsForResource : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3506,6 +4254,20 @@ module StartAppBlockBuilder : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( start_app_block_builder_request,
+      start_app_block_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3555,6 +4317,21 @@ module StartFleet : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( start_fleet_request,
+      start_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_fleet_request ->
@@ -3598,6 +4375,18 @@ module StartImageBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( start_image_builder_request,
+      start_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_image_builder_request ->
@@ -3633,6 +4422,16 @@ module StartSoftwareDeploymentToImageBuilder : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( start_software_deployment_to_image_builder_request,
+      start_software_deployment_to_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_software_deployment_to_image_builder_request ->
@@ -3663,6 +4462,16 @@ module StopAppBlockBuilder : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_app_block_builder_request,
+      stop_app_block_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3696,6 +4505,15 @@ module StopFleet : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( stop_fleet_request,
+      stop_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_fleet_request ->
@@ -3724,6 +4542,16 @@ module StopImageBuilder : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( stop_image_builder_request,
+      stop_image_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3755,6 +4583,16 @@ module TagResource : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3794,6 +4632,14 @@ module UntagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -3832,6 +4678,23 @@ module UpdateAppBlockBuilder : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_app_block_builder_request,
+      update_app_block_builder_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3883,6 +4746,16 @@ module UpdateApplication : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_application_request,
+      update_application_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_request ->
@@ -3916,6 +4789,19 @@ module UpdateDirectoryConfig : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_directory_config_request,
+      update_directory_config_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3958,6 +4844,17 @@ module UpdateEntitlement : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_entitlement_request,
+      update_entitlement_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `EntitlementNotFoundException of entitlement_not_found_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_entitlement_request ->
@@ -3998,6 +4895,24 @@ module UpdateFleet : sig
     | `ResourceNotAvailableException of resource_not_available_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_fleet_request,
+      update_fleet_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `RequestLimitExceededException of request_limit_exceeded_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4064,6 +4979,16 @@ module UpdateImagePermissions : sig
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
 
+  val operation :
+    ( update_image_permissions_request,
+      update_image_permissions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotAvailableException of resource_not_available_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_image_permissions_request ->
@@ -4100,6 +5025,22 @@ module UpdateStack : sig
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_stack_request,
+      update_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `IncompatibleImageException of incompatible_image_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidRoleException of invalid_role_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4147,6 +5088,19 @@ module UpdateThemeForStack : sig
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `ResourceNotFoundException of resource_not_found_exception ] ->
     string
+
+  val operation :
+    ( update_theme_for_stack_request,
+      update_theme_for_stack_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidAccountStatusException of invalid_account_status_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

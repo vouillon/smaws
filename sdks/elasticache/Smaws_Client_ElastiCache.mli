@@ -1467,6 +1467,29 @@ module AddTagsToResource : sig
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
 
+  val operation :
+    ( add_tags_to_resource_message,
+      tag_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault
+      | `InvalidARNFault of invalid_arn_fault
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidServerlessCacheSnapshotStateFault of invalid_serverless_cache_snapshot_state_fault
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
+      | `UserGroupNotFoundFault of user_group_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_resource_message ->
@@ -1539,6 +1562,18 @@ module AuthorizeCacheSecurityGroupIngress : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( authorize_cache_security_group_ingress_message,
+      authorize_cache_security_group_ingress_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationAlreadyExistsFault of authorization_already_exists_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InvalidCacheSecurityGroupStateFault of invalid_cache_security_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     authorize_cache_security_group_ingress_message ->
@@ -1577,6 +1612,15 @@ module BatchApplyUpdateAction : sig
     | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] ->
     string
 
+  val operation :
+    ( batch_apply_update_action_message,
+      update_action_results_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_apply_update_action_message ->
@@ -1607,6 +1651,15 @@ module BatchStopUpdateAction : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] ->
     string
+
+  val operation :
+    ( batch_stop_update_action_message,
+      update_action_results_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1639,6 +1692,16 @@ module CompleteMigration : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
     | `ReplicationGroupNotUnderMigrationFault of replication_group_not_under_migration_fault ] ->
     string
+
+  val operation :
+    ( complete_migration_message,
+      complete_migration_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `ReplicationGroupNotUnderMigrationFault of replication_group_not_under_migration_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1675,6 +1738,21 @@ module CopyServerlessCacheSnapshot : sig
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
+
+  val operation :
+    ( copy_serverless_cache_snapshot_request,
+      copy_serverless_cache_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheSnapshotStateFault of invalid_serverless_cache_snapshot_state_fault
+      | `ServerlessCacheSnapshotAlreadyExistsFault of serverless_cache_snapshot_already_exists_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault
+      | `ServerlessCacheSnapshotQuotaExceededFault of serverless_cache_snapshot_quota_exceeded_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1722,6 +1800,20 @@ module CopySnapshot : sig
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
+
+  val operation :
+    ( copy_snapshot_message,
+      copy_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidSnapshotStateFault of invalid_snapshot_state_fault
+      | `SnapshotAlreadyExistsFault of snapshot_already_exists_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1818,6 +1910,27 @@ module CreateCacheCluster : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
 
+  val operation :
+    ( create_cache_cluster_message,
+      create_cache_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterAlreadyExistsFault of cache_cluster_already_exists_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault
+      | `ClusterQuotaForCustomerExceededFault of cluster_quota_for_customer_exceeded_fault
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cache_cluster_message ->
@@ -1877,6 +1990,19 @@ module CreateCacheParameterGroup : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
 
+  val operation :
+    ( create_cache_parameter_group_message,
+      create_cache_parameter_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupAlreadyExistsFault of cache_parameter_group_already_exists_fault
+      | `CacheParameterGroupQuotaExceededFault of cache_parameter_group_quota_exceeded_fault
+      | `InvalidCacheParameterGroupStateFault of invalid_cache_parameter_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cache_parameter_group_message ->
@@ -1928,6 +2054,18 @@ module CreateCacheSecurityGroup : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
 
+  val operation :
+    ( create_cache_security_group_message,
+      create_cache_security_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSecurityGroupAlreadyExistsFault of cache_security_group_already_exists_fault
+      | `CacheSecurityGroupQuotaExceededFault of cache_security_group_quota_exceeded_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cache_security_group_message ->
@@ -1973,6 +2111,19 @@ module CreateCacheSubnetGroup : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
 
+  val operation :
+    ( create_cache_subnet_group_message,
+      create_cache_subnet_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSubnetGroupAlreadyExistsFault of cache_subnet_group_already_exists_fault
+      | `CacheSubnetGroupQuotaExceededFault of cache_subnet_group_quota_exceeded_fault
+      | `CacheSubnetQuotaExceededFault of cache_subnet_quota_exceeded_fault
+      | `InvalidSubnet of invalid_subnet
+      | `SubnetNotAllowedFault of subnet_not_allowed_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cache_subnet_group_message ->
@@ -2014,6 +2165,18 @@ module CreateGlobalReplicationGroup : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] ->
     string
+
+  val operation :
+    ( create_global_replication_group_message,
+      create_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupAlreadyExistsFault of global_replication_group_already_exists_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2076,6 +2239,33 @@ module CreateReplicationGroup : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
     | `UserGroupNotFoundFault of user_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( create_replication_group_message,
+      create_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault
+      | `ClusterQuotaForCustomerExceededFault of cluster_quota_for_customer_exceeded_fault
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidUserGroupStateFault of invalid_user_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeGroupsPerReplicationGroupQuotaExceededFault of
+        node_groups_per_replication_group_quota_exceeded_fault
+      | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+      | `ReplicationGroupAlreadyExistsFault of replication_group_already_exists_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2181,6 +2371,25 @@ module CreateServerlessCache : sig
     | `UserGroupNotFoundFault of user_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( create_serverless_cache_request,
+      create_serverless_cache_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidCredentialsException of invalid_credentials_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `InvalidUserGroupStateFault of invalid_user_group_state_fault
+      | `ServerlessCacheAlreadyExistsFault of serverless_cache_already_exists_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheQuotaForCustomerExceededFault of
+        serverless_cache_quota_for_customer_exceeded_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_serverless_cache_request ->
@@ -2235,6 +2444,21 @@ module CreateServerlessCacheSnapshot : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
 
+  val operation :
+    ( create_serverless_cache_snapshot_request,
+      create_serverless_cache_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotAlreadyExistsFault of serverless_cache_snapshot_already_exists_fault
+      | `ServerlessCacheSnapshotQuotaExceededFault of serverless_cache_snapshot_quota_exceeded_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_serverless_cache_snapshot_request ->
@@ -2284,6 +2508,23 @@ module CreateSnapshot : sig
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
+
+  val operation :
+    ( create_snapshot_message,
+      create_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `SnapshotAlreadyExistsFault of snapshot_already_exists_fault
+      | `SnapshotFeatureNotSupportedFault of snapshot_feature_not_supported_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2336,6 +2577,20 @@ module CreateUser : sig
     | `UserQuotaExceededFault of user_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( create_user_message,
+      user,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DuplicateUserNameFault of duplicate_user_name_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
+      | `UserAlreadyExistsFault of user_already_exists_fault
+      | `UserQuotaExceededFault of user_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_message ->
@@ -2383,6 +2638,21 @@ module CreateUserGroup : sig
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
 
+  val operation :
+    ( create_user_group_message,
+      user_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DefaultUserRequired of default_user_required
+      | `DuplicateUserNameFault of duplicate_user_name_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
+      | `UserGroupAlreadyExistsFault of user_group_already_exists_fault
+      | `UserGroupQuotaExceededFault of user_group_quota_exceeded_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_group_message ->
@@ -2428,6 +2698,17 @@ module DecreaseNodeGroupsInGlobalReplicationGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( decrease_node_groups_in_global_replication_group_message,
+      decrease_node_groups_in_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     decrease_node_groups_in_global_replication_group_message ->
@@ -2470,6 +2751,26 @@ module DecreaseReplicaCount : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] ->
     string
+
+  val operation :
+    ( decrease_replica_count_message,
+      decrease_replica_count_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterQuotaForCustomerExceededFault of cluster_quota_for_customer_exceeded_fault
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeGroupsPerReplicationGroupQuotaExceededFault of
+        node_groups_per_replication_group_quota_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+      | `NoOperationFault of no_operation_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2530,6 +2831,20 @@ module DeleteCacheCluster : sig
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
 
+  val operation :
+    ( delete_cache_cluster_message,
+      delete_cache_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `SnapshotAlreadyExistsFault of snapshot_already_exists_fault
+      | `SnapshotFeatureNotSupportedFault of snapshot_feature_not_supported_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cache_cluster_message ->
@@ -2581,6 +2896,17 @@ module DeleteCacheParameterGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( delete_cache_parameter_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidCacheParameterGroupStateFault of invalid_cache_parameter_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cache_parameter_group_message ->
@@ -2618,6 +2944,17 @@ module DeleteCacheSecurityGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( delete_cache_security_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InvalidCacheSecurityGroupStateFault of invalid_cache_security_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cache_security_group_message ->
@@ -2652,6 +2989,15 @@ module DeleteCacheSubnetGroup : sig
     | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_cache_subnet_group_message,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSubnetGroupInUse of cache_subnet_group_in_use
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cache_subnet_group_message ->
@@ -2682,6 +3028,16 @@ module DeleteGlobalReplicationGroup : sig
     | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( delete_global_replication_group_message,
+      delete_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2729,6 +3085,20 @@ module DeleteReplicationGroup : sig
     | `SnapshotFeatureNotSupportedFault of snapshot_feature_not_supported_fault
     | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] ->
     string
+
+  val operation :
+    ( delete_replication_group_message,
+      delete_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `SnapshotAlreadyExistsFault of snapshot_already_exists_fault
+      | `SnapshotFeatureNotSupportedFault of snapshot_feature_not_supported_fault
+      | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2783,6 +3153,20 @@ module DeleteServerlessCache : sig
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_serverless_cache_request,
+      delete_serverless_cache_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidCredentialsException of invalid_credentials_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotAlreadyExistsFault of serverless_cache_snapshot_already_exists_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_serverless_cache_request ->
@@ -2826,6 +3210,17 @@ module DeleteServerlessCacheSnapshot : sig
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_serverless_cache_snapshot_request,
+      delete_serverless_cache_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheSnapshotStateFault of invalid_serverless_cache_snapshot_state_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_serverless_cache_snapshot_request ->
@@ -2861,6 +3256,17 @@ module DeleteSnapshot : sig
     | `InvalidSnapshotStateFault of invalid_snapshot_state_fault
     | `SnapshotNotFoundFault of snapshot_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_snapshot_message,
+      delete_snapshot_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidSnapshotStateFault of invalid_snapshot_state_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2900,6 +3306,18 @@ module DeleteUser : sig
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
+
+  val operation :
+    ( delete_user_message,
+      user,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DefaultUserAssociatedToUserGroupFault of default_user_associated_to_user_group_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidUserStateFault of invalid_user_state_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2941,6 +3359,17 @@ module DeleteUserGroup : sig
     | `UserGroupNotFoundFault of user_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( delete_user_group_message,
+      user_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidUserGroupStateFault of invalid_user_group_state_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_group_message ->
@@ -2977,6 +3406,16 @@ module DescribeCacheClusters : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( describe_cache_clusters_message,
+      cache_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3017,6 +3456,13 @@ end
 module DescribeCacheEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
+  val operation :
+    ( describe_cache_engine_versions_message,
+      cache_engine_version_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cache_engine_versions_message ->
@@ -3038,6 +3484,16 @@ module DescribeCacheParameterGroups : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( describe_cache_parameter_groups_message,
+      cache_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3072,6 +3528,16 @@ module DescribeCacheParameters : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_cache_parameters_message,
+      cache_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cache_parameters_message ->
@@ -3102,6 +3568,16 @@ module DescribeCacheSecurityGroups : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( describe_cache_security_groups_message,
+      cache_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3135,6 +3611,14 @@ module DescribeCacheSubnetGroups : sig
     | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_cache_subnet_groups_message,
+      cache_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cache_subnet_groups_message ->
@@ -3164,6 +3648,15 @@ module DescribeEngineDefaultParameters : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_engine_default_parameters_message,
+      describe_engine_default_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_engine_default_parameters_message ->
@@ -3192,6 +3685,15 @@ module DescribeEvents : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( describe_events_message,
+      events_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3227,6 +3729,16 @@ module DescribeGlobalReplicationGroups : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_global_replication_groups_message,
+      describe_global_replication_groups_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_global_replication_groups_message ->
@@ -3259,6 +3771,16 @@ module DescribeReplicationGroups : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_replication_groups_message,
+      replication_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3294,6 +3816,16 @@ module DescribeReservedCacheNodes : sig
     | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_reserved_cache_nodes_message,
+      reserved_cache_node_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_reserved_cache_nodes_message ->
@@ -3326,6 +3858,17 @@ module DescribeReservedCacheNodesOfferings : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `ReservedCacheNodesOfferingNotFoundFault of reserved_cache_nodes_offering_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_reserved_cache_nodes_offerings_message,
+      reserved_cache_nodes_offering_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodesOfferingNotFoundFault of reserved_cache_nodes_offering_not_found_fault
+      ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3360,6 +3903,17 @@ module DescribeServerlessCacheSnapshots : sig
     | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
     | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_serverless_cache_snapshots_request,
+      describe_serverless_cache_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3398,6 +3952,16 @@ module DescribeServerlessCaches : sig
     | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_serverless_caches_request,
+      describe_serverless_caches_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_serverless_caches_request ->
@@ -3432,6 +3996,16 @@ module DescribeServiceUpdates : sig
     | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_service_updates_message,
+      service_updates_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_updates_message ->
@@ -3463,6 +4037,17 @@ module DescribeSnapshots : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception
     | `SnapshotNotFoundFault of snapshot_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_snapshots_message,
+      describe_snapshots_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `SnapshotNotFoundFault of snapshot_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3500,6 +4085,15 @@ module DescribeUpdateActions : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( describe_update_actions_message,
+      update_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_update_actions_message ->
@@ -3528,6 +4122,16 @@ module DescribeUserGroups : sig
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
     | `UserGroupNotFoundFault of user_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( describe_user_groups_message,
+      describe_user_groups_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3560,6 +4164,16 @@ module DescribeUsers : sig
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
 
+  val operation :
+    ( describe_users_message,
+      describe_users_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_users_message ->
@@ -3591,6 +4205,17 @@ module DisassociateGlobalReplicationGroup : sig
     | `InvalidParameterCombinationException of invalid_parameter_combination_exception
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( disassociate_global_replication_group_message,
+      disassociate_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3629,6 +4254,17 @@ module ExportServerlessCacheSnapshot : sig
     | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] ->
     string
 
+  val operation :
+    ( export_serverless_cache_snapshot_request,
+      export_serverless_cache_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheSnapshotStateFault of invalid_serverless_cache_snapshot_state_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     export_serverless_cache_snapshot_request ->
@@ -3665,6 +4301,17 @@ module FailoverGlobalReplicationGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( failover_global_replication_group_message,
+      failover_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     failover_global_replication_group_message ->
@@ -3699,6 +4346,16 @@ module IncreaseNodeGroupsInGlobalReplicationGroup : sig
     | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( increase_node_groups_in_global_replication_group_message,
+      increase_node_groups_in_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3740,6 +4397,26 @@ module IncreaseReplicaCount : sig
     | `NoOperationFault of no_operation_fault
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( increase_replica_count_message,
+      increase_replica_count_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterQuotaForCustomerExceededFault of cluster_quota_for_customer_exceeded_fault
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidKMSKeyFault of invalid_kms_key_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeGroupsPerReplicationGroupQuotaExceededFault of
+        node_groups_per_replication_group_quota_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+      | `NoOperationFault of no_operation_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3797,6 +4474,17 @@ module ListAllowedNodeTypeModifications : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( list_allowed_node_type_modifications_message,
+      allowed_node_type_modifications_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_allowed_node_type_modifications_message ->
@@ -3846,6 +4534,28 @@ module ListTagsForResource : sig
     | `UserGroupNotFoundFault of user_group_not_found_fault
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_message,
+      tag_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault
+      | `InvalidARNFault of invalid_arn_fault
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidServerlessCacheSnapshotStateFault of invalid_serverless_cache_snapshot_state_fault
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -3919,6 +4629,24 @@ module ModifyCacheCluster : sig
     | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault ] ->
     string
 
+  val operation :
+    ( modify_cache_cluster_message,
+      modify_cache_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidCacheSecurityGroupStateFault of invalid_cache_security_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_cache_cluster_message ->
@@ -3970,6 +4698,18 @@ module ModifyCacheParameterGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( modify_cache_parameter_group_message,
+      cache_parameter_group_name_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidCacheParameterGroupStateFault of invalid_cache_parameter_group_state_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_cache_parameter_group_message ->
@@ -4009,6 +4749,18 @@ module ModifyCacheSubnetGroup : sig
     | `SubnetNotAllowedFault of subnet_not_allowed_fault ] ->
     string
 
+  val operation :
+    ( modify_cache_subnet_group_message,
+      modify_cache_subnet_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault
+      | `CacheSubnetQuotaExceededFault of cache_subnet_quota_exceeded_fault
+      | `InvalidSubnet of invalid_subnet
+      | `SubnetInUse of subnet_in_use
+      | `SubnetNotAllowedFault of subnet_not_allowed_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_cache_subnet_group_message ->
@@ -4043,6 +4795,16 @@ module ModifyGlobalReplicationGroup : sig
     | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
+
+  val operation :
+    ( modify_global_replication_group_message,
+      modify_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4087,6 +4849,29 @@ module ModifyReplicationGroup : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
     | `UserGroupNotFoundFault of user_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_replication_group_message,
+      modify_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidCacheSecurityGroupStateFault of invalid_cache_security_group_state_fault
+      | `InvalidKMSKeyFault of invalid_kms_key_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidUserGroupStateFault of invalid_user_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4162,6 +4947,24 @@ module ModifyReplicationGroupShardConfiguration : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_replication_group_shard_configuration_message,
+      modify_replication_group_shard_configuration_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InsufficientCacheClusterCapacityFault of insufficient_cache_cluster_capacity_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidKMSKeyFault of invalid_kms_key_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+      | `NodeGroupsPerReplicationGroupQuotaExceededFault of
+        node_groups_per_replication_group_quota_exceeded_fault
+      | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_replication_group_shard_configuration_message ->
@@ -4216,6 +5019,21 @@ module ModifyServerlessCache : sig
     | `UserGroupNotFoundFault of user_group_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_serverless_cache_request,
+      modify_serverless_cache_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidCredentialsException of invalid_credentials_exception
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `InvalidUserGroupStateFault of invalid_user_group_state_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_serverless_cache_request ->
@@ -4259,6 +5077,18 @@ module ModifyUser : sig
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
 
+  val operation :
+    ( modify_user_message,
+      user,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidUserStateFault of invalid_user_state_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_user_message ->
@@ -4298,6 +5128,21 @@ module ModifyUserGroup : sig
     | `UserGroupNotFoundFault of user_group_not_found_fault
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
+
+  val operation :
+    ( modify_user_group_message,
+      user_group,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DefaultUserRequired of default_user_required
+      | `DuplicateUserNameFault of duplicate_user_name_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidUserGroupStateFault of invalid_user_group_state_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4343,6 +5188,19 @@ module PurchaseReservedCacheNodesOffering : sig
     | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] ->
     string
 
+  val operation :
+    ( purchase_reserved_cache_nodes_offering_message,
+      purchase_reserved_cache_nodes_offering_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodeAlreadyExistsFault of reserved_cache_node_already_exists_fault
+      | `ReservedCacheNodeQuotaExceededFault of reserved_cache_node_quota_exceeded_fault
+      | `ReservedCacheNodesOfferingNotFoundFault of reserved_cache_nodes_offering_not_found_fault
+      | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     purchase_reserved_cache_nodes_offering_message ->
@@ -4384,6 +5242,16 @@ module RebalanceSlotsInGlobalReplicationGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( rebalance_slots_in_global_replication_group_message,
+      rebalance_slots_in_global_replication_group_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     rebalance_slots_in_global_replication_group_message ->
@@ -4414,6 +5282,15 @@ module RebootCacheCluster : sig
     | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
     | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault ] ->
     string
+
+  val operation :
+    ( reboot_cache_cluster_message,
+      reboot_cache_cluster_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4469,6 +5346,29 @@ module RemoveTagsFromResource : sig
     | `UserGroupNotFoundFault of user_group_not_found_fault
     | `UserNotFoundFault of user_not_found_fault ] ->
     string
+
+  val operation :
+    ( remove_tags_from_resource_message,
+      tag_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault
+      | `InvalidARNFault of invalid_arn_fault
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `InvalidServerlessCacheSnapshotStateFault of invalid_serverless_cache_snapshot_state_fault
+      | `InvalidServerlessCacheStateFault of invalid_serverless_cache_state_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault
+      | `TagNotFoundFault of tag_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4537,6 +5437,18 @@ module ResetCacheParameterGroup : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( reset_cache_parameter_group_message,
+      cache_parameter_group_name_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidCacheParameterGroupStateFault of invalid_cache_parameter_group_state_fault
+      | `InvalidGlobalReplicationGroupStateFault of invalid_global_replication_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_cache_parameter_group_message ->
@@ -4579,6 +5491,18 @@ module RevokeCacheSecurityGroupIngress : sig
     | `InvalidParameterValueException of invalid_parameter_value_exception ] ->
     string
 
+  val operation :
+    ( revoke_cache_security_group_ingress_message,
+      revoke_cache_security_group_ingress_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationNotFoundFault of authorization_not_found_fault
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InvalidCacheSecurityGroupStateFault of invalid_cache_security_group_state_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     revoke_cache_security_group_ingress_message ->
@@ -4616,6 +5540,18 @@ module StartMigration : sig
     | `ReplicationGroupAlreadyUnderMigrationFault of replication_group_already_under_migration_fault
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( start_migration_message,
+      start_migration_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `ReplicationGroupAlreadyUnderMigrationFault of
+        replication_group_already_under_migration_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4657,6 +5593,22 @@ module TestFailover : sig
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
     | `TestFailoverNotAvailableFault of test_failover_not_available_fault ] ->
     string
+
+  val operation :
+    ( test_failover_message,
+      test_failover_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `APICallRateForCustomerExceededFault of api_call_rate_for_customer_exceeded_fault
+      | `InvalidCacheClusterStateFault of invalid_cache_cluster_state_fault
+      | `InvalidKMSKeyFault of invalid_kms_key_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `NodeGroupNotFoundFault of node_group_not_found_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault
+      | `TestFailoverNotAvailableFault of test_failover_not_available_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -4734,6 +5686,18 @@ module TestMigration : sig
     | `ReplicationGroupAlreadyUnderMigrationFault of replication_group_already_under_migration_fault
     | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] ->
     string
+
+  val operation :
+    ( test_migration_message,
+      test_migration_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidReplicationGroupStateFault of invalid_replication_group_state_fault
+      | `ReplicationGroupAlreadyUnderMigrationFault of
+        replication_group_already_under_migration_fault
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->

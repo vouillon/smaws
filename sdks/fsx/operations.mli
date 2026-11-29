@@ -8,6 +8,16 @@ module AssociateFileSystemAliases : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( associate_file_system_aliases_request,
+      associate_file_system_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_file_system_aliases_request ->
@@ -53,6 +63,18 @@ module CancelDataRepositoryTask : sig
     | `InternalServerError of internal_server_error
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( cancel_data_repository_task_request,
+      cancel_data_repository_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryTaskEnded of data_repository_task_ended
+      | `DataRepositoryTaskNotFound of data_repository_task_not_found
+      | `InternalServerError of internal_server_error
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -104,6 +126,24 @@ module CopyBackup : sig
     | `SourceBackupUnavailable of source_backup_unavailable
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( copy_backup_request,
+      copy_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupNotFound of backup_not_found
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `IncompatibleRegionForMultiAZ of incompatible_region_for_multi_a_z
+      | `InternalServerError of internal_server_error
+      | `InvalidDestinationKmsKey of invalid_destination_kms_key
+      | `InvalidRegion of invalid_region
+      | `InvalidSourceKmsKey of invalid_source_kms_key
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `SourceBackupUnavailable of source_backup_unavailable
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -179,6 +219,17 @@ module CopySnapshotAndUpdateVolume : sig
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
 
+  val operation :
+    ( copy_snapshot_and_update_volume_request,
+      copy_snapshot_and_update_volume_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_snapshot_and_update_volume_request ->
@@ -221,6 +272,22 @@ module CreateAndAttachS3AccessPoint : sig
     | `UnsupportedOperation of unsupported_operation
     | `VolumeNotFound of volume_not_found ] ->
     string
+
+  val operation :
+    ( create_and_attach_s3_access_point_request,
+      create_and_attach_s3_access_point_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessPointAlreadyOwnedByYou of access_point_already_owned_by_you
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `InvalidAccessPoint of invalid_access_point
+      | `InvalidRequest of invalid_request
+      | `TooManyAccessPoints of too_many_access_points
+      | `UnsupportedOperation of unsupported_operation
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -281,6 +348,21 @@ module CreateBackup : sig
     | `UnsupportedOperation of unsupported_operation
     | `VolumeNotFound of volume_not_found ] ->
     string
+
+  val operation :
+    ( create_backup_request,
+      create_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupInProgress of backup_in_progress
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `UnsupportedOperation of unsupported_operation
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -362,6 +444,19 @@ module CreateDataRepositoryAssociation : sig
     | `UnsupportedOperation of unsupported_operation ] ->
     string
 
+  val operation :
+    ( create_data_repository_association_request,
+      create_data_repository_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_data_repository_association_request ->
@@ -415,6 +510,20 @@ module CreateDataRepositoryTask : sig
     | `ServiceLimitExceeded of service_limit_exceeded
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( create_data_repository_task_request,
+      create_data_repository_task_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryTaskExecuting of data_repository_task_executing
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -473,6 +582,20 @@ module CreateFileCache : sig
     | `MissingFileCacheConfiguration of missing_file_cache_configuration
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_file_cache_request,
+      create_file_cache_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `InvalidNetworkSettings of invalid_network_settings
+      | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+      | `MissingFileCacheConfiguration of missing_file_cache_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -533,6 +656,23 @@ module CreateFileSystem : sig
     | `MissingFileSystemConfiguration of missing_file_system_configuration
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
+
+  val operation :
+    ( create_file_system_request,
+      create_file_system_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActiveDirectoryError of active_directory_error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `InvalidExportPath of invalid_export_path
+      | `InvalidImportPath of invalid_import_path
+      | `InvalidNetworkSettings of invalid_network_settings
+      | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+      | `MissingFileSystemConfiguration of missing_file_system_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -611,6 +751,22 @@ module CreateFileSystemFromBackup : sig
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
 
+  val operation :
+    ( create_file_system_from_backup_request,
+      create_file_system_from_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActiveDirectoryError of active_directory_error
+      | `BackupNotFound of backup_not_found
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `InvalidNetworkSettings of invalid_network_settings
+      | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+      | `MissingFileSystemConfiguration of missing_file_system_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_file_system_from_backup_request ->
@@ -679,6 +835,17 @@ module CreateSnapshot : sig
     | `VolumeNotFound of volume_not_found ] ->
     string
 
+  val operation :
+    ( create_snapshot_request,
+      create_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_snapshot_request ->
@@ -735,6 +902,20 @@ module CreateStorageVirtualMachine : sig
     | `UnsupportedOperation of unsupported_operation ] ->
     string
 
+  val operation :
+    ( create_storage_virtual_machine_request,
+      create_storage_virtual_machine_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActiveDirectoryError of active_directory_error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_storage_virtual_machine_request ->
@@ -778,6 +959,21 @@ module CreateVolume : sig
     | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( create_volume_request,
+      create_volume_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `MissingVolumeConfiguration of missing_volume_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -825,6 +1021,21 @@ module CreateVolumeFromBackup : sig
     | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] ->
     string
 
+  val operation :
+    ( create_volume_from_backup_request,
+      create_volume_from_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupNotFound of backup_not_found
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `MissingVolumeConfiguration of missing_volume_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_volume_from_backup_request ->
@@ -870,6 +1081,20 @@ module DeleteBackup : sig
     | `IncompatibleParameterError of incompatible_parameter_error
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( delete_backup_request,
+      delete_backup_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupBeingCopied of backup_being_copied
+      | `BackupInProgress of backup_in_progress
+      | `BackupNotFound of backup_not_found
+      | `BackupRestoring of backup_restoring
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -917,6 +1142,18 @@ module DeleteDataRepositoryAssociation : sig
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
 
+  val operation :
+    ( delete_data_repository_association_request,
+      delete_data_repository_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_repository_association_request ->
@@ -958,6 +1195,18 @@ module DeleteFileCache : sig
     | `InternalServerError of internal_server_error
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
+
+  val operation :
+    ( delete_file_cache_request,
+      delete_file_cache_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileCacheNotFound of file_cache_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1004,6 +1253,18 @@ module DeleteFileSystem : sig
     | `InternalServerError of internal_server_error
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
+
+  val operation :
+    ( delete_file_system_request,
+      delete_file_system_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1080,6 +1341,16 @@ module DeleteSnapshot : sig
     | `SnapshotNotFound of snapshot_not_found ] ->
     string
 
+  val operation :
+    ( delete_snapshot_request,
+      delete_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `SnapshotNotFound of snapshot_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_snapshot_request ->
@@ -1116,6 +1387,17 @@ module DeleteStorageVirtualMachine : sig
     | `InternalServerError of internal_server_error
     | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] ->
     string
+
+  val operation :
+    ( delete_storage_virtual_machine_request,
+      delete_storage_virtual_machine_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1154,6 +1436,18 @@ module DeleteVolume : sig
     | `VolumeNotFound of volume_not_found ] ->
     string
 
+  val operation :
+    ( delete_volume_request,
+      delete_volume_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_volume_request ->
@@ -1190,6 +1484,18 @@ module DescribeBackups : sig
     | `InternalServerError of internal_server_error
     | `VolumeNotFound of volume_not_found ] ->
     string
+
+  val operation :
+    ( describe_backups_request,
+      describe_backups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupNotFound of backup_not_found
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1252,6 +1558,18 @@ module DescribeDataRepositoryAssociations : sig
     | `InvalidDataRepositoryType of invalid_data_repository_type ] ->
     string
 
+  val operation :
+    ( describe_data_repository_associations_request,
+      describe_data_repository_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error
+      | `InvalidDataRepositoryType of invalid_data_repository_type ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_data_repository_associations_request ->
@@ -1310,6 +1628,17 @@ module DescribeDataRepositoryTasks : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( describe_data_repository_tasks_request,
+      describe_data_repository_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryTaskNotFound of data_repository_task_not_found
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_data_repository_tasks_request ->
@@ -1356,6 +1685,16 @@ module DescribeFileCaches : sig
     | `FileCacheNotFound of file_cache_not_found
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( describe_file_caches_request,
+      describe_file_caches_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileCacheNotFound of file_cache_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1412,6 +1751,16 @@ module DescribeFileSystemAliases : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( describe_file_system_aliases_request,
+      describe_file_system_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_file_system_aliases_request ->
@@ -1447,6 +1796,16 @@ module DescribeFileSystems : sig
     | `FileSystemNotFound of file_system_not_found
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( describe_file_systems_request,
+      describe_file_systems_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1504,6 +1863,17 @@ module DescribeS3AccessPointAttachments : sig
     | `UnsupportedOperation of unsupported_operation ] ->
     string
 
+  val operation :
+    ( describe_s3_access_point_attachments_request,
+      describe_s3_access_point_attachments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_s3_access_point_attachments_request ->
@@ -1540,6 +1910,15 @@ module DescribeSharedVpcConfiguration : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( describe_shared_vpc_configuration_request,
+      describe_shared_vpc_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_shared_vpc_configuration_request ->
@@ -1573,6 +1952,16 @@ module DescribeSnapshots : sig
     | `InternalServerError of internal_server_error
     | `SnapshotNotFound of snapshot_not_found ] ->
     string
+
+  val operation :
+    ( describe_snapshots_request,
+      describe_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `SnapshotNotFound of snapshot_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1629,6 +2018,16 @@ module DescribeStorageVirtualMachines : sig
     | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] ->
     string
 
+  val operation :
+    ( describe_storage_virtual_machines_request,
+      describe_storage_virtual_machines_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_storage_virtual_machines_request ->
@@ -1659,6 +2058,16 @@ module DescribeVolumes : sig
     | `InternalServerError of internal_server_error
     | `VolumeNotFound of volume_not_found ] ->
     string
+
+  val operation :
+    ( describe_volumes_request,
+      describe_volumes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1692,6 +2101,18 @@ module DetachAndDeleteS3AccessPoint : sig
     | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( detach_and_delete_s3_access_point_request,
+      detach_and_delete_s3_access_point_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1731,6 +2152,16 @@ module DisassociateFileSystemAliases : sig
     | `FileSystemNotFound of file_system_not_found
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( disassociate_file_system_aliases_request,
+      disassociate_file_system_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1773,6 +2204,18 @@ module ListTagsForResource : sig
     | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `NotServiceResourceError of not_service_resource_error
+      | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1832,6 +2275,18 @@ module ReleaseFileSystemNfsV3Locks : sig
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
 
+  val operation :
+    ( release_file_system_nfs_v3_locks_request,
+      release_file_system_nfs_v3_locks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     release_file_system_nfs_v3_locks_request ->
@@ -1867,6 +2322,16 @@ module RestoreVolumeFromSnapshot : sig
     | `VolumeNotFound of volume_not_found ] ->
     string
 
+  val operation :
+    ( restore_volume_from_snapshot_request,
+      restore_volume_from_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_volume_from_snapshot_request ->
@@ -1898,6 +2363,16 @@ module StartMisconfiguredStateRecovery : sig
     | `FileSystemNotFound of file_system_not_found
     | `InternalServerError of internal_server_error ] ->
     string
+
+  val operation :
+    ( start_misconfigured_state_recovery_request,
+      start_misconfigured_state_recovery_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1934,6 +2409,18 @@ module TagResource : sig
     | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
     | `ResourceNotFound of resource_not_found ] ->
     string
+
+  val operation :
+    ( tag_resource_request,
+      tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `NotServiceResourceError of not_service_resource_error
+      | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -1972,6 +2459,18 @@ module UntagResource : sig
     | `ResourceNotFound of resource_not_found ] ->
     string
 
+  val operation :
+    ( untag_resource_request,
+      untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `NotServiceResourceError of not_service_resource_error
+      | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
@@ -2008,6 +2507,18 @@ module UpdateDataRepositoryAssociation : sig
     | `InternalServerError of internal_server_error
     | `ServiceLimitExceeded of service_limit_exceeded ] ->
     string
+
+  val operation :
+    ( update_data_repository_association_request,
+      update_data_repository_association_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `ServiceLimitExceeded of service_limit_exceeded ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2050,6 +2561,20 @@ module UpdateFileCache : sig
     | `ServiceLimitExceeded of service_limit_exceeded
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( update_file_cache_request,
+      update_file_cache_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileCacheNotFound of file_cache_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `MissingFileCacheConfiguration of missing_file_cache_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2096,6 +2621,21 @@ module UpdateFileSystem : sig
     | `ServiceLimitExceeded of service_limit_exceeded
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( update_file_system_request,
+      update_file_system_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `InvalidNetworkSettings of invalid_network_settings
+      | `MissingFileSystemConfiguration of missing_file_system_configuration
+      | `ServiceLimitExceeded of service_limit_exceeded
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2174,6 +2714,16 @@ module UpdateSharedVpcConfiguration : sig
     | `InternalServerError of internal_server_error ] ->
     string
 
+  val operation :
+    ( update_shared_vpc_configuration_request,
+      update_shared_vpc_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_shared_vpc_configuration_request ->
@@ -2216,6 +2766,16 @@ module UpdateSnapshot : sig
     | `SnapshotNotFound of snapshot_not_found ] ->
     string
 
+  val operation :
+    ( update_snapshot_request,
+      update_snapshot_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `SnapshotNotFound of snapshot_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_snapshot_request ->
@@ -2248,6 +2808,18 @@ module UpdateStorageVirtualMachine : sig
     | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
     | `UnsupportedOperation of unsupported_operation ] ->
     string
+
+  val operation :
+    ( update_storage_virtual_machine_request,
+      update_storage_virtual_machine_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
@@ -2285,6 +2857,18 @@ module UpdateVolume : sig
     | `MissingVolumeConfiguration of missing_volume_configuration
     | `VolumeNotFound of volume_not_found ] ->
     string
+
+  val operation :
+    ( update_volume_request,
+      update_volume_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `IncompatibleParameterError of incompatible_parameter_error
+      | `InternalServerError of internal_server_error
+      | `MissingVolumeConfiguration of missing_volume_configuration
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
