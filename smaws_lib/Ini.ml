@@ -1,41 +1,61 @@
-let hash = Str.regexp "#"
-let section_marker = Str.regexp "\\[[ \\t]*\\(.+\\)[ \\t]*\\]"
-let value_marker = Str.regexp "\\(.+\\)=\\(.+\\)"
-
 exception InvalidFormat of string
+
+let is_comment_char = function '#' | ';' -> true | _ -> false
+
+(* Parse a [[section]] header line, allowing a trailing # or ; comment. *)
+let parse_section trimmed =
+  match String.index_opt trimmed ']' with
+  | None -> None
+  | Some close ->
+      let rest = String.trim (String.sub trimmed (close + 1) (String.length trimmed - close - 1)) in
+      if rest <> "" && not (is_comment_char rest.[0]) then None
+      else (
+        let name = String.trim (String.sub trimmed 1 (close - 1)) in
+        if name = "" then None else Some name)
 
 (** Parse INI lines into sections, each a list of key/value pairs in file order. *)
 let parse_lines (lines : string Seq.t) =
   let sections : (string * (string * string) list) list ref = ref [] in
   let section : string option ref = ref None in
   let values : (string * string) list ref = ref [] in
+  let in_subsection = ref false in
   let push_section () =
-    if Option.is_some !section then begin
-      sections := (!section |> Option.get, !values |> List.rev) :: !sections;
-      section := None;
-      values := []
-    end
+    match !section with
+    | Some name ->
+        sections := (name, List.rev !values) :: !sections;
+        section := None;
+        values := [];
+        in_subsection := false
+    | None -> ()
   in
   Seq.iteri
     (fun line_no line ->
-      let without_comment = line |> Str.split hash |> List.hd_opt |> Option.value ~default:"" in
-      if Str.string_match section_marker without_comment 0 then begin
-        push_section ();
-        section := Some (Str.matched_group 1 without_comment)
-      end
-      else if Str.string_match value_marker without_comment 0 then begin
-        if Option.is_none !section then
-          raise (InvalidFormat (Fmt.str "value without section on line %d" line_no));
-        let key = Str.matched_group 1 without_comment |> String.trim in
-        let value = Str.matched_group 2 without_comment |> String.trim in
-        values := (key, value) :: !values
-      end
-      else if not (without_comment |> String.trim |> String.length = 0) then begin
-        raise (InvalidFormat (Fmt.str "could not parse line %d" line_no))
-      end)
+      let indented = String.length line > 0 && (line.[0] = ' ' || line.[0] = '\t') in
+      let trimmed = String.trim line in
+      if trimmed = "" || is_comment_char trimmed.[0] then ()
+      else if trimmed.[0] = '[' then (
+        match parse_section trimmed with
+        | Some name ->
+            push_section ();
+            section := Some name
+        | None -> raise (InvalidFormat (Fmt.str "could not parse line %d" line_no)))
+      else if indented && !in_subsection then ()
+      else (
+        match String.index_opt trimmed '=' with
+        | Some eq ->
+            if Option.is_none !section then
+              raise (InvalidFormat (Fmt.str "value without section on line %d" line_no));
+            let key = String.trim (String.sub trimmed 0 eq) in
+            let value =
+              String.trim (String.sub trimmed (eq + 1) (String.length trimmed - eq - 1))
+            in
+            if key = "" then raise (InvalidFormat (Fmt.str "could not parse line %d" line_no));
+            in_subsection := value = "";
+            values := (key, value) :: !values
+        | None -> raise (InvalidFormat (Fmt.str "could not parse line %d" line_no))))
     lines;
   push_section ();
-  !sections |> List.rev
+  List.rev !sections
 
 (** Read and parse an INI file with the stdlib, without Eio. *)
 let load_file path =

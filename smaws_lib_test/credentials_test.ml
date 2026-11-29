@@ -48,7 +48,45 @@ let parses_documents () =
   Alcotest.(check (option string)) "token" (Some "token") c.session_token;
   Alcotest.(check (option string)) "account" (Some "123456789012") c.account_id;
   Alcotest.(check (option (float 0.))) "expiration" (Some 1893456000.) c.expiration;
+  let proc =
+    expect_ok
+      (Credentials.of_json
+         {|{"Version":1,"AccessKeyId":"ASIA","SecretAccessKey":"secret","SessionToken":"proc-tok=="}|})
+  in
+  Alcotest.(check (option string)) "SessionToken" (Some "proc-tok==") proc.session_token;
   expect_error ~contains:"without keys" (Credentials.of_json {|{"Code":"Failure","Message":"no"}|})
+
+let ini_parsing () =
+  let lines =
+    String.split_on_char '\n'
+      {|# leading comment
+; semicolon comment
+[default] # trailing comment
+aws_access_key_id = AKIAEXAMPLE
+aws_secret_access_key = sec/ret+with=padding==
+aws_session_token = IQoJb3JpZ2lu==
+credential_process = /usr/bin/tool --profile=dev --flag=a=b # keep hash in value
+s3 =
+  addressing_style = path
+  max_concurrent_requests = 20
+region = eu-west-1
+|}
+    |> List.to_seq
+  in
+  let sections = Ini.parse_lines lines in
+  let values = List.assoc "default" sections in
+  Alcotest.(check (option string))
+    "secret with ==" (Some "sec/ret+with=padding==")
+    (List.assoc_opt "aws_secret_access_key" values);
+  Alcotest.(check (option string))
+    "session token with ==" (Some "IQoJb3JpZ2lu==")
+    (List.assoc_opt "aws_session_token" values);
+  Alcotest.(check (option string))
+    "credential_process with = and #"
+    (Some "/usr/bin/tool --profile=dev --flag=a=b # keep hash in value")
+    (List.assoc_opt "credential_process" values);
+  Alcotest.(check (option string))
+    "region after subsection" (Some "eu-west-1") (List.assoc_opt "region" values)
 
 let environment () =
   let getenv = env [ ("AWS_ACCESS_KEY_ID", "AKID"); ("AWS_SECRET_ACCESS_KEY", "s") ] in
@@ -134,6 +172,7 @@ let container_host_check () =
       "http://127.0.0.1:8080/creds";
       "http://127.1.2.3/creds";
       "http://localhost/creds";
+      "http://LOCALHOST/creds";
       "http://[::1]/creds";
       "http://[fd00:ec2::23]/creds";
       "https://example.com/creds";
@@ -146,7 +185,16 @@ let container_host_check () =
       "http://128.0.0.1/creds";
       "http://example.com/creds";
       "ftp://127.0.0.1/creds";
-    ]
+    ];
+  expect_error ~contains:"not a valid"
+    (Run.container
+       ~getenv:
+         (env
+            [
+              ( "AWS_CONTAINER_CREDENTIALS_FULL_URI",
+                "http://127.9999999999999999999999999.0.1/creds" );
+            ])
+       () ())
 
 let instance_metadata () =
   reset ();
@@ -216,6 +264,9 @@ let renewal () =
   fail := true;
   clock := 800.;
   Alcotest.(check string) "kept while the source is down" "2" (key ());
+  clock := 805.;
+  Alcotest.(check string) "cooldown avoids hammering failing source" "2" (key ());
+  Alcotest.(check int) "fetches during cooldown" 3 !fetches;
   clock := 1000.;
   expect_error ~contains:"source down" (cached ());
   Alcotest.(check int) "fetches" 4 !fetches
@@ -263,6 +314,7 @@ let () =
       ( "sources",
         [
           Alcotest.test_case "documents" `Quick parses_documents;
+          Alcotest.test_case "ini parsing" `Quick ini_parsing;
           Alcotest.test_case "environment (Lambda)" `Quick environment;
           Alcotest.test_case "shared files" `Quick shared_files;
           Alcotest.test_case "container, relative uri" `Quick container_relative;

@@ -5,13 +5,19 @@ let load_ini_file_res file_path =
   with Eio.Exn.Io _ as ex ->
     Error (AuthError (Fmt.str "Unable to load ~/.aws/credentials: %a" Eio.Exn.pp ex))
 
+let shared_file_path env ~variable ~name =
+  match Sys.getenv_opt variable |> Option.map String.trim with
+  | Some path when path <> "" -> Eio.Path.(Eio.Stdenv.fs env / path)
+  | _ ->
+      let home_dir = Sys.getenv "HOME" in
+      Eio.Path.(Eio.Stdenv.fs env / home_dir / ".aws" / name)
+
 let load_credentials_profiles env =
-  let home_dir = Sys.getenv "HOME" in
-  load_ini_file_res Eio.Path.(Eio.Stdenv.fs env / home_dir / ".aws" / "credentials")
+  load_ini_file_res
+    (shared_file_path env ~variable:"AWS_SHARED_CREDENTIALS_FILE" ~name:"credentials")
 
 let load_config_profiles env =
-  let home_dir = Sys.getenv "HOME" in
-  load_ini_file_res Eio.Path.(Eio.Stdenv.fs env / home_dir / ".aws" / "config")
+  load_ini_file_res (shared_file_path env ~variable:"AWS_CONFIG_FILE" ~name:"config")
   |> Result.map (fun kvps ->
       List.filter_map
         (fun (section_name, values) ->
@@ -29,11 +35,10 @@ type profile = {
   aws_account_id : string option;
 }
 
-let read_profile profile_name profiles =
-  let profile_section = List.assoc_opt profile_name profiles in
-
-  match profile_section with
-  | Some profile_values -> (
+let read_profile profile_name profile_values =
+  match profile_values with
+  | [] -> raise (AuthError (Fmt.str "Unable to find profile '%s' in credentials file" profile_name))
+  | profile_values -> (
       match
         ( profile_values |> List.assoc_opt "aws_access_key_id",
           profile_values |> List.assoc_opt "aws_secret_access_key",
@@ -45,16 +50,12 @@ let read_profile profile_name profiles =
             aws_secret_access_key = aws_secret_key;
             aws_session_token;
             aws_account_id = List.assoc_opt "aws_account_id" profile_values;
-            (* role_arn = None; *)
-            (* output = None; *)
           }
       | _ ->
           raise
             (AuthError
                (Fmt.str "Profile '%s' missing aws_access_key_id or aws_secret_access_key"
                   profile_name)))
-  | None ->
-      raise (AuthError (Fmt.str "Unable to find profile '%s' in credentials file" profile_name))
 
 let resolve env ?profile_name () =
   try
@@ -70,20 +71,20 @@ let resolve env ?profile_name () =
     let credentials_file = load_credentials_profiles env in
     let config_file = load_config_profiles env in
 
-    let profiles =
-      match (config_file, credentials_file) with
-      | Ok config_file, Ok credentials_file -> List.concat [ config_file; credentials_file ]
-      | Ok config_file, Error _ -> config_file
-      | _, Ok credentials_file -> credentials_file
-      | Error e, _ -> raise e
+    (* Merge values from both files for the requested profile, credentials file first. *)
+    let profile_values =
+      match (credentials_file, config_file) with
+      | Error e, Error _ -> raise e
+      | credentials_file, config_file ->
+          let values_of = function
+            | Ok sections -> Option.value (List.assoc_opt profile_name sections) ~default:[]
+            | Error _ -> []
+          in
+          values_of credentials_file @ values_of config_file
     in
 
-    Logs.debug (fun s ->
-        let profile_names = List.map (fun (x, _) -> x) profiles in
-        s "fromProfile: Loaded profiles %a" (Fmt.list ~sep:Fmt.comma Fmt.string) profile_names);
-
     let { aws_access_key_id; aws_secret_access_key; aws_session_token; aws_account_id } =
-      read_profile profile_name profiles
+      read_profile profile_name profile_values
     in
     make ?session_token:aws_session_token ?account_id:aws_account_id
       ~access_key_id:aws_access_key_id ~secret_access_key:aws_secret_access_key ()

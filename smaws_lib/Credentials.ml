@@ -23,11 +23,14 @@ let of_json body : (Auth.t, string) result =
             | Ok (time, _, _) -> Some (Ptime.to_float_s time)
             | Error _ -> None)
       in
+      let session_token =
+        match string "Token" with Some _ as t -> t | None -> string "SessionToken"
+      in
       match (string "AccessKeyId", string "SecretAccessKey") with
       | Some access_key_id, Some secret_access_key ->
           Ok
-            (Auth.make ?session_token:(string "Token") ?account_id:(string "AccountId") ?expiration
-               ~access_key_id ~secret_access_key ())
+            (Auth.make ?session_token ?account_id:(string "AccountId") ?expiration ~access_key_id
+               ~secret_access_key ())
       | _ ->
           Error
             (Printf.sprintf "credentials document without keys%s"
@@ -168,16 +171,21 @@ let process command =
   match Unix.open_process_in command with
   | exception Unix.Unix_error (error, _, _) -> Error (Unix.error_message error)
   | channel -> (
-      let output = In_channel.input_all channel in
-      match Unix.close_process_in channel with
-      | Unix.WEXITED 0 -> (
+      let output =
+        try Ok (In_channel.input_all channel) with Sys_error message -> Error message
+      in
+      let status = Unix.close_process_in channel in
+      match (output, status) with
+      | Error message, _ -> Error ("credential_process read failed: " ^ message)
+      | Ok output, Unix.WEXITED 0 -> (
           match Yojson.Safe.from_string output with
           | exception Yojson.Json_error message -> Error ("credential_process output: " ^ message)
           | `Assoc fields when List.assoc_opt "Version" fields <> Some (`Int 1) ->
               Error "credential_process output must have \"Version\": 1"
           | _ -> of_json output)
-      | Unix.WEXITED code -> Error (Printf.sprintf "credential_process exited with code %d" code)
-      | Unix.WSIGNALED _ | Unix.WSTOPPED _ -> Error "credential_process was killed")
+      | Ok _, Unix.WEXITED code ->
+          Error (Printf.sprintf "credential_process exited with code %d" code)
+      | Ok _, (Unix.WSIGNALED _ | Unix.WSTOPPED _) -> Error "credential_process was killed")
 
 (** The SSO token cache file for an [sso_session] name or a legacy start URL. *)
 let sso_cache_file ?(getenv = Sys.getenv_opt) key =
@@ -196,7 +204,7 @@ let is_ipv4_loopback host =
         (fun octet ->
           octet <> ""
           && String.for_all (function '0' .. '9' -> true | _ -> false) octet
-          && int_of_string octet <= 255)
+          && match int_of_string_opt octet with Some n -> n <= 255 | None -> false)
         octets
   | _ -> false
 
@@ -205,6 +213,7 @@ let allowed_container_host uri =
   match (Uri.scheme uri, Uri.host uri) with
   | Some "https", Some _ -> true
   | Some "http", Some host ->
+      let host = String.lowercase_ascii host in
       List.mem host [ "localhost"; "::1"; "169.254.170.2"; "169.254.170.23"; "fd00:ec2::23" ]
       || is_ipv4_loopback host
   | _ -> false

@@ -57,6 +57,14 @@ module Run = struct
   type provider = Runner_lwt.provider
 
   let default ?getenv ?mfa_token ?(config = Config.defaultConfig ()) ?(timeout = 30.) () =
+    let mfa_token =
+      Option.map
+        (fun token serial ->
+          Lwt.catch
+            (fun () -> token serial)
+            (fun exn -> Lwt.return (Error ("MFA token error: " ^ Printexc.to_string exn))))
+        mfa_token
+    in
     Runner_lwt.default ?getenv ?mfa_token ~config ~now:Unix.gettimeofday
       ~metadata:{ Transport.timeout = 1.0 } { Transport.timeout }
 end

@@ -165,36 +165,48 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
     loop [] providers
 
   (** Cache [provider]'s credentials and refresh them [refresh_before] seconds before they expire.
-      If a refresh fails, the current credentials are kept until they actually expire. Concurrent
-      callers may refresh at the same time; deduplicating that is up to the backend. *)
-  let cached ?(refresh_before = 300.) ~(now : unit -> float) (provider : provider) : provider =
-    let current = ref None and pending = ref None in
+      If a refresh fails, the current credentials are kept until they actually expire, waiting
+      [retry_cooldown] seconds before trying again so a degraded source isn't hammered on every
+      call. With promise-based [IO], concurrent callers share an in-flight refresh; direct-style
+      backends deduplicate refreshes themselves (see [Smaws_eio.context]). *)
+  let cached ?(refresh_before = 300.) ?(retry_cooldown = 15.) ~(now : unit -> float)
+      (provider : provider) : provider =
+    let current = ref None and pending = ref None and retry_after = ref None in
     let expires_within margin (credentials : Auth.t) =
       Option.fold credentials.expiration ~none:false ~some:(fun t -> now () >= t -. margin)
     in
+    let in_cooldown () = Option.fold !retry_after ~none:false ~some:(fun t -> now () < t) in
     fun () ->
       match (!current, !pending) with
-      | Some credentials, _ when not (expires_within refresh_before credentials) ->
+      | Some credentials, _
+        when (not (expires_within refresh_before credentials))
+             || ((not (expires_within 0. credentials)) && in_cooldown ()) ->
           IO.return (Ok credentials)
       | _, Some refresh -> refresh
-      | stale, None ->
+      | stale, None -> (
           (* With a promise-based IO the refresh is still running when created: concurrent callers
              then share it. With an eager IO it has already finished, and must not be kept. *)
           let finished = ref false in
-          let refresh =
-            let* result = provider () in
-            finished := true;
+          try
+            let refresh =
+              let* result = provider () in
+              finished := true;
+              pending := None;
+              match (result, stale) with
+              | Ok credentials, _ ->
+                  retry_after := None;
+                  current := Some credentials;
+                  IO.return (Ok credentials)
+              | Error _, Some credentials when not (expires_within 0. credentials) ->
+                  retry_after := Some (now () +. retry_cooldown);
+                  IO.return (Ok credentials)
+              | (Error _ as error), _ -> IO.return error
+            in
+            if not !finished then pending := Some refresh;
+            refresh
+          with exn ->
             pending := None;
-            match (result, stale) with
-            | Ok credentials, _ ->
-                current := Some credentials;
-                IO.return (Ok credentials)
-            | Error _, Some credentials when not (expires_within 0. credentials) ->
-                IO.return (Ok credentials)
-            | (Error _ as error), _ -> IO.return error
-          in
-          if not !finished then pending := Some refresh;
-          refresh
+            raise exn)
 
   let get transport ?(headers = []) ?(method_ = `GET) ?(body = `None) uri :
       (string, string) result IO.t =
@@ -222,10 +234,12 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
         (var "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", var "AWS_CONTAINER_CREDENTIALS_FULL_URI")
       with
       | Some relative, _ -> Ok (Some (Uri.of_string ("http://169.254.170.2" ^ relative)))
-      | None, Some full ->
-          let uri = Uri.of_string full in
-          if Credentials.allowed_container_host uri then Ok (Some uri)
-          else Error (full ^ " is not an allowed container credentials host")
+      | None, Some full -> (
+          match Uri.of_string full with
+          | exception Failure _ -> Error (full ^ " is not a valid container credentials URI")
+          | uri ->
+              if Credentials.allowed_container_host uri then Ok (Some uri)
+              else Error (full ^ " is not an allowed container credentials host"))
       | None, None -> Ok None
     in
     let token =
@@ -383,7 +397,25 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
                              [ ("refreshToken", `String t) ]))
                       ~some:(fun t -> [ ("refreshToken", `String t) ])
                 in
-                (try Yojson.Safe.to_file cache_file (`Assoc updated) with Sys_error _ -> ());
+                let write_cache_atomically path json =
+                  let dir = Filename.dirname path in
+                  let tmp =
+                    Filename.concat dir
+                      (Printf.sprintf ".smaws-sso-%d-%s.tmp" (Unix.getpid ()) (Uuid.generate ()))
+                  in
+                  try
+                    let fd = Unix.openfile tmp [ Unix.O_WRONLY; Unix.O_CREAT; Unix.O_EXCL ] 0o600 in
+                    let oc = Unix.out_channel_of_descr fd in
+                    Fun.protect
+                      ~finally:(fun () -> Out_channel.close_noerr oc)
+                      (fun () ->
+                        Yojson.Safe.to_channel oc json;
+                        Out_channel.flush oc);
+                    Sys.rename tmp path
+                  with Sys_error _ | Unix.Unix_error _ -> (
+                    try Sys.remove tmp with Sys_error _ -> ())
+                in
+                write_cache_atomically cache_file (`Assoc updated);
                 IO.return (Ok token)
             | _ -> IO.return (Error "SSO-OIDC token refresh: unexpected response"))
         | Ok _ -> IO.return (Error "SSO-OIDC token refresh: unexpected response")
@@ -564,17 +596,19 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
   (** The default chain, in the AWS SDKs' order, cached and renewed before expiry: environment, web
       identity, the [AWS_PROFILE] profile (any of the kinds {!profile} resolves), the container
       endpoint, EC2 instance metadata. [metadata] (by default [transport]) reaches the last two,
-      which want a short timeout: off AWS compute, they are only probed. *)
+      which want a short timeout: off AWS compute, they are only probed. A service-specific custom
+      [config.endpoint] is cleared for internal STS calls so it does not hijack role assumption. *)
   let default ?(getenv = Sys.getenv_opt) ?mfa_token ?metadata ~(config : Config.t) ~now transport :
       provider =
     let metadata = Option.value metadata ~default:transport in
+    let sts_config = { config with Config.endpoint = None } in
     cached ~now
       (chain
          [
            ("environment", of_result (fun () -> Credentials.environment ~getenv ()));
-           ("web identity", web_identity ~getenv ~config ~now transport);
+           ("web identity", web_identity ~getenv ~config:sts_config ~now transport);
            ( "profile",
-             profile ~getenv ?mfa_token ~metadata ~config ~now
+             profile ~getenv ?mfa_token ~metadata ~config:sts_config ~now
                ~name:(Credentials.profile_name ~getenv ())
                transport );
            ("container endpoint", container ~getenv metadata);

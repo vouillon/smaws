@@ -173,7 +173,7 @@ let credential_process () =
   with_home
     ~config:
       {|[profile tool]
-credential_process = printf '{"Version": 1, "AccessKeyId": "AKIAPROC", "SecretAccessKey": "p", "Expiration": "2030-01-01T00:00:00Z"}'
+credential_process = sh -c 'TOK=proc-tok==; printf "{\"Version\": 1, \"AccessKeyId\": \"AKIAPROC\", \"SecretAccessKey\": \"p\", \"SessionToken\": \"%s\", \"Expiration\": \"2030-01-01T00:00:00Z\"}" "$TOK"'
 
 [profile bad-version]
 credential_process = printf '{"Version": 2, "AccessKeyId": "A", "SecretAccessKey": "p"}'
@@ -184,9 +184,27 @@ credential_process = exit 3
     (fun ~home:_ ~getenv ->
       let c = expect_ok (resolve ~getenv "tool") in
       Alcotest.(check string) "key" "AKIAPROC" c.access_key_id;
+      Alcotest.(check (option string)) "session token" (Some "proc-tok==") c.session_token;
       Alcotest.(check bool) "expiration" true (c.expiration <> None);
       expect_error ~contains:"Version" (resolve ~getenv "bad-version");
       expect_error ~contains:"code 3" (resolve ~getenv "failing"))
+
+let default_chain_ignores_service_endpoint_for_sts () =
+  with_home ~config:profiles (fun ~home:_ ~getenv ->
+      requests := [];
+      (respond := fun _ -> sts_reply "AssumeRole");
+      let getenv name = match name with "AWS_PROFILE" -> Some "admin" | _ -> getenv name in
+      let custom =
+        Config.make
+          ~resolveRegion:(fun () -> "eu-west-1")
+          ~endpoint:{ uri = Some (Uri.of_string "http://localhost:8000"); headers = None }
+          ()
+      in
+      ignore (expect_ok (Run.default ~getenv ~config:custom ~now () ()));
+      let request = List.hd !requests in
+      Alcotest.(check string)
+        "STS uses regional endpoint, not service custom endpoint"
+        "https://sts.eu-west-1.amazonaws.com/" (Uri.to_string request.uri))
 
 let sso_config =
   {|[profile dev]
@@ -314,6 +332,8 @@ let () =
           Alcotest.test_case "web identity" `Quick web_identity;
           Alcotest.test_case "assume-role profiles" `Quick assume_role;
           Alcotest.test_case "credential_process" `Quick credential_process;
+          Alcotest.test_case "default chain STS endpoint" `Quick
+            default_chain_ignores_service_endpoint_for_sts;
           Alcotest.test_case "SSO" `Quick sso;
           Alcotest.test_case "region" `Quick region;
         ] );
