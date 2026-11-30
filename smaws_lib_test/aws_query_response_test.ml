@@ -100,11 +100,50 @@ let parse_error_struct_recovers_members_and_skips_metadata () =
   Alcotest.(check (option string)) "TopLevel recovered" (Some "Top level") top;
   Alcotest.(check (option string)) "Nested/Foo recovered" (Some "bar") foo
 
+let ok_response_with_extra_metadata_siblings () =
+  let body =
+    {|<GetXResponse xmlns="https://example.com/">
+      <GetXResult><Foo>bar</Foo></GetXResult>
+      <ResponseMetadata>
+        <ExtraBefore>1</ExtraBefore>
+        <RequestId>req-extra</RequestId>
+        <ExtraAfter>2</ExtraAfter>
+      </ResponseMetadata>
+    </GetXResponse>|}
+  in
+  let result, request_id =
+    AwsQuery.Response.parse_xml_ok_response ~action:"GetX" ~xmlNamespace:"https://example.com/"
+      ~body ~resultParser:(fun i -> Xml.Parse.Read.element i "Foo" ())
+    |> Result.get_ok
+  in
+  Alcotest.(check string) "result" "bar" result;
+  Alcotest.(check (option string)) "request_id with extra siblings" (Some "req-extra") request_id
+
+let error_response_reordered_and_without_type () =
+  let body =
+    {|<ErrorResponse>
+      <RequestId>req-first</RequestId>
+      <Error>
+        <Code>Throttling</Code>
+        <Message>slow down</Message>
+      </Error>
+    </ErrorResponse>|}
+  in
+  let error, request_id = Result.get_ok (AwsQuery.Response.parse_xml_error_response ~body) in
+  Alcotest.(check string) "code" "Throttling" error.code;
+  Alcotest.(check (option string)) "message" (Some "slow down") error.message;
+  Alcotest.(check (option string)) "leading request_id" (Some "req-first") request_id
+
 let () =
   Alcotest.run "AwsQuery response parsing"
     [
       ( "ok_response",
-        [ ("skips <ResponseMetadata> sibling", `Quick, ok_response_skips_response_metadata) ] );
+        [
+          ("skips <ResponseMetadata> sibling", `Quick, ok_response_skips_response_metadata);
+          ( "extra siblings inside <ResponseMetadata>",
+            `Quick,
+            ok_response_with_extra_metadata_siblings );
+        ] );
       ( "error_response",
         [
           ( "recovers <Message> and skips <RequestId>",
@@ -113,5 +152,8 @@ let () =
           ( "parse_error_struct recovers members and skips metadata",
             `Quick,
             parse_error_struct_recovers_members_and_skips_metadata );
+          ( "reordered <RequestId> and absent <Type>",
+            `Quick,
+            error_response_reordered_and_without_type );
         ] );
     ]

@@ -28,7 +28,7 @@ let run env =
     ();
   match GreetingWithErrors.request_with_metadata ctx () with
   | Ok _ -> Alcotest.fail "expected an error response"
-  | Error (error, metadata) -> (
+  | Error (error, metadata) ->
       (Alcotest.(check (option string))
          "request_id from x-amzn-requestid header" (Some "req-json-1") metadata.Response.request_id;
        (* The exact variant depends on the generated error model; just ensure
@@ -90,8 +90,33 @@ let run env =
       (match deserialize_res timestamp_http_date_of_yojson (`String "not a date") with
       | Error (CustomError _) -> ()
       | _ -> Alcotest.fail "expected CustomError for invalid http-date");
-      match deserialize_res bool_of_yojson (`String "true") with
+      (match deserialize_res bool_of_yojson (`String "true") with
       | Error (WrongTypeError (_, "bool")) -> ()
-      | _ -> Alcotest.fail "expected WrongTypeError mentioning bool")
+      | _ -> Alcotest.fail "expected WrongTypeError mentioning bool");
+      (match deserialize_res big_decimal_of_yojson (`String "1e99999999") with
+      | Error (WrongTypeError (_, "bigdecimal")) -> ()
+      | _ -> Alcotest.fail "expected WrongTypeError for huge BigDecimal exponent");
+      let err =
+        Protocols.AwsJson.Errors.default_deserializer
+          (`Assoc [ ("Message", `String "uppercase msg") ])
+          [ "$" ]
+          { namespace = "ns"; name = "Err" }
+      in
+      Alcotest.(check (option string)) "uppercase Message" (Some "uppercase msg") err.message;
+      let nested_struct tree path =
+        let obj = assoc_of_yojson tree path in
+        value_for_key string_of_yojson "required_inner" obj path
+      in
+      let outer tree path =
+        let obj = assoc_of_yojson tree path in
+        option_of_yojson (value_for_key nested_struct "outer") obj path
+      in
+      (match deserialize_res outer (`Assoc [ ("outer", `Assoc []) ]) with
+      | Error (NoValueError "$.outer.required_inner") -> ()
+      | Ok None -> Alcotest.fail "option_of_yojson swallowed nested NoValueError"
+      | _ -> Alcotest.fail "expected NoValueError at $.outer.required_inner");
+      Alcotest.(check (option string))
+        "absent outer key is None" None
+        (Result.get_ok (deserialize_res outer (`Assoc [])))
 
 let () = Eio_main.run run
